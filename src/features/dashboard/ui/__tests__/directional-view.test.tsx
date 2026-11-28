@@ -119,6 +119,19 @@ describe('DirectionalView activity', () => {
 	})
 })
 
+describe('DirectionalView transform', () => {
+	// framer-motion only skips its shared WAAPI transform animation, which
+	// briefly showed stale positions, when a transformTemplate is present.
+	it('keeps y and scale off the shared WAAPI transform without changing them', () => {
+		renderPanel('wind', null)
+		const { transformTemplate } = motionRenders.at(-1) ?? {}
+		expect(transformTemplate).toBeTypeOf('function')
+		expect(transformTemplate?.({}, 'translateY(120px) scale(0.92)')).toBe(
+			'translateY(120px) scale(0.92)',
+		)
+	})
+})
+
 const StatefulContent = ({
 	onStart,
 	onStop,
