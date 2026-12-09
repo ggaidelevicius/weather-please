@@ -1,6 +1,6 @@
 # „Weather Please“ naršyklės plėtinio privatumo politika
 
-_Paskutinį kartą atnaujinta: 2026 m. rugpjūčio 1 d._
+_Paskutinį kartą atnaujinta: 2026 m. gruodžio 4 d._
 
 Šioje politikoje paaiškinama, kokius duomenis plėtinys pasiekia, kaip juos
 naudoja ir saugo bei kokias teises turite.
@@ -25,19 +25,21 @@ geokodavimas). Vieta perduodama tik šioms užklausoms.
 
 ## 3. „Google“ naudotojo duomenys ir kalendorius (neprivaloma)
 
-Galite prijungti „Google“ paskyrą būsimiems įvykiams rodyti naujame skirtuke.
-Naudojami „Google OAuth 2.0“ ir `calendar.events.readonly`. Orų funkcijoms
-kalendoriaus prieigos nereikia.
+Jei norite naujame skirtuke matyti būsimus įvykius, galite prijungti dabartinio
+„Chrome“ profilio „Google“ paskyrą. Plėtinys prašo leidimų `openid` ir `email`
+paskyrai atpažinti ir `calendar.events.readonly` kalendoriaus įvykiams skaityti.
+Visomis orų funkcijomis galite naudotis ir neprijungę kalendoriaus.
 
 <a id="google-user-data-access"></a>
 
 ### 3.1 Pasiekiami „Google“ duomenys
 
-- pastovus paskyros ID ir el. paštas arba vardas – tik prijungtai paskyrai
-  atpažinti ir pažymėti;
-- OAuth prieigos ir atnaujinimo žetonai – užklausoms patvirtinti ir ryšiui
-  palaikyti;
-- iki 10 pagrindinio kalendoriaus įvykių per artimiausias tris dienas:
+- Nuolatinis „Google“ paskyros identifikatorius ir el. pašto adresas. Pagal juos
+  plėtinys atpažįsta jūsų paskyrą ir rodo jos el. pašto adresą.
+- Trumpalaikiai „OAuth“ prieigos žetonai, kuriuos suteikia „Chrome“, kad
+  plėtinys galėtų tiesiogiai iš „Google“ gauti jūsų paskyros duomenis ir
+  kalendoriaus įvykius.
+- Iki 10 pagrindinio kalendoriaus įvykių per artimiausias tris dienas:
   pavadinimas, aprašymas, pradžia ir pabaiga, visos dienos būsena, vieta,
   būsena, identifikatoriai ir šaltinio nuoroda.
 
@@ -48,9 +50,10 @@ kalendorių.
 
 ### 3.2 Kaip naudojame „Google“ duomenis
 
-Paskyros duomenys ir žetonai naudojami tik paskyrai prijungti, ryšiui atnaujinti
-ir leistinoms skaitymo užklausoms. Įvykiai tik rodomi, grupuojami, rūšiuojami,
-šalinami dublikatai ir pateikiama šaltinio nuoroda.
+Paskyros duomenis ir prieigos žetonus naudojame tik jūsų paskyrai atpažinti ir
+kalendoriui skaityti. Įvykių duomenis naudojame tik būsimiems įvykiams rodyti,
+grupuoti ir rūšiuoti, įrašų dublikatams iš sąrašo pašalinti ir nuorodoms į
+pradinius įvykius „Google Calendar“ pateikti.
 
 Duomenys nenaudojami reklamai, profiliavimui, kredito ar tinkamumo sprendimams
 ar bendrųjų DI/mašininio mokymosi modelių kūrimui, tobulinimui ar mokymui.
@@ -68,23 +71,26 @@ kitiems naudotojams ir neleidžiame žmonėms jų skaityti.
 
 ### 3.4 Saugojimas ir apsauga
 
-Naudojamas OAuth 2.0 Authorization Code su PKCE, todėl „Google“ slaptažodis
-negaunamas ir nesaugomas. Užklausos naudoja HTTPS/TLS, prašoma tik būtinos
-skaitymo prieigos.
+„Chrome“ tvarko prisijungimą prie „Google“ paskyros, laiko prieigos žetonus
+laikinojoje atmintyje ir prireikus juos atnaujina. Plėtinys niekada negauna nei
+jūsų „Google“ slaptažodžio, nei „Google“ atnaujinimo žetono. Užklausos į
+„Google“ siunčiamos naudojant HTTPS/TLS.
 
-Įvykiai laikomi tik naršyklės atmintyje. Žetonai, paskyros ID ir žyma saugomi
-vietinėje naršyklės saugykloje, izoliuotoje plėtinio kilmės, ir apsaugoti
-naršyklės profilio bei OS valdikliais. Duomenys nepatenka į analitiką,
-diagnostiką ar žurnalus.
+Įvykių informaciją ir „Google“ prieigos žetonus plėtinys laiko tik
+operatyviojoje atmintyje. Paskyros identifikatorių, el. pašto adresą ir
+pasirinktą kategoriją jis įrašo į vietinę plėtinio saugyklą, kurią saugo
+naršyklės profilis ir operacinė sistema. „Google“ naudotojo duomenys nepatenka į
+analizės duomenis, diagnostikos ataskaitas ar programos žurnalus.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Saugojimo trukmė ir ištrynimas
 
-Įvykiai pašalinami uždarius ar perkrovus puslapį, juos pakeitus naujais
-duomenimis arba atjungus paskyrą. Žetonai ir paskyros informacija vietoje
-laikomi tik iki atjungimo ir tada ištrinami. Pašalinus plėtinį ištrinama jo
-vietinė saugykla.
+Plėtinys pašalina įvykių informaciją iš atminties, kai uždarote ar iš naujo
+įkeliate puslapį, kai senus duomenis pakeičia nauji arba kai atjungiate paskyrą.
+Kai plėtinio nustatymuose atjungiate paskyrą, plėtinys nustoja siųsti
+kalendoriaus užklausas ir ištrina vietoje įrašytus paskyros duomenis. Pašalinus
+plėtinį ištrinama ir jo vietinė saugykla.
 
 Prieigą taip pat galite atšaukti
 [„Google“ paskyros ryšiuose](https://myaccount.google.com/connections).

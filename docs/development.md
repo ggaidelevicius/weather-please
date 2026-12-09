@@ -9,12 +9,12 @@ older Node version. Check the project runtime with `pnpm exec node --version`.
 The `/demo` dashboard works without environment configuration. `pnpm dev` starts
 the hosted development server.
 
-Chrome 144+ and Firefox 139+ are the supported browsers. The application uses
-native Temporal throughout its date and time logic. Browser and extension code
-never load a polyfill. The website's Node.js server checks for native Temporal
-at startup and loads `@js-temporal/polyfill` only when the hosted runtime omits
-it. Direct Node commands outside pnpm also require Node 26+. Extension manifests
-enforce the corresponding browser minimums.
+The extension supports Chrome 144+. The application uses native Temporal
+throughout its date and time logic. Browser and extension code never load a
+polyfill. The website's Node.js server checks for native Temporal at startup and
+loads `@js-temporal/polyfill` only when the hosted runtime omits it. Direct Node
+commands outside pnpm also require Node 26+. The manifest enforces the minimum
+Chrome version.
 
 TypeScript 7 provides the native `tsc` compiler used by `pnpm typecheck` and
 `pnpm tsc --noEmit`. Next.js builds use the same compiler through
@@ -24,12 +24,11 @@ Copy `.env.example` to `.env.local` when enabling optional services. Never
 commit actual environment files. Public variables are embedded during builds, so
 rebuild the extension after changing provider configuration.
 
-| Variable                           | Used by                                                                                   |
-| ---------------------------------- | ----------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                     | Hosted bug-report storage, rate limiting, and Prisma CLI                                  |
-| `NEXT_PUBLIC_MICROSOFT_CLIENT_ID`  | Microsoft calendar sign-in                                                                |
-| `NEXT_PUBLIC_GOOGLE_CLIENT_ID`     | Google calendar sign-in                                                                   |
-| `NEXT_PUBLIC_GOOGLE_CLIENT_SECRET` | Non-confidential installed-app Google client value required by the current token exchange |
+| Variable                              | Used by                                                  |
+| ------------------------------------- | -------------------------------------------------------- |
+| `DATABASE_URL`                        | Hosted bug-report storage, rate limiting, and Prisma CLI |
+| `NEXT_PUBLIC_MICROSOFT_CLIENT_ID`     | Microsoft calendar sign-in                               |
+| `NEXT_PUBLIC_GOOGLE_CHROME_CLIENT_ID` | Google Calendar sign-in in the Chrome extension          |
 
 For Prisma CLI commands, export `DATABASE_URL` in your shell or put it in
 `.env`; Prisma's dotenv configuration reads `.env`, while Next.js also loads
@@ -43,14 +42,21 @@ pnpm db:migrate       # Local schema changes
 pnpm db:deploy        # Apply committed migrations to the configured database
 ```
 
-The browser OAuth redirect must match the provider registration. On the website
-it is the origin plus `/demo`; extensions use the redirect returned by the
-browser identity API. The extension requires its `identity` permission. A
-website OAuth client's confidential secret must never be put into a
-`NEXT_PUBLIC_*` variable.
+For Google Calendar, create a **Chrome Extension** OAuth client in Google Cloud
+with the extension ID shown in `chrome://extensions`. The published Weather
+Please ID is `pgpheojdhgdjjahjpacijmgenmegnchn`. An unpacked build can have a
+different ID. Register a separate development client for that ID or follow
+[Chrome's instructions for keeping a consistent extension ID](https://developer.chrome.com/docs/extensions/reference/manifest/key).
+Set `NEXT_PUBLIC_GOOGLE_CHROME_CLIENT_ID`, rebuild, and reload the extension.
+The build puts the client ID and scopes in the Chrome manifest. Without this
+variable, the unpacked extension omits Google sign-in. Chrome manages access
+tokens through `chrome.identity.getAuthToken`. Never configure a client secret
+in a browser build. The hosted demo omits Google sign-in.
 
-Both calendar providers refresh access tokens automatically. Microsoft refresh
-tokens issued to redirect URIs registered as `spa` have a fixed 24-hour
+The Microsoft OAuth redirect must match the provider registration. On the
+website it is the origin plus `/demo`. Extensions use the redirect returned by
+the browser identity API and require the `identity` permission. Microsoft
+refresh tokens issued to redirect URIs registered as `spa` have a fixed 24-hour
 lifetime; rotating a refresh token does not extend that original deadline. Once
 it expires, the account needs a new authorization flow. Microsoft account and
 organization policies can also require sign-in sooner. See
@@ -98,12 +104,11 @@ port must be free. `PLAYWRIGHT_BROWSERS_PATH` can point to a writable browser
 cache.
 
 The shared-fetch and native Temporal browser tests run in isolated routed pages
-without starting an application server. Temporal checks exercise Chrome's
-Chromium engine and Firefox, including daylight-saving transitions and cache
-compatibility:
+without starting an application server. Temporal checks cover daylight-saving
+transitions and cache compatibility in Chromium.
 
 ```bash
-pnpm exec playwright install chromium firefox
+pnpm exec playwright install chromium
 pnpm exec playwright test --config=playwright.shared.config.ts
 ```
 
@@ -134,16 +139,20 @@ packaging.
 ```bash
 pnpm source:archive   # Produces extension/src.zip without changing versions
 pnpm source:verify    # Extracts, installs, and builds an independent source copy
-pnpm release patch   # Builds, increments versions, and packages browser ZIPs
+pnpm release patch    # Builds, increments versions, and packages the Chrome ZIP
 ```
 
-The release script creates Chromium and Firefox packages and a source archive.
-Source packaging uses an explicit list of build inputs; local environment files,
+The release script creates `extension/weather-please-<version>.zip` for the
+Chrome Web Store. It replaces the local Google OAuth settings in the ZIP with
+the public Chrome client registered for the published extension ID and checks
+that ID before writing the ZIP. The unpacked extension keeps its development
+configuration. Run `pnpm source:archive` separately if you need the source ZIP.
+Source packaging uses an explicit list of build inputs. Local environment files,
 credentials, symlinks, generated Prisma code, and generated outputs are
 excluded. The archive includes scripts, translations, schema/migrations, and the
 lockfile. Do not replace this policy with a recursive copy of the workspace
 root.
 
 A push to `main` whose latest commit message contains `(release)` creates its
-version tag and GitHub release. The local release script packages files; it does
-not publish to browser stores.
+version tag and GitHub release. Upload the Chrome ZIP to the Chrome Web Store
+separately.

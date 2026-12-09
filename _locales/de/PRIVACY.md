@@ -1,6 +1,6 @@
 # Datenschutzrichtlinie für die Browsererweiterung „Weather Please“
 
-_Letzte Aktualisierung: 1. August 2026_
+_Letzte Aktualisierung: 4. Dezember 2026_
 
 Diese Richtlinie erläutert, auf welche Daten die Browsererweiterung „Weather
 Please“ zugreift, wie sie diese Daten verwendet und schützt und welche
@@ -31,10 +31,11 @@ Nominatim wandelt Koordinaten in einen Ortsnamen um (Reverse Geocoding).
 
 ## 3. Google-Nutzerdaten und Kalenderintegration (optional)
 
-Sie können ein Google-Konto verbinden, um anstehende Termine auf der
-Neuer-Tab-Seite anzuzeigen. Die Erweiterung verwendet Google OAuth 2.0 und
-fordert den Bereich `calendar.events.readonly` an. Die Wetterfunktionen können
-ohne Kalenderzugriff genutzt werden.
+In Chrome können Sie das Google-Konto Ihres aktuellen Browserprofils verbinden,
+um anstehende Termine auf der Neuer-Tab-Seite zu sehen. Die Erweiterung fordert
+die Berechtigungen `openid` und `email` an, um Ihr Konto zu identifizieren, und
+`calendar.events.readonly`, um Ihre Termine zu lesen. Alle Wetterfunktionen sind
+auch ohne Kalenderverbindung verfügbar.
 
 <a id="google-user-data-access"></a>
 
@@ -42,10 +43,10 @@ ohne Kalenderzugriff genutzt werden.
 
 Wenn Sie ein Google-Konto verbinden, greifen wir auf Folgendes zu:
 
-- stabile Google-Kontokennung sowie E-Mail-Adresse oder Name, ausschließlich zur
-  Identifizierung und Beschriftung des verbundenen Kontos;
-- OAuth-Zugriffs- und Aktualisierungstoken zur Authentifizierung und
-  Aufrechterhaltung der Verbindung;
+- die dauerhafte Kennung und die E-Mail-Adresse Ihres Google-Kontos, um das
+  Konto in der Erweiterung zu identifizieren und zu kennzeichnen,
+- kurzlebige OAuth-Zugriffstoken, die Chrome bereitstellt, damit die Erweiterung
+  Ihre Kontodaten und Kalendertermine direkt bei Google abrufen kann,
 - bis zu 10 anstehende Termine aus Ihrem primären Google Kalender innerhalb der
   nächsten drei Tage: Titel, Beschreibung, Beginn und Ende, Ganztagsstatus, Ort,
   Terminstatus, Terminkennungen und Google-Kalender-Quelllink.
@@ -57,10 +58,10 @@ Termine erstellen, bearbeiten oder löschen.
 
 ### 3.2 Verwendung von Google-Nutzerdaten
 
-Kontodaten und OAuth-Token werden nur zum Verbinden des Kontos, Erneuern der
-Verbindung und für autorisierte Leseanfragen verwendet. Termindaten werden nur
-angezeigt, gruppiert, sortiert und dedupliziert; außerdem wird ein Link zum
-Quelltermin bereitgestellt.
+Wir verwenden Ihre Kontodaten und Zugriffstoken ausschließlich, um Ihr Konto zu
+identifizieren und Ihren Kalender zu lesen. Wir verwenden Termindaten nur, um
+anstehende Termine anzuzeigen, zu gruppieren und zu sortieren, doppelte Einträge
+zu entfernen und die Originaltermine in Google Kalender zu verlinken.
 
 Google-Nutzerdaten werden nicht für Werbung, Profilbildung,
 Bonitäts-/Berechtigungsentscheidungen oder zum Entwickeln, Verbessern oder
@@ -80,26 +81,25 @@ Zugriff auf Ihre Google-Nutzerdaten.
 
 ### 3.4 Speicherung und Datenschutz
 
-Die Authentifizierung verwendet den OAuth-2.0-Autorisierungscodefluss mit PKCE;
-die Erweiterung erhält oder speichert Ihr Google-Passwort daher nie. Anfragen an
-Google verwenden HTTPS/TLS, und es wird nur der erforderliche Lesezugriff
-angefordert.
+Chrome verwaltet die Anmeldung bei Google, hält Zugriffstoken im Arbeitsspeicher
+und erneuert sie bei Bedarf. Die Erweiterung erhält weder Ihr Google-Passwort
+noch ein Google-Aktualisierungstoken. Anfragen an Google verwenden HTTPS/TLS.
 
-Termindetails werden nur im Browserspeicher gehalten und nicht dauerhaft
-gespeichert. OAuth-Token, Kontokennung und Kontobezeichnung werden lokal im
-Browserspeicher abgelegt, sind auf den Ursprung der Erweiterung beschränkt und
-durch Browserprofil und Betriebssystemzugriff geschützt. Google-Nutzerdaten
-werden nicht in Analysen, Diagnoseberichten oder Anwendungsprotokollen erfasst.
+Die Erweiterung hält Termindetails und Google-Zugriffstoken ausschließlich im
+Arbeitsspeicher. Sie speichert Ihre Kontokennung, Ihre E-Mail-Adresse und die
+gewählte Kategorie im lokalen Speicher der Erweiterung. Ihr Browserprofil und
+Ihr Betriebssystem schützen diesen Speicher. Analysen, Diagnoseberichte und
+Anwendungsprotokolle enthalten keine Google-Nutzerdaten.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Aufbewahrung und Löschung
 
-Termindetails werden verworfen, wenn die Seite geschlossen oder neu geladen
-wird, aktualisierte Daten sie ersetzen oder das Konto getrennt wird. Token und
-Kontoinformationen bleiben nur solange lokal gespeichert, wie das Konto
-verbunden ist. Durch Trennen des Kontos werden diese Werte gelöscht. Das
-Entfernen der Erweiterung löscht auch ihren lokalen Erweiterungsspeicher.
+Die Erweiterung verwirft Termindetails, wenn Sie die Seite schließen oder neu
+laden, wenn neue Daten sie ersetzen oder wenn Sie die Verbindung trennen. Wenn
+Sie die Verbindung in den Einstellungen der Erweiterung trennen, werden
+Kalenderanfragen beendet und die lokal gespeicherten Kontodaten gelöscht. Wenn
+Sie die Erweiterung entfernen, wird auch ihr lokaler Speicher gelöscht.
 
 Sie können den Zugriff außerdem unter
 [Verknüpfungen Ihres Google-Kontos](https://myaccount.google.com/connections)

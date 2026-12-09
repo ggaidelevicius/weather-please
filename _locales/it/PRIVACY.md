@@ -1,6 +1,6 @@
 # Informativa sulla privacy dell’estensione "Weather Please"
 
-_Ultimo aggiornamento: 1 agosto 2026_
+_Ultimo aggiornamento: 4 dicembre 2026_
 
 Questa informativa spiega a quali dati accede l’estensione "Weather Please",
 come li usa e protegge e quali scelte sono disponibili.
@@ -26,9 +26,11 @@ posizione viene trasmessa solo per queste richieste.
 
 ## 3. Dati utente Google e integrazione Calendar (facoltativa)
 
-Puoi collegare un account Google per mostrare gli eventi imminenti nella nuova
-scheda. L’estensione usa Google OAuth 2.0 e richiede l’ambito
-`calendar.events.readonly`. Il meteo funziona senza accesso al calendario.
+In Chrome puoi collegare l’account Google del profilo del browser in uso per
+visualizzare i prossimi eventi quando apri una nuova scheda. L’estensione
+richiede le autorizzazioni `openid` ed `email` per identificare il tuo account e
+`calendar.events.readonly` per leggere gli eventi. Puoi usare tutte le funzioni
+meteo senza collegare un calendario.
 
 <a id="google-user-data-access"></a>
 
@@ -36,10 +38,11 @@ scheda. L’estensione usa Google OAuth 2.0 e richiede l’ambito
 
 Se colleghi un account, accediamo a:
 
-- identificatore stabile, indirizzo e-mail o nome, solo per identificare ed
-  etichettare l’account collegato;
-- token OAuth di accesso e aggiornamento, per autenticare le richieste e
-  mantenere la connessione;
+- identificatore stabile e indirizzo e-mail del tuo account Google, usati per
+  identificare e contrassegnare l’account nell’estensione,
+- token di accesso OAuth di breve durata forniti da Chrome per consentire
+  all’estensione di richiedere direttamente a Google i dati del tuo account e
+  gli eventi del calendario,
 - fino a 10 eventi del calendario principale nei tre giorni successivi: titolo,
   descrizione, inizio e fine, giornata intera, luogo, stato, identificatori e
   link originale di Google Calendar.
@@ -51,10 +54,10 @@ eventi o calendari.
 
 ### 3.2 Come usiamo i dati utente Google
 
-Dati account e token servono solo a collegare l’account, rinnovare la
-connessione ed eseguire letture autorizzate. Gli eventi vengono solo
-visualizzati, raggruppati, ordinati e deduplicati, con un link all’evento
-originale.
+Usiamo i dati del tuo account e i token di accesso solo per identificare
+l’account e leggere il calendario. Usiamo i dati degli eventi solo per
+visualizzare, raggruppare e ordinare i prossimi eventi, eliminare i duplicati e
+fornire un link agli eventi originali in Google Calendar.
 
 I dati Google non sono usati per pubblicità, profilazione, decisioni creditizie
 o di idoneità, né per sviluppare, migliorare o addestrare modelli generici di IA
@@ -73,24 +76,27 @@ Non consentiamo a persone di leggerli.
 
 ### 3.4 Archiviazione e protezione
 
-L’autenticazione usa il flusso OAuth 2.0 Authorization Code con PKCE;
-l’estensione non riceve né conserva la password Google. Le richieste usano
-HTTPS/TLS e viene richiesto solo l’accesso in lettura necessario.
+Chrome gestisce l’accesso a Google, conserva i token di accesso in memoria e li
+rinnova quando necessario. L’estensione non riceve mai la tua password Google né
+un token di aggiornamento di Google. Le richieste a Google usano HTTPS/TLS.
 
-I dettagli degli eventi restano solo nella memoria del browser. Token,
-identificatore ed etichetta dell’account sono conservati nello spazio locale del
-browser, isolato all’origine dell’estensione e protetto dal profilo del browser
-e dai controlli del sistema operativo. I dati Google non compaiono in analisi,
-diagnostica o registri.
+L’estensione conserva i dettagli degli eventi e i token di accesso di Google
+solo in memoria. Salva l’identificatore dell’account, l’indirizzo e-mail e la
+categoria scelta nello spazio di archiviazione locale dell’estensione, protetto
+dal profilo del browser e dal sistema operativo. I dati utente di Google non
+compaiono nelle analisi, nei rapporti di diagnostica o nei registri
+dell’applicazione.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Conservazione ed eliminazione
 
-Gli eventi vengono eliminati dalla memoria alla chiusura o ricarica della
-pagina, quando dati aggiornati li sostituiscono o alla disconnessione. Token e
-dati account restano localmente solo mentre l’account è collegato. Disconnettere
-l’account li elimina; rimuovere l’estensione elimina anche il suo spazio locale.
+L’estensione elimina i dettagli degli eventi quando chiudi o ricarichi la
+pagina, quando nuovi dati li sostituiscono o quando scolleghi l’account. Se
+scolleghi l’account nelle impostazioni dell’estensione, le richieste al
+calendario si interrompono e i dati dell’account salvati in locale vengono
+eliminati. Se rimuovi l’estensione, viene eliminato anche il suo spazio di
+archiviazione locale.
 
 Puoi revocare l’accesso nelle
 [connessioni dell’Account Google](https://myaccount.google.com/connections),

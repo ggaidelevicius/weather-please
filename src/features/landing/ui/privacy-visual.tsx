@@ -189,7 +189,7 @@ export const PrivacyVisual = () => {
 					</g>
 				</svg>
 				<PrivacyNode
-					detail="Chrome or Firefox"
+					detail="Google Chrome"
 					icon={IconBrowser}
 					name="Your browser"
 					nodeRef={browserRef}

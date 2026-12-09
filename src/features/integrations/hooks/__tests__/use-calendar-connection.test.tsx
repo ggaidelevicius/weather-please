@@ -43,11 +43,6 @@ vi.mock('../../lib/google-calendar', () => ({
 vi.mock('../../lib/microsoft-calendar', () => ({
 	fetchUpcomingCalendarEvents: fetchEvents,
 }))
-vi.mock(import('../../lib/google-auth'), async (importOriginal) => ({
-	...(await importOriginal()),
-	exchangeGoogleAuthorizationCode: exchangeTokens,
-	refreshGoogleTokens: refreshTokens,
-}))
 vi.mock(import('../../lib/microsoft-auth'), async (importOriginal) => ({
 	...(await importOriginal()),
 	exchangeMicrosoftAuthorizationCode: exchangeTokens,
@@ -91,7 +86,7 @@ const createAccount = (
 	category: CalendarAccountCategory.Personal,
 	expiresAt: getCurrentTimestamp() + 3600000,
 	isSessionExpired: false,
-	provider: CalendarProvider.Google,
+	provider: CalendarProvider.Microsoft,
 	refreshToken: 'refresh-token',
 	...overrides,
 })
@@ -253,112 +248,253 @@ describe('calendar request lifecycle', () => {
 	})
 })
 
-describe.each([CalendarProvider.Google, CalendarProvider.Microsoft])(
-	'calendar credential recovery (%s)',
-	(provider) => {
-		beforeEach(() => seedAccount({ provider }))
+describe('Chrome Google Calendar connections', () => {
+	const configureChrome = () => {
+		const identity = {
+			clearAllCachedAuthTokens: vi.fn().mockResolvedValue(undefined),
+			getAuthToken: vi.fn().mockResolvedValue({ token: 'chrome-token' }),
+			removeCachedAuthToken: vi.fn().mockResolvedValue(undefined),
+		}
+		vi.stubGlobal('chrome', {
+			identity,
+			runtime: {
+				getManifest: () => ({
+					oauth2: { client_id: 'test.apps.googleusercontent.com' },
+				}),
+			},
+		})
+		vi.stubGlobal(
+			'fetch',
+			vi.fn().mockResolvedValue({
+				json: async () => ({ email: 'example@example.com', sub: 'account-a' }),
+				ok: true,
+			}),
+		)
+		return identity
+	}
 
-		it('refreshes and retries once when the calendar rejects an unexpired access token', async () => {
-			const tokens = refreshedTokens()
-			refreshTokens.mockResolvedValue(tokens)
-			fetchEvents
-				.mockRejectedValueOnce(new CalendarReauthRequiredError())
-				.mockResolvedValueOnce([event('recovered')])
-			const { result } = renderHook(() => useCalendarConnection())
+	beforeEach(() => writeStoredCalendarAccounts([]))
 
-			await waitFor(() =>
-				expect(result.current.events[0]?.id).toBe('recovered'),
-			)
-			expect(refreshTokens).toHaveBeenCalledOnce()
-			expect(fetchEvents).toHaveBeenCalledTimes(2)
-			expect(fetchEvents).toHaveBeenLastCalledWith(
-				expect.objectContaining({ accessToken: tokens.accessToken }),
-			)
+	it('connects interactively, retries a rejected token silently once, and clears Chrome on disconnect', async () => {
+		const identity = configureChrome()
+		identity.getAuthToken
+			.mockResolvedValueOnce({ token: 'initial' })
+			.mockResolvedValueOnce({ token: 'rejected' })
+		fetchEvents
+			.mockRejectedValueOnce(new CalendarReauthRequiredError())
+			.mockResolvedValueOnce([event('recovered')])
+		const { result } = renderHook(() => useCalendarConnection())
+		expect(result.current.configuredProviders).toContain(
+			CalendarProvider.Google,
+		)
+		await act(async () => result.current.connect(CalendarProvider.Google))
+		await waitFor(() => expect(result.current.events[0]?.id).toBe('recovered'))
+		expect(identity.getAuthToken.mock.calls).toEqual([
+			[{ interactive: true }],
+			[{ account: { id: 'account-a' }, interactive: false }],
+			[{ account: { id: 'account-a' }, interactive: false }],
+		])
+		expect(identity.removeCachedAuthToken).toHaveBeenCalledExactlyOnceWith({
+			token: 'rejected',
+		})
+		expect(fetchEvents).toHaveBeenLastCalledWith(
+			expect.objectContaining({ accessToken: 'chrome-token' }),
+		)
+		expect(readStoredCalendarAccounts()[0]).toMatchObject({
+			accessToken: '',
+			accountLabel: 'example@example.com',
+			refreshToken: null,
+		})
+		expect(exchangeTokens).not.toHaveBeenCalled()
+		expect(refreshTokens).not.toHaveBeenCalled()
+		await act(async () => result.current.disconnect('account-a'))
+		await waitFor(() =>
+			expect(identity.clearAllCachedAuthTokens).toHaveBeenCalledOnce(),
+		)
+		expect(readStoredCalendarAccounts()).toEqual([])
+	})
+
+	it('retires legacy Google credentials without prompting and keeps the category on reconnect', async () => {
+		const identity = configureChrome()
+		seedAccount({
+			category: CalendarAccountCategory.Work,
+			provider: CalendarProvider.Google,
+		})
+		fetchEvents.mockResolvedValue([])
+		const { result } = renderHook(() => useCalendarConnection())
+		await waitFor(() =>
 			expect(readStoredCalendarAccounts()[0]).toMatchObject({
-				...tokens,
+				accessToken: '',
+				isSessionExpired: true,
+				refreshToken: null,
+			}),
+		)
+		expect(result.current.shouldShowGoogleReconnectNotice).toBe(true)
+		expect(identity.getAuthToken).not.toHaveBeenCalled()
+		expect(fetchEvents).not.toHaveBeenCalled()
+		await act(async () => result.current.connect(CalendarProvider.Google))
+		await waitFor(() => expect(fetchEvents).toHaveBeenCalledOnce())
+		expect(result.current.shouldShowGoogleReconnectNotice).toBe(false)
+		expect(result.current.accounts).toEqual([
+			expect.objectContaining({
+				accountId: 'account-a',
+				category: CalendarAccountCategory.Work,
 				isSessionExpired: false,
-			})
+			}),
+		])
+	})
+
+	it('remembers dismissal across tabs and reloads without disconnecting the expired account', async () => {
+		configureChrome()
+		seedAccount({ provider: CalendarProvider.Google })
+		const first = renderHook(() => useCalendarConnection())
+		await waitFor(() =>
+			expect(first.result.current.shouldShowGoogleReconnectNotice).toBe(true),
+		)
+		const second = renderHook(() => useCalendarConnection())
+		expect(second.result.current.shouldShowGoogleReconnectNotice).toBe(true)
+		await act(async () => first.result.current.dismissGoogleReconnectNotice())
+		act(() => notifyStorageChange())
+		expect(first.result.current.shouldShowGoogleReconnectNotice).toBe(false)
+		expect(second.result.current.shouldShowGoogleReconnectNotice).toBe(false)
+		const third = renderHook(() => useCalendarConnection())
+		expect(third.result.current.shouldShowGoogleReconnectNotice).toBe(false)
+		expect(third.result.current.accounts[0].isSessionExpired).toBe(true)
+		expect(fetchEvents).not.toHaveBeenCalled()
+	})
+
+	it('does not show a migration prompt when Google is unavailable', async () => {
+		vi.stubGlobal('chrome', undefined)
+		seedAccount({ provider: CalendarProvider.Google })
+		const { result } = renderHook(() => useCalendarConnection())
+		await waitFor(() =>
+			expect(result.current.accounts[0].isSessionExpired).toBe(true),
+		)
+		expect(result.current.shouldShowGoogleReconnectNotice).toBe(false)
+	})
+
+	it('stops after two unauthorized calendar responses and offers reconnection', async () => {
+		const identity = configureChrome()
+		seedAccount({
+			accessToken: '',
+			expiresAt: 0,
+			provider: CalendarProvider.Google,
+			refreshToken: null,
 		})
+		fetchEvents.mockRejectedValue(new CalendarReauthRequiredError())
+		const { result } = renderHook(() => useCalendarConnection())
+		await waitFor(() =>
+			expect(result.current.accounts[0].isSessionExpired).toBe(true),
+		)
+		expect(result.current.shouldShowGoogleReconnectNotice).toBe(false)
+		expect(identity.getAuthToken).toHaveBeenCalledTimes(2)
+		expect(identity.removeCachedAuthToken).toHaveBeenCalledOnce()
+		expect(fetchEvents).toHaveBeenCalledTimes(2)
+	})
+})
 
-		it('requires reconnection when the forced refresh is rejected without retrying it', async () => {
-			refreshTokens.mockRejectedValue(new CalendarReauthRequiredError())
-			fetchEvents.mockRejectedValue(new CalendarReauthRequiredError())
-			const { result } = renderHook(() => useCalendarConnection())
+describe('Microsoft calendar credential recovery', () => {
+	const provider = CalendarProvider.Microsoft
+	beforeEach(() => seedAccount({ provider }))
 
-			await waitFor(() =>
-				expect(result.current.accounts[0].isSessionExpired).toBe(true),
-			)
-			expect(refreshTokens).toHaveBeenCalledOnce()
-			expect(fetchEvents).toHaveBeenCalledOnce()
-			expect(readStoredCalendarAccounts()[0].isSessionExpired).toBe(true)
+	it('refreshes and retries once when the calendar rejects an unexpired access token', async () => {
+		const tokens = refreshedTokens()
+		refreshTokens.mockResolvedValue(tokens)
+		fetchEvents
+			.mockRejectedValueOnce(new CalendarReauthRequiredError())
+			.mockResolvedValueOnce([event('recovered')])
+		const { result } = renderHook(() => useCalendarConnection())
+
+		await waitFor(() => expect(result.current.events[0]?.id).toBe('recovered'))
+		expect(refreshTokens).toHaveBeenCalledOnce()
+		expect(fetchEvents).toHaveBeenCalledTimes(2)
+		expect(fetchEvents).toHaveBeenLastCalledWith(
+			expect.objectContaining({ accessToken: tokens.accessToken }),
+		)
+		expect(readStoredCalendarAccounts()[0]).toMatchObject({
+			...tokens,
+			isSessionExpired: false,
 		})
+	})
 
-		it('stops after the calendar also rejects the refreshed access token', async () => {
-			refreshTokens.mockResolvedValue(refreshedTokens())
-			fetchEvents.mockRejectedValue(new CalendarReauthRequiredError())
-			const { result } = renderHook(() => useCalendarConnection())
+	it('requires reconnection when the forced refresh is rejected without retrying it', async () => {
+		refreshTokens.mockRejectedValue(new CalendarReauthRequiredError())
+		fetchEvents.mockRejectedValue(new CalendarReauthRequiredError())
+		const { result } = renderHook(() => useCalendarConnection())
 
-			await waitFor(() =>
-				expect(result.current.accounts[0].isSessionExpired).toBe(true),
-			)
-			expect(refreshTokens).toHaveBeenCalledOnce()
-			expect(fetchEvents).toHaveBeenCalledTimes(2)
-			expect(readStoredCalendarAccounts()[0].refreshToken).toBe(
-				'rotated-refresh-token',
-			)
+		await waitFor(() =>
+			expect(result.current.accounts[0].isSessionExpired).toBe(true),
+		)
+		expect(refreshTokens).toHaveBeenCalledOnce()
+		expect(fetchEvents).toHaveBeenCalledOnce()
+		expect(readStoredCalendarAccounts()[0].isSessionExpired).toBe(true)
+	})
+
+	it('stops after the calendar also rejects the refreshed access token', async () => {
+		refreshTokens.mockResolvedValue(refreshedTokens())
+		fetchEvents.mockRejectedValue(new CalendarReauthRequiredError())
+		const { result } = renderHook(() => useCalendarConnection())
+
+		await waitFor(() =>
+			expect(result.current.accounts[0].isSessionExpired).toBe(true),
+		)
+		expect(refreshTokens).toHaveBeenCalledOnce()
+		expect(fetchEvents).toHaveBeenCalledTimes(2)
+		expect(readStoredCalendarAccounts()[0].refreshToken).toBe(
+			'rotated-refresh-token',
+		)
+	})
+
+	it('does not require reconnection for a temporary refresh failure', async () => {
+		vi.spyOn(console, 'error').mockImplementation(() => {})
+		refreshTokens.mockRejectedValue(new Error('Temporarily unavailable'))
+		fetchEvents.mockRejectedValue(new CalendarReauthRequiredError())
+		const { result } = renderHook(() => useCalendarConnection())
+
+		await waitFor(() =>
+			expect(result.current.eventsStatus).toBe(AsyncStatus.Error),
+		)
+		expect(result.current.error).toBe(CalendarConnectionError.EventsFailed)
+		expect(result.current.accounts[0].isSessionExpired).toBe(false)
+		expect(refreshTokens).toHaveBeenCalledOnce()
+	})
+
+	it('keeps rotated credentials when event loading fails after an expiry refresh', async () => {
+		seedAccount({ expiresAt: getCurrentTimestamp() - 1000, provider })
+		vi.spyOn(console, 'error').mockImplementation(() => {})
+		const tokens = refreshedTokens()
+		refreshTokens.mockResolvedValue(tokens)
+		fetchEvents.mockRejectedValueOnce(new Error('Temporary calendar outage'))
+		const { result } = renderHook(() => useCalendarConnection())
+
+		await waitFor(() =>
+			expect(result.current.eventsStatus).toBe(AsyncStatus.Error),
+		)
+		expect(readStoredCalendarAccounts()[0]).toMatchObject({
+			...tokens,
+			isSessionExpired: false,
 		})
+		fetchEvents.mockResolvedValueOnce([event('retried')])
+		act(() => result.current.retryEvents())
+		await waitFor(() => expect(result.current.events[0]?.id).toBe('retried'))
+		expect(refreshTokens).toHaveBeenCalledOnce()
+		expect(fetchEvents).toHaveBeenLastCalledWith(
+			expect.objectContaining({ accessToken: tokens.accessToken }),
+		)
+	})
 
-		it('does not require reconnection for a temporary refresh failure', async () => {
-			vi.spyOn(console, 'error').mockImplementation(() => {})
-			refreshTokens.mockRejectedValue(new Error('Temporarily unavailable'))
-			fetchEvents.mockRejectedValue(new CalendarReauthRequiredError())
-			const { result } = renderHook(() => useCalendarConnection())
+	it('does not retry an expiry refresh when its refresh token is rejected', async () => {
+		seedAccount({ expiresAt: getCurrentTimestamp() - 1000, provider })
+		refreshTokens.mockRejectedValue(new CalendarReauthRequiredError())
+		const { result } = renderHook(() => useCalendarConnection())
 
-			await waitFor(() =>
-				expect(result.current.eventsStatus).toBe(AsyncStatus.Error),
-			)
-			expect(result.current.error).toBe(CalendarConnectionError.EventsFailed)
-			expect(result.current.accounts[0].isSessionExpired).toBe(false)
-			expect(refreshTokens).toHaveBeenCalledOnce()
-		})
-
-		it('keeps rotated credentials when event loading fails after an expiry refresh', async () => {
-			seedAccount({ expiresAt: getCurrentTimestamp() - 1000, provider })
-			vi.spyOn(console, 'error').mockImplementation(() => {})
-			const tokens = refreshedTokens()
-			refreshTokens.mockResolvedValue(tokens)
-			fetchEvents.mockRejectedValueOnce(new Error('Temporary calendar outage'))
-			const { result } = renderHook(() => useCalendarConnection())
-
-			await waitFor(() =>
-				expect(result.current.eventsStatus).toBe(AsyncStatus.Error),
-			)
-			expect(readStoredCalendarAccounts()[0]).toMatchObject({
-				...tokens,
-				isSessionExpired: false,
-			})
-			fetchEvents.mockResolvedValueOnce([event('retried')])
-			act(() => result.current.retryEvents())
-			await waitFor(() => expect(result.current.events[0]?.id).toBe('retried'))
-			expect(refreshTokens).toHaveBeenCalledOnce()
-			expect(fetchEvents).toHaveBeenLastCalledWith(
-				expect.objectContaining({ accessToken: tokens.accessToken }),
-			)
-		})
-
-		it('does not retry an expiry refresh when its refresh token is rejected', async () => {
-			seedAccount({ expiresAt: getCurrentTimestamp() - 1000, provider })
-			refreshTokens.mockRejectedValue(new CalendarReauthRequiredError())
-			const { result } = renderHook(() => useCalendarConnection())
-
-			await waitFor(() =>
-				expect(result.current.accounts[0].isSessionExpired).toBe(true),
-			)
-			expect(refreshTokens).toHaveBeenCalledOnce()
-			expect(fetchEvents).not.toHaveBeenCalled()
-		})
-	},
-)
+		await waitFor(() =>
+			expect(result.current.accounts[0].isSessionExpired).toBe(true),
+		)
+		expect(refreshTokens).toHaveBeenCalledOnce()
+		expect(fetchEvents).not.toHaveBeenCalled()
+	})
+})
 
 describe('calendar connections across tabs', () => {
 	it('does not overwrite a reconnection when an older request fails before its storage event arrives', async () => {
@@ -888,7 +1024,10 @@ describe('shared calendar fetching', () => {
 			connecting = result.current.connect(CalendarProvider.Microsoft)
 		})
 		await waitFor(() => expect(mutations.pending).toHaveLength(1))
-		const addedAccount = createAccount({ accountId: 'account-b' })
+		const addedAccount = createAccount({
+			accountId: 'account-b',
+			accountLabel: 'Other',
+		})
 		writeStoredCalendarAccounts([addedAccount])
 		await act(async () => {
 			mutations.grantAll()

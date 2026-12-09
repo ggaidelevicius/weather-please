@@ -2,11 +2,18 @@ import fs from 'fs-extra'
 import { globSync } from 'glob'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { z } from 'zod'
 
+import { readJson, writeJson } from './lib/json.mjs'
 import { rootPath } from './lib/root.mjs'
 
 export const buildExtensionOutput = ({ rootDirectory = rootPath } = {}) => {
 	const fromRoot = (...parts) => path.join(rootDirectory, ...parts)
+	const manifest = readJson({ filePath: fromRoot('manifest.json') })
+	const clientId = chromeClientIdSchema.parse(
+		process.env.NEXT_PUBLIC_GOOGLE_CHROME_CLIENT_ID,
+	)
+	if (clientId) manifest.oauth2 = googleOAuth(clientId)
 
 	const sourcePath = fromRoot('out', '_next')
 	const destinationPath = fromRoot('out', 'next')
@@ -41,10 +48,10 @@ export const buildExtensionOutput = ({ rootDirectory = rootPath } = {}) => {
 	fs.copySync(fromRoot('out', 'next'), path.join(extensionPath, 'next'))
 	fs.copySync(fromRoot('_locales'), path.join(extensionPath, '_locales'))
 	fs.removeSync(fromRoot('out'))
-	fs.copySync(
-		fromRoot('manifest.json'),
-		path.join(extensionPath, 'manifest.json'),
-	)
+	writeJson({
+		data: manifest,
+		filePath: path.join(extensionPath, 'manifest.json'),
+	})
 	fs.copySync(
 		fromRoot('openstreetmap-tile-rules.json'),
 		path.join(extensionPath, 'openstreetmap-tile-rules.json'),
@@ -52,6 +59,33 @@ export const buildExtensionOutput = ({ rootDirectory = rootPath } = {}) => {
 
 	console.log('Processing completed.')
 }
+
+// Chrome binds this public client ID to the published Web Store item.
+export const productionGoogleClientId =
+	'233947943761-j2q9slrm3htlr72t21u49sh8asb205o0.apps.googleusercontent.com'
+
+export const createReleaseManifest = (manifest) => ({
+	...manifest,
+	oauth2: googleOAuth(productionGoogleClientId),
+})
+
+const googleOAuth = (clientId) => ({
+	client_id: clientId,
+	scopes: [
+		'openid',
+		'email',
+		'https://www.googleapis.com/auth/calendar.events.readonly',
+	],
+})
+
+const chromeClientIdSchema = z
+	.string()
+	.trim()
+	.regex(
+		/^(?:[\w-]+\.apps\.googleusercontent\.com)?$/,
+		'Expected NEXT_PUBLIC_GOOGLE_CHROME_CLIENT_ID to be a Google OAuth client ID.',
+	)
+	.optional()
 
 const isCliInvocation =
 	process.argv[1] &&

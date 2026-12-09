@@ -1,6 +1,6 @@
 # Politique de confidentialité de l’extension « Weather Please »
 
-_Dernière mise à jour : 1er août 2026_
+_Dernière mise à jour : 4 décembre 2026_
 
 Cette politique explique les données auxquelles l’extension « Weather Please »
 accède, leur utilisation et leur protection, ainsi que vos choix.
@@ -29,10 +29,11 @@ Weather Please » ne transmet la position que pour ces requêtes.
 
 ## 3. Données utilisateur Google et intégration Agenda (facultatif)
 
-Vous pouvez connecter un compte Google pour afficher vos événements à venir sur
-la page de nouvel onglet. L’extension utilise Google OAuth 2.0 et demande le
-champ d’application `calendar.events.readonly`. La météo fonctionne sans accès à
-l’agenda.
+Dans Chrome, vous pouvez connecter le compte Google associé à votre profil de
+navigateur actuel pour afficher vos prochains événements à chaque nouvel onglet.
+L’extension demande les autorisations `openid` et `email` pour identifier votre
+compte et `calendar.events.readonly` pour lire vos événements. Toutes les
+fonctions météo restent disponibles sans connexion à un agenda.
 
 <a id="google-user-data-access"></a>
 
@@ -40,10 +41,11 @@ l’agenda.
 
 Si vous connectez un compte, nous accédons :
 
-- à l’identifiant stable du compte et à son adresse e-mail ou nom, uniquement
-  pour identifier et libeller le compte connecté ;
-- aux jetons OAuth d’accès et d’actualisation, pour authentifier les requêtes et
-  maintenir la connexion ;
+- à l’identifiant stable et à l’adresse e-mail de votre compte Google, qui
+  permettent d’identifier le compte et de l’afficher dans l’extension,
+- aux jetons d’accès OAuth de courte durée fournis par Chrome pour que
+  l’extension puisse demander directement à Google les informations de votre
+  compte et les événements de votre agenda,
 - à jusqu’à 10 événements du calendrier principal sur les trois prochains jours
   : titre, description, début et fin, journée entière, lieu, état, identifiants
   et lien source Google Agenda.
@@ -55,10 +57,11 @@ supprimer des événements ou des agendas.
 
 ### 3.2 Utilisation des données utilisateur Google
 
-Les informations de compte et jetons servent uniquement à connecter le compte,
-actualiser la connexion et effectuer des lectures autorisées. Les événements
-sont uniquement affichés, regroupés, triés et dédupliqués, avec un lien vers
-l’événement source.
+Nous utilisons les informations de votre compte et les jetons d’accès uniquement
+pour identifier votre compte et consulter votre agenda. Les données des
+événements servent uniquement à afficher, regrouper et trier les événements à
+venir, à éliminer les doublons et à fournir un lien vers les événements
+d’origine dans Google Agenda.
 
 Les données Google ne servent pas à la publicité, au profilage, aux décisions de
 crédit ou d’éligibilité, ni au développement, à l’amélioration ou à
@@ -77,25 +80,28 @@ données ou autres utilisateurs. Aucun humain n’est autorisé à les lire.
 
 ### 3.4 Stockage et protection
 
-L’authentification utilise le flux de code d’autorisation OAuth 2.0 avec PKCE ;
-l’extension ne reçoit ni ne stocke jamais votre mot de passe Google. Les
-requêtes utilisent HTTPS/TLS et seul l’accès en lecture nécessaire est demandé.
+Chrome gère la connexion à Google, garde les jetons d’accès en mémoire et les
+renouvelle si nécessaire. L’extension ne reçoit jamais votre mot de passe Google
+ni de jeton d’actualisation Google. Les requêtes adressées à Google utilisent
+HTTPS/TLS.
 
-Les détails des événements restent uniquement en mémoire. Les jetons,
-l’identifiant et le libellé du compte sont conservés dans le stockage local du
-navigateur, isolé à l’origine de l’extension et protégé par le profil du
-navigateur et les contrôles du système d’exploitation. Les données Google ne
-sont incluses dans aucune analyse, aucun diagnostic ou journal.
+L’extension conserve les détails des événements et les jetons d’accès Google
+uniquement en mémoire. Elle enregistre l’identifiant de votre compte, votre
+adresse e-mail et la catégorie choisie dans le stockage local de l’extension,
+protégé par votre profil de navigateur et votre système d’exploitation. Les
+données utilisateur Google ne figurent ni dans les analyses, ni dans les
+rapports de diagnostic, ni dans les journaux de l’application.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Conservation et suppression
 
-Les événements sont supprimés de la mémoire lorsque la page est fermée ou
-rechargée, lorsqu’ils sont remplacés par des données actualisées ou lorsque le
-compte est déconnecté. Les jetons et informations du compte restent localement
-uniquement pendant la connexion. Déconnecter le compte les supprime ;
-désinstaller l’extension supprime également son stockage local.
+L’extension efface les détails des événements lorsque vous fermez ou rechargez
+la page, lorsque de nouvelles données les remplacent ou lorsque vous déconnectez
+le compte. La déconnexion dans les paramètres de l’extension met fin aux
+requêtes adressées à Google Agenda et supprime les informations du compte
+enregistrées localement. La désinstallation de l’extension supprime également
+son stockage local.
 
 Vous pouvez aussi révoquer l’accès dans les
 [connexions de votre compte Google](https://myaccount.google.com/connections),

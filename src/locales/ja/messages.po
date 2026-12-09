@@ -18,19 +18,19 @@ msgstr ""
 msgid "{0}"
 msgstr "{0}"
 
-#. placeholder {0}: Math.round(currentAqi ?? 0)
+#. placeholder {0}: Math.round(currentAqi)
 #. placeholder {0}: Math.round(value)
-#. placeholder {1}: getAqiCategory(currentAqi ?? 0)
+#. placeholder {1}: getAqiCategory(currentAqi)
 #. placeholder {1}: getAqiCategory(value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:79
-#: src/features/weather/ui/details/air-quality-detail.tsx:143
+#: src/features/weather/ui/details/air-quality-detail.tsx:82
+#: src/features/weather/ui/details/air-quality-detail.tsx:146
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
 #. placeholder {0}: formatDecimal(bestVisibility.value)
 #. placeholder {0}: formatDecimal(lowestVisibility.value)
-#: src/features/weather/ui/details/conditions-detail.tsx:63
-#: src/features/weather/ui/details/conditions-detail.tsx:77
+#: src/features/weather/ui/details/conditions-detail.tsx:68
+#: src/features/weather/ui/details/conditions-detail.tsx:87
 msgid "{0} {visibilityUnitLabel} at <0/>"
 msgstr "{0} {visibilityUnitLabel}（<0/>）"
 
@@ -61,7 +61,7 @@ msgstr "明日 {0}と{1}"
 
 #. placeholder {0}: Math.round(peakAqi.value)
 #. placeholder {0}: Math.round(peakUv.value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:93
+#: src/features/weather/ui/details/air-quality-detail.tsx:96
 #: src/features/weather/ui/details/sun-detail.tsx:77
 msgid "{0} at <0/>"
 msgstr "{0}（<0/>）"
@@ -140,21 +140,19 @@ msgstr "今後24時間で{precipitationMm}mmの降水が予想されます。"
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "今後1時間で{precipitationMm}mmの降水が予想されます。"
 
-#: src/features/settings/ui/initialisation.tsx:154
+#: src/features/settings/ui/initialisation.tsx:133
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
 msgstr "<0>位置情報へのアクセスが拒否されました。</0> ブラウザーの設定でこのサイトが位置情報にアクセスできるようにし、再度お試しください。"
 
-#: src/features/settings/ui/initialisation.tsx:130
-#: src/features/settings/ui/initialisation.tsx:138
-#: src/features/settings/ui/initialisation.tsx:146
+#: src/features/settings/ui/initialisation.tsx:125
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>位置情報へのアクセスが拒否されました。</0> アドレスバーの位置情報アイコンをクリックし、\"このサイトが位置情報に常にアクセスすることを許可\"を選択してください。その後、下のボタンをクリックして再度お試しください。"
 
-#: src/pages/demo.tsx:448
+#: src/pages/demo.tsx:464
 msgid "✨ NEW: Connect your Google or Microsoft calendar"
 msgstr "✨ 新機能：Google または Microsoft カレンダーを接続"
 
-#: src/pages/demo.tsx:413
+#: src/pages/demo.tsx:429
 msgid "✨ NEW: Try scrolling down"
 msgstr "✨ 新機能：下にスクロールしてみてください"
 
@@ -230,20 +228,20 @@ msgstr "ユールやサートゥルナーリアのような伝統は多くの文
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "施し、食べ物の分かち合い、家族や近隣、困っている人への思いやりが、この祝祭の中心にあります。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:184
+#: src/features/settings/ui/sections/integrations-settings.tsx:187
 msgid "Add account"
 msgstr "アカウントを追加"
 
-#: src/features/dashboard/ui/view-indicator.tsx:30
+#: src/features/dashboard/ui/view-indicator.tsx:31
 msgid "air quality"
 msgstr "大気質"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:118
-#: src/features/weather/ui/details/air-quality-detail.tsx:123
+#: src/features/weather/ui/details/air-quality-detail.tsx:121
+#: src/features/weather/ui/details/air-quality-detail.tsx:126
 msgid "Air quality"
 msgstr "大気質"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:151
+#: src/features/weather/ui/details/air-quality-detail.tsx:154
 msgid "Air quality unavailable"
 msgstr "大気質データを取得できません"
 
@@ -287,7 +285,7 @@ msgstr "別のよく語られる物語では、色を使ったクリシュナの
 msgid "April"
 msgstr "4月"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:141
+#: src/features/weather/ui/details/air-quality-detail.tsx:144
 msgid "AQI"
 msgstr "AQI"
 
@@ -370,11 +368,11 @@ msgstr "18世紀までに、手書きのメモや印刷されたカードが広�
 msgid "Calculating local viewing times…"
 msgstr "現地の観測時間を計算しています…"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:229
+#: src/features/settings/ui/sections/integrations-settings.tsx:232
 msgid "Calendar"
 msgstr "カレンダー"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:233
+#: src/features/settings/ui/sections/integrations-settings.tsx:236
 msgid "Calendar connections aren't available in this build."
 msgstr "このビルドではカレンダー接続を利用できません。"
 
@@ -416,7 +414,7 @@ msgstr "クリスマスはイエスの誕生を祝う日として始まりまし
 msgid "clear sky"
 msgstr "晴れ"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:75
+#: src/features/weather/ui/details/conditions-detail.tsx:82
 msgid "Clearest hour"
 msgstr "最もよく晴れる時間帯"
 
@@ -436,21 +434,25 @@ msgstr "地域の清掃活動、植樹、自然環境の復元などが代表的
 msgid "Compact weather alerts"
 msgstr "コンパクトな天気警報"
 
-#: src/features/dashboard/ui/view-indicator.tsx:31
+#: src/features/dashboard/ui/view-indicator.tsx:32
 msgid "conditions"
 msgstr "条件"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:88
+#: src/features/weather/ui/details/conditions-detail.tsx:99
 msgid "Conditions"
 msgstr "天気の状態"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:186
+#: src/features/settings/ui/sections/integrations-settings.tsx:189
 msgid "Connect"
 msgstr "接続"
 
 #: src/features/settings/ui/sections/integrations-settings.tsx:104
 msgid "Connected account"
 msgstr "接続済みアカウント"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:73
+msgid "Connecting…"
+msgstr "接続中…"
 
 #: src/features/seasonal-events/definitions/halloween.tsx:55
 msgid "Costumes may be heroic, humorous, or unsettling, allowing people to step briefly into different roles."
@@ -517,7 +519,7 @@ msgstr "直射日光により、現在の実測気温よりも暑く感じられ
 msgid "Disconnect"
 msgstr "接続解除"
 
-#: src/pages/demo.tsx:456
+#: src/pages/demo.tsx:472
 msgid "Dismiss"
 msgstr "閉じる"
 
@@ -538,7 +540,7 @@ msgstr "ディワリは光の祭りで、再生と希望、そして闇に対す
 msgid "Diyas and candles glow along doorways and windows, while rangoli patterns bloom across thresholds in colour and light."
 msgstr "ディヤ（灯明）やろうそくが玄関や窓辺を照らし、ランゴリの模様が色と光で敷居を彩ります。"
 
-#: src/app/bug/page.tsx:67
+#: src/app/bug/page.tsx:72
 msgid "Do not fill this field if you are human"
 msgstr "あなたが人間の場合、このフィールドを入力しないでください"
 
@@ -736,7 +738,7 @@ msgstr "ラトケやスフガニヨットなど、油で揚げた料理は物語
 msgid "For many Hindus, the festival marks the return of Rama, Sita, Lakshmana, and Hanuman to Ayodhya after their long exile."
 msgstr "多くのヒンドゥー教徒にとって、この祭りは長い追放の後にラーマ、シーター、ラクシュマナ、ハヌマーンがアヨーディヤーへ帰還したことを記念します。"
 
-#: src/features/dashboard/ui/view-indicator.tsx:32
+#: src/features/dashboard/ui/view-indicator.tsx:33
 msgid "forecast"
 msgstr "予報"
 
@@ -833,6 +835,10 @@ msgstr "良い"
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:85
 msgid "Good to know"
 msgstr "知っておくといいこと"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:38
+msgid "Google Calendar is disconnected"
+msgstr "Google カレンダーの接続が切れています"
 
 #: src/features/weather/ui/details/wind-detail.tsx:115
 msgid "Gust"
@@ -949,7 +955,7 @@ msgstr "湿気により、現在の実測気温よりも暑く感じられます
 msgid "Identifier"
 msgstr "識別子"
 
-#: src/features/settings/ui/initialisation.tsx:228
+#: src/features/settings/ui/initialisation.tsx:207
 msgid "If your browser prompts you for location permissions, please select \"allow\"."
 msgstr "ブラウザが位置情報の権限を求める場合は、「許可」を選択してください。"
 
@@ -1059,7 +1065,7 @@ msgstr "7月"
 msgid "June"
 msgstr "6月"
 
-#: src/features/settings/ui/initialisation.tsx:234
+#: src/features/settings/ui/initialisation.tsx:213
 #: src/features/settings/ui/sections/general-settings.tsx:115
 msgid "Language"
 msgstr "言語"
@@ -1068,7 +1074,7 @@ msgstr "言語"
 msgid "Latitude"
 msgstr "緯度"
 
-#: src/features/settings/ui/review-prompt.tsx:49
+#: src/features/settings/ui/review-prompt.tsx:44
 msgid "Leave a review"
 msgstr "レビューを残す"
 
@@ -1124,7 +1130,7 @@ msgstr "この場所の観測ガイドは利用できません。天気の表示
 msgid "Locale"
 msgstr "ロケール"
 
-#: src/features/location/ui/identified-location-indicator.tsx:87
+#: src/features/location/ui/identified-location-indicator.tsx:93
 #: src/features/settings/ui/sections/weather-settings.tsx:42
 msgid "Location"
 msgstr "位置"
@@ -1157,7 +1163,7 @@ msgstr "{timeUntilLowVisibility}時間後から視界が悪くなります"
 msgid "Low visibility starting in 1 hour"
 msgstr "1時間後から視界が悪くなります"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:61
+#: src/features/weather/ui/details/conditions-detail.tsx:63
 msgid "Lowest visibility"
 msgstr "最低視程"
 
@@ -1183,7 +1189,7 @@ msgstr "こと座流星群"
 msgid "mainly clear"
 msgstr "主に晴れ"
 
-#: src/features/dashboard/ui/view-indicator.tsx:33
+#: src/features/dashboard/ui/view-indicator.tsx:34
 msgid "map"
 msgstr "地図"
 
@@ -1260,7 +1266,7 @@ msgstr "ほとんどの環境上の成果は小さく、地域的なところか
 msgid "Most years the display is modest, but the shower is famous for its capacity to produce rare and spectacular surprises."
 msgstr "多くの年は控えめですが、稀に壮観なサプライズを生むことで有名です。"
 
-#: src/features/settings/ui/review-prompt.tsx:60
+#: src/features/settings/ui/review-prompt.tsx:55
 msgid "Never show this again"
 msgstr "再度表示しない"
 
@@ -1278,7 +1284,7 @@ msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precise
 msgstr "アイルランドの5000年前の通路墓であるニューグレンジは非常に精密に作られており、毎年冬至の頃にたった17分間だけ日光が内部の部屋を満たします。"
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:67
-#: src/features/weather/ui/details/conditions-detail.tsx:55
+#: src/features/weather/ui/details/conditions-detail.tsx:57
 #: src/features/weather/ui/details/precipitation-detail.tsx:63
 #: src/features/weather/ui/details/sun-detail.tsx:66
 #: src/features/weather/ui/details/temperature-detail.tsx:46
@@ -1317,6 +1323,10 @@ msgstr "この夜は、現地での観測に適した時間帯が見つかりま
 #: src/features/settings/ui/sections/developer-settings.tsx:20
 msgid "None"
 msgstr "なし"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:59
+msgid "Not now"
+msgstr "後で"
 
 #: src/features/weather/ui/tile.tsx:145
 msgid "November"
@@ -1362,7 +1372,7 @@ msgstr "その他の祝日"
 msgid "Other traditions honour Lakshmi, the goddess of prosperity and fortune, while Jain and Sikh communities observe Diwali through their own sacred histories."
 msgstr "別の伝統では、繁栄の女神ラクシュミーをたたえ、シク教徒やジャイナ教徒などもそれぞれの聖なる歴史を通してディワリを祝います。"
 
-#: src/features/settings/ui/initialisation.tsx:253
+#: src/features/settings/ui/initialisation.tsx:232
 #: src/features/settings/ui/sections/general-settings.tsx:136
 msgid "Other units"
 msgstr "その他の単位"
@@ -1417,7 +1427,7 @@ msgstr "概要"
 msgid "partly cloudy"
 msgstr "一部曇り"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:89
+#: src/features/weather/ui/details/air-quality-detail.tsx:92
 msgid "Peak AQI"
 msgstr "AQI最大値"
 
@@ -1462,15 +1472,15 @@ msgstr "ペルセウス座流星群"
 msgid "Personal"
 msgstr "個人"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:111
+#: src/features/weather/ui/details/air-quality-detail.tsx:114
 msgid "PM10 / ozone / NO₂"
 msgstr "PM10 / オゾン / NO₂"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:105
+#: src/features/weather/ui/details/air-quality-detail.tsx:108
 msgid "PM2.5 now"
 msgstr "現在のPM2.5"
 
-#: src/features/dashboard/ui/view-indicator.tsx:34
+#: src/features/dashboard/ui/view-indicator.tsx:35
 msgid "precipitation"
 msgstr "降水"
 
@@ -1505,7 +1515,8 @@ msgstr "放射点の位置"
 msgid "Rather than a solemn farewell, it treats remembrance as something vibrant, communal, and alive."
 msgstr "厳粛な別れではなく、記憶を生き生きとした共同体の営みとして扱います。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:146
+#: src/features/integrations/ui/google-reconnect-notice.tsx:78
+#: src/features/settings/ui/sections/integrations-settings.tsx:147
 msgid "Reconnect"
 msgstr "再接続"
 
@@ -1517,16 +1528,16 @@ msgstr "紅包（赤い封筒）、みかん、対句の書は、豊かさや幸
 msgid "Religious & cultural"
 msgstr "宗教・文化"
 
-#: src/app/bug/page.tsx:53
+#: src/app/bug/page.tsx:58
 msgid "Report a bug"
 msgstr "バグを報告する"
 
-#: src/pages/demo.tsx:321
-#: src/pages/demo.tsx:335
+#: src/pages/demo.tsx:329
+#: src/pages/demo.tsx:343
 msgid "Retry"
 msgstr "再試行"
 
-#: src/features/settings/ui/sections/about-settings.tsx:17
+#: src/features/settings/ui/sections/about-settings.tsx:18
 msgid "Reverse geocoding by OpenStreetMap contributors"
 msgstr "OpenStreetMapの貢献者によるリバースジオコーディング"
 
@@ -1560,12 +1571,12 @@ msgstr "季節のイベント"
 msgid "Seasons & nature"
 msgstr "季節と自然"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:226
+#: src/features/settings/ui/sections/integrations-settings.tsx:229
 #: src/features/settings/ui/sections/weather-settings.tsx:39
 msgid "Securely stored"
 msgstr "安全に保存済み"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:217
+#: src/features/settings/ui/sections/integrations-settings.tsx:220
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "天気予報と一緒に今後の予定を確認できます。Weather Please はカレンダープロバイダーへ直接接続し、予定が当社サーバーを経由することはありません。"
 
@@ -1577,12 +1588,12 @@ msgstr "上から見ると、ディワリ期間中の都市は一変します �
 msgid "September"
 msgstr "9月"
 
-#: src/features/settings/ui/initialisation.tsx:275
+#: src/features/settings/ui/initialisation.tsx:254
 msgid "Set my location"
 msgstr "私の位置を設定"
 
-#: src/features/settings/ui/settings.tsx:129
-#: src/features/settings/ui/settings.tsx:148
+#: src/features/settings/ui/settings.tsx:123
+#: src/features/settings/ui/settings.tsx:142
 msgid "Settings"
 msgstr "設定"
 
@@ -1590,7 +1601,7 @@ msgstr "設定"
 msgid "Shared sweets, flowers, and small gifts keep the celebration intimate and personal."
 msgstr "お菓子や花、小さな贈り物の分かち合いが、祝祭を親密で個人的なものに保ちます。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:255
+#: src/features/settings/ui/sections/integrations-settings.tsx:258
 msgid "Show calendar events"
 msgstr "カレンダーの予定を表示"
 
@@ -1705,7 +1716,7 @@ msgstr "{timeUntilStrongWind}時間後に強い風の突風が始まります"
 msgid "Strong wind gusts starting in 1 hour"
 msgstr "1時間後に強い風の突風が始まります"
 
-#: src/app/bug/page.tsx:80
+#: src/app/bug/page.tsx:90
 msgid "Submit"
 msgstr "提出"
 
@@ -1718,7 +1729,7 @@ msgstr "おすすめの観測時間帯"
 msgid "Summer Solstice"
 msgstr "夏至"
 
-#: src/features/dashboard/ui/view-indicator.tsx:35
+#: src/features/dashboard/ui/view-indicator.tsx:36
 msgid "sun"
 msgstr "太陽"
 
@@ -1758,11 +1769,11 @@ msgstr "象徴と儀式"
 msgid "Symbols of luck"
 msgstr "幸運の象徴"
 
-#: src/features/dashboard/ui/view-indicator.tsx:36
+#: src/features/dashboard/ui/view-indicator.tsx:37
 msgid "temperature"
 msgstr "気温"
 
-#: src/features/settings/ui/initialisation.tsx:245
+#: src/features/settings/ui/initialisation.tsx:224
 #: src/features/settings/ui/sections/general-settings.tsx:127
 #: src/features/weather/ui/details/temperature-detail.tsx:62
 #: src/features/weather/ui/details/temperature-detail.tsx:78
@@ -1858,11 +1869,11 @@ msgstr "しし座流星群は歴史的な流星嵐で知られ、とりわけ183
 msgid "The Leonids originate from Comet Tempel–Tuttle, and every few decades Earth passes through especially dense streams of its debris."
 msgstr "しし座流星群はテンペル・タットル彗星に由来し、数十年ごとに地球が特に濃い破片の流れを通過します。"
 
-#: src/features/settings/ui/initialisation.tsx:178
+#: src/features/settings/ui/initialisation.tsx:157
 msgid "The location request timed out - this looks like a service issue rather than a problem on your end. Please try again in a moment."
 msgstr "位置情報のリクエストがタイムアウトしました。お使いのデバイスではなく、サービス側の問題のようです。しばらくしてからもう一度お試しください。"
 
-#: src/features/settings/ui/initialisation.tsx:186
+#: src/features/settings/ui/initialisation.tsx:165
 msgid "The location request timed out. Please check your internet connection and try again."
 msgstr "位置情報のリクエストがタイムアウトしました。インターネット接続を確認して再度お試しください。"
 
@@ -2086,7 +2097,7 @@ msgstr "一般に穏やかな流星群で、辛抱強く空を見上げる人に
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "5月初旬に極大を迎え、南半球で特に見やすい一方、北の空でも相応の流星が見られます。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:135
+#: src/features/settings/ui/sections/integrations-settings.tsx:136
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "このアカウントのログイン期限が切れました。再接続してください。"
 
@@ -2130,7 +2141,7 @@ msgstr "小規模なひょうを伴う雷雨"
 msgid "Thursday"
 msgstr "木曜日"
 
-#: src/features/settings/ui/initialisation.tsx:223
+#: src/features/settings/ui/initialisation.tsx:202
 msgid "To get started, let's set your language, units, and location."
 msgstr "始めるには、言語、単位、場所を設定しましょう。"
 
@@ -2183,8 +2194,9 @@ msgstr "伝統"
 msgid "Traditions such as Nowruz continue to celebrate themes of renewal on or around the equinox."
 msgstr "ノウルーズのような伝統は、春分の前後に再生のテーマを祝う行事として今も続いています。"
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:76
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:56
-#: src/features/settings/ui/initialisation.tsx:273
+#: src/features/settings/ui/initialisation.tsx:252
 msgid "Try again"
 msgstr "もう一度試す"
 
@@ -2208,6 +2220,11 @@ msgstr "薄明"
 msgid "Twilight overlaps this window, so fainter meteors may be harder to see."
 msgstr "この時間帯は薄明と重なるため、暗い流星は見つけにくい可能性があります。"
 
+#: src/features/weather/ui/details/air-quality-detail.tsx:80
+#: src/features/weather/ui/details/air-quality-detail.tsx:122
+#: src/features/weather/ui/details/conditions-detail.tsx:66
+#: src/features/weather/ui/details/conditions-detail.tsx:85
+#: src/features/weather/ui/details/conditions-detail.tsx:111
 #: src/features/weather/ui/details/detail-labels.tsx:6
 msgid "Unavailable"
 msgstr "利用不可"
@@ -2286,13 +2303,13 @@ msgstr "観測ガイドを読み込めませんでした。"
 msgid "violent rain showers"
 msgstr "激しいにわか雨"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:103
+#: src/features/weather/ui/details/conditions-detail.tsx:117
 msgid "Visibility"
 msgstr "視程"
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:119
-msgid "Waiting for air quality data"
-msgstr "大気質データを読み込んでいます"
+#~ msgid "Waiting for air quality data"
+#~ msgstr "大気質データを読み込んでいます"
 
 #: src/features/weather/ui/weather-map/weather-map.tsx:426
 msgid "Waiting for map data"
@@ -2306,7 +2323,7 @@ msgstr "観察のしかた"
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "カレンダーアカウントに接続できませんでした。もう一度お試しください。"
 
-#: src/features/settings/ui/initialisation.tsx:162
+#: src/features/settings/ui/initialisation.tsx:141
 msgid "We couldn't reach the location service right now - this isn't an issue with your device. Please try again in a moment."
 msgstr "現在、位置情報サービスに接続できませんでした。お使いのデバイスの問題ではありません。しばらくしてからもう一度お試しください。"
 
@@ -2314,11 +2331,19 @@ msgstr "現在、位置情報サービスに接続できませんでした。お
 msgid "We couldn't reach the weather service. Please check your internet connection and try again."
 msgstr "気象サービスに接続できませんでした。インターネット接続を確認して、もう一度お試しください。"
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:48
+msgid "We couldn’t reconnect your calendar."
+msgstr "カレンダーを再接続できませんでした。"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:41
+msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
+msgstr "Google へのログインを、より安全な Chrome 経由に変更しました。予定を再び表示するには、一度だけ再接続してください。"
+
 #: src/features/settings/ui/settings.tsx:46
 msgid "Weather"
 msgstr "天気"
 
-#: src/features/settings/ui/sections/about-settings.tsx:13
+#: src/features/settings/ui/sections/about-settings.tsx:14
 msgid "Weather data by Open-Meteo"
 msgstr "Open-Meteoによる気象データ"
 
@@ -2390,7 +2415,7 @@ msgstr "なぜ赤くなるのか"
 msgid "Why the peak is brief"
 msgstr "なぜ極大が短いのか"
 
-#: src/features/dashboard/ui/view-indicator.tsx:37
+#: src/features/dashboard/ui/view-indicator.tsx:38
 msgid "wind"
 msgstr "風"
 
@@ -2417,27 +2442,27 @@ msgstr "外に出て数分で、全員が同じように見えます — 頭か�
 msgid "Work"
 msgstr "仕事"
 
-#: src/features/settings/ui/review-prompt.tsx:37
+#: src/features/settings/ui/review-prompt.tsx:32
 msgid "Would you like to leave a review?"
 msgstr "レビューを残してもよろしいですか？"
 
-#: src/features/settings/ui/review-prompt.tsx:34
+#: src/features/settings/ui/review-prompt.tsx:29
 msgid "You've been using Weather Please for a while"
 msgstr "あなたはしばらく「Weather Please」を使用してきました"
 
-#: src/app/bug/page.tsx:56
+#: src/app/bug/page.tsx:61
 msgid "Your email (optional)"
 msgstr "あなたのメール（任意）"
 
-#: src/features/settings/ui/initialisation.tsx:261
+#: src/features/settings/ui/initialisation.tsx:240
 msgid "Your location data is securely stored exclusively on your personal device."
 msgstr "あなたの位置データは、あなたの個人的なデバイス上で安全に専用的に保存されています。"
 
-#: src/features/settings/ui/initialisation.tsx:170
+#: src/features/settings/ui/initialisation.tsx:149
 msgid "Your location is currently unavailable. Please check that location services are enabled on your device and try again."
 msgstr "現在、位置情報を利用できません。デバイスの位置情報サービスが有効になっていることを確認して再度お試しください。"
 
-#: src/app/bug/page.tsx:61
+#: src/app/bug/page.tsx:66
 msgid "Your message"
 msgstr "あなたのメッセージ"
 

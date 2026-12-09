@@ -16,11 +16,12 @@ account or provide website credentials.
 
 ## Calendar connections
 
-Calendar connections are optional and happen inside the extension. The extension
-signs in directly with Google or Microsoft using their own OAuth pages and
-requests read-only calendar access. Tokens stay in the user's browser, and this
-website never receives calendar credentials or calendar data. Agents must not
-request, collect, or submit Google or Microsoft account credentials.
+Calendar connections are optional. The Chrome extension uses Chrome’s identity
+API to connect the Google account for the current browser profile. Microsoft
+sign-in goes directly through Microsoft. Both integrations request read-only
+calendar access. Tokens stay in the user's browser, and this website never
+receives calendar credentials or calendar data. Agents must not request,
+collect, or submit Google or Microsoft account credentials.
 
 ## Bug reports
 

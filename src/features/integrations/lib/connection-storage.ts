@@ -89,18 +89,25 @@ export const clearPendingWebAuth = () => {
 
 const PENDING_AUTH_STORAGE_KEY = 'weather-please:microsoft-auth-pending'
 
-const storedAccountSchema = z.object({
-	accessToken: z.string().min(1),
-	accountId: z.string().min(1),
-	accountLabel: z.string().nullable(),
-	category: z.enum(CalendarAccountCategory),
-	expiresAt: z.number(),
-	isSessionExpired: z.boolean(),
-	// Accounts persisted before multi-provider support are all Microsoft.
-	provider: z.enum(CalendarProvider).default(CalendarProvider.Microsoft),
-	refreshToken: z.string().nullable(),
-	sessionId: z.string().min(1).optional(),
-})
+const storedAccountSchema = z
+	.object({
+		accessToken: z.string(),
+		accountId: z.string().min(1),
+		accountLabel: z.string().nullable(),
+		category: z.enum(CalendarAccountCategory),
+		expiresAt: z.number(),
+		isSessionExpired: z.boolean(),
+		// Accounts persisted before multi-provider support are all Microsoft.
+		provider: z.enum(CalendarProvider).default(CalendarProvider.Microsoft),
+		refreshToken: z.string().nullable(),
+		sessionId: z.string().min(1).optional(),
+		shouldShowGoogleReconnectNotice: z.boolean().optional(),
+	})
+	.refine(
+		(account) =>
+			account.provider === CalendarProvider.Google ||
+			account.accessToken.length > 0,
+	)
 
 const storedConnectionsSchema = z.object({
 	accounts: z.array(storedAccountSchema),

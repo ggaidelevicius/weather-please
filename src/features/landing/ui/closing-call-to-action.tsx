@@ -1,11 +1,8 @@
 import { useId } from 'react'
 
 import { CLOSING_COPY } from '../model/landing-copy'
-import { CHROME_STORE_URL, FIREFOX_ADDON_URL } from '../model/site'
-import {
-	PRIMARY_PILL_LINK_CLASS_NAME,
-	SECONDARY_PILL_LINK_CLASS_NAME,
-} from './pill-link'
+import { CHROME_STORE_URL } from '../model/site'
+import { PRIMARY_PILL_LINK_CLASS_NAME } from './pill-link'
 
 export const ClosingCallToAction = () => (
 	<section
@@ -25,24 +22,14 @@ export const ClosingCallToAction = () => (
 			<p className="mt-4 text-base/6.5 text-pretty text-dark-100">
 				{CLOSING_COPY.description}
 			</p>
-			<div className="mt-7 flex flex-wrap items-center justify-center gap-2">
-				<a
-					className={PRIMARY_PILL_LINK_CLASS_NAME}
-					href={CHROME_STORE_URL}
-					rel="noopener noreferrer"
-					target="_blank"
-				>
-					Add to Chrome
-				</a>
-				<a
-					className={SECONDARY_PILL_LINK_CLASS_NAME}
-					href={FIREFOX_ADDON_URL}
-					rel="noopener noreferrer"
-					target="_blank"
-				>
-					Add to Firefox
-				</a>
-			</div>
+			<a
+				className={`mt-7 ${PRIMARY_PILL_LINK_CLASS_NAME}`}
+				href={CHROME_STORE_URL}
+				rel="noopener noreferrer"
+				target="_blank"
+			>
+				Add to Chrome
+			</a>
 		</div>
 	</section>
 )

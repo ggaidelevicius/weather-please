@@ -23,6 +23,7 @@ import {
 	persistIntegrationsTabSeen,
 } from '../features/integrations/lib/promo-state'
 import { createSpoofedCalendarData } from '../features/integrations/model/spoofed-calendar'
+import { GoogleReconnectNotice } from '../features/integrations/ui/google-reconnect-notice'
 import { UpcomingEvents } from '../features/integrations/ui/upcoming-events'
 import { IdentifiedLocationIndicator } from '../features/location/ui/identified-location-indicator'
 import {
@@ -199,7 +200,12 @@ const WeatherDashboard = () => {
 		isHydrated &&
 		isOnboarded &&
 		canPromoteCalendarConnections &&
+		calendarConnection.configuredProviders.length === 2 &&
 		!hasDismissedCalendarPromo
+	const shouldShowGoogleReconnectNotice =
+		isHydrated &&
+		isOnboarded &&
+		calendarConnection.shouldShowGoogleReconnectNotice
 
 	const isSeasonalEventEnabled = (eventId: SeasonalEventId) =>
 		input[SEASONAL_EVENT_TOGGLE_KEY_BY_ID[eventId]]
@@ -274,7 +280,9 @@ const WeatherDashboard = () => {
 					/>
 				</AnimatePresence>
 			)}
-			<ReviewPrompt config={config} setInput={setInput} />
+			{shouldShowGoogleReconnectNotice ? null : (
+				<ReviewPrompt config={config} setInput={setInput} />
+			)}
 			<AnimatePresence>
 				<motion.main
 					animate={{
@@ -345,7 +353,8 @@ const WeatherDashboard = () => {
 							)}
 						</div>
 					</DirectionalView>
-					{config.showCalendarEvents && !isLoading ? (
+					{(config.showCalendarEvents || shouldShowGoogleReconnectNotice) &&
+					!isLoading ? (
 						<motion.div
 							animate={
 								activeAvailableViewId === 'forecast'
@@ -355,7 +364,7 @@ const WeatherDashboard = () => {
 							aria-hidden={activeAvailableViewId !== 'forecast'}
 							// An opacity compositing hint creates a backdrop root and prevents
 							// descendant cards from blurring the forecast behind this overlay.
-							className="absolute top-4 right-4 z-10 will-change-transform"
+							className="absolute top-4 right-4 z-10 flex flex-col gap-2 will-change-transform"
 							inert={activeAvailableViewId !== 'forecast'}
 							initial={false}
 							style={{
@@ -364,11 +373,18 @@ const WeatherDashboard = () => {
 							}}
 							transition={{ duration: 0.25, ease: 'easeOut' }}
 						>
-							<UpcomingEvents
-								accounts={calendarAccounts}
-								events={calendarEvents}
-								locale={config.lang}
-							/>
+							{shouldShowGoogleReconnectNotice ? (
+								<GoogleReconnectNotice
+									calendarConnection={calendarConnection}
+								/>
+							) : null}
+							{config.showCalendarEvents ? (
+								<UpcomingEvents
+									accounts={calendarAccounts}
+									events={calendarEvents}
+									locale={config.lang}
+								/>
+							) : null}
 						</motion.div>
 					) : null}
 					{canShowNext24HoursView

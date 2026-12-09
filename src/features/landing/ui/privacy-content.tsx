@@ -6,7 +6,7 @@ export const PrivacyContent = () => (
 		<h1 className="text-3xl font-medium tracking-tight text-pretty text-white">
 			Privacy Policy for the &quot;Weather Please&quot; Browser Extension
 		</h1>
-		<p className="mt-4 text-sm text-dark-200">Last updated: August 1, 2026</p>
+		<p className="mt-4 text-sm text-dark-200">Last updated: December 4, 2026</p>
 		<Paragraph>
 			This policy explains what data the &quot;Weather Please&quot; browser
 			extension accesses, how it uses and protects that data, and the choices
@@ -57,10 +57,11 @@ export const PrivacyContent = () => (
 			3. Google User Data and Calendar Integration (Optional)
 		</SectionHeading>
 		<Paragraph>
-			You may optionally connect a Google account so the extension can show your
-			upcoming calendar events on your new tab page. The extension uses Google
-			OAuth 2.0 and requests the <code>calendar.events.readonly</code> scope.
-			Calendar access is not required to use the weather features.
+			In Chrome, you can connect the Google account for your current browser
+			profile to see upcoming events on your new tab page. The extension
+			requests <code>openid</code> and <code>email</code> to identify your
+			account and <code>calendar.events.readonly</code> to read your events. You
+			can use all weather features without connecting a calendar.
 		</Paragraph>
 
 		<SubsectionHeading id="google-user-data-access">
@@ -69,12 +70,13 @@ export const PrivacyContent = () => (
 		<Paragraph>If you connect a Google account, we access:</Paragraph>
 		<ul className="mt-4 space-y-2 pl-5">
 			<ListItem>
-				Your Google account&apos;s stable identifier and email address or name,
-				used only to identify and label the connected account in the extension.
+				Your Google account&apos;s stable identifier and email address, used to
+				identify and label your account in the extension.
 			</ListItem>
 			<ListItem>
-				OAuth access and refresh tokens, used to authenticate requests and keep
-				the connection working until you disconnect it.
+				Short-lived OAuth access tokens that Chrome provides so the extension
+				can request your account details and calendar events directly from
+				Google.
 			</ListItem>
 			<ListItem>
 				Up to 10 upcoming events from your primary Google Calendar within the
@@ -92,11 +94,10 @@ export const PrivacyContent = () => (
 			3.2 How We Use Google User Data
 		</SubsectionHeading>
 		<Paragraph>
-			We use your Google account information and OAuth tokens only to connect
-			the account, refresh the connection, and make authorized read-only
-			requests to Google Calendar. We use event data only to display, group,
-			sort, and deduplicate your upcoming events and to provide a link that
-			opens the source event in Google Calendar.
+			We use your account information and access tokens only to identify your
+			account and read your calendar. We use event data only to display, group,
+			sort, and deduplicate upcoming events and to link to the original events
+			in Google Calendar.
 		</Paragraph>
 		<Paragraph>
 			Google user data is not used for advertising, profiling, credit or
@@ -119,31 +120,27 @@ export const PrivacyContent = () => (
 			3.4 Storage and Data Protection
 		</SubsectionHeading>
 		<Paragraph>
-			Authentication uses the OAuth 2.0 Authorization Code flow with PKCE, so
-			the extension never receives or stores your Google password. Requests to
-			Google use HTTPS/TLS, and the extension requests only the read-only scope
-			required for its calendar display.
+			Chrome handles Google sign-in, caches access tokens in memory, and renews
+			them as needed. The extension never receives your Google password or a
+			Google refresh token. Requests to Google use HTTPS/TLS.
 		</Paragraph>
 		<Paragraph>
-			Event details are held in browser memory only and are not written to
-			persistent storage. OAuth tokens and the connected account identifier and
-			label are stored locally in browser storage, isolated to the
-			extension&apos;s origin and protected by your browser profile and
-			operating-system access controls. No Google user data is included in
-			analytics, diagnostic reports, or application logs.
+			The extension keeps event details and Google access tokens in memory only.
+			It saves your account identifier, email address, and chosen category in
+			local extension storage, protected by your browser profile and operating
+			system. No Google user data is included in analytics, diagnostic reports,
+			or application logs.
 		</Paragraph>
 
 		<SubsectionHeading id="google-user-data-retention">
 			3.5 Retention and Deletion of Google User Data
 		</SubsectionHeading>
 		<Paragraph>
-			Calendar event details remain in memory only while the page is open and
-			are discarded when the page is closed or reloaded, when refreshed data
-			replaces them, or when you disconnect the account. OAuth tokens and
-			connected-account information remain in local browser storage only while
-			the account is connected. Disconnecting the account in the
-			extension&apos;s settings deletes those locally stored values. Removing
-			the extension also removes its local extension storage.
+			The extension discards event details when you close or reload the page,
+			when new data replaces them, or when you disconnect. Disconnecting in the
+			extension settings stops calendar requests and deletes the locally saved
+			account information. Removing the extension also removes its local
+			storage.
 		</Paragraph>
 		<Paragraph>
 			You may also revoke access from your{' '}

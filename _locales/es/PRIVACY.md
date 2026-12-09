@@ -1,6 +1,6 @@
 # Política de privacidad de la extensión de navegador "Weather Please"
 
-_Última actualización: 1 de agosto de 2026_
+_Última actualización: 4 de diciembre de 2026_
 
 Esta política explica a qué datos accede la extensión "Weather Please", cómo los
 utiliza y protege, y las opciones disponibles para ti.
@@ -29,10 +29,11 @@ inversa). "Weather Please" solo transmite la ubicación para estas solicitudes.
 
 ## 3. Datos de usuario de Google e integración con Calendar (opcional)
 
-Puedes conectar una cuenta de Google para mostrar próximos eventos en la página
-de nueva pestaña. La extensión usa Google OAuth 2.0 y solicita el alcance
-`calendar.events.readonly`. Las funciones meteorológicas no requieren acceso al
-calendario.
+En Chrome, puedes conectar la cuenta de Google de tu perfil de navegador actual
+para ver los próximos eventos al abrir una pestaña nueva. La extensión solicita
+los permisos `openid` y `email` para identificar tu cuenta y
+`calendar.events.readonly` para leer tus eventos. Puedes usar todas las
+funciones meteorológicas sin conectar un calendario.
 
 <a id="google-user-data-access"></a>
 
@@ -40,10 +41,11 @@ calendario.
 
 Si conectas una cuenta, accedemos a:
 
-- el identificador estable de la cuenta y su correo electrónico o nombre, solo
-  para identificar y etiquetar la cuenta conectada;
-- tokens de acceso y actualización OAuth, para autenticar solicitudes y mantener
-  la conexión;
+- el identificador estable y la dirección de correo electrónico de tu cuenta de
+  Google, que permiten identificar y etiquetar la cuenta en la extensión,
+- tokens de acceso OAuth de corta duración que Chrome proporciona para que la
+  extensión solicite los datos de tu cuenta y los eventos de tu calendario
+  directamente a Google,
 - hasta 10 eventos próximos del calendario principal durante los próximos tres
   días: título, descripción, inicio y fin, estado de día completo, ubicación,
   estado e identificadores del evento y enlace de origen de Google Calendar.
@@ -55,10 +57,10 @@ eventos o calendarios.
 
 ### 3.2 Cómo usamos los datos de usuario de Google
 
-Los datos de cuenta y tokens se usan únicamente para conectar la cuenta, renovar
-la conexión y realizar solicitudes de lectura autorizadas. Los eventos solo se
-muestran, agrupan, ordenan y deduplican, y se ofrece un enlace al evento
-original.
+Usamos los datos de tu cuenta y los tokens de acceso únicamente para identificar
+tu cuenta y leer tu calendario. Solo usamos los datos de los eventos para
+mostrar, agrupar y ordenar los próximos eventos, eliminar duplicados y ofrecer
+enlaces a los eventos originales en Google Calendar.
 
 No usamos datos de Google para publicidad, elaboración de perfiles, decisiones
 crediticias o de elegibilidad, ni para desarrollar, mejorar o entrenar modelos
@@ -77,25 +79,28 @@ usuarios. No permitimos que personas lean tus datos de Google.
 
 ### 3.4 Almacenamiento y protección
 
-La autenticación utiliza el flujo de código de autorización OAuth 2.0 con PKCE;
-la extensión nunca recibe ni almacena tu contraseña de Google. Las solicitudes
-usan HTTPS/TLS y solo se pide el alcance de lectura necesario.
+Chrome gestiona el inicio de sesión en Google, guarda los tokens de acceso en
+memoria y los renueva cuando es necesario. La extensión nunca recibe tu
+contraseña de Google ni un token de actualización de Google. Las solicitudes a
+Google usan HTTPS/TLS.
 
-Los detalles de eventos se mantienen únicamente en la memoria del navegador. Los
-tokens, el identificador y la etiqueta de cuenta se guardan localmente en el
-almacenamiento del navegador, aislados al origen de la extensión y protegidos
-por el perfil del navegador y los controles del sistema operativo. Los datos de
-Google no se incluyen en analíticas, diagnósticos ni registros.
+La extensión conserva los detalles de los eventos y los tokens de acceso de
+Google solo en memoria. Guarda el identificador de tu cuenta, tu dirección de
+correo electrónico y la categoría elegida en el almacenamiento local de la
+extensión, protegido por el perfil del navegador y el sistema operativo. Los
+datos de usuario de Google no se incluyen en análisis, informes de diagnóstico
+ni registros de la aplicación.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Conservación y eliminación
 
-Los detalles de eventos se descartan al cerrar o recargar la página, al ser
-reemplazados por datos actualizados o al desconectar la cuenta. Los tokens y
-datos de cuenta se conservan localmente solo mientras exista la conexión.
-Desconectar la cuenta los elimina; desinstalar la extensión elimina también su
-almacenamiento local.
+La extensión descarta los detalles de los eventos cuando cierras o recargas la
+página, cuando se sustituyen por datos nuevos o cuando desconectas la cuenta. Al
+desconectar la cuenta en la configuración de la extensión, se detienen las
+solicitudes al calendario y se eliminan los datos de la cuenta guardados
+localmente. Al desinstalar la extensión, también se elimina su almacenamiento
+local.
 
 También puedes revocar el acceso en
 [Conexiones de tu cuenta de Google](https://myaccount.google.com/connections),

@@ -18,19 +18,19 @@ msgstr ""
 msgid "{0}"
 msgstr "{0}"
 
-#. placeholder {0}: Math.round(currentAqi ?? 0)
+#. placeholder {0}: Math.round(currentAqi)
 #. placeholder {0}: Math.round(value)
-#. placeholder {1}: getAqiCategory(currentAqi ?? 0)
+#. placeholder {1}: getAqiCategory(currentAqi)
 #. placeholder {1}: getAqiCategory(value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:79
-#: src/features/weather/ui/details/air-quality-detail.tsx:143
+#: src/features/weather/ui/details/air-quality-detail.tsx:82
+#: src/features/weather/ui/details/air-quality-detail.tsx:146
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
 #. placeholder {0}: formatDecimal(bestVisibility.value)
 #. placeholder {0}: formatDecimal(lowestVisibility.value)
-#: src/features/weather/ui/details/conditions-detail.tsx:63
-#: src/features/weather/ui/details/conditions-detail.tsx:77
+#: src/features/weather/ui/details/conditions-detail.tsx:68
+#: src/features/weather/ui/details/conditions-detail.tsx:87
 msgid "{0} {visibilityUnitLabel} at <0/>"
 msgstr "{0} {visibilityUnitLabel}, <0/>"
 
@@ -61,7 +61,7 @@ msgstr "{0} ir {1} rytoj"
 
 #. placeholder {0}: Math.round(peakAqi.value)
 #. placeholder {0}: Math.round(peakUv.value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:93
+#: src/features/weather/ui/details/air-quality-detail.tsx:96
 #: src/features/weather/ui/details/sun-detail.tsx:77
 msgid "{0} at <0/>"
 msgstr "{0}, <0/>"
@@ -140,21 +140,19 @@ msgstr "Per artimiausias 24 val. prognozuojama {precipitationMm} mm kritulių."
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "Per artimiausią valandą prognozuojama {precipitationMm} mm kritulių."
 
-#: src/features/settings/ui/initialisation.tsx:154
+#: src/features/settings/ui/initialisation.tsx:133
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
 msgstr "<0>Prieiga prie vietos uždrausta.</0> Patikrinkite naršyklės nustatymus ir leiskite šiai svetainei pasiekti jūsų vietą, tada bandykite dar kartą."
 
-#: src/features/settings/ui/initialisation.tsx:130
-#: src/features/settings/ui/initialisation.tsx:138
-#: src/features/settings/ui/initialisation.tsx:146
+#: src/features/settings/ui/initialisation.tsx:125
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>Prieiga prie vietos uždrausta.</0> Spustelėkite vietos piktogramą adreso juostoje ir pasirinkite \"visada leisti pasiekti jūsų vietą\". Tada spustelėkite mygtuką žemiau ir bandykite dar kartą."
 
-#: src/pages/demo.tsx:448
+#: src/pages/demo.tsx:464
 msgid "✨ NEW: Connect your Google or Microsoft calendar"
 msgstr "✨ NAUJA: prijunkite „Google“ arba „Microsoft“ kalendorių"
 
-#: src/pages/demo.tsx:413
+#: src/pages/demo.tsx:429
 msgid "✨ NEW: Try scrolling down"
 msgstr "✨ NAUJA: Pabandykite slinkti žemyn"
 
@@ -230,20 +228,20 @@ msgstr "Daugelio kultūrų tradicijos, tokios kaip Jule ir Saturnalia, susiforma
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "Labdara, dalijimasis maistu ir rūpestis šeima, kaimynais bei stokojančiais sudaro šventės šerdį."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:184
+#: src/features/settings/ui/sections/integrations-settings.tsx:187
 msgid "Add account"
 msgstr "Pridėti paskyrą"
 
-#: src/features/dashboard/ui/view-indicator.tsx:30
+#: src/features/dashboard/ui/view-indicator.tsx:31
 msgid "air quality"
 msgstr "oro kokybė"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:118
-#: src/features/weather/ui/details/air-quality-detail.tsx:123
+#: src/features/weather/ui/details/air-quality-detail.tsx:121
+#: src/features/weather/ui/details/air-quality-detail.tsx:126
 msgid "Air quality"
 msgstr "Oro kokybė"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:151
+#: src/features/weather/ui/details/air-quality-detail.tsx:154
 msgid "Air quality unavailable"
 msgstr "Oro kokybė nepasiekiama"
 
@@ -287,7 +285,7 @@ msgstr "Kita plačiai pasakojama istorija mini Krišną, kurio žaismingi spalv�
 msgid "April"
 msgstr "Balandis"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:141
+#: src/features/weather/ui/details/air-quality-detail.tsx:144
 msgid "AQI"
 msgstr "AQI"
 
@@ -370,11 +368,11 @@ msgstr "Iki XVIII amžiaus ranka rašyti laiškeliai ir spausdintos atvirutės p
 msgid "Calculating local viewing times…"
 msgstr "Skaičiuojamas vietinis stebėjimo laikas…"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:229
+#: src/features/settings/ui/sections/integrations-settings.tsx:232
 msgid "Calendar"
 msgstr "Kalendorius"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:233
+#: src/features/settings/ui/sections/integrations-settings.tsx:236
 msgid "Calendar connections aren't available in this build."
 msgstr "Šioje versijoje kalendoriaus ryšiai nepasiekiami."
 
@@ -416,7 +414,7 @@ msgstr "Kalėdų diena mini Jėzaus gimimą, o daugeliui ji tapo ir platesniu do
 msgid "clear sky"
 msgstr "giedras dangus"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:75
+#: src/features/weather/ui/details/conditions-detail.tsx:82
 msgid "Clearest hour"
 msgstr "Aiškiausia valanda"
 
@@ -436,21 +434,25 @@ msgstr "Bendruomenės talkos, medžių sodinimas ir buveinių atkūrimas — vie
 msgid "Compact weather alerts"
 msgstr "Kompaktiški orų įspėjimai"
 
-#: src/features/dashboard/ui/view-indicator.tsx:31
+#: src/features/dashboard/ui/view-indicator.tsx:32
 msgid "conditions"
 msgstr "sąlygos"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:88
+#: src/features/weather/ui/details/conditions-detail.tsx:99
 msgid "Conditions"
 msgstr "Sąlygos"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:186
+#: src/features/settings/ui/sections/integrations-settings.tsx:189
 msgid "Connect"
 msgstr "Prijungti"
 
 #: src/features/settings/ui/sections/integrations-settings.tsx:104
 msgid "Connected account"
 msgstr "Prijungta paskyra"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:73
+msgid "Connecting…"
+msgstr "Jungiama…"
 
 #: src/features/seasonal-events/definitions/halloween.tsx:55
 msgid "Costumes may be heroic, humorous, or unsettling, allowing people to step briefly into different roles."
@@ -517,7 +519,7 @@ msgstr "Tiesioginė saulės šviesa dabar verčia jaustis šilčiau, nei rodo i�
 msgid "Disconnect"
 msgstr "Atjungti"
 
-#: src/pages/demo.tsx:456
+#: src/pages/demo.tsx:472
 msgid "Dismiss"
 msgstr "Atmesti"
 
@@ -538,7 +540,7 @@ msgstr "Diwali — šviesų festivalis, švenčiantis atsinaujinimą, viltį ir 
 msgid "Diyas and candles glow along doorways and windows, while rangoli patterns bloom across thresholds in colour and light."
 msgstr "Dijos ir žvakės švyti prie durų ir langų, o rangoli raštai pražysta slenksčiuose spalva ir šviesa."
 
-#: src/app/bug/page.tsx:67
+#: src/app/bug/page.tsx:72
 msgid "Do not fill this field if you are human"
 msgstr "Jei esate žmogus, neįveskite duomenų į šį laukel"
 
@@ -736,7 +738,7 @@ msgstr "Aliejuje kepti patiekalai, įskaitant latkes ir sufganiyot, primena pagr
 msgid "For many Hindus, the festival marks the return of Rama, Sita, Lakshmana, and Hanuman to Ayodhya after their long exile."
 msgstr "Daugeliui hinduistų ši šventė mini Ramos, Sitos, Lakšmanos ir Hanumano sugrįžimą į Ajodhją po ilgos tremties."
 
-#: src/features/dashboard/ui/view-indicator.tsx:32
+#: src/features/dashboard/ui/view-indicator.tsx:33
 msgid "forecast"
 msgstr "prognozė"
 
@@ -833,6 +835,10 @@ msgstr "Gera"
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:85
 msgid "Good to know"
 msgstr "Naudinga žinoti"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:38
+msgid "Google Calendar is disconnected"
+msgstr "„Google“ kalendorius atjungtas"
 
 #: src/features/weather/ui/details/wind-detail.tsx:115
 msgid "Gust"
@@ -949,7 +955,7 @@ msgstr "Drėgnas oras dabar verčia jaustis šilčiau, nei rodo išmatuota tempe
 msgid "Identifier"
 msgstr "Identifikatorius"
 
-#: src/features/settings/ui/initialisation.tsx:228
+#: src/features/settings/ui/initialisation.tsx:207
 msgid "If your browser prompts you for location permissions, please select \"allow\"."
 msgstr "Jei jūsų naršyklė prašo jūsų vietos leidimų, pasirinkite \"leisti\"."
 
@@ -1059,7 +1065,7 @@ msgstr "Liepa"
 msgid "June"
 msgstr "Birželis"
 
-#: src/features/settings/ui/initialisation.tsx:234
+#: src/features/settings/ui/initialisation.tsx:213
 #: src/features/settings/ui/sections/general-settings.tsx:115
 msgid "Language"
 msgstr "Kalba"
@@ -1068,7 +1074,7 @@ msgstr "Kalba"
 msgid "Latitude"
 msgstr "Platuma"
 
-#: src/features/settings/ui/review-prompt.tsx:49
+#: src/features/settings/ui/review-prompt.tsx:44
 msgid "Leave a review"
 msgstr "Palikite atsiliepimą"
 
@@ -1124,7 +1130,7 @@ msgstr "Šiai vietovei stebėjimo rekomendacijų nėra. Patikrinkite, ar pasirin
 msgid "Locale"
 msgstr "Lokalė"
 
-#: src/features/location/ui/identified-location-indicator.tsx:87
+#: src/features/location/ui/identified-location-indicator.tsx:93
 #: src/features/settings/ui/sections/weather-settings.tsx:42
 msgid "Location"
 msgstr "Vieta"
@@ -1157,7 +1163,7 @@ msgstr "Prastas matomumas po {timeUntilLowVisibility} valandų"
 msgid "Low visibility starting in 1 hour"
 msgstr "Prastas matomumas po 1 valandos"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:61
+#: src/features/weather/ui/details/conditions-detail.tsx:63
 msgid "Lowest visibility"
 msgstr "Mažiausias matomumas"
 
@@ -1183,7 +1189,7 @@ msgstr "Lyridų meteorų lietus"
 msgid "mainly clear"
 msgstr "daugiausiai giedras"
 
-#: src/features/dashboard/ui/view-indicator.tsx:33
+#: src/features/dashboard/ui/view-indicator.tsx:34
 msgid "map"
 msgstr "žemėlapis"
 
@@ -1260,7 +1266,7 @@ msgstr "Dauguma aplinkosaugos laimėjimų prasideda mažai ir vietiškai: atgaiv
 msgid "Most years the display is modest, but the shower is famous for its capacity to produce rare and spectacular surprises."
 msgstr "Dažniausiai pasirodymas būna kuklus, tačiau šis lietus garsėja gebėjimu kartais pateikti retų ir įspūdingų staigmenų."
 
-#: src/features/settings/ui/review-prompt.tsx:60
+#: src/features/settings/ui/review-prompt.tsx:55
 msgid "Never show this again"
 msgstr "Daugiau niekada nerodyti"
 
@@ -1278,7 +1284,7 @@ msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precise
 msgstr "Newgrange, 5 000 metų senumo koridorinė kapavietė Airijoje, buvo pastatyta taip tiksliai, kad kasmet per žiemos saulėgrąžą saulės šviesa apšviečia vidinę kamerą tik septyniolika minučių."
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:67
-#: src/features/weather/ui/details/conditions-detail.tsx:55
+#: src/features/weather/ui/details/conditions-detail.tsx:57
 #: src/features/weather/ui/details/precipitation-detail.tsx:63
 #: src/features/weather/ui/details/sun-detail.tsx:66
 #: src/features/weather/ui/details/temperature-detail.tsx:46
@@ -1317,6 +1323,10 @@ msgstr "Šią naktį šioje vietovėje tinkamo laiko stebėti meteorus nerasta."
 #: src/features/settings/ui/sections/developer-settings.tsx:20
 msgid "None"
 msgstr "Nėra"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:59
+msgid "Not now"
+msgstr "Ne dabar"
 
 #: src/features/weather/ui/tile.tsx:145
 msgid "November"
@@ -1362,7 +1372,7 @@ msgstr "Kitos šventės"
 msgid "Other traditions honour Lakshmi, the goddess of prosperity and fortune, while Jain and Sikh communities observe Diwali through their own sacred histories."
 msgstr "Kitos tradicijos pagerbia Lakšmę, gerovės ir sėkmės deivę, o džainų ir sikhų bendruomenės Diwali mini per savo šventąsias istorijas."
 
-#: src/features/settings/ui/initialisation.tsx:253
+#: src/features/settings/ui/initialisation.tsx:232
 #: src/features/settings/ui/sections/general-settings.tsx:136
 msgid "Other units"
 msgstr "Kiti vienetai"
@@ -1417,7 +1427,7 @@ msgstr "Apžvalga"
 msgid "partly cloudy"
 msgstr "debesuota"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:89
+#: src/features/weather/ui/details/air-quality-detail.tsx:92
 msgid "Peak AQI"
 msgstr "Didžiausias AQI"
 
@@ -1462,15 +1472,15 @@ msgstr "Perseidų meteorų lietus"
 msgid "Personal"
 msgstr "Asmeniniai"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:111
+#: src/features/weather/ui/details/air-quality-detail.tsx:114
 msgid "PM10 / ozone / NO₂"
 msgstr "PM10 / ozonas / NO₂"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:105
+#: src/features/weather/ui/details/air-quality-detail.tsx:108
 msgid "PM2.5 now"
 msgstr "PM2.5 dabar"
 
-#: src/features/dashboard/ui/view-indicator.tsx:34
+#: src/features/dashboard/ui/view-indicator.tsx:35
 msgid "precipitation"
 msgstr "krituliai"
 
@@ -1505,7 +1515,8 @@ msgstr "Radianto padėtis"
 msgid "Rather than a solemn farewell, it treats remembrance as something vibrant, communal, and alive."
 msgstr "Vietoje liūdno atsisveikinimo ji traktuoja prisiminimą kaip gyvą, bendruomenišką ir spalvingą dalyką."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:146
+#: src/features/integrations/ui/google-reconnect-notice.tsx:78
+#: src/features/settings/ui/sections/integrations-settings.tsx:147
 msgid "Reconnect"
 msgstr "Prijungti iš naujo"
 
@@ -1517,16 +1528,16 @@ msgstr "Raudoni vokai, mandarinai ir kaligrafijos poros išreiškia linkėjimus 
 msgid "Religious & cultural"
 msgstr "Religiniai ir kultūriniai"
 
-#: src/app/bug/page.tsx:53
+#: src/app/bug/page.tsx:58
 msgid "Report a bug"
 msgstr "Pranešti apie klaidą"
 
-#: src/pages/demo.tsx:321
-#: src/pages/demo.tsx:335
+#: src/pages/demo.tsx:329
+#: src/pages/demo.tsx:343
 msgid "Retry"
 msgstr "Bandyti dar kartą"
 
-#: src/features/settings/ui/sections/about-settings.tsx:17
+#: src/features/settings/ui/sections/about-settings.tsx:18
 msgid "Reverse geocoding by OpenStreetMap contributors"
 msgstr "Atvirkštinis geokodavimas, atliktas OpenStreetMap bendraautorių"
 
@@ -1560,12 +1571,12 @@ msgstr "Sezoniniai renginiai"
 msgid "Seasons & nature"
 msgstr "Metų laikai ir gamta"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:226
+#: src/features/settings/ui/sections/integrations-settings.tsx:229
 #: src/features/settings/ui/sections/weather-settings.tsx:39
 msgid "Securely stored"
 msgstr "Saugiai saugoma"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:217
+#: src/features/settings/ui/sections/integrations-settings.tsx:220
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "Matykite būsimus kalendoriaus įvykius šalia prognozės. „Weather Please“ tiesiogiai jungiasi prie kalendoriaus teikėjo, o įvykiai niekada neperduodami per mūsų serverius."
 
@@ -1577,12 +1588,12 @@ msgstr "Iš viršaus žiūrint, Diwali šventės metu miestai virsta neatpažįs
 msgid "September"
 msgstr "Rugsėjis"
 
-#: src/features/settings/ui/initialisation.tsx:275
+#: src/features/settings/ui/initialisation.tsx:254
 msgid "Set my location"
 msgstr "Nustatyti mano vietą"
 
-#: src/features/settings/ui/settings.tsx:129
-#: src/features/settings/ui/settings.tsx:148
+#: src/features/settings/ui/settings.tsx:123
+#: src/features/settings/ui/settings.tsx:142
 msgid "Settings"
 msgstr "Nustatymai"
 
@@ -1590,7 +1601,7 @@ msgstr "Nustatymai"
 msgid "Shared sweets, flowers, and small gifts keep the celebration intimate and personal."
 msgstr "Dalijimasis saldumynais, gėlėmis ir mažomis dovanomis išlaiko šventę jaukią ir asmenišką."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:255
+#: src/features/settings/ui/sections/integrations-settings.tsx:258
 msgid "Show calendar events"
 msgstr "Rodyti kalendoriaus įvykius"
 
@@ -1705,7 +1716,7 @@ msgstr "Stiprūs vėjo gūsiai prasidės už {timeUntilStrongWind} valandų"
 msgid "Strong wind gusts starting in 1 hour"
 msgstr "Stiprūs vėjo gūsiai prasidės po 1 valandos"
 
-#: src/app/bug/page.tsx:80
+#: src/app/bug/page.tsx:90
 msgid "Submit"
 msgstr "Pateikti"
 
@@ -1718,7 +1729,7 @@ msgstr "Siūlomas stebėjimo laikas"
 msgid "Summer Solstice"
 msgstr "Vasaros saulėgrįža"
 
-#: src/features/dashboard/ui/view-indicator.tsx:35
+#: src/features/dashboard/ui/view-indicator.tsx:36
 msgid "sun"
 msgstr "saulė"
 
@@ -1758,11 +1769,11 @@ msgstr "Simboliai ir ritualai"
 msgid "Symbols of luck"
 msgstr "Sėkmės simboliai"
 
-#: src/features/dashboard/ui/view-indicator.tsx:36
+#: src/features/dashboard/ui/view-indicator.tsx:37
 msgid "temperature"
 msgstr "temperatūra"
 
-#: src/features/settings/ui/initialisation.tsx:245
+#: src/features/settings/ui/initialisation.tsx:224
 #: src/features/settings/ui/sections/general-settings.tsx:127
 #: src/features/weather/ui/details/temperature-detail.tsx:62
 #: src/features/weather/ui/details/temperature-detail.tsx:78
@@ -1858,11 +1869,11 @@ msgstr "Leonidai garsėja istorinėmis meteorų audromis, ypač 1833 ir 1966 met
 msgid "The Leonids originate from Comet Tempel–Tuttle, and every few decades Earth passes through especially dense streams of its debris."
 msgstr "Leonidai kilę iš Tempel–Tuttle kometos, o kas kelis dešimtmečius Žemė praeina per ypač tankius jos nuolaužų srautus."
 
-#: src/features/settings/ui/initialisation.tsx:178
+#: src/features/settings/ui/initialisation.tsx:157
 msgid "The location request timed out - this looks like a service issue rather than a problem on your end. Please try again in a moment."
 msgstr "Vietos užklausa baigėsi skirtasis laikas. Tai atrodo kaip paslaugos problema, o ne jūsų įrenginio problema. Bandykite dar kartą po akimirkos."
 
-#: src/features/settings/ui/initialisation.tsx:186
+#: src/features/settings/ui/initialisation.tsx:165
 msgid "The location request timed out. Please check your internet connection and try again."
 msgstr "Vietos užklausos laikas baigėsi. Patikrinkite interneto ryšį ir bandykite dar kartą."
 
@@ -2086,7 +2097,7 @@ msgstr "Paprastai tai švelnus lietus, apdovanojantis kantrų dangaus stebėtoj�
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "Jų pikas būna gegužės pradžioje ir ypač gerai matomas pietų pusrutulyje, nors šiauriniai dangūs taip pat pagauna savo dalį šviesių brūkšnių."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:135
+#: src/features/settings/ui/sections/integrations-settings.tsx:136
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "Šios paskyros prisijungimas baigė galioti. Prijunkite iš naujo."
 
@@ -2130,7 +2141,7 @@ msgstr "perkūnija su nedidele kruša"
 msgid "Thursday"
 msgstr "Ketvirtadienis"
 
-#: src/features/settings/ui/initialisation.tsx:223
+#: src/features/settings/ui/initialisation.tsx:202
 msgid "To get started, let's set your language, units, and location."
 msgstr "Norėdami pradėti, nustatykime jūsų kalbą, vienetus ir vietą."
 
@@ -2183,8 +2194,9 @@ msgstr "Tradicijos"
 msgid "Traditions such as Nowruz continue to celebrate themes of renewal on or around the equinox."
 msgstr "Tradicijos, tokios kaip Nowruz, ir šiandien mini atsinaujinimo temas lygiadienio metu ar netoli jo."
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:76
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:56
-#: src/features/settings/ui/initialisation.tsx:273
+#: src/features/settings/ui/initialisation.tsx:252
 msgid "Try again"
 msgstr "Bandykite dar kartą"
 
@@ -2208,6 +2220,11 @@ msgstr "Prieblanda"
 msgid "Twilight overlaps this window, so fainter meteors may be harder to see."
 msgstr "Dalį šio laikotarpio vyrauja prieblanda, todėl silpnesnius meteorus gali būti sunkiau įžiūrėti."
 
+#: src/features/weather/ui/details/air-quality-detail.tsx:80
+#: src/features/weather/ui/details/air-quality-detail.tsx:122
+#: src/features/weather/ui/details/conditions-detail.tsx:66
+#: src/features/weather/ui/details/conditions-detail.tsx:85
+#: src/features/weather/ui/details/conditions-detail.tsx:111
 #: src/features/weather/ui/details/detail-labels.tsx:6
 msgid "Unavailable"
 msgstr "Nepasiekiama"
@@ -2286,13 +2303,13 @@ msgstr "Nepavyko įkelti stebėjimo rekomendacijų."
 msgid "violent rain showers"
 msgstr "smarkus lietus"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:103
+#: src/features/weather/ui/details/conditions-detail.tsx:117
 msgid "Visibility"
 msgstr "Matomumas"
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:119
-msgid "Waiting for air quality data"
-msgstr "Laukiama oro kokybės duomenų"
+#~ msgid "Waiting for air quality data"
+#~ msgstr "Laukiama oro kokybės duomenų"
 
 #: src/features/weather/ui/weather-map/weather-map.tsx:426
 msgid "Waiting for map data"
@@ -2306,7 +2323,7 @@ msgstr "Stebėjimo būdai"
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "Nepavyko prijungti kalendoriaus paskyros. Bandykite dar kartą."
 
-#: src/features/settings/ui/initialisation.tsx:162
+#: src/features/settings/ui/initialisation.tsx:141
 msgid "We couldn't reach the location service right now - this isn't an issue with your device. Please try again in a moment."
 msgstr "Šiuo metu nepavyko prisijungti prie vietos paslaugos. Tai nėra jūsų įrenginio problema. Bandykite dar kartą po akimirkos."
 
@@ -2314,11 +2331,19 @@ msgstr "Šiuo metu nepavyko prisijungti prie vietos paslaugos. Tai nėra jūsų 
 msgid "We couldn't reach the weather service. Please check your internet connection and try again."
 msgstr "Nepavyko pasiekti orų tarnybos. Patikrinkite interneto ryšį ir bandykite dar kartą."
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:48
+msgid "We couldn’t reconnect your calendar."
+msgstr "Nepavyko iš naujo prijungti jūsų kalendoriaus."
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:41
+msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
+msgstr "„Google“ prisijungimą perkėlėme į „Chrome“ – taip saugiau. Prijunkite iš naujo vieną kartą, kad vėl matytumėte įvykius."
+
 #: src/features/settings/ui/settings.tsx:46
 msgid "Weather"
 msgstr "Oras"
 
-#: src/features/settings/ui/sections/about-settings.tsx:13
+#: src/features/settings/ui/sections/about-settings.tsx:14
 msgid "Weather data by Open-Meteo"
 msgstr "Oro sąlygų duomenys iš Open-Meteo"
 
@@ -2390,7 +2415,7 @@ msgstr "Kodėl jis parausta"
 msgid "Why the peak is brief"
 msgstr "Kodėl pikas trumpas"
 
-#: src/features/dashboard/ui/view-indicator.tsx:37
+#: src/features/dashboard/ui/view-indicator.tsx:38
 msgid "wind"
 msgstr "vėjas"
 
@@ -2417,27 +2442,27 @@ msgstr "Per kelias minutes po išėjimo į lauką visi atrodo vienodai – nuo g
 msgid "Work"
 msgstr "Darbas"
 
-#: src/features/settings/ui/review-prompt.tsx:37
+#: src/features/settings/ui/review-prompt.tsx:32
 msgid "Would you like to leave a review?"
 msgstr "Norėtumėte palikti atsiliepimą?"
 
-#: src/features/settings/ui/review-prompt.tsx:34
+#: src/features/settings/ui/review-prompt.tsx:29
 msgid "You've been using Weather Please for a while"
 msgstr "Jūs naudojatės „Weather Please“ jau kurį laiką"
 
-#: src/app/bug/page.tsx:56
+#: src/app/bug/page.tsx:61
 msgid "Your email (optional)"
 msgstr "Jūsų el. paštas (pasirinktinai)"
 
-#: src/features/settings/ui/initialisation.tsx:261
+#: src/features/settings/ui/initialisation.tsx:240
 msgid "Your location data is securely stored exclusively on your personal device."
 msgstr "Jūsų vietos duomenys saugiai ir išskirtinai saugomi jūsų asmeniniame įrenginyje."
 
-#: src/features/settings/ui/initialisation.tsx:170
+#: src/features/settings/ui/initialisation.tsx:149
 msgid "Your location is currently unavailable. Please check that location services are enabled on your device and try again."
 msgstr "Jūsų vieta šiuo metu nepasiekiama. Patikrinkite, ar įrenginyje įjungtos vietos paslaugos, ir bandykite dar kartą."
 
-#: src/app/bug/page.tsx:61
+#: src/app/bug/page.tsx:66
 msgid "Your message"
 msgstr "Jūsų žinutė"
 

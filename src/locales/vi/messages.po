@@ -18,19 +18,19 @@ msgstr ""
 msgid "{0}"
 msgstr "{0}"
 
-#. placeholder {0}: Math.round(currentAqi ?? 0)
+#. placeholder {0}: Math.round(currentAqi)
 #. placeholder {0}: Math.round(value)
-#. placeholder {1}: getAqiCategory(currentAqi ?? 0)
+#. placeholder {1}: getAqiCategory(currentAqi)
 #. placeholder {1}: getAqiCategory(value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:79
-#: src/features/weather/ui/details/air-quality-detail.tsx:143
+#: src/features/weather/ui/details/air-quality-detail.tsx:82
+#: src/features/weather/ui/details/air-quality-detail.tsx:146
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
 #. placeholder {0}: formatDecimal(bestVisibility.value)
 #. placeholder {0}: formatDecimal(lowestVisibility.value)
-#: src/features/weather/ui/details/conditions-detail.tsx:63
-#: src/features/weather/ui/details/conditions-detail.tsx:77
+#: src/features/weather/ui/details/conditions-detail.tsx:68
+#: src/features/weather/ui/details/conditions-detail.tsx:87
 msgid "{0} {visibilityUnitLabel} at <0/>"
 msgstr "{0} {visibilityUnitLabel} lúc <0/>"
 
@@ -61,7 +61,7 @@ msgstr "{0} và {1} ngày mai"
 
 #. placeholder {0}: Math.round(peakAqi.value)
 #. placeholder {0}: Math.round(peakUv.value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:93
+#: src/features/weather/ui/details/air-quality-detail.tsx:96
 #: src/features/weather/ui/details/sun-detail.tsx:77
 msgid "{0} at <0/>"
 msgstr "{0} lúc <0/>"
@@ -140,21 +140,19 @@ msgstr "Dự kiến có {precipitationMm} mm lượng mưa trong 24 giờ tới.
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "Dự kiến có {precipitationMm} mm lượng mưa trong giờ tới."
 
-#: src/features/settings/ui/initialisation.tsx:154
+#: src/features/settings/ui/initialisation.tsx:133
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
 msgstr "<0>Đã từ chối quyền truy cập vị trí.</0> Kiểm tra cài đặt trình duyệt để cho phép trang web này truy cập vị trí của bạn, rồi thử lại."
 
-#: src/features/settings/ui/initialisation.tsx:130
-#: src/features/settings/ui/initialisation.tsx:138
-#: src/features/settings/ui/initialisation.tsx:146
+#: src/features/settings/ui/initialisation.tsx:125
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>Đã từ chối quyền truy cập vị trí.</0> Nhấp vào biểu tượng vị trí trên thanh địa chỉ và chọn \"luôn cho phép truy cập vị trí của bạn\". Sau đó nhấp nút bên dưới để thử lại."
 
-#: src/pages/demo.tsx:448
+#: src/pages/demo.tsx:464
 msgid "✨ NEW: Connect your Google or Microsoft calendar"
 msgstr "✨ MỚI: Kết nối lịch Google hoặc Microsoft"
 
-#: src/pages/demo.tsx:413
+#: src/pages/demo.tsx:429
 msgid "✨ NEW: Try scrolling down"
 msgstr "✨ MỚI: Hãy thử cuộn xuống"
 
@@ -230,20 +228,20 @@ msgstr "Trong nhiều nền văn hoá, các truyền thống như Yule và Satur
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "Những hành động từ thiện, sẻ chia thức ăn và sự quan tâm tới gia đình, hàng xóm và những người cần giúp đỡ là trái tim của lễ kỷ niệm."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:184
+#: src/features/settings/ui/sections/integrations-settings.tsx:187
 msgid "Add account"
 msgstr "Thêm tài khoản"
 
-#: src/features/dashboard/ui/view-indicator.tsx:30
+#: src/features/dashboard/ui/view-indicator.tsx:31
 msgid "air quality"
 msgstr "chất lượng không khí"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:118
-#: src/features/weather/ui/details/air-quality-detail.tsx:123
+#: src/features/weather/ui/details/air-quality-detail.tsx:121
+#: src/features/weather/ui/details/air-quality-detail.tsx:126
 msgid "Air quality"
 msgstr "Chất lượng không khí"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:151
+#: src/features/weather/ui/details/air-quality-detail.tsx:154
 msgid "Air quality unavailable"
 msgstr "Chất lượng không khí không khả dụng"
 
@@ -287,7 +285,7 @@ msgstr "Một câu chuyện được kể rộng rãi khác tôn vinh Krishna, v
 msgid "April"
 msgstr "Tháng 4"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:141
+#: src/features/weather/ui/details/air-quality-detail.tsx:144
 msgid "AQI"
 msgstr "AQI"
 
@@ -370,11 +368,11 @@ msgstr "Đến thế kỷ mười tám, những mẩu ghi chú viết tay và th
 msgid "Calculating local viewing times…"
 msgstr "Đang tính thời gian quan sát tại vị trí của bạn…"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:229
+#: src/features/settings/ui/sections/integrations-settings.tsx:232
 msgid "Calendar"
 msgstr "Lịch"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:233
+#: src/features/settings/ui/sections/integrations-settings.tsx:236
 msgid "Calendar connections aren't available in this build."
 msgstr "Kết nối lịch không có sẵn trong bản dựng này."
 
@@ -416,7 +414,7 @@ msgstr "Ngày Giáng sinh đánh dấu lễ kỷ niệm sự ra đời của Ch�
 msgid "clear sky"
 msgstr "bầu trời quang đãng"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:75
+#: src/features/weather/ui/details/conditions-detail.tsx:82
 msgid "Clearest hour"
 msgstr "Giờ quang đãng nhất"
 
@@ -436,21 +434,25 @@ msgstr "Dọn dẹp cộng đồng, trồng cây và phục hồi môi trường
 msgid "Compact weather alerts"
 msgstr "Cảnh báo thời tiết gọn nhẹ"
 
-#: src/features/dashboard/ui/view-indicator.tsx:31
+#: src/features/dashboard/ui/view-indicator.tsx:32
 msgid "conditions"
 msgstr "điều kiện"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:88
+#: src/features/weather/ui/details/conditions-detail.tsx:99
 msgid "Conditions"
 msgstr "Điều kiện"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:186
+#: src/features/settings/ui/sections/integrations-settings.tsx:189
 msgid "Connect"
 msgstr "Kết nối"
 
 #: src/features/settings/ui/sections/integrations-settings.tsx:104
 msgid "Connected account"
 msgstr "Tài khoản đã kết nối"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:73
+msgid "Connecting…"
+msgstr "Đang kết nối…"
 
 #: src/features/seasonal-events/definitions/halloween.tsx:55
 msgid "Costumes may be heroic, humorous, or unsettling, allowing people to step briefly into different roles."
@@ -517,7 +519,7 @@ msgstr "Ánh nắng trực tiếp đang khiến trời cảm thấy nóng hơn n
 msgid "Disconnect"
 msgstr "Ngắt kết nối"
 
-#: src/pages/demo.tsx:456
+#: src/pages/demo.tsx:472
 msgid "Dismiss"
 msgstr "Đóng"
 
@@ -538,7 +540,7 @@ msgstr "Diwali là lễ hội ánh sáng, tôn vinh sự tái sinh, hy vọng v�
 msgid "Diyas and candles glow along doorways and windows, while rangoli patterns bloom across thresholds in colour and light."
 msgstr "Đèn dầu và nến toả sáng dọc lối cửa và khung cửa sổ, trong khi các hoạ tiết rangoli nở rộ trên ngưỡng cửa bằng sắc màu và ánh sáng."
 
-#: src/app/bug/page.tsx:67
+#: src/app/bug/page.tsx:72
 msgid "Do not fill this field if you are human"
 msgstr "Không điền vào trường này nếu bạn là con người"
 
@@ -736,7 +738,7 @@ msgstr "Những món chiên trong dầu, gồm latkes và sufganiyot, phản chi
 msgid "For many Hindus, the festival marks the return of Rama, Sita, Lakshmana, and Hanuman to Ayodhya after their long exile."
 msgstr "Với nhiều người theo đạo Hindu, lễ hội đánh dấu sự trở về của Rama, Sita, Lakshmana và Hanuman đến Ayodhya sau thời gian lưu đày dài."
 
-#: src/features/dashboard/ui/view-indicator.tsx:32
+#: src/features/dashboard/ui/view-indicator.tsx:33
 msgid "forecast"
 msgstr "dự báo"
 
@@ -833,6 +835,10 @@ msgstr "Tốt"
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:85
 msgid "Good to know"
 msgstr "Nên biết"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:38
+msgid "Google Calendar is disconnected"
+msgstr "Google Lịch đã bị ngắt kết nối"
 
 #: src/features/weather/ui/details/wind-detail.tsx:115
 msgid "Gust"
@@ -949,7 +955,7 @@ msgstr "Không khí ẩm đang khiến trời cảm thấy nóng hơn nhiệt đ
 msgid "Identifier"
 msgstr "Định danh"
 
-#: src/features/settings/ui/initialisation.tsx:228
+#: src/features/settings/ui/initialisation.tsx:207
 msgid "If your browser prompts you for location permissions, please select \"allow\"."
 msgstr "Nếu trình duyệt của bạn yêu cầu quyền vị trí, vui lòng chọn \"cho phép\"."
 
@@ -1059,7 +1065,7 @@ msgstr "Tháng 7"
 msgid "June"
 msgstr "Tháng 6"
 
-#: src/features/settings/ui/initialisation.tsx:234
+#: src/features/settings/ui/initialisation.tsx:213
 #: src/features/settings/ui/sections/general-settings.tsx:115
 msgid "Language"
 msgstr "Ngôn ngữ"
@@ -1068,7 +1074,7 @@ msgstr "Ngôn ngữ"
 msgid "Latitude"
 msgstr "Vĩ độ"
 
-#: src/features/settings/ui/review-prompt.tsx:49
+#: src/features/settings/ui/review-prompt.tsx:44
 msgid "Leave a review"
 msgstr "Để lại đánh giá"
 
@@ -1124,7 +1130,7 @@ msgstr "Chưa có hướng dẫn quan sát cho vị trí này. Hãy kiểm tra x
 msgid "Locale"
 msgstr "Cài đặt vùng"
 
-#: src/features/location/ui/identified-location-indicator.tsx:87
+#: src/features/location/ui/identified-location-indicator.tsx:93
 #: src/features/settings/ui/sections/weather-settings.tsx:42
 msgid "Location"
 msgstr "Vị trí"
@@ -1157,7 +1163,7 @@ msgstr "Tầm nhìn thấp bắt đầu trong {timeUntilLowVisibility} giờ"
 msgid "Low visibility starting in 1 hour"
 msgstr "Tầm nhìn thấp bắt đầu trong 1 giờ"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:61
+#: src/features/weather/ui/details/conditions-detail.tsx:63
 msgid "Lowest visibility"
 msgstr "Tầm nhìn thấp nhất"
 
@@ -1183,7 +1189,7 @@ msgstr "Mưa sao băng Lyrid"
 msgid "mainly clear"
 msgstr "chủ yếu quang đãng"
 
-#: src/features/dashboard/ui/view-indicator.tsx:33
+#: src/features/dashboard/ui/view-indicator.tsx:34
 msgid "map"
 msgstr "bản đồ"
 
@@ -1260,7 +1266,7 @@ msgstr "Hầu hết các thành tựu môi trường đều bắt đầu từ nh
 msgid "Most years the display is modest, but the shower is famous for its capacity to produce rare and spectacular surprises."
 msgstr "Hầu hết các năm màn trình diễn khá khiêm tốn, nhưng trận mưa sao băng này nổi tiếng vì có thể tạo ra những bất ngờ hiếm hoi và ngoạn mục."
 
-#: src/features/settings/ui/review-prompt.tsx:60
+#: src/features/settings/ui/review-prompt.tsx:55
 msgid "Never show this again"
 msgstr "Không hiển thị lại lần nữa"
 
@@ -1278,7 +1284,7 @@ msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precise
 msgstr "Newgrange, một ngôi mộ hành lang 5.000 năm tuổi ở Ireland, được xây dựng chính xác đến mức ánh sáng mặt trời tràn vào phòng bên trong chỉ trong đúng mười bảy phút vào khoảng thời gian đông chí mỗi năm."
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:67
-#: src/features/weather/ui/details/conditions-detail.tsx:55
+#: src/features/weather/ui/details/conditions-detail.tsx:57
 #: src/features/weather/ui/details/precipitation-detail.tsx:63
 #: src/features/weather/ui/details/sun-detail.tsx:66
 #: src/features/weather/ui/details/temperature-detail.tsx:46
@@ -1317,6 +1323,10 @@ msgstr "Không tìm thấy khoảng thời gian quan sát phù hợp tại vị 
 #: src/features/settings/ui/sections/developer-settings.tsx:20
 msgid "None"
 msgstr "Không có"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:59
+msgid "Not now"
+msgstr "Để sau"
 
 #: src/features/weather/ui/tile.tsx:145
 msgid "November"
@@ -1362,7 +1372,7 @@ msgstr "Các ngày lễ khác"
 msgid "Other traditions honour Lakshmi, the goddess of prosperity and fortune, while Jain and Sikh communities observe Diwali through their own sacred histories."
 msgstr "Những truyền thống khác tôn vinh Lakshmi, nữ thần thịnh vượng và may mắn, trong khi các cộng đồng Jain và Sikh cử hành Diwali theo lịch sử thiêng liêng riêng."
 
-#: src/features/settings/ui/initialisation.tsx:253
+#: src/features/settings/ui/initialisation.tsx:232
 #: src/features/settings/ui/sections/general-settings.tsx:136
 msgid "Other units"
 msgstr "Đơn vị khác"
@@ -1417,7 +1427,7 @@ msgstr "Tổng quan"
 msgid "partly cloudy"
 msgstr "trời có mây"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:89
+#: src/features/weather/ui/details/air-quality-detail.tsx:92
 msgid "Peak AQI"
 msgstr "AQI cao nhất"
 
@@ -1462,15 +1472,15 @@ msgstr "Mưa sao băng Perseid"
 msgid "Personal"
 msgstr "Cá nhân"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:111
+#: src/features/weather/ui/details/air-quality-detail.tsx:114
 msgid "PM10 / ozone / NO₂"
 msgstr "PM10 / ozone / NO₂"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:105
+#: src/features/weather/ui/details/air-quality-detail.tsx:108
 msgid "PM2.5 now"
 msgstr "PM2.5 hiện tại"
 
-#: src/features/dashboard/ui/view-indicator.tsx:34
+#: src/features/dashboard/ui/view-indicator.tsx:35
 msgid "precipitation"
 msgstr "lượng mưa"
 
@@ -1505,7 +1515,8 @@ msgstr "Vị trí tâm điểm"
 msgid "Rather than a solemn farewell, it treats remembrance as something vibrant, communal, and alive."
 msgstr "Thay vì một lời tạm biệt trang nghiêm, nó coi việc tưởng nhớ là điều sống động, mang tính cộng đồng và đầy sức sống."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:146
+#: src/features/integrations/ui/google-reconnect-notice.tsx:78
+#: src/features/settings/ui/sections/integrations-settings.tsx:147
 msgid "Reconnect"
 msgstr "Kết nối lại"
 
@@ -1517,16 +1528,16 @@ msgstr "Phong bao đỏ, quýt và câu đối thư pháp gửi gắm lời chú
 msgid "Religious & cultural"
 msgstr "Tôn giáo & văn hóa"
 
-#: src/app/bug/page.tsx:53
+#: src/app/bug/page.tsx:58
 msgid "Report a bug"
 msgstr "Báo cáo lỗi"
 
-#: src/pages/demo.tsx:321
-#: src/pages/demo.tsx:335
+#: src/pages/demo.tsx:329
+#: src/pages/demo.tsx:343
 msgid "Retry"
 msgstr "Thử lại"
 
-#: src/features/settings/ui/sections/about-settings.tsx:17
+#: src/features/settings/ui/sections/about-settings.tsx:18
 msgid "Reverse geocoding by OpenStreetMap contributors"
 msgstr "Mã hóa địa lý ngược bởi các đóng góp viên OpenStreetMap"
 
@@ -1560,12 +1571,12 @@ msgstr "Sự kiện theo mùa"
 msgid "Seasons & nature"
 msgstr "Mùa & thiên nhiên"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:226
+#: src/features/settings/ui/sections/integrations-settings.tsx:229
 #: src/features/settings/ui/sections/weather-settings.tsx:39
 msgid "Securely stored"
 msgstr "Được lưu trữ an toàn"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:217
+#: src/features/settings/ui/sections/integrations-settings.tsx:220
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "Xem các sự kiện sắp tới bên cạnh dự báo. Weather Please kết nối trực tiếp với nhà cung cấp lịch và sự kiện không bao giờ đi qua máy chủ của chúng tôi."
 
@@ -1577,12 +1588,12 @@ msgstr "Nhìn từ trên cao, các thành phố trong dịp Diwali hoàn toàn t
 msgid "September"
 msgstr "Tháng Chín"
 
-#: src/features/settings/ui/initialisation.tsx:275
+#: src/features/settings/ui/initialisation.tsx:254
 msgid "Set my location"
 msgstr "Đặt vị trí của tôi"
 
-#: src/features/settings/ui/settings.tsx:129
-#: src/features/settings/ui/settings.tsx:148
+#: src/features/settings/ui/settings.tsx:123
+#: src/features/settings/ui/settings.tsx:142
 msgid "Settings"
 msgstr "Cài đặt"
 
@@ -1590,7 +1601,7 @@ msgstr "Cài đặt"
 msgid "Shared sweets, flowers, and small gifts keep the celebration intimate and personal."
 msgstr "Kẹo ngọt, hoa và những món quà nhỏ được sẻ chia khiến lễ kỷ niệm trở nên thân mật và riêng tư."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:255
+#: src/features/settings/ui/sections/integrations-settings.tsx:258
 msgid "Show calendar events"
 msgstr "Hiển thị sự kiện lịch"
 
@@ -1705,7 +1716,7 @@ msgstr "Cơn gió mạnh bắt đầu sau {timeUntilStrongWind} giờ"
 msgid "Strong wind gusts starting in 1 hour"
 msgstr "Cơn gió mạnh bắt đầu sau 1 giờ"
 
-#: src/app/bug/page.tsx:80
+#: src/app/bug/page.tsx:90
 msgid "Submit"
 msgstr "Gửi"
 
@@ -1718,7 +1729,7 @@ msgstr "Khoảng thời gian quan sát gợi ý"
 msgid "Summer Solstice"
 msgstr "Hạ chí"
 
-#: src/features/dashboard/ui/view-indicator.tsx:35
+#: src/features/dashboard/ui/view-indicator.tsx:36
 msgid "sun"
 msgstr "mặt trời"
 
@@ -1758,11 +1769,11 @@ msgstr "Biểu tượng và nghi thức"
 msgid "Symbols of luck"
 msgstr "Biểu tượng may mắn"
 
-#: src/features/dashboard/ui/view-indicator.tsx:36
+#: src/features/dashboard/ui/view-indicator.tsx:37
 msgid "temperature"
 msgstr "nhiệt độ"
 
-#: src/features/settings/ui/initialisation.tsx:245
+#: src/features/settings/ui/initialisation.tsx:224
 #: src/features/settings/ui/sections/general-settings.tsx:127
 #: src/features/weather/ui/details/temperature-detail.tsx:62
 #: src/features/weather/ui/details/temperature-detail.tsx:78
@@ -1858,11 +1869,11 @@ msgstr "Leonids nổi tiếng với những cơn bão sao băng lịch sử, đ�
 msgid "The Leonids originate from Comet Tempel–Tuttle, and every few decades Earth passes through especially dense streams of its debris."
 msgstr "Leonids bắt nguồn từ sao chổi Tempel–Tuttle, và cứ vài thập kỷ một lần Trái Đất đi qua những dòng mảnh vụn đặc biệt dày."
 
-#: src/features/settings/ui/initialisation.tsx:178
+#: src/features/settings/ui/initialisation.tsx:157
 msgid "The location request timed out - this looks like a service issue rather than a problem on your end. Please try again in a moment."
 msgstr "Yêu cầu vị trí đã hết thời gian. Đây có vẻ là sự cố dịch vụ chứ không phải vấn đề với thiết bị của bạn. Vui lòng thử lại sau một lúc."
 
-#: src/features/settings/ui/initialisation.tsx:186
+#: src/features/settings/ui/initialisation.tsx:165
 msgid "The location request timed out. Please check your internet connection and try again."
 msgstr "Yêu cầu vị trí đã hết thời gian chờ. Vui lòng kiểm tra kết nối internet và thử lại."
 
@@ -2086,7 +2097,7 @@ msgstr "Chúng thường là một trận mưa nhẹ nhàng, thưởng cho việ
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "Chúng đạt đỉnh vào đầu tháng 5 và đặc biệt dễ thấy từ bán cầu nam, dù bầu trời phía bắc vẫn có phần những vệt sáng của mình."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:135
+#: src/features/settings/ui/sections/integrations-settings.tsx:136
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "Phiên đăng nhập của tài khoản này đã hết hạn. Vui lòng kết nối lại."
 
@@ -2130,7 +2141,7 @@ msgstr "bão kèm mưa đá nhỏ"
 msgid "Thursday"
 msgstr "Thứ Năm"
 
-#: src/features/settings/ui/initialisation.tsx:223
+#: src/features/settings/ui/initialisation.tsx:202
 msgid "To get started, let's set your language, units, and location."
 msgstr "Để bắt đầu, hãy đặt ngôn ngữ, đơn vị và vị trí của bạn."
 
@@ -2183,8 +2194,9 @@ msgstr "Truyền thống"
 msgid "Traditions such as Nowruz continue to celebrate themes of renewal on or around the equinox."
 msgstr "Các truyền thống như Nowruz tiếp tục tôn vinh chủ đề tái sinh vào hoặc quanh thời điểm điểm phân."
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:76
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:56
-#: src/features/settings/ui/initialisation.tsx:273
+#: src/features/settings/ui/initialisation.tsx:252
 msgid "Try again"
 msgstr "Thử lại"
 
@@ -2208,6 +2220,11 @@ msgstr "Chạng vạng"
 msgid "Twilight overlaps this window, so fainter meteors may be harder to see."
 msgstr "Một phần khoảng thời gian này trùng với ánh sáng chạng vạng hoặc hừng đông, nên các sao băng mờ có thể khó nhìn thấy hơn."
 
+#: src/features/weather/ui/details/air-quality-detail.tsx:80
+#: src/features/weather/ui/details/air-quality-detail.tsx:122
+#: src/features/weather/ui/details/conditions-detail.tsx:66
+#: src/features/weather/ui/details/conditions-detail.tsx:85
+#: src/features/weather/ui/details/conditions-detail.tsx:111
 #: src/features/weather/ui/details/detail-labels.tsx:6
 msgid "Unavailable"
 msgstr "Không khả dụng"
@@ -2286,13 +2303,13 @@ msgstr "Không thể tải hướng dẫn quan sát."
 msgid "violent rain showers"
 msgstr "cơn mưa lớn"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:103
+#: src/features/weather/ui/details/conditions-detail.tsx:117
 msgid "Visibility"
 msgstr "Tầm nhìn"
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:119
-msgid "Waiting for air quality data"
-msgstr "Đang chờ dữ liệu chất lượng không khí"
+#~ msgid "Waiting for air quality data"
+#~ msgstr "Đang chờ dữ liệu chất lượng không khí"
 
 #: src/features/weather/ui/weather-map/weather-map.tsx:426
 msgid "Waiting for map data"
@@ -2306,7 +2323,7 @@ msgstr "Cách quan sát"
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "Không thể kết nối tài khoản lịch của bạn. Vui lòng thử lại."
 
-#: src/features/settings/ui/initialisation.tsx:162
+#: src/features/settings/ui/initialisation.tsx:141
 msgid "We couldn't reach the location service right now - this isn't an issue with your device. Please try again in a moment."
 msgstr "Chúng tôi không thể kết nối với dịch vụ vị trí ngay bây giờ. Đây không phải là vấn đề với thiết bị của bạn. Vui lòng thử lại sau một lúc."
 
@@ -2314,11 +2331,19 @@ msgstr "Chúng tôi không thể kết nối với dịch vụ vị trí ngay b�
 msgid "We couldn't reach the weather service. Please check your internet connection and try again."
 msgstr "Không thể kết nối dịch vụ thời tiết. Vui lòng kiểm tra kết nối internet và thử lại."
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:48
+msgid "We couldn’t reconnect your calendar."
+msgstr "Không thể kết nối lại lịch của bạn."
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:41
+msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
+msgstr "Chúng tôi đã chuyển đăng nhập Google sang Chrome để an toàn hơn. Hãy kết nối lại một lần để xem lại các sự kiện của bạn."
+
 #: src/features/settings/ui/settings.tsx:46
 msgid "Weather"
 msgstr "Thời tiết"
 
-#: src/features/settings/ui/sections/about-settings.tsx:13
+#: src/features/settings/ui/sections/about-settings.tsx:14
 msgid "Weather data by Open-Meteo"
 msgstr "Dữ liệu thời tiết bởi Open-Meteo"
 
@@ -2390,7 +2415,7 @@ msgstr "Vì sao nó chuyển đỏ"
 msgid "Why the peak is brief"
 msgstr "Vì sao đỉnh điểm ngắn"
 
-#: src/features/dashboard/ui/view-indicator.tsx:37
+#: src/features/dashboard/ui/view-indicator.tsx:38
 msgid "wind"
 msgstr "gió"
 
@@ -2417,27 +2442,27 @@ msgstr "Chỉ vài phút sau khi bước ra ngoài, mọi người đều trông
 msgid "Work"
 msgstr "Công việc"
 
-#: src/features/settings/ui/review-prompt.tsx:37
+#: src/features/settings/ui/review-prompt.tsx:32
 msgid "Would you like to leave a review?"
 msgstr "Bạn có muốn để lại đánh giá?"
 
-#: src/features/settings/ui/review-prompt.tsx:34
+#: src/features/settings/ui/review-prompt.tsx:29
 msgid "You've been using Weather Please for a while"
 msgstr "Bạn đã sử dụng Weather Please trong một thời gian"
 
-#: src/app/bug/page.tsx:56
+#: src/app/bug/page.tsx:61
 msgid "Your email (optional)"
 msgstr "Email của bạn (tùy chọn)"
 
-#: src/features/settings/ui/initialisation.tsx:261
+#: src/features/settings/ui/initialisation.tsx:240
 msgid "Your location data is securely stored exclusively on your personal device."
 msgstr "Dữ liệu vị trí của bạn được lưu trữ an toàn và độc quyền trên thiết bị cá nhân của bạn."
 
-#: src/features/settings/ui/initialisation.tsx:170
+#: src/features/settings/ui/initialisation.tsx:149
 msgid "Your location is currently unavailable. Please check that location services are enabled on your device and try again."
 msgstr "Vị trí của bạn hiện không khả dụng. Vui lòng kiểm tra rằng dịch vụ vị trí đã được bật trên thiết bị của bạn và thử lại."
 
-#: src/app/bug/page.tsx:61
+#: src/app/bug/page.tsx:66
 msgid "Your message"
 msgstr "Tin nhắn của bạn"
 

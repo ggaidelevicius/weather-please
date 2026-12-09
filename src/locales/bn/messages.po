@@ -18,19 +18,19 @@ msgstr ""
 msgid "{0}"
 msgstr "{0}"
 
-#. placeholder {0}: Math.round(currentAqi ?? 0)
+#. placeholder {0}: Math.round(currentAqi)
 #. placeholder {0}: Math.round(value)
-#. placeholder {1}: getAqiCategory(currentAqi ?? 0)
+#. placeholder {1}: getAqiCategory(currentAqi)
 #. placeholder {1}: getAqiCategory(value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:79
-#: src/features/weather/ui/details/air-quality-detail.tsx:143
+#: src/features/weather/ui/details/air-quality-detail.tsx:82
+#: src/features/weather/ui/details/air-quality-detail.tsx:146
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
 #. placeholder {0}: formatDecimal(bestVisibility.value)
 #. placeholder {0}: formatDecimal(lowestVisibility.value)
-#: src/features/weather/ui/details/conditions-detail.tsx:63
-#: src/features/weather/ui/details/conditions-detail.tsx:77
+#: src/features/weather/ui/details/conditions-detail.tsx:68
+#: src/features/weather/ui/details/conditions-detail.tsx:87
 msgid "{0} {visibilityUnitLabel} at <0/>"
 msgstr "{0} {visibilityUnitLabel}, <0/>-এ"
 
@@ -61,7 +61,7 @@ msgstr "আগামীকাল {0} এবং {1}"
 
 #. placeholder {0}: Math.round(peakAqi.value)
 #. placeholder {0}: Math.round(peakUv.value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:93
+#: src/features/weather/ui/details/air-quality-detail.tsx:96
 #: src/features/weather/ui/details/sun-detail.tsx:77
 msgid "{0} at <0/>"
 msgstr "{0}, <0/>-এ"
@@ -140,21 +140,19 @@ msgstr "আগামী ২৪ ঘণ্টায় {precipitationMm} mm বৃ
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "আগামী এক ঘণ্টায় {precipitationMm} mm বৃষ্টিপাত প্রত্যাশিত."
 
-#: src/features/settings/ui/initialisation.tsx:154
+#: src/features/settings/ui/initialisation.tsx:133
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
 msgstr "<0>অবস্থান অ্যাক্সেস বাতিল করা হয়েছে.</0> এই সাইটকে আপনার অবস্থান অ্যাক্সেস করতে অনুমতি দিতে ব্রাউজারের সেটিংস যাচাই করুন, তারপর আবার চেষ্টা করুন."
 
-#: src/features/settings/ui/initialisation.tsx:130
-#: src/features/settings/ui/initialisation.tsx:138
-#: src/features/settings/ui/initialisation.tsx:146
+#: src/features/settings/ui/initialisation.tsx:125
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>অবস্থান অ্যাক্সেস বাতিল করা হয়েছে.</0> ঠিকানাবারের অবস্থান আইকনে ক্লিক করে \"সবসময় আপনার অবস্থান অ্যাক্সেস করতে অনুমতি দিন\" নির্বাচন করুন. তারপর নিচের বোতামে ক্লিক করে আবার চেষ্টা করুন."
 
-#: src/pages/demo.tsx:448
+#: src/pages/demo.tsx:464
 msgid "✨ NEW: Connect your Google or Microsoft calendar"
 msgstr "✨ নতুন: আপনার Google বা Microsoft ক্যালেন্ডার সংযুক্ত করুন"
 
-#: src/pages/demo.tsx:413
+#: src/pages/demo.tsx:429
 msgid "✨ NEW: Try scrolling down"
 msgstr "✨ নতুন: নিচে স্ক্রোল করুন"
 
@@ -230,20 +228,20 @@ msgstr "অনেক সংস্কৃতিতে ইউল ও স্যা�
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "দান, খাদ্য ভাগাভাগি এবং পরিবার, প্রতিবেশী ও দরিদ্রদের প্রতি যত্ন এই উৎসবের মূল প্রাণ।"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:184
+#: src/features/settings/ui/sections/integrations-settings.tsx:187
 msgid "Add account"
 msgstr "অ্যাকাউন্ট যোগ করুন"
 
-#: src/features/dashboard/ui/view-indicator.tsx:30
+#: src/features/dashboard/ui/view-indicator.tsx:31
 msgid "air quality"
 msgstr "বায়ু মান"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:118
-#: src/features/weather/ui/details/air-quality-detail.tsx:123
+#: src/features/weather/ui/details/air-quality-detail.tsx:121
+#: src/features/weather/ui/details/air-quality-detail.tsx:126
 msgid "Air quality"
 msgstr "বায়ু মান"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:151
+#: src/features/weather/ui/details/air-quality-detail.tsx:154
 msgid "Air quality unavailable"
 msgstr "বায়ু মান পাওয়া যাচ্ছে না"
 
@@ -287,7 +285,7 @@ msgstr "আরও একটি বহুল প্রচলিত গল্প �
 msgid "April"
 msgstr "এপ্রিল"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:141
+#: src/features/weather/ui/details/air-quality-detail.tsx:144
 msgid "AQI"
 msgstr "AQI"
 
@@ -370,11 +368,11 @@ msgstr "আঠারো শতকের মধ্যে হাতে লেখ�
 msgid "Calculating local viewing times…"
 msgstr "আপনার অবস্থান থেকে দেখার সময় গণনা করা হচ্ছে…"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:229
+#: src/features/settings/ui/sections/integrations-settings.tsx:232
 msgid "Calendar"
 msgstr "ক্যালেন্ডার"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:233
+#: src/features/settings/ui/sections/integrations-settings.tsx:236
 msgid "Calendar connections aren't available in this build."
 msgstr "এই বিল্ডে ক্যালেন্ডার সংযোগ উপলভ্য নয়।"
 
@@ -416,7 +414,7 @@ msgstr "খ্রিস্ট জন্মদিন যিশুর জন্ম
 msgid "clear sky"
 msgstr "পরিষ্কার আকাশ"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:75
+#: src/features/weather/ui/details/conditions-detail.tsx:82
 msgid "Clearest hour"
 msgstr "সবচেয়ে পরিষ্কার ঘণ্টা"
 
@@ -436,21 +434,25 @@ msgstr "সামাজিক পরিষ্কার-পরিচ্ছন্�
 msgid "Compact weather alerts"
 msgstr "সংক্ষিপ্ত আবহাওয়া সতর্কতা"
 
-#: src/features/dashboard/ui/view-indicator.tsx:31
+#: src/features/dashboard/ui/view-indicator.tsx:32
 msgid "conditions"
 msgstr "অবস্থা"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:88
+#: src/features/weather/ui/details/conditions-detail.tsx:99
 msgid "Conditions"
 msgstr "আবহাওয়ার অবস্থা"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:186
+#: src/features/settings/ui/sections/integrations-settings.tsx:189
 msgid "Connect"
 msgstr "সংযুক্ত করুন"
 
 #: src/features/settings/ui/sections/integrations-settings.tsx:104
 msgid "Connected account"
 msgstr "সংযুক্ত অ্যাকাউন্ট"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:73
+msgid "Connecting…"
+msgstr "সংযুক্ত হচ্ছে…"
 
 #: src/features/seasonal-events/definitions/halloween.tsx:55
 msgid "Costumes may be heroic, humorous, or unsettling, allowing people to step briefly into different roles."
@@ -517,7 +519,7 @@ msgstr "সরাসরি সূর্যালোক এখন পরিমা
 msgid "Disconnect"
 msgstr "সংযোগ বিচ্ছিন্ন করুন"
 
-#: src/pages/demo.tsx:456
+#: src/pages/demo.tsx:472
 msgid "Dismiss"
 msgstr "খারিজ করুন"
 
@@ -538,7 +540,7 @@ msgstr "দিওয়ালি আলোয় উৎসব, যা পুন�
 msgid "Diyas and candles glow along doorways and windows, while rangoli patterns bloom across thresholds in colour and light."
 msgstr "দরজা ও জানালার ধার ধরে দীপ ও মোমবাতি জ্বলে, আর রং ও আলোর রাঙ্গোলি নকশা দোরের চৌকাঠে ফুটে ওঠে।"
 
-#: src/app/bug/page.tsx:67
+#: src/app/bug/page.tsx:72
 msgid "Do not fill this field if you are human"
 msgstr "আপনি যদি মানুষ হন, তাহলে এই ক্ষেত্রটি পূরণ করবেন না"
 
@@ -736,7 +738,7 @@ msgstr "তেলে ভাজা খাবার, যেমন লাটকা 
 msgid "For many Hindus, the festival marks the return of Rama, Sita, Lakshmana, and Hanuman to Ayodhya after their long exile."
 msgstr "অন্য অনেক হিন্দুর কাছে এই উৎসব রাম, সীতা, লক্ষ্মণ ও হনুমানের দীর্ঘ নির্বাসন শেষে অযোধ্যায় ফিরে আসাকে চিহ্নিত করে।"
 
-#: src/features/dashboard/ui/view-indicator.tsx:32
+#: src/features/dashboard/ui/view-indicator.tsx:33
 msgid "forecast"
 msgstr "পূর্বাভাস"
 
@@ -833,6 +835,10 @@ msgstr "ভালো"
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:85
 msgid "Good to know"
 msgstr "জেনে রাখুন"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:38
+msgid "Google Calendar is disconnected"
+msgstr "Google Calendar সংযোগ বিচ্ছিন্ন হয়েছে"
 
 #: src/features/weather/ui/details/wind-detail.tsx:115
 msgid "Gust"
@@ -949,7 +955,7 @@ msgstr "আর্দ্র বায়ু এখন পরিমাপ কর�
 msgid "Identifier"
 msgstr "পরিচয়ক"
 
-#: src/features/settings/ui/initialisation.tsx:228
+#: src/features/settings/ui/initialisation.tsx:207
 msgid "If your browser prompts you for location permissions, please select \"allow\"."
 msgstr "আপনার ব্রাউজার অবস্থানের অনুমতি চাইলে, দয়া করে \"অনুমতি দিন\" নির্বাচন করুন।"
 
@@ -1059,7 +1065,7 @@ msgstr "জুলাই"
 msgid "June"
 msgstr "জুন"
 
-#: src/features/settings/ui/initialisation.tsx:234
+#: src/features/settings/ui/initialisation.tsx:213
 #: src/features/settings/ui/sections/general-settings.tsx:115
 msgid "Language"
 msgstr "ভাষা"
@@ -1068,7 +1074,7 @@ msgstr "ভাষা"
 msgid "Latitude"
 msgstr "অক্ষাংশ"
 
-#: src/features/settings/ui/review-prompt.tsx:49
+#: src/features/settings/ui/review-prompt.tsx:44
 msgid "Leave a review"
 msgstr "একটি পর্যালোচনা দিন"
 
@@ -1124,7 +1130,7 @@ msgstr "এই অবস্থানের জন্য দেখার নি�
 msgid "Locale"
 msgstr "লোকেল"
 
-#: src/features/location/ui/identified-location-indicator.tsx:87
+#: src/features/location/ui/identified-location-indicator.tsx:93
 #: src/features/settings/ui/sections/weather-settings.tsx:42
 msgid "Location"
 msgstr "অবস্থান"
@@ -1157,7 +1163,7 @@ msgstr "{timeUntilLowVisibility} ঘণ্টা পরে কম দৃশ্�
 msgid "Low visibility starting in 1 hour"
 msgstr "এক ঘণ্টা পরে কম দৃশ্যতা শুরু হবে"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:61
+#: src/features/weather/ui/details/conditions-detail.tsx:63
 msgid "Lowest visibility"
 msgstr "সর্বনিম্ন দৃশ্যমানতা"
 
@@ -1183,7 +1189,7 @@ msgstr "লাইরিডস উল্কাবৃষ্টি"
 msgid "mainly clear"
 msgstr "প্রধানভাবে পরিষ্কার"
 
-#: src/features/dashboard/ui/view-indicator.tsx:33
+#: src/features/dashboard/ui/view-indicator.tsx:34
 msgid "map"
 msgstr "মানচিত্র"
 
@@ -1260,7 +1266,7 @@ msgstr "বেশিরভাগ পরিবেশগত অর্জন ছো
 msgid "Most years the display is modest, but the shower is famous for its capacity to produce rare and spectacular surprises."
 msgstr "বেশিরভাগ বছরে প্রদর্শনটি সংযত, তবে এই উল্কাবৃষ্টি বিরল ও দৃষ্টিনন্দন চমক দেওয়ার ক্ষমতার জন্য বিখ্যাত।"
 
-#: src/features/settings/ui/review-prompt.tsx:60
+#: src/features/settings/ui/review-prompt.tsx:55
 msgid "Never show this again"
 msgstr "এটি আবার দেখাবেন না"
 
@@ -1278,7 +1284,7 @@ msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precise
 msgstr "নিউগ্রেঞ্জ, আয়ারল্যান্ডের ৫,০০০ বছর পুরনো একটি করিডোর সমাধি, এতটাই নিখুঁতভাবে নির্মিত যে প্রতি বছর শীত অয়নান্তের কাছাকাছি মাত্র সতেরো মিনিটের জন্য সূর্যালোক এর অভ্যন্তরীণ কক্ষ প্লাবিত করে।"
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:67
-#: src/features/weather/ui/details/conditions-detail.tsx:55
+#: src/features/weather/ui/details/conditions-detail.tsx:57
 #: src/features/weather/ui/details/precipitation-detail.tsx:63
 #: src/features/weather/ui/details/sun-detail.tsx:66
 #: src/features/weather/ui/details/temperature-detail.tsx:46
@@ -1317,6 +1323,10 @@ msgstr "এই রাতে আপনার অবস্থান থেকে �
 #: src/features/settings/ui/sections/developer-settings.tsx:20
 msgid "None"
 msgstr "কোনোটি নয়"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:59
+msgid "Not now"
+msgstr "এখন নয়"
 
 #: src/features/weather/ui/tile.tsx:145
 msgid "November"
@@ -1362,7 +1372,7 @@ msgstr "অন্যান্য উৎসব"
 msgid "Other traditions honour Lakshmi, the goddess of prosperity and fortune, while Jain and Sikh communities observe Diwali through their own sacred histories."
 msgstr "অন্যান্য ঐতিহ্যগুলিতে সমৃদ্ধি ও সৌভাগ্যের দেবী লক্ষ্মীর পূজা করা হয়, অন্যদিকে জৈন ও শিখ সম্প্রদায়রা তাদের নিজস্ব পবিত্র ইতিহাস অনুযায়ী দিওয়ালি পালন করে।"
 
-#: src/features/settings/ui/initialisation.tsx:253
+#: src/features/settings/ui/initialisation.tsx:232
 #: src/features/settings/ui/sections/general-settings.tsx:136
 msgid "Other units"
 msgstr "অন্যান্য ইউনিট"
@@ -1417,7 +1427,7 @@ msgstr "সংক্ষিপ্ত পরিচিতি"
 msgid "partly cloudy"
 msgstr "আংশিকভাবে মেঘলা"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:89
+#: src/features/weather/ui/details/air-quality-detail.tsx:92
 msgid "Peak AQI"
 msgstr "সর্বোচ্চ AQI"
 
@@ -1462,15 +1472,15 @@ msgstr "পারসিডস উল্কাবৃষ্টি"
 msgid "Personal"
 msgstr "ব্যক্তিগত"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:111
+#: src/features/weather/ui/details/air-quality-detail.tsx:114
 msgid "PM10 / ozone / NO₂"
 msgstr "PM10 / ওজোন / NO₂"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:105
+#: src/features/weather/ui/details/air-quality-detail.tsx:108
 msgid "PM2.5 now"
 msgstr "এখন PM2.5"
 
-#: src/features/dashboard/ui/view-indicator.tsx:34
+#: src/features/dashboard/ui/view-indicator.tsx:35
 msgid "precipitation"
 msgstr "বৃষ্টিপাত"
 
@@ -1505,7 +1515,8 @@ msgstr "আপাত উৎসবিন্দুর অবস্থান"
 msgid "Rather than a solemn farewell, it treats remembrance as something vibrant, communal, and alive."
 msgstr "গম্ভীর বিদায় নয়—এটি স্মরণকে দেখে প্রাণবন্ত, সামষ্টিক, এবং জীবন্ত কিছু হিসেবে।"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:146
+#: src/features/integrations/ui/google-reconnect-notice.tsx:78
+#: src/features/settings/ui/sections/integrations-settings.tsx:147
 msgid "Reconnect"
 msgstr "পুনরায় সংযুক্ত করুন"
 
@@ -1517,16 +1528,16 @@ msgstr "লাল খাম, কমলা/ম্যান্ডারিন, এ
 msgid "Religious & cultural"
 msgstr "ধর্মীয় ও সাংস্কৃতিক"
 
-#: src/app/bug/page.tsx:53
+#: src/app/bug/page.tsx:58
 msgid "Report a bug"
 msgstr "একটি বাগ রিপোর্ট করুন"
 
-#: src/pages/demo.tsx:321
-#: src/pages/demo.tsx:335
+#: src/pages/demo.tsx:329
+#: src/pages/demo.tsx:343
 msgid "Retry"
 msgstr "পুনরায় চেষ্টা করুন"
 
-#: src/features/settings/ui/sections/about-settings.tsx:17
+#: src/features/settings/ui/sections/about-settings.tsx:18
 msgid "Reverse geocoding by OpenStreetMap contributors"
 msgstr "OpenStreetMap অবদানকারীদের দ্বারা রিভার্স জিওকোডিং"
 
@@ -1560,12 +1571,12 @@ msgstr "ঋতুভিত্তিক অনুষ্ঠান"
 msgid "Seasons & nature"
 msgstr "ঋতু ও প্রকৃতি"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:226
+#: src/features/settings/ui/sections/integrations-settings.tsx:229
 #: src/features/settings/ui/sections/weather-settings.tsx:39
 msgid "Securely stored"
 msgstr "নিরাপদে সংরক্ষিত"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:217
+#: src/features/settings/ui/sections/integrations-settings.tsx:220
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "আপনার পূর্বাভাসের পাশে আসন্ন ক্যালেন্ডার ইভেন্ট দেখুন। Weather Please সরাসরি আপনার ক্যালেন্ডার প্রদানকারীর সঙ্গে সংযুক্ত হয় এবং আপনার ইভেন্ট কখনো আমাদের সার্ভারের মধ্য দিয়ে যায় না।"
 
@@ -1577,12 +1588,12 @@ msgstr "উপর থেকে দেখলে দিওয়ালির স�
 msgid "September"
 msgstr "সেপ্টেম্বর"
 
-#: src/features/settings/ui/initialisation.tsx:275
+#: src/features/settings/ui/initialisation.tsx:254
 msgid "Set my location"
 msgstr "আমার অবস্থান নির্ধারণ করুন"
 
-#: src/features/settings/ui/settings.tsx:129
-#: src/features/settings/ui/settings.tsx:148
+#: src/features/settings/ui/settings.tsx:123
+#: src/features/settings/ui/settings.tsx:142
 msgid "Settings"
 msgstr "সেটিংস"
 
@@ -1590,7 +1601,7 @@ msgstr "সেটিংস"
 msgid "Shared sweets, flowers, and small gifts keep the celebration intimate and personal."
 msgstr "ভাগাভাগি করা মিষ্টি, ফুল ও ছোট উপহার এই উদ্‌যাপনকে অন্তরঙ্গ ও ব্যক্তিগত রাখে।"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:255
+#: src/features/settings/ui/sections/integrations-settings.tsx:258
 msgid "Show calendar events"
 msgstr "ক্যালেন্ডার ইভেন্ট দেখান"
 
@@ -1705,7 +1716,7 @@ msgstr "{timeUntilStrongWind} ঘণ্টা পর শক্তিশালী
 msgid "Strong wind gusts starting in 1 hour"
 msgstr "এক ঘণ্টা পর শক্তিশালী বাতাসের ঝড় শুরু হবে"
 
-#: src/app/bug/page.tsx:80
+#: src/app/bug/page.tsx:90
 msgid "Submit"
 msgstr "জমা দিন"
 
@@ -1718,7 +1729,7 @@ msgstr "দেখার প্রস্তাবিত সময়"
 msgid "Summer Solstice"
 msgstr "গ্রীষ্ম অয়নান্ত"
 
-#: src/features/dashboard/ui/view-indicator.tsx:35
+#: src/features/dashboard/ui/view-indicator.tsx:36
 msgid "sun"
 msgstr "সূর্য"
 
@@ -1758,11 +1769,11 @@ msgstr "প্রতীক ও আচার"
 msgid "Symbols of luck"
 msgstr "সৌভাগ্যের প্রতীক"
 
-#: src/features/dashboard/ui/view-indicator.tsx:36
+#: src/features/dashboard/ui/view-indicator.tsx:37
 msgid "temperature"
 msgstr "তাপমাত্রা"
 
-#: src/features/settings/ui/initialisation.tsx:245
+#: src/features/settings/ui/initialisation.tsx:224
 #: src/features/settings/ui/sections/general-settings.tsx:127
 #: src/features/weather/ui/details/temperature-detail.tsx:62
 #: src/features/weather/ui/details/temperature-detail.tsx:78
@@ -1858,11 +1869,11 @@ msgstr "লিওনিডস তাদের ঐতিহাসিক উল্
 msgid "The Leonids originate from Comet Tempel–Tuttle, and every few decades Earth passes through especially dense streams of its debris."
 msgstr "লিওনিডসের উৎপত্তি ধূমকেতু টেম্পেল–টাটল থেকে, এবং প্রতি কয়েক দশকে একবার পৃথিবী এর ধ্বংসাবশেষের ঘন স্রোতের মধ্যে দিয়ে যায়।"
 
-#: src/features/settings/ui/initialisation.tsx:178
+#: src/features/settings/ui/initialisation.tsx:157
 msgid "The location request timed out - this looks like a service issue rather than a problem on your end. Please try again in a moment."
 msgstr "অবস্থান অনুরোধের সময় শেষ হয়ে গেছে। এটি আপনার ডিভাইসের নয়, বরং সেবার সমস্যা বলে মনে হচ্ছে। অনুগ্রহ করে একটু পরে আবার চেষ্টা করুন।"
 
-#: src/features/settings/ui/initialisation.tsx:186
+#: src/features/settings/ui/initialisation.tsx:165
 msgid "The location request timed out. Please check your internet connection and try again."
 msgstr "অবস্থান অনুরোধের সময় শেষ হয়ে গেছে. অনুগ্রহ করে আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন."
 
@@ -2086,7 +2097,7 @@ msgstr "এগুলি সাধারণত একটি কোমল উল�
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "এগুলোর শীর্ষ মে মাসের শুরুর দিকে এবং দক্ষিণ গোলার্ধ থেকে বিশেষভাবে ভালো দেখা যায়, যদিও উত্তর দিকের আকাশও নিজেদের অংশের রেখা ধরে।"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:135
+#: src/features/settings/ui/sections/integrations-settings.tsx:136
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "এই অ্যাকাউন্টের সাইন-ইনের মেয়াদ শেষ হয়েছে। আবার সংযুক্ত করুন।"
 
@@ -2130,7 +2141,7 @@ msgstr "হালকা বরফের সাথে বজ্রপাত"
 msgid "Thursday"
 msgstr "বৃহস্পতিবার"
 
-#: src/features/settings/ui/initialisation.tsx:223
+#: src/features/settings/ui/initialisation.tsx:202
 msgid "To get started, let's set your language, units, and location."
 msgstr "শুরু করতে, আসুন আপনার ভাষা, ইউনিট এবং অবস্থান সেট করি।"
 
@@ -2183,8 +2194,9 @@ msgstr "ঐতিহ্য"
 msgid "Traditions such as Nowruz continue to celebrate themes of renewal on or around the equinox."
 msgstr "নওরোজের মতো ঐতিহ্যগুলো এখনো বিষুবের দিন বা তার আশেপাশে পুনর্নবীকরণের বিষয়বস্তু উদ্‌যাপন করে।"
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:76
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:56
-#: src/features/settings/ui/initialisation.tsx:273
+#: src/features/settings/ui/initialisation.tsx:252
 msgid "Try again"
 msgstr "আবার চেষ্টা করুন"
 
@@ -2208,6 +2220,11 @@ msgstr "গোধূলি"
 msgid "Twilight overlaps this window, so fainter meteors may be harder to see."
 msgstr "এই সময়ের কিছু অংশে গোধূলি বা ভোরের আলো থাকে, তাই ম্লান উল্কাগুলি দেখতে অসুবিধা হতে পারে।"
 
+#: src/features/weather/ui/details/air-quality-detail.tsx:80
+#: src/features/weather/ui/details/air-quality-detail.tsx:122
+#: src/features/weather/ui/details/conditions-detail.tsx:66
+#: src/features/weather/ui/details/conditions-detail.tsx:85
+#: src/features/weather/ui/details/conditions-detail.tsx:111
 #: src/features/weather/ui/details/detail-labels.tsx:6
 msgid "Unavailable"
 msgstr "পাওয়া যাচ্ছে না"
@@ -2286,13 +2303,13 @@ msgstr "দেখার নির্দেশনা লোড করা যা�
 msgid "violent rain showers"
 msgstr "তীব্র বৃষ্টির ঝড়"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:103
+#: src/features/weather/ui/details/conditions-detail.tsx:117
 msgid "Visibility"
 msgstr "দৃশ্যমানতা"
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:119
-msgid "Waiting for air quality data"
-msgstr "বায়ু মানের ডেটার জন্য অপেক্ষা করছে"
+#~ msgid "Waiting for air quality data"
+#~ msgstr "বায়ু মানের ডেটার জন্য অপেক্ষা করছে"
 
 #: src/features/weather/ui/weather-map/weather-map.tsx:426
 msgid "Waiting for map data"
@@ -2306,7 +2323,7 @@ msgstr "পালনের উপায়"
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "আপনার ক্যালেন্ডার অ্যাকাউন্ট সংযুক্ত করা যায়নি। আবার চেষ্টা করুন।"
 
-#: src/features/settings/ui/initialisation.tsx:162
+#: src/features/settings/ui/initialisation.tsx:141
 msgid "We couldn't reach the location service right now - this isn't an issue with your device. Please try again in a moment."
 msgstr "আমরা এখন অবস্থান পরিষেবায় সংযোগ করতে পারিনি। এটি আপনার ডিভাইসের সমস্যা নয়। অনুগ্রহ করে একটু পরে আবার চেষ্টা করুন।"
 
@@ -2314,11 +2331,19 @@ msgstr "আমরা এখন অবস্থান পরিষেবায়
 msgid "We couldn't reach the weather service. Please check your internet connection and try again."
 msgstr "আবহাওয়া সেবায় সংযোগ করা যায়নি। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।"
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:48
+msgid "We couldn’t reconnect your calendar."
+msgstr "আমরা আপনার ক্যালেন্ডার পুনরায় সংযুক্ত করতে পারিনি।"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:41
+msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
+msgstr "আমরা Google সাইন-ইন Chrome-এ সরিয়ে নিয়েছি, যা আরও নিরাপদ। আপনার ইভেন্টগুলি ফিরিয়ে আনতে একবার পুনরায় সংযুক্ত করুন।"
+
 #: src/features/settings/ui/settings.tsx:46
 msgid "Weather"
 msgstr "আবহাওয়া"
 
-#: src/features/settings/ui/sections/about-settings.tsx:13
+#: src/features/settings/ui/sections/about-settings.tsx:14
 msgid "Weather data by Open-Meteo"
 msgstr "Open-Meteo দ্বারা আবহাওয়া ডেটা"
 
@@ -2390,7 +2415,7 @@ msgstr "কেন এটি লাল হয়ে যায়"
 msgid "Why the peak is brief"
 msgstr "কেন শীর্ষ সময় সংক্ষিপ্ত"
 
-#: src/features/dashboard/ui/view-indicator.tsx:37
+#: src/features/dashboard/ui/view-indicator.tsx:38
 msgid "wind"
 msgstr "বায়ু"
 
@@ -2417,27 +2442,27 @@ msgstr "বাইরে বের হওয়ার কয়েক মিন�
 msgid "Work"
 msgstr "কাজ"
 
-#: src/features/settings/ui/review-prompt.tsx:37
+#: src/features/settings/ui/review-prompt.tsx:32
 msgid "Would you like to leave a review?"
 msgstr "আপনি কি একটি পর্যালোচনা ছেড়তে চান?"
 
-#: src/features/settings/ui/review-prompt.tsx:34
+#: src/features/settings/ui/review-prompt.tsx:29
 msgid "You've been using Weather Please for a while"
 msgstr "আপনি একটি সময়ের জন্য Weather Please ব্যবহার করেছেন"
 
-#: src/app/bug/page.tsx:56
+#: src/app/bug/page.tsx:61
 msgid "Your email (optional)"
 msgstr "আপনার ইমেল (ঐচ্ছিক)"
 
-#: src/features/settings/ui/initialisation.tsx:261
+#: src/features/settings/ui/initialisation.tsx:240
 msgid "Your location data is securely stored exclusively on your personal device."
 msgstr "আপনার অবস্থানের তথ্য আপনার ব্যক্তিগত ডিভাইসে নিরাপদে এবং একচেটিয়াভাবে সংরক্ষিত আছে।"
 
-#: src/features/settings/ui/initialisation.tsx:170
+#: src/features/settings/ui/initialisation.tsx:149
 msgid "Your location is currently unavailable. Please check that location services are enabled on your device and try again."
 msgstr "আপনার অবস্থান বর্তমানে উপলব্ধ নয়. অনুগ্রহ করে নিশ্চিত করুন যে আপনার ডিভাইসে অবস্থান পরিষেবা চালু আছে এবং আবার চেষ্টা করুন."
 
-#: src/app/bug/page.tsx:61
+#: src/app/bug/page.tsx:66
 msgid "Your message"
 msgstr "আপনার বার্তা"
 

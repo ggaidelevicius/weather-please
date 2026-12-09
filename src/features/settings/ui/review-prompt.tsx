@@ -6,6 +6,7 @@ import type { Config } from '../model/config'
 
 import { getCurrentTimestamp } from '../../../shared/lib/time'
 import { Button } from '../../../shared/ui/button'
+import { CHROME_STORE_URL } from '../../landing/model/site'
 
 interface ReviewPromptProps {
 	config: Config
@@ -18,12 +19,6 @@ export const ReviewPrompt = ({
 	config,
 	setInput,
 }: Readonly<ReviewPromptProps>) => {
-	const platformReviewLink =
-		typeof navigator !== 'undefined' &&
-		navigator.userAgent.toLowerCase().includes('firefox/')
-			? 'https://addons.mozilla.org/en-US/firefox/addon/weather-please/reviews/'
-			: 'https://chromewebstore.google.com/detail/weather-please/pgpheojdhgdjjahjpacijmgenmegnchn/reviews'
-
 	if (
 		!config.displayedReviewPrompt &&
 		getCurrentTimestamp() - config.installed >= REVIEW_PROMPT_DELAY_MS
@@ -38,7 +33,7 @@ export const ReviewPrompt = ({
 				</p>
 				<div className="flex flex-row gap-2">
 					<Button
-						href={platformReviewLink}
+						href={`${CHROME_STORE_URL}/reviews`}
 						onClick={() =>
 							setInput((prev) => ({
 								...prev,

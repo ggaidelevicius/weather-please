@@ -40,10 +40,10 @@ import {
 	writeStoredCalendarAccounts,
 } from '../lib/connection-storage'
 import {
-	buildGoogleAuthorizeUrl,
-	exchangeGoogleAuthorizationCode,
+	connectGoogleAccount,
+	disconnectGoogleAccount,
+	getGoogleAccessToken,
 	isGoogleAuthConfigured,
-	refreshGoogleTokens,
 } from '../lib/google-auth'
 import { fetchUpcomingGoogleCalendarEvents } from '../lib/google-calendar'
 import {
@@ -88,6 +88,7 @@ export type CalendarConnection = {
 	configuredProviders: CalendarProvider[]
 	connect: (provider: CalendarProvider) => Promise<void>
 	disconnect: (accountId: string) => void
+	dismissGoogleReconnectNotice: () => void
 	error: CalendarConnectionError | null
 	events: CalendarEvent[]
 	eventsStatus: AsyncStatus
@@ -97,6 +98,7 @@ export type CalendarConnection = {
 		accountId: string,
 		category: CalendarAccountCategory,
 	) => void
+	shouldShowGoogleReconnectNotice: boolean
 }
 
 export const useCalendarConnection = (): CalendarConnection => {
@@ -284,6 +286,12 @@ export const useCalendarConnection = (): CalendarConnection => {
 		)
 			.then((currentAccounts) => {
 				if (currentAccounts.length === 0) setEventsStatus(AsyncStatus.Idle)
+				if (
+					removedAccounts.some(isGoogleAccount) &&
+					!currentAccounts.some(isGoogleAccount)
+				) {
+					return disconnectGoogleAccount()
+				}
 			})
 			.catch((caughtError: unknown) => {
 				console.error('Calendar disconnect error:', caughtError)
@@ -305,6 +313,14 @@ export const useCalendarConnection = (): CalendarConnection => {
 		})
 	}
 
+	const dismissGoogleReconnectNotice = () => {
+		void applyAccounts(connectionState, clearGoogleReconnectNotice).catch(
+			(error: unknown) => {
+				console.error('Could not dismiss Google Calendar notice:', error)
+			},
+		)
+	}
+
 	const retryEvents = () => {
 		void loadEvents(connectionState, { shouldForceRefresh: true })
 	}
@@ -324,12 +340,24 @@ export const useCalendarConnection = (): CalendarConnection => {
 		),
 		connect,
 		disconnect,
+		dismissGoogleReconnectNotice,
 		error,
 		events,
 		eventsStatus,
 		isConnecting,
 		retryEvents,
 		setAccountCategory,
+		shouldShowGoogleReconnectNotice:
+			isGoogleAuthConfigured() &&
+			accounts.some(
+				(account) =>
+					isGoogleAccount(account) &&
+					account.isSessionExpired &&
+					account.shouldShowGoogleReconnectNotice,
+			) &&
+			!accounts.some(
+				(account) => isGoogleAccount(account) && !account.isSessionExpired,
+			),
 	}
 }
 
@@ -342,47 +370,14 @@ type AccountLoadResult = {
 	status: 'error' | 'obsolete' | 'paused' | 'reauth' | 'success'
 }
 
-type CalendarProviderAdapter = {
-	buildAuthorizeUrl: (params: {
-		codeChallenge: string
-		redirectUri: string
-		state: string
-	}) => string
-	exchangeAuthorizationCode: (params: {
-		code: string
-		codeVerifier: string
-		redirectUri: string
-	}) => Promise<ProviderTokens>
-	fetchUpcomingEvents: (params: {
-		accessToken: string
-		accountId: string
-		signal?: AbortSignal
-		timeZone: string
-	}) => Promise<CalendarEvent[]>
-	isConfigured: () => boolean
-	refreshTokens: (params: {
-		previousTokens: ProviderTokens
-		signal?: AbortSignal
-	}) => Promise<ProviderTokens>
-}
-
-const CALENDAR_PROVIDER_ADAPTERS: Record<
-	CalendarProvider,
-	CalendarProviderAdapter
-> = {
+const CALENDAR_PROVIDER_ADAPTERS = {
 	[CalendarProvider.Google]: {
-		buildAuthorizeUrl: buildGoogleAuthorizeUrl,
-		exchangeAuthorizationCode: exchangeGoogleAuthorizationCode,
 		fetchUpcomingEvents: fetchUpcomingGoogleCalendarEvents,
 		isConfigured: isGoogleAuthConfigured,
-		refreshTokens: refreshGoogleTokens,
 	},
 	[CalendarProvider.Microsoft]: {
-		buildAuthorizeUrl: buildMicrosoftAuthorizeUrl,
-		exchangeAuthorizationCode: exchangeMicrosoftAuthorizationCode,
 		fetchUpcomingEvents: fetchUpcomingCalendarEvents,
 		isConfigured: isMicrosoftAuthConfigured,
-		refreshTokens: refreshMicrosoftTokens,
 	},
 }
 
@@ -504,8 +499,24 @@ const hasSameAccounts = (
 	accounts.every(
 		(account, index) =>
 			account.accountLabel === otherAccounts[index].accountLabel &&
-			account.category === otherAccounts[index].category,
+			account.category === otherAccounts[index].category &&
+			account.shouldShowGoogleReconnectNotice ===
+				otherAccounts[index].shouldShowGoogleReconnectNotice,
 	)
+
+const isGoogleAccount = (account: StoredCalendarAccount) =>
+	account.provider === CalendarProvider.Google
+
+const clearGoogleReconnectNotice = (accounts: StoredCalendarAccount[]) =>
+	accounts.map((account) =>
+		isGoogleAccount(account) && account.shouldShowGoogleReconnectNotice
+			? { ...account, shouldShowGoogleReconnectNotice: false }
+			: account,
+	)
+
+const hasLegacyGoogleTokens = (account: StoredCalendarAccount) =>
+	isGoogleAccount(account) &&
+	(account.accessToken !== '' || account.refreshToken !== null)
 
 const loadEvents = async (
 	connectionState: ConnectionState,
@@ -519,6 +530,36 @@ const loadEvents = async (
 	requests.controller?.abort()
 	const controller = new AbortController()
 	requests.controller = controller
+	// Retire credentials from the previous web OAuth client under the same
+	// lock used for account edits. Keep labels and categories for reconnection.
+	if (synchronizeAccounts(connectionState).some(hasLegacyGoogleTokens)) {
+		try {
+			await applyAccounts(
+				connectionState,
+				(accounts) =>
+					accounts.map((account) =>
+						hasLegacyGoogleTokens(account)
+							? {
+									...account,
+									accessToken: '',
+									expiresAt: 0,
+									isSessionExpired: true,
+									refreshToken: null,
+									shouldShowGoogleReconnectNotice: true,
+								}
+							: account,
+					),
+				controller.signal,
+			)
+		} catch (error) {
+			if (!controller.signal.aborted) {
+				console.error('Calendar migration failed:', error)
+				connectionState.setError(CalendarConnectionError.EventsFailed)
+			}
+			return
+		}
+		if (controller.signal.aborted) return
+	}
 	const activeAccounts = synchronizeAccounts(connectionState).filter(
 		(account) => !account.isSessionExpired,
 	)
@@ -635,38 +676,42 @@ const loadAccountEvents = async ({
 					if (freshAccount.isSessionExpired)
 						throw new CalendarReauthRequiredError()
 					const adapter = CALENDAR_PROVIDER_ADAPTERS[account.provider]
-					freshAccount = await ensureFreshAccount({
-						account: freshAccount,
-						connectionState,
-						signal: requestSignal,
-					})
-					let events: CalendarEvent[]
-					try {
-						events = await adapter.fetchUpcomingEvents({
-							accessToken: freshAccount.accessToken,
+					const resolveToken = async (rejectedToken?: string) => {
+						if (isGoogleAccount(freshAccount)) {
+							return getGoogleAccessToken({
+								accountId: freshAccount.accountId,
+								rejectedToken,
+								signal: requestSignal,
+							})
+						}
+						freshAccount = await ensureFreshMicrosoftAccount({
+							account: freshAccount,
+							connectionState,
+							shouldForceRefresh: rejectedToken !== undefined,
+							signal: requestSignal,
+						})
+						return freshAccount.accessToken
+					}
+					const fetchEvents = (accessToken: string) => {
+						requireCurrentAccount({ account: freshAccount, connectionState })
+						return adapter.fetchUpcomingEvents({
+							accessToken,
 							accountId: freshAccount.accountId,
 							signal: requestSignal,
 							timeZone,
 						})
+					}
+					const token = await resolveToken()
+					let events: CalendarEvent[]
+					try {
+						events = await fetchEvents(token)
 					} catch (caughtError) {
 						if (
 							!(caughtError instanceof CalendarReauthRequiredError) ||
 							requestSignal.aborted
-						) {
+						)
 							throw caughtError
-						}
-						freshAccount = await ensureFreshAccount({
-							account: freshAccount,
-							connectionState,
-							shouldForceRefresh: true,
-							signal: requestSignal,
-						})
-						events = await adapter.fetchUpcomingEvents({
-							accessToken: freshAccount.accessToken,
-							accountId: freshAccount.accountId,
-							signal: requestSignal,
-							timeZone,
-						})
+						events = await fetchEvents(await resolveToken(token))
 					}
 					requestSignal.throwIfAborted()
 					requireCurrentAccount({ account: freshAccount, connectionState })
@@ -811,10 +856,25 @@ const startConnect = async (
 	connectionState.setError(null)
 	connectionState.setIsConnecting(true)
 	try {
+		if (provider === CalendarProvider.Google) {
+			const profile = await connectGoogleAccount()
+			await addConnectedAccount(connectionState, {
+				newTokens: {
+					...profile,
+					accessToken: '',
+					expiresAt: 0,
+					refreshToken: null,
+				},
+				previousAccounts,
+				provider,
+			})
+			void loadEvents(connectionState)
+			return
+		}
 		const { codeChallenge, codeVerifier } = await createPkcePair()
 		const state = createRandomState()
 		const redirectUri = getAuthRedirectUri()
-		const authorizeUrl = adapter.buildAuthorizeUrl({
+		const authorizeUrl = buildMicrosoftAuthorizeUrl({
 			codeChallenge,
 			redirectUri,
 			state,
@@ -834,7 +894,7 @@ const startConnect = async (
 			expectedState: state,
 			url: callbackUrl,
 		})
-		const newTokens = await adapter.exchangeAuthorizationCode({
+		const newTokens = await exchangeMicrosoftAuthorizationCode({
 			code,
 			codeVerifier,
 			redirectUri,
@@ -871,7 +931,7 @@ const completePendingWebAuth = async (connectionState: ConnectionState) => {
 
 	window.history.replaceState(null, '', window.location.pathname)
 
-	const adapter = CALENDAR_PROVIDER_ADAPTERS[pendingAuth.provider]
+	if (pendingAuth.provider !== CalendarProvider.Microsoft) return
 	const previousAccounts = synchronizeAccounts(connectionState)
 	connectionState.setIsConnecting(true)
 	try {
@@ -879,7 +939,7 @@ const completePendingWebAuth = async (connectionState: ConnectionState) => {
 			expectedState: pendingAuth.state,
 			url: callbackUrl,
 		})
-		const newTokens = await adapter.exchangeAuthorizationCode({
+		const newTokens = await exchangeMicrosoftAuthorizationCode({
 			code,
 			codeVerifier: pendingAuth.codeVerifier,
 			redirectUri: pendingAuth.redirectUri,
@@ -954,15 +1014,18 @@ const addConnectedAccount = async (
 			sessionId: createRandomState(),
 		}
 
-		return existingAccount
+		const updatedAccounts = existingAccount
 			? accounts.map((account) =>
 					account === existingAccount ? connectedAccount : account,
 				)
 			: [...accounts, connectedAccount]
+		return provider === CalendarProvider.Google
+			? clearGoogleReconnectNotice(updatedAccounts)
+			: updatedAccounts
 	})
 }
 
-const ensureFreshAccount = async ({
+const ensureFreshMicrosoftAccount = async ({
 	account,
 	connectionState,
 	shouldForceRefresh = false,
@@ -981,9 +1044,10 @@ const ensureFreshAccount = async ({
 	)
 		return account
 
-	const refreshedTokens = await CALENDAR_PROVIDER_ADAPTERS[
-		account.provider
-	].refreshTokens({ previousTokens: account, signal })
+	const refreshedTokens = await refreshMicrosoftTokens({
+		previousTokens: account,
+		signal,
+	})
 	signal.throwIfAborted()
 	// Rotation must reach storage before event loading, while this account's
 	// cross-tab lock is held, so its next owner always reads the latest token.

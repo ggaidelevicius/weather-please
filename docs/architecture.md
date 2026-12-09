@@ -31,12 +31,12 @@ UI modules where possible and colocate tests with the behavior they cover.
 
 ## Dates and time
 
-Native Temporal is required in Node 26+, Chrome 144+, and Firefox 139+.
-`shared/lib/time.ts` centralizes the current clock and system timezone. Domain
-code uses `Temporal.PlainDate` for calendar dates, `Temporal.Instant` for exact
-times, and `Temporal.ZonedDateTime` for local calendar arithmetic and
-formatting. Calendar days advance with `add({ days: 1 })`, independently of
-whether a daylight-saving day contains 23, 24, or 25 hours.
+Native Temporal is required in Node 26+ and Chrome 144+. `shared/lib/time.ts`
+centralizes the current clock and system timezone. Domain code uses
+`Temporal.PlainDate` for calendar dates, `Temporal.Instant` for exact times, and
+`Temporal.ZonedDateTime` for local calendar arithmetic and formatting. Calendar
+days advance with `add({ days: 1 })`, independently of whether a daylight-saving
+day contains 23, 24, or 25 hours.
 
 Persisted timestamps and API payloads remain numbers or ISO strings, and
 existing weather cache records migrate on read. Temporal values are
@@ -67,9 +67,18 @@ the last valid configuration.
 Calendar loads use a request generation and cancellation signal. Completed loads
 must belong to the current lifecycle and preserve account edits made during the
 request. Event details stay in memory and open tabs can share them through
-BroadcastChannel. Google requests cover the next three calendar days.
-Deduplication uses the iCalendar UID and start time to retain individual
-occurrences of recurring events.
+BroadcastChannel. Google requests cover the next three calendar days. The Chrome
+extension asks Chrome Identity for a token for the connected account on each
+fetch. After a 401, it removes the rejected token from Chrome's cache and
+retries once without prompting. Only account metadata persists for Google.
+Connections from the previous OAuth client require a one-time reconnection.
+Migration removes the old Google credentials and marks those accounts for a
+dashboard notice. Dismissal syncs across tabs, leaves reconnection available in
+Settings, and does not affect calendar access. A successful Google connection
+clears the notice. Ordinary session expiry does not trigger it. Microsoft
+continues to use authorization codes with PKCE and refresh tokens. Deduplication
+uses the iCalendar UID and start time to retain individual occurrences of
+recurring events.
 
 ## Presentation and effects
 

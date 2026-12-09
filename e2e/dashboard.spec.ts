@@ -1,5 +1,7 @@
 import { chromium, expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
+import { z } from 'zod'
 
 import { exerciseDashboard, prepareWeather } from './weather-fixture'
 
@@ -40,6 +42,67 @@ test('extension hydrates under MV3 and supports the dashboard flow', async () =>
 		await page.goto('chrome://newtab/')
 		await page.waitForURL('chrome-extension://**/index.html')
 		await exerciseDashboard(page)
+		await page.getByRole('button', { exact: true, name: 'Settings' }).click()
+		await page
+			.getByRole('button', { exact: true, name: 'Integrations' })
+			.click()
+		const manifest = z
+			.object({
+				oauth2: z.object({ client_id: z.string().min(1) }).optional(),
+			})
+			.parse(
+				JSON.parse(
+					readFileSync(path.join(extensionPath, 'manifest.json'), 'utf8'),
+				),
+			)
+		const google = page.getByRole('region', { name: 'Google Calendar' })
+		if (manifest.oauth2?.client_id) {
+			await expect(
+				google.getByRole('button', { exact: true, name: 'Connect' }),
+			).toBeVisible()
+			await page.keyboard.press('Escape')
+			await expect(page.getByRole('dialog')).toHaveCount(0)
+			const notice = page
+				.getByRole('complementary')
+				.filter({ hasText: 'Google Calendar now uses' })
+			await expect(notice).toHaveCount(0)
+			await page.evaluate(() => {
+				localStorage.setItem(
+					'weather-please:microsoft-calendar-connection',
+					JSON.stringify({
+						accounts: [
+							{
+								accessToken: 'legacy-test-token',
+								accountId: 'legacy-google',
+								accountLabel: 'legacy@example.com',
+								category: 'personal',
+								expiresAt: 0,
+								isSessionExpired: false,
+								provider: 'google',
+								refreshToken: 'legacy-test-refresh',
+							},
+						],
+					}),
+				)
+			})
+			await page.reload()
+			await expect(
+				notice.getByRole('button', { name: 'Reconnect' }),
+			).toBeVisible()
+			await notice.getByRole('button', { name: 'Dismiss' }).click()
+			await expect(notice).toHaveCount(0)
+			await page.reload()
+			await page.getByRole('button', { exact: true, name: 'Settings' }).click()
+			await page
+				.getByRole('button', { exact: true, name: 'Integrations' })
+				.click()
+			await expect(
+				google.getByRole('button', { name: 'Reconnect' }),
+			).toBeVisible()
+			await expect(notice).toHaveCount(0)
+		} else {
+			await expect(google).toHaveCount(0)
+		}
 		expect(errors).toEqual([])
 	} finally {
 		await context.close()

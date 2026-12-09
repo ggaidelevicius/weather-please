@@ -1,6 +1,6 @@
 {
 	"name": "weather-please",
-	"version": "2.11.14",
+	"version": "2.12.0",
 	"description": "Savor the elegance and grace of Weather Please as it integrates flawlessly into your browser. A symphony of design and performance awaits – where weather meets artistry in the most subtle, yet captivating, manner.",
 	"private": true,
 	"author": {
@@ -47,14 +47,14 @@
 		"@prisma/adapter-pg": "^7.10.1",
 		"@prisma/client": "^7.10.1",
 		"@react-three/fiber": "^9.8.2",
-		"@tabler/icons-react": "^3.53.0",
+		"@tabler/icons-react": "^3.56.0",
 		"@tailwindcss/postcss": "^4.3.5",
 		"@vercel/analytics": "^2.0.1",
 		"astronomy-engine": "^2.1.19",
 		"canvas-confetti": "^1.9.4",
 		"clsx": "^2.1.1",
-		"framer-motion": "^14.14.0",
-		"next": "16.4.6",
+		"framer-motion": "^15.0.2",
+		"next": "16.5.1",
 		"postcss": "^8.5.34",
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
@@ -66,7 +66,7 @@
 	"devDependencies": {
 		"@lingui/babel-plugin-lingui-macro": "^6.12.0",
 		"@lingui/cli": "^6.12.0",
-		"@playwright/test": "^1.65.1",
+		"@playwright/test": "^1.65.2",
 		"@testing-library/jest-dom": "^8.0.0",
 		"@testing-library/react": "^16.3.3",
 		"@types/canvas-confetti": "^1.9.0",
@@ -76,27 +76,27 @@
 		"@types/three": "^0.187.0",
 		"@types/turndown": "^5.0.6",
 		"adm-zip": "^0.6.1",
+		"babel-plugin-macros": "3.1.0",
 		"babel-plugin-react-compiler": "19.1.0-rc.2",
 		"dotenv": "^18.0.10",
 		"eslint-plugin-perfectionist": "^5.14.0",
 		"fs-extra": "^11.4.1",
-		"glob": "^14.0.6",
+		"glob": "^15.0.3",
 		"husky": "^9.1.7",
 		"jsdom": "^31.0.1",
-		"lint-staged": "^17.6.3",
-		"oxfmt": "^0.80.0",
-		"oxlint": "^1.95.0",
+		"lint-staged": "^17.7.0",
+		"oxfmt": "^0.82.0",
+		"oxlint": "^1.97.0",
 		"prisma": "^7.10.1",
 		"typescript": "^7.0.2",
 		"vitest": "^5.1.2"
 	},
-	"packageManager": "pnpm@12.23.0",
+	"packageManager": "pnpm@12.28.0",
 	"lint-staged": {
 		"*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": "oxlint --fix --no-error-on-unmatched-pattern",
 		"*": "oxfmt --write --no-error-on-unmatched-pattern"
 	},
 	"browserslist": [
-		"chrome >= 144",
-		"firefox >= 139"
+		"chrome >= 144"
 	]
 }

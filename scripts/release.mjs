@@ -3,9 +3,9 @@ import { spawnSync } from 'child_process'
 import fs from 'fs'
 import path from 'path'
 
+import { createReleaseManifest, productionGoogleClientId } from './build.mjs'
 import { readJson, writeJson } from './lib/json.mjs'
 import { setCwdToRoot } from './lib/root.mjs'
-import { createSourceArchive } from './lib/source-archive.mjs'
 
 setCwdToRoot()
 
@@ -69,30 +69,22 @@ const createZipWithContents = (zip, contentPath, zipName) => {
 
 	addFolderContentsToZip(contentPath)
 
+	// Keep the unpacked build usable with its own development registration.
+	const manifest = createReleaseManifest(
+		JSON.parse(zip.readAsText(MANIFEST_PATH)),
+	)
+	zip.updateFile(
+		MANIFEST_PATH,
+		Buffer.from(JSON.stringify(manifest, null, '\t') + '\n'),
+	)
+	if (
+		JSON.parse(zip.readAsText(MANIFEST_PATH)).oauth2?.client_id !==
+		productionGoogleClientId
+	) {
+		throw new Error('Chrome release is missing its production OAuth client.')
+	}
 	zip.writeZip(zipName)
 	fs.renameSync(zipName, EXTENSION_DIR + '/' + zipName)
-}
-
-const readExtensionManifest = () =>
-	readJson({ filePath: EXTENSION_MANIFEST_PATH })
-
-const writeExtensionManifest = (manifestContent) => {
-	writeJson({ data: manifestContent, filePath: EXTENSION_MANIFEST_PATH })
-}
-
-const updateExtensionManifest = ({
-	attributesToAdd = {},
-	attributesToRemove = [],
-	baseManifest,
-}) => {
-	const nextManifest = { ...baseManifest, ...attributesToAdd }
-
-	for (const attribute of attributesToRemove) {
-		delete nextManifest[attribute]
-	}
-
-	writeExtensionManifest(nextManifest)
-	return nextManifest
 }
 
 const processReleaseType = (releaseType) => {
@@ -121,46 +113,17 @@ const processReleaseType = (releaseType) => {
 		`Version in manifest.json and package.json updated to: ${newVersion}`,
 	)
 
-	const extensionManifest = readExtensionManifest()
-	const baseExtensionManifest = updateExtensionManifest({
-		attributesToAdd: { version: newVersion },
-		baseManifest: extensionManifest,
+	const extensionManifest = readJson({ filePath: EXTENSION_MANIFEST_PATH })
+	writeJson({
+		data: { ...extensionManifest, version: newVersion },
+		filePath: EXTENSION_MANIFEST_PATH,
 	})
-	processZipCreation(EXTENSION_DIR, newVersion, '')
-
-	processFirefoxRelease({ baseExtensionManifest, newVersion })
-
-	createSourceArchive()
-	process.exit(0)
-}
-
-const processFirefoxRelease = ({ baseExtensionManifest, newVersion }) => {
-	try {
-		updateExtensionManifest({
-			attributesToAdd: {
-				browser_specific_settings: {
-					gecko: {
-						id: '{9282bc49-b1b4-4f46-b135-1dfe00f182c9}',
-						strict_min_version: '139.0',
-					},
-				},
-			},
-			attributesToRemove: ['background', 'minimum_chrome_version'],
-			baseManifest: baseExtensionManifest,
-		})
-		processZipCreation(EXTENSION_DIR, newVersion, '-firefox')
-	} finally {
-		writeExtensionManifest(baseExtensionManifest)
-	}
-}
-
-const processZipCreation = (contentPath, newVersion, fileNameSuffix) => {
-	const zip = new AdmZip()
 	createZipWithContents(
-		zip,
-		contentPath,
-		`weather-please-${newVersion}${fileNameSuffix}.zip`,
+		new AdmZip(),
+		EXTENSION_DIR,
+		`weather-please-${newVersion}.zip`,
 	)
+	process.exit(0)
 }
 
 if (!releaseType) {

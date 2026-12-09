@@ -18,19 +18,19 @@ msgstr ""
 msgid "{0}"
 msgstr "{0}"
 
-#. placeholder {0}: Math.round(currentAqi ?? 0)
+#. placeholder {0}: Math.round(currentAqi)
 #. placeholder {0}: Math.round(value)
-#. placeholder {1}: getAqiCategory(currentAqi ?? 0)
+#. placeholder {1}: getAqiCategory(currentAqi)
 #. placeholder {1}: getAqiCategory(value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:79
-#: src/features/weather/ui/details/air-quality-detail.tsx:143
+#: src/features/weather/ui/details/air-quality-detail.tsx:82
+#: src/features/weather/ui/details/air-quality-detail.tsx:146
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
 #. placeholder {0}: formatDecimal(bestVisibility.value)
 #. placeholder {0}: formatDecimal(lowestVisibility.value)
-#: src/features/weather/ui/details/conditions-detail.tsx:63
-#: src/features/weather/ui/details/conditions-detail.tsx:77
+#: src/features/weather/ui/details/conditions-detail.tsx:68
+#: src/features/weather/ui/details/conditions-detail.tsx:87
 msgid "{0} {visibilityUnitLabel} at <0/>"
 msgstr "{0} {visibilityUnitLabel} a las <0/>"
 
@@ -61,7 +61,7 @@ msgstr "{0} y {1} mañana"
 
 #. placeholder {0}: Math.round(peakAqi.value)
 #. placeholder {0}: Math.round(peakUv.value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:93
+#: src/features/weather/ui/details/air-quality-detail.tsx:96
 #: src/features/weather/ui/details/sun-detail.tsx:77
 msgid "{0} at <0/>"
 msgstr "{0} a las <0/>"
@@ -140,21 +140,19 @@ msgstr "Se esperan {precipitationMm} mm de precipitación en las próximas 24 ho
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "Se esperan {precipitationMm} mm de precipitación en la próxima hora."
 
-#: src/features/settings/ui/initialisation.tsx:154
+#: src/features/settings/ui/initialisation.tsx:133
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
 msgstr "<0>Acceso a la ubicación denegado.</0> Revisa la configuración de tu navegador para permitir que este sitio acceda a tu ubicación y vuelve a intentarlo."
 
-#: src/features/settings/ui/initialisation.tsx:130
-#: src/features/settings/ui/initialisation.tsx:138
-#: src/features/settings/ui/initialisation.tsx:146
+#: src/features/settings/ui/initialisation.tsx:125
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>Acceso a la ubicación denegado.</0> Haz clic en el icono de ubicación de la barra de direcciones y selecciona \"permitir siempre el acceso a tu ubicación\". Luego haz clic en el botón de abajo para intentarlo de nuevo."
 
-#: src/pages/demo.tsx:448
+#: src/pages/demo.tsx:464
 msgid "✨ NEW: Connect your Google or Microsoft calendar"
 msgstr "✨ NUEVO: Conecta tu calendario de Google o Microsoft"
 
-#: src/pages/demo.tsx:413
+#: src/pages/demo.tsx:429
 msgid "✨ NEW: Try scrolling down"
 msgstr "✨ NUEVO: Prueba a desplazarte hacia abajo"
 
@@ -230,20 +228,20 @@ msgstr "En muchas culturas, tradiciones como Yule y Saturnalia ... celebraban la
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "Los actos de caridad, compartir comida y cuidar de la familia, ...neighbours, y quienes lo necesitan forman el corazón de la celebración."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:184
+#: src/features/settings/ui/sections/integrations-settings.tsx:187
 msgid "Add account"
 msgstr "Añadir cuenta"
 
-#: src/features/dashboard/ui/view-indicator.tsx:30
+#: src/features/dashboard/ui/view-indicator.tsx:31
 msgid "air quality"
 msgstr "calidad del aire"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:118
-#: src/features/weather/ui/details/air-quality-detail.tsx:123
+#: src/features/weather/ui/details/air-quality-detail.tsx:121
+#: src/features/weather/ui/details/air-quality-detail.tsx:126
 msgid "Air quality"
 msgstr "Calidad del aire"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:151
+#: src/features/weather/ui/details/air-quality-detail.tsx:154
 msgid "Air quality unavailable"
 msgstr "Calidad del aire no disponible"
 
@@ -287,7 +285,7 @@ msgstr "Otra historia muy difundida celebra a Krishna, cuyos traviesos... de col
 msgid "April"
 msgstr "Abril"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:141
+#: src/features/weather/ui/details/air-quality-detail.tsx:144
 msgid "AQI"
 msgstr "AQI"
 
@@ -370,11 +368,11 @@ msgstr "Para el siglo XVIII, las notas manuscritas y las tarjetas impresas ... a
 msgid "Calculating local viewing times…"
 msgstr "Calculando los horarios de observación locales…"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:229
+#: src/features/settings/ui/sections/integrations-settings.tsx:232
 msgid "Calendar"
 msgstr "Calendario"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:233
+#: src/features/settings/ui/sections/integrations-settings.tsx:236
 msgid "Calendar connections aren't available in this build."
 msgstr "Las conexiones de calendario no están disponibles en esta compilación."
 
@@ -416,7 +414,7 @@ msgstr "El día de Navidad marca la celebración del nacimiento de Jesús, ... y
 msgid "clear sky"
 msgstr "cielo despejado"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:75
+#: src/features/weather/ui/details/conditions-detail.tsx:82
 msgid "Clearest hour"
 msgstr "Hora más despejada"
 
@@ -436,21 +434,25 @@ msgstr "Las limpiezas comunitarias, la plantación de árboles y la restauració
 msgid "Compact weather alerts"
 msgstr "Alertas meteorológicas compactas"
 
-#: src/features/dashboard/ui/view-indicator.tsx:31
+#: src/features/dashboard/ui/view-indicator.tsx:32
 msgid "conditions"
 msgstr "condiciones"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:88
+#: src/features/weather/ui/details/conditions-detail.tsx:99
 msgid "Conditions"
 msgstr "Condiciones"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:186
+#: src/features/settings/ui/sections/integrations-settings.tsx:189
 msgid "Connect"
 msgstr "Conectar"
 
 #: src/features/settings/ui/sections/integrations-settings.tsx:104
 msgid "Connected account"
 msgstr "Cuenta conectada"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:73
+msgid "Connecting…"
+msgstr "Conectando…"
 
 #: src/features/seasonal-events/definitions/halloween.tsx:55
 msgid "Costumes may be heroic, humorous, or unsettling, allowing people to step briefly into different roles."
@@ -517,7 +519,7 @@ msgstr "La luz solar directa está haciendo que se sienta más caliente que la t
 msgid "Disconnect"
 msgstr "Desconectar"
 
-#: src/pages/demo.tsx:456
+#: src/pages/demo.tsx:472
 msgid "Dismiss"
 msgstr "Descartar"
 
@@ -538,7 +540,7 @@ msgstr "Diwali es el festival de las luces, que celebra la renovación, la esper
 msgid "Diyas and candles glow along doorways and windows, while rangoli patterns bloom across thresholds in colour and light."
 msgstr "Las diyas y las velas brillan en puertas y ventanas, mientras los patrones de rangoli florecen en los umbrales con color y luz."
 
-#: src/app/bug/page.tsx:67
+#: src/app/bug/page.tsx:72
 msgid "Do not fill this field if you are human"
 msgstr "No rellenes este campo si eres humano"
 
@@ -736,7 +738,7 @@ msgstr "Los alimentos fritos en aceite, incluidos los latkes y los sufganiyot, r
 msgid "For many Hindus, the festival marks the return of Rama, Sita, Lakshmana, and Hanuman to Ayodhya after their long exile."
 msgstr "Para muchos hindúes, el festival marca el regreso de Rama, Sita, Lakshmana y Hanuman a Ayodhya tras su largo exilio."
 
-#: src/features/dashboard/ui/view-indicator.tsx:32
+#: src/features/dashboard/ui/view-indicator.tsx:33
 msgid "forecast"
 msgstr "pronóstico"
 
@@ -833,6 +835,10 @@ msgstr "Buena"
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:85
 msgid "Good to know"
 msgstr "Bueno saber"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:38
+msgid "Google Calendar is disconnected"
+msgstr "Google Calendar está desconectado"
 
 #: src/features/weather/ui/details/wind-detail.tsx:115
 msgid "Gust"
@@ -949,7 +955,7 @@ msgstr "El aire húmedo está haciendo que se sienta más caliente que la temper
 msgid "Identifier"
 msgstr "Identificador"
 
-#: src/features/settings/ui/initialisation.tsx:228
+#: src/features/settings/ui/initialisation.tsx:207
 msgid "If your browser prompts you for location permissions, please select \"allow\"."
 msgstr "Si tu navegador te solicita permisos para acceder a tu ubicación, por favor selecciona \"permitir\"."
 
@@ -1059,7 +1065,7 @@ msgstr "Julio"
 msgid "June"
 msgstr "Junio"
 
-#: src/features/settings/ui/initialisation.tsx:234
+#: src/features/settings/ui/initialisation.tsx:213
 #: src/features/settings/ui/sections/general-settings.tsx:115
 msgid "Language"
 msgstr "Idioma"
@@ -1068,7 +1074,7 @@ msgstr "Idioma"
 msgid "Latitude"
 msgstr "Latitud"
 
-#: src/features/settings/ui/review-prompt.tsx:49
+#: src/features/settings/ui/review-prompt.tsx:44
 msgid "Leave a review"
 msgstr "Dejar una reseña"
 
@@ -1124,7 +1130,7 @@ msgstr "No hay recomendaciones de observación locales para esta ubicación. Com
 msgid "Locale"
 msgstr "Configuración regional"
 
-#: src/features/location/ui/identified-location-indicator.tsx:87
+#: src/features/location/ui/identified-location-indicator.tsx:93
 #: src/features/settings/ui/sections/weather-settings.tsx:42
 msgid "Location"
 msgstr "Ubicación"
@@ -1157,7 +1163,7 @@ msgstr "Baja visibilidad comenzando en {timeUntilLowVisibility} horas"
 msgid "Low visibility starting in 1 hour"
 msgstr "Baja visibilidad comenzando en 1 hora"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:61
+#: src/features/weather/ui/details/conditions-detail.tsx:63
 msgid "Lowest visibility"
 msgstr "Visibilidad mínima"
 
@@ -1183,7 +1189,7 @@ msgstr "Lluvia de meteoros de las Líridas"
 msgid "mainly clear"
 msgstr "principalmente despejado"
 
-#: src/features/dashboard/ui/view-indicator.tsx:33
+#: src/features/dashboard/ui/view-indicator.tsx:34
 msgid "map"
 msgstr "mapa"
 
@@ -1260,7 +1266,7 @@ msgstr "La mayoría de los avances ambientales comienzan de forma pequeña y loc
 msgid "Most years the display is modest, but the shower is famous for its capacity to produce rare and spectacular surprises."
 msgstr "La mayoría de los años el espectáculo es modesto, pero la lluvia es famosa por su capacidad de ofrecer sorpresas raras y espectaculares."
 
-#: src/features/settings/ui/review-prompt.tsx:60
+#: src/features/settings/ui/review-prompt.tsx:55
 msgid "Never show this again"
 msgstr "No mostrar esto de nuevo"
 
@@ -1278,7 +1284,7 @@ msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precise
 msgstr "Newgrange, un túmulo de corredor de 5.000 años de antigüedad en Irlanda, fue construido con tanta precisión que la luz solar inunda su cámara interior durante solo diecisiete minutos alrededor del solsticio de invierno cada año."
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:67
-#: src/features/weather/ui/details/conditions-detail.tsx:55
+#: src/features/weather/ui/details/conditions-detail.tsx:57
 #: src/features/weather/ui/details/precipitation-detail.tsx:63
 #: src/features/weather/ui/details/sun-detail.tsx:66
 #: src/features/weather/ui/details/temperature-detail.tsx:46
@@ -1317,6 +1323,10 @@ msgstr "No se encontró un intervalo favorable de observación local para esta n
 #: src/features/settings/ui/sections/developer-settings.tsx:20
 msgid "None"
 msgstr "Ninguno"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:59
+msgid "Not now"
+msgstr "Ahora no"
 
 #: src/features/weather/ui/tile.tsx:145
 msgid "November"
@@ -1362,7 +1372,7 @@ msgstr "Otras festividades"
 msgid "Other traditions honour Lakshmi, the goddess of prosperity and fortune, while Jain and Sikh communities observe Diwali through their own sacred histories."
 msgstr "Otras tradiciones honran a Lakshmi, la diosa de la prosperidad ...h communities observe Diwali through their own sacred histories."
 
-#: src/features/settings/ui/initialisation.tsx:253
+#: src/features/settings/ui/initialisation.tsx:232
 #: src/features/settings/ui/sections/general-settings.tsx:136
 msgid "Other units"
 msgstr "Otras unidades"
@@ -1417,7 +1427,7 @@ msgstr "Visión general"
 msgid "partly cloudy"
 msgstr "parcialmente nublado"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:89
+#: src/features/weather/ui/details/air-quality-detail.tsx:92
 msgid "Peak AQI"
 msgstr "AQI máximo"
 
@@ -1462,15 +1472,15 @@ msgstr "Lluvia de meteoros de las Perseidas"
 msgid "Personal"
 msgstr "Personal"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:111
+#: src/features/weather/ui/details/air-quality-detail.tsx:114
 msgid "PM10 / ozone / NO₂"
 msgstr "PM10 / ozono / NO₂"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:105
+#: src/features/weather/ui/details/air-quality-detail.tsx:108
 msgid "PM2.5 now"
 msgstr "PM2.5 ahora"
 
-#: src/features/dashboard/ui/view-indicator.tsx:34
+#: src/features/dashboard/ui/view-indicator.tsx:35
 msgid "precipitation"
 msgstr "precipitación"
 
@@ -1505,7 +1515,8 @@ msgstr "Posición del radiante"
 msgid "Rather than a solemn farewell, it treats remembrance as something vibrant, communal, and alive."
 msgstr "En lugar de una despedida solemne, trata el recuerdo como algo vibrante, comunitario y vivo."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:146
+#: src/features/integrations/ui/google-reconnect-notice.tsx:78
+#: src/features/settings/ui/sections/integrations-settings.tsx:147
 msgid "Reconnect"
 msgstr "Volver a conectar"
 
@@ -1517,16 +1528,16 @@ msgstr "Los sobres rojos, las mandarinas y los pareados caligráficos expresan d
 msgid "Religious & cultural"
 msgstr "Religioso y cultural"
 
-#: src/app/bug/page.tsx:53
+#: src/app/bug/page.tsx:58
 msgid "Report a bug"
 msgstr "Informar de un error"
 
-#: src/pages/demo.tsx:321
-#: src/pages/demo.tsx:335
+#: src/pages/demo.tsx:329
+#: src/pages/demo.tsx:343
 msgid "Retry"
 msgstr "Reintentar"
 
-#: src/features/settings/ui/sections/about-settings.tsx:17
+#: src/features/settings/ui/sections/about-settings.tsx:18
 msgid "Reverse geocoding by OpenStreetMap contributors"
 msgstr "Geocodificación inversa por colaboradores de OpenStreetMap"
 
@@ -1560,12 +1571,12 @@ msgstr "Eventos estacionales"
 msgid "Seasons & nature"
 msgstr "Estaciones y naturaleza"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:226
+#: src/features/settings/ui/sections/integrations-settings.tsx:229
 #: src/features/settings/ui/sections/weather-settings.tsx:39
 msgid "Securely stored"
 msgstr "Almacenado de forma segura"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:217
+#: src/features/settings/ui/sections/integrations-settings.tsx:220
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "Consulta tus próximos eventos junto al pronóstico. Weather Please se conecta directamente con tu proveedor de calendario y tus eventos nunca pasan por nuestros servidores."
 
@@ -1577,12 +1588,12 @@ msgstr "Vista desde arriba, las ciudades durante Diwali se transforman: azoteas,
 msgid "September"
 msgstr "Septiembre"
 
-#: src/features/settings/ui/initialisation.tsx:275
+#: src/features/settings/ui/initialisation.tsx:254
 msgid "Set my location"
 msgstr "Establecer mi ubicación"
 
-#: src/features/settings/ui/settings.tsx:129
-#: src/features/settings/ui/settings.tsx:148
+#: src/features/settings/ui/settings.tsx:123
+#: src/features/settings/ui/settings.tsx:142
 msgid "Settings"
 msgstr "Configuraciones"
 
@@ -1590,7 +1601,7 @@ msgstr "Configuraciones"
 msgid "Shared sweets, flowers, and small gifts keep the celebration intimate and personal."
 msgstr "Los dulces compartidos, las flores y los pequeños regalos mantienen la celebración íntima y personal."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:255
+#: src/features/settings/ui/sections/integrations-settings.tsx:258
 msgid "Show calendar events"
 msgstr "Mostrar eventos del calendario"
 
@@ -1705,7 +1716,7 @@ msgstr "Ráfagas de viento fuerte empezando en {timeUntilStrongWind} horas"
 msgid "Strong wind gusts starting in 1 hour"
 msgstr "Ráfagas de viento fuerte empezando en 1 hora"
 
-#: src/app/bug/page.tsx:80
+#: src/app/bug/page.tsx:90
 msgid "Submit"
 msgstr "Enviar"
 
@@ -1718,7 +1729,7 @@ msgstr "Horario sugerido de observación"
 msgid "Summer Solstice"
 msgstr "Solsticio de verano"
 
-#: src/features/dashboard/ui/view-indicator.tsx:35
+#: src/features/dashboard/ui/view-indicator.tsx:36
 msgid "sun"
 msgstr "sol"
 
@@ -1758,11 +1769,11 @@ msgstr "Símbolos y rituales"
 msgid "Symbols of luck"
 msgstr "Símbolos de buena suerte"
 
-#: src/features/dashboard/ui/view-indicator.tsx:36
+#: src/features/dashboard/ui/view-indicator.tsx:37
 msgid "temperature"
 msgstr "temperatura"
 
-#: src/features/settings/ui/initialisation.tsx:245
+#: src/features/settings/ui/initialisation.tsx:224
 #: src/features/settings/ui/sections/general-settings.tsx:127
 #: src/features/weather/ui/details/temperature-detail.tsx:62
 #: src/features/weather/ui/details/temperature-detail.tsx:78
@@ -1858,11 +1869,11 @@ msgstr "Las Leónidas son célebres por sus tormentas históricas de meteoros, .
 msgid "The Leonids originate from Comet Tempel–Tuttle, and every few decades Earth passes through especially dense streams of its debris."
 msgstr "Las Leónidas se originan en el cometa Tempel–Tuttle y, cada ... pocas décadas, la Tierra atraviesa corrientes especialmente densas de sus restos."
 
-#: src/features/settings/ui/initialisation.tsx:178
+#: src/features/settings/ui/initialisation.tsx:157
 msgid "The location request timed out - this looks like a service issue rather than a problem on your end. Please try again in a moment."
 msgstr "La solicitud de ubicación expiró. Parece un problema del servicio y no de tu dispositivo. Inténtalo de nuevo en un momento."
 
-#: src/features/settings/ui/initialisation.tsx:186
+#: src/features/settings/ui/initialisation.tsx:165
 msgid "The location request timed out. Please check your internet connection and try again."
 msgstr "La solicitud de ubicación agotó el tiempo de espera. Revisa tu conexión a internet y vuelve a intentarlo."
 
@@ -2086,7 +2097,7 @@ msgstr "Suelen ser una lluvia suave que recompensa la observación paciente del 
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "Alcanzan su pico a principios de mayo y se ven especialmente bien desde el ... hemisferio sur, aunque los cielos del norte también captan su parte de estelas."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:135
+#: src/features/settings/ui/sections/integrations-settings.tsx:136
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "El inicio de sesión de esta cuenta ha caducado. Vuelve a conectarla."
 
@@ -2130,7 +2141,7 @@ msgstr "tormenta eléctrica con granizo ligero"
 msgid "Thursday"
 msgstr "Jueves"
 
-#: src/features/settings/ui/initialisation.tsx:223
+#: src/features/settings/ui/initialisation.tsx:202
 msgid "To get started, let's set your language, units, and location."
 msgstr "Para empezar, configuremos tu idioma, unidades y ubicación."
 
@@ -2183,8 +2194,9 @@ msgstr "Tradiciones"
 msgid "Traditions such as Nowruz continue to celebrate themes of renewal on or around the equinox."
 msgstr "Tradiciones como Nowruz siguen celebrando temas de renovación en o alrededor del equinoccio."
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:76
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:56
-#: src/features/settings/ui/initialisation.tsx:273
+#: src/features/settings/ui/initialisation.tsx:252
 msgid "Try again"
 msgstr "Intentar de nuevo"
 
@@ -2208,6 +2220,11 @@ msgstr "Crepúsculo"
 msgid "Twilight overlaps this window, so fainter meteors may be harder to see."
 msgstr "El crepúsculo coincide con parte de este intervalo, por lo que los meteoros más débiles pueden ser más difíciles de ver."
 
+#: src/features/weather/ui/details/air-quality-detail.tsx:80
+#: src/features/weather/ui/details/air-quality-detail.tsx:122
+#: src/features/weather/ui/details/conditions-detail.tsx:66
+#: src/features/weather/ui/details/conditions-detail.tsx:85
+#: src/features/weather/ui/details/conditions-detail.tsx:111
 #: src/features/weather/ui/details/detail-labels.tsx:6
 msgid "Unavailable"
 msgstr "No disponible"
@@ -2286,13 +2303,13 @@ msgstr "No se pudieron cargar las recomendaciones de observación."
 msgid "violent rain showers"
 msgstr "lluvias violentas"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:103
+#: src/features/weather/ui/details/conditions-detail.tsx:117
 msgid "Visibility"
 msgstr "Visibilidad"
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:119
-msgid "Waiting for air quality data"
-msgstr "Esperando datos de calidad del aire"
+#~ msgid "Waiting for air quality data"
+#~ msgstr "Esperando datos de calidad del aire"
 
 #: src/features/weather/ui/weather-map/weather-map.tsx:426
 msgid "Waiting for map data"
@@ -2306,7 +2323,7 @@ msgstr "Formas de observar"
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "No pudimos conectar tu cuenta de calendario. Inténtalo de nuevo."
 
-#: src/features/settings/ui/initialisation.tsx:162
+#: src/features/settings/ui/initialisation.tsx:141
 msgid "We couldn't reach the location service right now - this isn't an issue with your device. Please try again in a moment."
 msgstr "No pudimos conectar con el servicio de ubicación ahora mismo. Esto no es un problema de tu dispositivo. Inténtalo de nuevo en un momento."
 
@@ -2314,11 +2331,19 @@ msgstr "No pudimos conectar con el servicio de ubicación ahora mismo. Esto no e
 msgid "We couldn't reach the weather service. Please check your internet connection and try again."
 msgstr "No pudimos conectar con el servicio meteorológico. Revisa tu conexión a internet y vuelve a intentarlo."
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:48
+msgid "We couldn’t reconnect your calendar."
+msgstr "No pudimos volver a conectar tu calendario."
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:41
+msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
+msgstr "Trasladamos el inicio de sesión de Google a Chrome, que es más seguro. Vuelve a conectarte una vez para recuperar tus eventos."
+
 #: src/features/settings/ui/settings.tsx:46
 msgid "Weather"
 msgstr "Clima / Tiempo"
 
-#: src/features/settings/ui/sections/about-settings.tsx:13
+#: src/features/settings/ui/sections/about-settings.tsx:14
 msgid "Weather data by Open-Meteo"
 msgstr "Datos meteorológicos de Open-Meteo"
 
@@ -2390,7 +2415,7 @@ msgstr "Por qué se vuelve roja"
 msgid "Why the peak is brief"
 msgstr "Por qué el pico es breve"
 
-#: src/features/dashboard/ui/view-indicator.tsx:37
+#: src/features/dashboard/ui/view-indicator.tsx:38
 msgid "wind"
 msgstr "viento"
 
@@ -2417,27 +2442,27 @@ msgstr "A los pocos minutos de salir, todos tienen el mismo aspecto: empapados d
 msgid "Work"
 msgstr "Trabajo"
 
-#: src/features/settings/ui/review-prompt.tsx:37
+#: src/features/settings/ui/review-prompt.tsx:32
 msgid "Would you like to leave a review?"
 msgstr "¿Te gustaría dejar una opinión?"
 
-#: src/features/settings/ui/review-prompt.tsx:34
+#: src/features/settings/ui/review-prompt.tsx:29
 msgid "You've been using Weather Please for a while"
 msgstr "Has estado usando Weather Please durante un tiempo"
 
-#: src/app/bug/page.tsx:56
+#: src/app/bug/page.tsx:61
 msgid "Your email (optional)"
 msgstr "Tu correo electrónico (opcional)"
 
-#: src/features/settings/ui/initialisation.tsx:261
+#: src/features/settings/ui/initialisation.tsx:240
 msgid "Your location data is securely stored exclusively on your personal device."
 msgstr "Sus datos de ubicación se almacenan de forma segura y exclusivamente en su dispositivo personal."
 
-#: src/features/settings/ui/initialisation.tsx:170
+#: src/features/settings/ui/initialisation.tsx:149
 msgid "Your location is currently unavailable. Please check that location services are enabled on your device and try again."
 msgstr "Tu ubicación no está disponible actualmente. Comprueba que los servicios de ubicación estén habilitados en tu dispositivo y vuelve a intentarlo."
 
-#: src/app/bug/page.tsx:61
+#: src/app/bug/page.tsx:66
 msgid "Your message"
 msgstr "Tu mensaje"
 

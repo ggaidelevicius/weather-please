@@ -1,6 +1,4 @@
-import type { BrowserContext, BrowserType } from '@playwright/test'
-
-import { chromium, expect, firefox, test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 
@@ -72,90 +70,68 @@ test.beforeAll(async () => {
 	fixtureBundle = result.outputFiles[0].text
 })
 
-for (const browserType of [chromium, firefox]) {
-	test(`${browserType.name()} supports native Temporal clocks, DST, and stored weather`, async () => {
-		await withFixture(browserType, async (context) => {
-			const page = await context.newPage()
-			await page.goto('https://temporal.test/')
-			await expect
-				.poll(() => page.evaluate(() => Boolean(window.temporalFixture)))
-				.toBe(true)
+test.use({ timezoneId: 'America/New_York' })
 
-			const clock = await page.evaluate(() =>
-				window.temporalFixture.checkClock(),
-			)
-			expect(clock).toMatchObject({
-				hasNativeTemporal: true,
-				isInstant: true,
-				isTimestampWithinSample: true,
-				systemTimeZone: 'America/New_York',
-				zonedTimeZone: 'America/New_York',
-			})
-			expect(clock.currentDate).toBe(clock.currentDateTimeDate)
-			expect(clock.formattedPlainDate).toMatch(/March\s+8/)
-			expect(clock.formattedPlainDate).toContain('2026')
-			expect(clock.formattedZonedDateTime).toMatch(/November\s+1/)
-			expect(clock.formattedZonedDateTime).toContain('2026')
-			expect(clock.formattedZonedDateTime).toContain('01:30')
-
-			expect(
-				await page.evaluate(() => window.temporalFixture.checkDst()),
-			).toEqual({
-				fallDayHours: 25,
-				fallFirstHour: '2026-11-01T01:00:00-04:00[America/New_York]',
-				fallSecondHour: '2026-11-01T01:00:00-05:00[America/New_York]',
-				graceFresh: [true, true],
-				refreshFresh: [false, false],
-				springDayHours: 23,
-				springTomorrow: '2026-03-09',
-			})
-
-			expect(
-				await page.evaluate(() => window.temporalFixture.checkCache()),
-			).toEqual({
-				isHydratedInstant: true,
-				isInvalidCacheDiscarded: true,
-				legacyFall: '2026-11-01T05:00:00Z',
-				legacySpring: '2026-03-08T07:00:00Z',
-				restored: '2026-09-27T01:23:45.678Z',
-				serialized: '2026-09-27T01:23:45.678Z',
-			})
-		})
+test('Chromium supports native Temporal clocks, DST, and stored weather', async ({
+	browser,
+	context,
+	page,
+}) => {
+	test.info().annotations.push({
+		description: `Chromium ${browser.version()}`,
+		type: 'browser-version',
 	})
-}
+	await context.route('https://temporal.test/**', (route) =>
+		route.fulfill(
+			new URL(route.request().url()).pathname === '/fixture.js'
+				? { body: fixtureBundle, contentType: 'text/javascript' }
+				: {
+						body: '<!doctype html><title>Native Temporal test</title><script src="/fixture.js"></script>',
+						contentType: 'text/html',
+					},
+		),
+	)
+	await page.goto('https://temporal.test/')
+	await expect
+		.poll(() => page.evaluate(() => Boolean(window.temporalFixture)))
+		.toBe(true)
 
-const withFixture = async (
-	browserType: BrowserType,
-	check: (context: BrowserContext) => Promise<void>,
-) => {
-	const browser = await browserType.launch()
-	try {
-		const version = browser.version()
-		test.info().annotations.push({
-			description: `${browserType.name()} ${version}`,
-			type: 'browser-version',
-		})
-		console.info(
-			`Native Temporal verification: ${browserType.name()} ${version}`,
-		)
-		const context = await browser.newContext({
-			timezoneId: 'America/New_York',
-		})
-		await context.route('https://temporal.test/**', (route) =>
-			route.fulfill(
-				new URL(route.request().url()).pathname === '/fixture.js'
-					? { body: fixtureBundle, contentType: 'text/javascript' }
-					: {
-							body: '<!doctype html><title>Native Temporal test</title><script src="/fixture.js"></script>',
-							contentType: 'text/html',
-						},
-			),
-		)
-		await check(context)
-	} finally {
-		await browser.close()
-	}
-}
+	const clock = await page.evaluate(() => window.temporalFixture.checkClock())
+	expect(clock).toMatchObject({
+		hasNativeTemporal: true,
+		isInstant: true,
+		isTimestampWithinSample: true,
+		systemTimeZone: 'America/New_York',
+		zonedTimeZone: 'America/New_York',
+	})
+	expect(clock.currentDate).toBe(clock.currentDateTimeDate)
+	expect(clock.formattedPlainDate).toMatch(/March\s+8/)
+	expect(clock.formattedPlainDate).toContain('2026')
+	expect(clock.formattedZonedDateTime).toMatch(/November\s+1/)
+	expect(clock.formattedZonedDateTime).toContain('2026')
+	expect(clock.formattedZonedDateTime).toContain('01:30')
+
+	expect(await page.evaluate(() => window.temporalFixture.checkDst())).toEqual({
+		fallDayHours: 25,
+		fallFirstHour: '2026-11-01T01:00:00-04:00[America/New_York]',
+		fallSecondHour: '2026-11-01T01:00:00-05:00[America/New_York]',
+		graceFresh: [true, true],
+		refreshFresh: [false, false],
+		springDayHours: 23,
+		springTomorrow: '2026-03-09',
+	})
+
+	expect(
+		await page.evaluate(() => window.temporalFixture.checkCache()),
+	).toEqual({
+		isHydratedInstant: true,
+		isInvalidCacheDiscarded: true,
+		legacyFall: '2026-11-01T05:00:00Z',
+		legacySpring: '2026-03-08T07:00:00Z',
+		restored: '2026-09-27T01:23:45.678Z',
+		serialized: '2026-09-27T01:23:45.678Z',
+	})
+})
 
 const fixtureSource = `
 import {

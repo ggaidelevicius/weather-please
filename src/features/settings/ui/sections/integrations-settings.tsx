@@ -127,7 +127,8 @@ export const CalendarAccountRow = ({
 				/>
 			</div>
 		</div>
-		{account.isSessionExpired ? (
+		{account.isSessionExpired &&
+		calendarConnection.configuredProviders.includes(account.provider) ? (
 			<div className="mt-3">
 				<Alert icon={IconAlertTriangle} variant={AlertVariant.InfoRed}>
 					<div className="flex items-center justify-between gap-3">
@@ -161,7 +162,9 @@ export const CalendarProviderSection = ({
 	calendarConnection: CalendarConnection
 	provider: CalendarProvider
 }>) => {
-	const isConfigured = calendarConnection.configuredProviders.includes(provider)
+	const canAddAccount =
+		calendarConnection.configuredProviders.includes(provider) &&
+		(provider !== CalendarProvider.Google || accounts.length === 0)
 
 	return (
 		<section
@@ -172,7 +175,7 @@ export const CalendarProviderSection = ({
 				<h4 className="text-sm font-medium text-white">
 					{CALENDAR_PROVIDER_LABELS[provider]}
 				</h4>
-				{isConfigured ? (
+				{canAddAccount ? (
 					<Button
 						disabled={calendarConnection.isConnecting}
 						onClick={() => {

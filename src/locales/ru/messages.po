@@ -18,19 +18,19 @@ msgstr ""
 msgid "{0}"
 msgstr "{0}"
 
-#. placeholder {0}: Math.round(currentAqi ?? 0)
+#. placeholder {0}: Math.round(currentAqi)
 #. placeholder {0}: Math.round(value)
-#. placeholder {1}: getAqiCategory(currentAqi ?? 0)
+#. placeholder {1}: getAqiCategory(currentAqi)
 #. placeholder {1}: getAqiCategory(value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:79
-#: src/features/weather/ui/details/air-quality-detail.tsx:143
+#: src/features/weather/ui/details/air-quality-detail.tsx:82
+#: src/features/weather/ui/details/air-quality-detail.tsx:146
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
 #. placeholder {0}: formatDecimal(bestVisibility.value)
 #. placeholder {0}: formatDecimal(lowestVisibility.value)
-#: src/features/weather/ui/details/conditions-detail.tsx:63
-#: src/features/weather/ui/details/conditions-detail.tsx:77
+#: src/features/weather/ui/details/conditions-detail.tsx:68
+#: src/features/weather/ui/details/conditions-detail.tsx:87
 msgid "{0} {visibilityUnitLabel} at <0/>"
 msgstr "{0} {visibilityUnitLabel} в <0/>"
 
@@ -61,7 +61,7 @@ msgstr "{0} и {1} завтра"
 
 #. placeholder {0}: Math.round(peakAqi.value)
 #. placeholder {0}: Math.round(peakUv.value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:93
+#: src/features/weather/ui/details/air-quality-detail.tsx:96
 #: src/features/weather/ui/details/sun-detail.tsx:77
 msgid "{0} at <0/>"
 msgstr "{0} в <0/>"
@@ -140,21 +140,19 @@ msgstr "Ожидается {precipitationMm} мм осадков в течени
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "Ожидается {precipitationMm} мм осадков в течение следующего часа."
 
-#: src/features/settings/ui/initialisation.tsx:154
+#: src/features/settings/ui/initialisation.tsx:133
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
 msgstr "<0>Доступ к геолокации запрещен.</0> Проверьте настройки браузера, чтобы разрешить этому сайту доступ к вашему местоположению, затем попробуйте снова."
 
-#: src/features/settings/ui/initialisation.tsx:130
-#: src/features/settings/ui/initialisation.tsx:138
-#: src/features/settings/ui/initialisation.tsx:146
+#: src/features/settings/ui/initialisation.tsx:125
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>Доступ к геолокации запрещен.</0> Нажмите значок геолокации в адресной строке и выберите \"всегда разрешать доступ к вашему местоположению\". Затем нажмите кнопку ниже, чтобы попробовать снова."
 
-#: src/pages/demo.tsx:448
+#: src/pages/demo.tsx:464
 msgid "✨ NEW: Connect your Google or Microsoft calendar"
 msgstr "✨ НОВОЕ: подключите календарь Google или Microsoft"
 
-#: src/pages/demo.tsx:413
+#: src/pages/demo.tsx:429
 msgid "✨ NEW: Try scrolling down"
 msgstr "✨ НОВОЕ: Попробуйте прокрутить вниз"
 
@@ -230,20 +228,20 @@ msgstr "Во многих культурах традиции вроде Юля 
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "В основе праздника — благотворительность, совместная трапеза и забота о семье, соседях и тех, кто нуждается в помощи."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:184
+#: src/features/settings/ui/sections/integrations-settings.tsx:187
 msgid "Add account"
 msgstr "Добавить аккаунт"
 
-#: src/features/dashboard/ui/view-indicator.tsx:30
+#: src/features/dashboard/ui/view-indicator.tsx:31
 msgid "air quality"
 msgstr "качество воздуха"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:118
-#: src/features/weather/ui/details/air-quality-detail.tsx:123
+#: src/features/weather/ui/details/air-quality-detail.tsx:121
+#: src/features/weather/ui/details/air-quality-detail.tsx:126
 msgid "Air quality"
 msgstr "Качество воздуха"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:151
+#: src/features/weather/ui/details/air-quality-detail.tsx:154
 msgid "Air quality unavailable"
 msgstr "Качество воздуха недоступно"
 
@@ -287,7 +285,7 @@ msgstr "Другая широко известная история связан
 msgid "April"
 msgstr "Апрель"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:141
+#: src/features/weather/ui/details/air-quality-detail.tsx:144
 msgid "AQI"
 msgstr "AQI"
 
@@ -370,11 +368,11 @@ msgstr "К XVIII веку рукописные записки и печатны�
 msgid "Calculating local viewing times…"
 msgstr "Рассчитываем местное время наблюдения…"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:229
+#: src/features/settings/ui/sections/integrations-settings.tsx:232
 msgid "Calendar"
 msgstr "Календарь"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:233
+#: src/features/settings/ui/sections/integrations-settings.tsx:236
 msgid "Calendar connections aren't available in this build."
 msgstr "Подключение календарей недоступно в этой сборке."
 
@@ -416,7 +414,7 @@ msgstr "Рождество отмечает рождение Иисуса, а...
 msgid "clear sky"
 msgstr "ясное небо"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:75
+#: src/features/weather/ui/details/conditions-detail.tsx:82
 msgid "Clearest hour"
 msgstr "Самый ясный час"
 
@@ -436,21 +434,25 @@ msgstr "Субботники, посадка деревьев и восстан�
 msgid "Compact weather alerts"
 msgstr "Компактные погодные предупреждения"
 
-#: src/features/dashboard/ui/view-indicator.tsx:31
+#: src/features/dashboard/ui/view-indicator.tsx:32
 msgid "conditions"
 msgstr "условия"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:88
+#: src/features/weather/ui/details/conditions-detail.tsx:99
 msgid "Conditions"
 msgstr "Условия"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:186
+#: src/features/settings/ui/sections/integrations-settings.tsx:189
 msgid "Connect"
 msgstr "Подключить"
 
 #: src/features/settings/ui/sections/integrations-settings.tsx:104
 msgid "Connected account"
 msgstr "Подключенный аккаунт"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:73
+msgid "Connecting…"
+msgstr "Подключение…"
 
 #: src/features/seasonal-events/definitions/halloween.tsx:55
 msgid "Costumes may be heroic, humorous, or unsettling, allowing people to step briefly into different roles."
@@ -517,7 +519,7 @@ msgstr "Прямые солнечные лучи сейчас делают ощ�
 msgid "Disconnect"
 msgstr "Отключить"
 
-#: src/pages/demo.tsx:456
+#: src/pages/demo.tsx:472
 msgid "Dismiss"
 msgstr "Закрыть"
 
@@ -538,7 +540,7 @@ msgstr "Дивали — фестиваль огней, праздник обн�
 msgid "Diyas and candles glow along doorways and windows, while rangoli patterns bloom across thresholds in colour and light."
 msgstr "Дии и свечи светятся у дверей и окон, а узоры ранго́ли распускаются на порогах в цвете и свете."
 
-#: src/app/bug/page.tsx:67
+#: src/app/bug/page.tsx:72
 msgid "Do not fill this field if you are human"
 msgstr "Не заполняйте это поле, если вы человек"
 
@@ -736,7 +738,7 @@ msgstr "Блюда, жаренные в масле, включая латкес 
 msgid "For many Hindus, the festival marks the return of Rama, Sita, Lakshmana, and Hanuman to Ayodhya after their long exile."
 msgstr "Для многих индуистов праздник отмечает возвращение Рамы, Ситы, Лакшманы и Ханумана в Айодхью после долгого изгнания."
 
-#: src/features/dashboard/ui/view-indicator.tsx:32
+#: src/features/dashboard/ui/view-indicator.tsx:33
 msgid "forecast"
 msgstr "прогноз"
 
@@ -833,6 +835,10 @@ msgstr "Хорошее"
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:85
 msgid "Good to know"
 msgstr "Полезно знать"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:38
+msgid "Google Calendar is disconnected"
+msgstr "Google Календарь отключён"
 
 #: src/features/weather/ui/details/wind-detail.tsx:115
 msgid "Gust"
@@ -949,7 +955,7 @@ msgstr "Влажный воздух сейчас делает ощущаемую
 msgid "Identifier"
 msgstr "Идентификатор"
 
-#: src/features/settings/ui/initialisation.tsx:228
+#: src/features/settings/ui/initialisation.tsx:207
 msgid "If your browser prompts you for location permissions, please select \"allow\"."
 msgstr "Если ваш браузер запрашивает разрешение на доступ к местоположению, выберите \"разрешить\"."
 
@@ -1059,7 +1065,7 @@ msgstr "Июль"
 msgid "June"
 msgstr "Июнь"
 
-#: src/features/settings/ui/initialisation.tsx:234
+#: src/features/settings/ui/initialisation.tsx:213
 #: src/features/settings/ui/sections/general-settings.tsx:115
 msgid "Language"
 msgstr "Язык"
@@ -1068,7 +1074,7 @@ msgstr "Язык"
 msgid "Latitude"
 msgstr "Широта"
 
-#: src/features/settings/ui/review-prompt.tsx:49
+#: src/features/settings/ui/review-prompt.tsx:44
 msgid "Leave a review"
 msgstr "Оставить отзыв"
 
@@ -1124,7 +1130,7 @@ msgstr "Рекомендации по наблюдению для этого м�
 msgid "Locale"
 msgstr "Локаль"
 
-#: src/features/location/ui/identified-location-indicator.tsx:87
+#: src/features/location/ui/identified-location-indicator.tsx:93
 #: src/features/settings/ui/sections/weather-settings.tsx:42
 msgid "Location"
 msgstr "Местоположение"
@@ -1157,7 +1163,7 @@ msgstr "Плохая видимость начнется через {timeUntilLo
 msgid "Low visibility starting in 1 hour"
 msgstr "Плохая видимость начнется через 1 час"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:61
+#: src/features/weather/ui/details/conditions-detail.tsx:63
 msgid "Lowest visibility"
 msgstr "Наименьшая видимость"
 
@@ -1183,7 +1189,7 @@ msgstr "Метеорный поток Лириды"
 msgid "mainly clear"
 msgstr "преимущественно ясно"
 
-#: src/features/dashboard/ui/view-indicator.tsx:33
+#: src/features/dashboard/ui/view-indicator.tsx:34
 msgid "map"
 msgstr "карта"
 
@@ -1260,7 +1266,7 @@ msgstr "Большинство экологических успехов нач�
 msgid "Most years the display is modest, but the shower is famous for its capacity to produce rare and spectacular surprises."
 msgstr "В большинстве лет зрелище скромное, но этот поток известен способностью дарить редкие и впечатляющие сюрпризы."
 
-#: src/features/settings/ui/review-prompt.tsx:60
+#: src/features/settings/ui/review-prompt.tsx:55
 msgid "Never show this again"
 msgstr "Больше не показывать это"
 
@@ -1278,7 +1284,7 @@ msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precise
 msgstr "Ньюгрейндж, 5000-летний коридорный курган в Ирландии, был построен с такой точностью, что солнечный свет проникает в его внутреннюю камеру всего на семнадцать минут вокруг зимнего солнцестояния каждый год."
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:67
-#: src/features/weather/ui/details/conditions-detail.tsx:55
+#: src/features/weather/ui/details/conditions-detail.tsx:57
 #: src/features/weather/ui/details/precipitation-detail.tsx:63
 #: src/features/weather/ui/details/sun-detail.tsx:66
 #: src/features/weather/ui/details/temperature-detail.tsx:46
@@ -1317,6 +1323,10 @@ msgstr "Подходящего времени для наблюдения в э�
 #: src/features/settings/ui/sections/developer-settings.tsx:20
 msgid "None"
 msgstr "Нет"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:59
+msgid "Not now"
+msgstr "Не сейчас"
 
 #: src/features/weather/ui/tile.tsx:145
 msgid "November"
@@ -1362,7 +1372,7 @@ msgstr "Другие праздники"
 msgid "Other traditions honour Lakshmi, the goddess of prosperity and fortune, while Jain and Sikh communities observe Diwali through their own sacred histories."
 msgstr "Другие традиции почитают Лакшми, богиню процветания... а также то, как разные общины отмечают Дивали в рамках своих священных историй."
 
-#: src/features/settings/ui/initialisation.tsx:253
+#: src/features/settings/ui/initialisation.tsx:232
 #: src/features/settings/ui/sections/general-settings.tsx:136
 msgid "Other units"
 msgstr "Другие единицы"
@@ -1417,7 +1427,7 @@ msgstr "Обзор"
 msgid "partly cloudy"
 msgstr "частично облачно"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:89
+#: src/features/weather/ui/details/air-quality-detail.tsx:92
 msgid "Peak AQI"
 msgstr "Максимальный AQI"
 
@@ -1462,15 +1472,15 @@ msgstr "Метеорный поток Персеиды"
 msgid "Personal"
 msgstr "Личное"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:111
+#: src/features/weather/ui/details/air-quality-detail.tsx:114
 msgid "PM10 / ozone / NO₂"
 msgstr "PM10 / озон / NO₂"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:105
+#: src/features/weather/ui/details/air-quality-detail.tsx:108
 msgid "PM2.5 now"
 msgstr "PM2.5 сейчас"
 
-#: src/features/dashboard/ui/view-indicator.tsx:34
+#: src/features/dashboard/ui/view-indicator.tsx:35
 msgid "precipitation"
 msgstr "осадки"
 
@@ -1505,7 +1515,8 @@ msgstr "Положение радианта"
 msgid "Rather than a solemn farewell, it treats remembrance as something vibrant, communal, and alive."
 msgstr "Вместо торжественного прощания он делает память чем-то ярким, общим и живым."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:146
+#: src/features/integrations/ui/google-reconnect-notice.tsx:78
+#: src/features/settings/ui/sections/integrations-settings.tsx:147
 msgid "Reconnect"
 msgstr "Подключить снова"
 
@@ -1517,16 +1528,16 @@ msgstr "Красные конверты, мандарины и каллигра�
 msgid "Religious & cultural"
 msgstr "Религиозные и культурные"
 
-#: src/app/bug/page.tsx:53
+#: src/app/bug/page.tsx:58
 msgid "Report a bug"
 msgstr "Сообщить об ошибке"
 
-#: src/pages/demo.tsx:321
-#: src/pages/demo.tsx:335
+#: src/pages/demo.tsx:329
+#: src/pages/demo.tsx:343
 msgid "Retry"
 msgstr "Повторить"
 
-#: src/features/settings/ui/sections/about-settings.tsx:17
+#: src/features/settings/ui/sections/about-settings.tsx:18
 msgid "Reverse geocoding by OpenStreetMap contributors"
 msgstr "Обратное геокодирование от участников OpenStreetMap"
 
@@ -1560,12 +1571,12 @@ msgstr "Сезонные события"
 msgid "Seasons & nature"
 msgstr "Времена года и природа"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:226
+#: src/features/settings/ui/sections/integrations-settings.tsx:229
 #: src/features/settings/ui/sections/weather-settings.tsx:39
 msgid "Securely stored"
 msgstr "Надёжно сохранено"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:217
+#: src/features/settings/ui/sections/integrations-settings.tsx:220
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "Просматривайте предстоящие события рядом с прогнозом. Weather Please подключается напрямую к поставщику календаря, и события никогда не проходят через наши серверы."
 
@@ -1577,12 +1588,12 @@ msgstr "С высоты птичьего полёта города во врем
 msgid "September"
 msgstr "Сентябрь"
 
-#: src/features/settings/ui/initialisation.tsx:275
+#: src/features/settings/ui/initialisation.tsx:254
 msgid "Set my location"
 msgstr "Установить мое местоположение"
 
-#: src/features/settings/ui/settings.tsx:129
-#: src/features/settings/ui/settings.tsx:148
+#: src/features/settings/ui/settings.tsx:123
+#: src/features/settings/ui/settings.tsx:142
 msgid "Settings"
 msgstr "Настройки"
 
@@ -1590,7 +1601,7 @@ msgstr "Настройки"
 msgid "Shared sweets, flowers, and small gifts keep the celebration intimate and personal."
 msgstr "Общие сладости, цветы и небольшие подарки сохраняют праздник камерным и личным."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:255
+#: src/features/settings/ui/sections/integrations-settings.tsx:258
 msgid "Show calendar events"
 msgstr "Показывать события календаря"
 
@@ -1705,7 +1716,7 @@ msgstr "Сильные порывы ветра начнутся через {time
 msgid "Strong wind gusts starting in 1 hour"
 msgstr "Сильные порывы ветра начнутся через 1 час"
 
-#: src/app/bug/page.tsx:80
+#: src/app/bug/page.tsx:90
 msgid "Submit"
 msgstr "Отправить"
 
@@ -1718,7 +1729,7 @@ msgstr "Рекомендуемое время наблюдения"
 msgid "Summer Solstice"
 msgstr "Летнее солнцестояние"
 
-#: src/features/dashboard/ui/view-indicator.tsx:35
+#: src/features/dashboard/ui/view-indicator.tsx:36
 msgid "sun"
 msgstr "солнце"
 
@@ -1758,11 +1769,11 @@ msgstr "Символы и ритуалы"
 msgid "Symbols of luck"
 msgstr "Символы удачи"
 
-#: src/features/dashboard/ui/view-indicator.tsx:36
+#: src/features/dashboard/ui/view-indicator.tsx:37
 msgid "temperature"
 msgstr "температура"
 
-#: src/features/settings/ui/initialisation.tsx:245
+#: src/features/settings/ui/initialisation.tsx:224
 #: src/features/settings/ui/sections/general-settings.tsx:127
 #: src/features/weather/ui/details/temperature-detail.tsx:62
 #: src/features/weather/ui/details/temperature-detail.tsx:78
@@ -1858,11 +1869,11 @@ msgstr "Леониды славятся историческими метеор�
 msgid "The Leonids originate from Comet Tempel–Tuttle, and every few decades Earth passes through especially dense streams of its debris."
 msgstr "Леониды происходят от кометы Темпеля—Туттля, и каждые нес...колько десятилетий Земля проходит через особенно плотные струи её частиц."
 
-#: src/features/settings/ui/initialisation.tsx:178
+#: src/features/settings/ui/initialisation.tsx:157
 msgid "The location request timed out - this looks like a service issue rather than a problem on your end. Please try again in a moment."
 msgstr "Запрос местоположения истёк. Похоже, это проблема сервиса, а не вашего устройства. Повторите попытку через мгновение."
 
-#: src/features/settings/ui/initialisation.tsx:186
+#: src/features/settings/ui/initialisation.tsx:165
 msgid "The location request timed out. Please check your internet connection and try again."
 msgstr "Запрос местоположения превысил время ожидания. Проверьте подключение к интернету и попробуйте снова."
 
@@ -2086,7 +2097,7 @@ msgstr "Обычно это мягкий поток, который вознаг
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "Пик приходится на начало мая, и лучше всего они видны в... южном полушарии, хотя и северное небо тоже ловит свою долю следов."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:135
+#: src/features/settings/ui/sections/integrations-settings.tsx:136
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "Срок входа в этот аккаунт истек. Подключите его снова."
 
@@ -2130,7 +2141,7 @@ msgstr "гроза с небольшим градом"
 msgid "Thursday"
 msgstr "Четверг"
 
-#: src/features/settings/ui/initialisation.tsx:223
+#: src/features/settings/ui/initialisation.tsx:202
 msgid "To get started, let's set your language, units, and location."
 msgstr "Для начала давайте установим ваш язык, единицы измерения и местоположение."
 
@@ -2183,8 +2194,9 @@ msgstr "Традиции"
 msgid "Traditions such as Nowruz continue to celebrate themes of renewal on or around the equinox."
 msgstr "Традиции вроде Навруза продолжают праздновать обновление в день равноденствия или рядом с ним."
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:76
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:56
-#: src/features/settings/ui/initialisation.tsx:273
+#: src/features/settings/ui/initialisation.tsx:252
 msgid "Try again"
 msgstr "Попробовать снова"
 
@@ -2208,6 +2220,11 @@ msgstr "Сумерки"
 msgid "Twilight overlaps this window, so fainter meteors may be harder to see."
 msgstr "Часть этого периода приходится на сумерки, поэтому слабые метеоры может быть труднее заметить."
 
+#: src/features/weather/ui/details/air-quality-detail.tsx:80
+#: src/features/weather/ui/details/air-quality-detail.tsx:122
+#: src/features/weather/ui/details/conditions-detail.tsx:66
+#: src/features/weather/ui/details/conditions-detail.tsx:85
+#: src/features/weather/ui/details/conditions-detail.tsx:111
 #: src/features/weather/ui/details/detail-labels.tsx:6
 msgid "Unavailable"
 msgstr "Недоступно"
@@ -2286,13 +2303,13 @@ msgstr "Не удалось загрузить рекомендации по н�
 msgid "violent rain showers"
 msgstr "жесткие дождевые ливни"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:103
+#: src/features/weather/ui/details/conditions-detail.tsx:117
 msgid "Visibility"
 msgstr "Видимость"
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:119
-msgid "Waiting for air quality data"
-msgstr "Ожидание данных о качестве воздуха"
+#~ msgid "Waiting for air quality data"
+#~ msgstr "Ожидание данных о качестве воздуха"
 
 #: src/features/weather/ui/weather-map/weather-map.tsx:426
 msgid "Waiting for map data"
@@ -2306,7 +2323,7 @@ msgstr "Как наблюдать"
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "Не удалось подключить аккаунт календаря. Повторите попытку."
 
-#: src/features/settings/ui/initialisation.tsx:162
+#: src/features/settings/ui/initialisation.tsx:141
 msgid "We couldn't reach the location service right now - this isn't an issue with your device. Please try again in a moment."
 msgstr "Нам не удалось подключиться к службе геолокации. Это не проблема вашего устройства. Повторите попытку через мгновение."
 
@@ -2314,11 +2331,19 @@ msgstr "Нам не удалось подключиться к службе ге
 msgid "We couldn't reach the weather service. Please check your internet connection and try again."
 msgstr "Не удалось подключиться к службе погоды. Проверьте интернет-соединение и попробуйте снова."
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:48
+msgid "We couldn’t reconnect your calendar."
+msgstr "Не удалось снова подключить календарь."
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:41
+msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
+msgstr "Теперь вход в Google выполняется через Chrome — так безопаснее. Подключитесь заново один раз, чтобы вернуть события."
+
 #: src/features/settings/ui/settings.tsx:46
 msgid "Weather"
 msgstr "Погода"
 
-#: src/features/settings/ui/sections/about-settings.tsx:13
+#: src/features/settings/ui/sections/about-settings.tsx:14
 msgid "Weather data by Open-Meteo"
 msgstr "Данные о погоде от Open-Meteo"
 
@@ -2390,7 +2415,7 @@ msgstr "Почему она краснеет"
 msgid "Why the peak is brief"
 msgstr "Почему пик краток"
 
-#: src/features/dashboard/ui/view-indicator.tsx:37
+#: src/features/dashboard/ui/view-indicator.tsx:38
 msgid "wind"
 msgstr "ветер"
 
@@ -2417,27 +2442,27 @@ msgstr "Через несколько минут после выхода на у
 msgid "Work"
 msgstr "Работа"
 
-#: src/features/settings/ui/review-prompt.tsx:37
+#: src/features/settings/ui/review-prompt.tsx:32
 msgid "Would you like to leave a review?"
 msgstr "Хотели бы вы оставить отзыв?"
 
-#: src/features/settings/ui/review-prompt.tsx:34
+#: src/features/settings/ui/review-prompt.tsx:29
 msgid "You've been using Weather Please for a while"
 msgstr "Вы используете Weather Please уже довольно долго"
 
-#: src/app/bug/page.tsx:56
+#: src/app/bug/page.tsx:61
 msgid "Your email (optional)"
 msgstr "Ваш email (необязательно)"
 
-#: src/features/settings/ui/initialisation.tsx:261
+#: src/features/settings/ui/initialisation.tsx:240
 msgid "Your location data is securely stored exclusively on your personal device."
 msgstr "Ваши данные о местоположении надежно хранятся исключительно на вашем личном устройстве."
 
-#: src/features/settings/ui/initialisation.tsx:170
+#: src/features/settings/ui/initialisation.tsx:149
 msgid "Your location is currently unavailable. Please check that location services are enabled on your device and try again."
 msgstr "Ваше местоположение сейчас недоступно. Убедитесь, что службы геолокации включены на вашем устройстве, и попробуйте снова."
 
-#: src/app/bug/page.tsx:61
+#: src/app/bug/page.tsx:66
 msgid "Your message"
 msgstr "Ваше сообщение"
 

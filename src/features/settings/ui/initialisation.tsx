@@ -117,31 +117,10 @@ export const Initialisation = ({
 	const getErrorInstructions = () => {
 		const errorCode = locationError?.code
 		const userAgent = navigator.userAgent.toLowerCase()
-		const isChrome = userAgent.includes('chrome') && !userAgent.includes('edg')
-		const isFirefox = userAgent.includes('firefox')
-		const isSafari =
-			userAgent.includes('safari') && !userAgent.includes('chrome')
-		const isEdge = userAgent.includes('edg')
 		const httpStatusCode = locationError?.httpStatusCode
 
 		if (errorCode === LocationErrorCode.PermissionDenied) {
-			if (isChrome || isEdge) {
-				return (
-					<Trans>
-						<strong>Location access denied.</strong> Click the location icon in
-						the address bar, and select &quot;always allow this to access your
-						location&quot;. Then click the button below to try again.
-					</Trans>
-				)
-			} else if (isFirefox) {
-				return (
-					<Trans>
-						<strong>Location access denied.</strong> Click the location icon in
-						the address bar, and select &quot;always allow this to access your
-						location&quot;. Then click the button below to try again.
-					</Trans>
-				)
-			} else if (isSafari) {
+			if (/chrome|edg|safari/.test(userAgent)) {
 				return (
 					<Trans>
 						<strong>Location access denied.</strong> Click the location icon in

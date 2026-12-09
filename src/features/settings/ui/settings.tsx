@@ -87,11 +87,6 @@ export const Settings = ({
 	const isDeveloperMode = process.env.NODE_ENV === 'development'
 	const localeKeys = Object.keys(locales) as LocaleKey[]
 	const settingsSections = getVisibleSettingsSections({ isDeveloperMode })
-	const platformReviewLink =
-		typeof navigator !== 'undefined' &&
-		navigator.userAgent.toLowerCase().includes('firefox/')
-			? 'https://addons.mozilla.org/en-US/firefox/addon/weather-please/reviews/'
-			: 'https://chromewebstore.google.com/detail/weather-please/pgpheojdhgdjjahjpacijmgenmegnchn/reviews'
 	const activeSectionDefinition =
 		settingsSections.find((section) => section.id === activeSection) ??
 		settingsSections[0]
@@ -101,7 +96,6 @@ export const Settings = ({
 		hasSoftwareRenderer,
 		input,
 		localeKeys,
-		platformReviewLink,
 	}
 
 	useEffect(() => {
@@ -215,16 +209,10 @@ export const renderActiveSection = ({
 	hasSoftwareRenderer,
 	input,
 	localeKeys,
-	platformReviewLink,
 }: SettingsContentProps & { activeSection: SettingsSectionId }) => {
 	switch (activeSection) {
 		case 'about':
-			return (
-				<AboutSettingsSection
-					input={input}
-					platformReviewLink={platformReviewLink}
-				/>
-			)
+			return <AboutSettingsSection input={input} />
 		case 'developer':
 			return (
 				<DeveloperSettingsSection handleChange={handleChange} input={input} />

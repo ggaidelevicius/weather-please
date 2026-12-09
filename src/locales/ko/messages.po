@@ -18,19 +18,19 @@ msgstr ""
 msgid "{0}"
 msgstr "{0}"
 
-#. placeholder {0}: Math.round(currentAqi ?? 0)
+#. placeholder {0}: Math.round(currentAqi)
 #. placeholder {0}: Math.round(value)
-#. placeholder {1}: getAqiCategory(currentAqi ?? 0)
+#. placeholder {1}: getAqiCategory(currentAqi)
 #. placeholder {1}: getAqiCategory(value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:79
-#: src/features/weather/ui/details/air-quality-detail.tsx:143
+#: src/features/weather/ui/details/air-quality-detail.tsx:82
+#: src/features/weather/ui/details/air-quality-detail.tsx:146
 msgid "{0} · {1}"
 msgstr "{0} · {1}"
 
 #. placeholder {0}: formatDecimal(bestVisibility.value)
 #. placeholder {0}: formatDecimal(lowestVisibility.value)
-#: src/features/weather/ui/details/conditions-detail.tsx:63
-#: src/features/weather/ui/details/conditions-detail.tsx:77
+#: src/features/weather/ui/details/conditions-detail.tsx:68
+#: src/features/weather/ui/details/conditions-detail.tsx:87
 msgid "{0} {visibilityUnitLabel} at <0/>"
 msgstr "{0} {visibilityUnitLabel} (<0/>에)"
 
@@ -61,7 +61,7 @@ msgstr "내일 {0} 및 {1}"
 
 #. placeholder {0}: Math.round(peakAqi.value)
 #. placeholder {0}: Math.round(peakUv.value)
-#: src/features/weather/ui/details/air-quality-detail.tsx:93
+#: src/features/weather/ui/details/air-quality-detail.tsx:96
 #: src/features/weather/ui/details/sun-detail.tsx:77
 msgid "{0} at <0/>"
 msgstr "{0} (<0/>에)"
@@ -140,21 +140,19 @@ msgstr "앞으로 24시간 동안 {precipitationMm}mm의 강수량이 예상됩�
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "다음 1시간 동안 {precipitationMm}mm의 강수량이 예상됩니다."
 
-#: src/features/settings/ui/initialisation.tsx:154
+#: src/features/settings/ui/initialisation.tsx:133
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
 msgstr "<0>위치 접근이 거부되었습니다.</0> 브라우저 설정에서 이 사이트가 위치에 접근하도록 허용한 후 다시 시도하세요."
 
-#: src/features/settings/ui/initialisation.tsx:130
-#: src/features/settings/ui/initialisation.tsx:138
-#: src/features/settings/ui/initialisation.tsx:146
+#: src/features/settings/ui/initialisation.tsx:125
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>위치 접근이 거부되었습니다.</0> 주소 표시줄의 위치 아이콘을 클릭하고 \"항상 위치 접근 허용\"을 선택하세요. 그런 다음 아래 버튼을 클릭해 다시 시도하세요."
 
-#: src/pages/demo.tsx:448
+#: src/pages/demo.tsx:464
 msgid "✨ NEW: Connect your Google or Microsoft calendar"
 msgstr "✨ 새로운 기능: Google 또는 Microsoft 캘린더 연결"
 
-#: src/pages/demo.tsx:413
+#: src/pages/demo.tsx:429
 msgid "✨ NEW: Try scrolling down"
 msgstr "✨ 새 기능: 아래로 스크롤해 보세요"
 
@@ -230,20 +228,20 @@ msgstr "율(Yule)과 사투르날리아(Saturnalia) 같은 전통은 이 순간�
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "자선의 실천, 음식 나눔, 가족과 이웃, 도움이 필요한 사람들을 돌보는 일이 축제의 중심을 이룹니다."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:184
+#: src/features/settings/ui/sections/integrations-settings.tsx:187
 msgid "Add account"
 msgstr "계정 추가"
 
-#: src/features/dashboard/ui/view-indicator.tsx:30
+#: src/features/dashboard/ui/view-indicator.tsx:31
 msgid "air quality"
 msgstr "공기질"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:118
-#: src/features/weather/ui/details/air-quality-detail.tsx:123
+#: src/features/weather/ui/details/air-quality-detail.tsx:121
+#: src/features/weather/ui/details/air-quality-detail.tsx:126
 msgid "Air quality"
 msgstr "대기질"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:151
+#: src/features/weather/ui/details/air-quality-detail.tsx:154
 msgid "Air quality unavailable"
 msgstr "대기질 데이터를 사용할 수 없음"
 
@@ -287,7 +285,7 @@ msgstr "널리 전해지는 또 다른 이야기는 크리슈나의 장난스러
 msgid "April"
 msgstr "4월"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:141
+#: src/features/weather/ui/details/air-quality-detail.tsx:144
 msgid "AQI"
 msgstr "AQI"
 
@@ -370,11 +368,11 @@ msgstr "18세기에는 손글씨 쪽지와 인쇄 카드가 이 날을 편지와
 msgid "Calculating local viewing times…"
 msgstr "현지 관측 시간을 계산하고 있습니다…"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:229
+#: src/features/settings/ui/sections/integrations-settings.tsx:232
 msgid "Calendar"
 msgstr "캘린더"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:233
+#: src/features/settings/ui/sections/integrations-settings.tsx:236
 msgid "Calendar connections aren't available in this build."
 msgstr "이 빌드에서는 캘린더 연결을 사용할 수 없습니다."
 
@@ -416,7 +414,7 @@ msgstr "크리스마스는 예수의 탄생을 기념하는 날이며, 많은 �
 msgid "clear sky"
 msgstr "맑은 하늘"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:75
+#: src/features/weather/ui/details/conditions-detail.tsx:82
 msgid "Clearest hour"
 msgstr "가장 맑은 시간"
 
@@ -436,21 +434,25 @@ msgstr "지역 청소, 나무 심기, 서식지 복원은 가장 흔한 활동�
 msgid "Compact weather alerts"
 msgstr "간결한 날씨 경보"
 
-#: src/features/dashboard/ui/view-indicator.tsx:31
+#: src/features/dashboard/ui/view-indicator.tsx:32
 msgid "conditions"
 msgstr "조건"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:88
+#: src/features/weather/ui/details/conditions-detail.tsx:99
 msgid "Conditions"
 msgstr "날씨 상태"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:186
+#: src/features/settings/ui/sections/integrations-settings.tsx:189
 msgid "Connect"
 msgstr "연결"
 
 #: src/features/settings/ui/sections/integrations-settings.tsx:104
 msgid "Connected account"
 msgstr "연결된 계정"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:73
+msgid "Connecting…"
+msgstr "연결 중…"
 
 #: src/features/seasonal-events/definitions/halloween.tsx:55
 msgid "Costumes may be heroic, humorous, or unsettling, allowing people to step briefly into different roles."
@@ -517,7 +519,7 @@ msgstr "직사광선으로 인해 현재 측정된 기온보다 더 덥게 느�
 msgid "Disconnect"
 msgstr "연결 해제"
 
-#: src/pages/demo.tsx:456
+#: src/pages/demo.tsx:472
 msgid "Dismiss"
 msgstr "닫기"
 
@@ -538,7 +540,7 @@ msgstr "디왈리는 빛의 축제로, 새로움과 희망, 어둠을 이기는 
 msgid "Diyas and candles glow along doorways and windows, while rangoli patterns bloom across thresholds in colour and light."
 msgstr "디야와 촛불이 문과 창가를 밝히고, 랑골리 무늬가 문턱 위에 색과 빛으로 피어납니다."
 
-#: src/app/bug/page.tsx:67
+#: src/app/bug/page.tsx:72
 msgid "Do not fill this field if you are human"
 msgstr "사람이면 이 필드를 작성하지 마세요"
 
@@ -736,7 +738,7 @@ msgstr "라트케와 수프가니요트처럼 기름에 튀긴 음식은 이야�
 msgid "For many Hindus, the festival marks the return of Rama, Sita, Lakshmana, and Hanuman to Ayodhya after their long exile."
 msgstr "많은 힌두교 전통에서 이 축제는 라마, 시타, 락슈마나, 하누만이 긴 유배 끝에 아요디야로 돌아온 일을 기념합니다."
 
-#: src/features/dashboard/ui/view-indicator.tsx:32
+#: src/features/dashboard/ui/view-indicator.tsx:33
 msgid "forecast"
 msgstr "일기예보"
 
@@ -833,6 +835,10 @@ msgstr "좋음"
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:85
 msgid "Good to know"
 msgstr "알아두면 좋은 것"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:38
+msgid "Google Calendar is disconnected"
+msgstr "Google Calendar 연결이 끊어졌습니다"
 
 #: src/features/weather/ui/details/wind-detail.tsx:115
 msgid "Gust"
@@ -949,7 +955,7 @@ msgstr "습한 공기로 인해 현재 측정된 기온보다 더 덥게 느껴�
 msgid "Identifier"
 msgstr "식별자"
 
-#: src/features/settings/ui/initialisation.tsx:228
+#: src/features/settings/ui/initialisation.tsx:207
 msgid "If your browser prompts you for location permissions, please select \"allow\"."
 msgstr "브라우저가 위치 권한을 요청하면, \"허용\"을 선택해주세요."
 
@@ -1059,7 +1065,7 @@ msgstr "7월"
 msgid "June"
 msgstr "6월"
 
-#: src/features/settings/ui/initialisation.tsx:234
+#: src/features/settings/ui/initialisation.tsx:213
 #: src/features/settings/ui/sections/general-settings.tsx:115
 msgid "Language"
 msgstr "언어"
@@ -1068,7 +1074,7 @@ msgstr "언어"
 msgid "Latitude"
 msgstr "위도"
 
-#: src/features/settings/ui/review-prompt.tsx:49
+#: src/features/settings/ui/review-prompt.tsx:44
 msgid "Leave a review"
 msgstr "리뷰를 남겨주세요"
 
@@ -1124,7 +1130,7 @@ msgstr "이 위치의 관측 안내를 제공할 수 없습니다. 날씨를 확
 msgid "Locale"
 msgstr "로케일"
 
-#: src/features/location/ui/identified-location-indicator.tsx:87
+#: src/features/location/ui/identified-location-indicator.tsx:93
 #: src/features/settings/ui/sections/weather-settings.tsx:42
 msgid "Location"
 msgstr "위치"
@@ -1157,7 +1163,7 @@ msgstr "{timeUntilLowVisibility} 시간 후 저시력 시작"
 msgid "Low visibility starting in 1 hour"
 msgstr "1시간 후 저시력이 시작됩니다"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:61
+#: src/features/weather/ui/details/conditions-detail.tsx:63
 msgid "Lowest visibility"
 msgstr "최저 가시거리"
 
@@ -1183,7 +1189,7 @@ msgstr "거문고자리 유성우"
 msgid "mainly clear"
 msgstr "대체로 맑음"
 
-#: src/features/dashboard/ui/view-indicator.tsx:33
+#: src/features/dashboard/ui/view-indicator.tsx:34
 msgid "map"
 msgstr "지도"
 
@@ -1260,7 +1266,7 @@ msgstr "대부분의 환경적 성과는 작고 지역적인 것에서 시작됩
 msgid "Most years the display is modest, but the shower is famous for its capacity to produce rare and spectacular surprises."
 msgstr "대부분의 해에는 규모가 크지 않지만, 이 유성우는 드물고 장관인 ‘깜짝’ 연출을 할 수 있어 유명합니다."
 
-#: src/features/settings/ui/review-prompt.tsx:60
+#: src/features/settings/ui/review-prompt.tsx:55
 msgid "Never show this again"
 msgstr "다시 보지 않기"
 
@@ -1278,7 +1284,7 @@ msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precise
 msgstr "아일랜드의 5,000년 된 통로식 고분인 뉴그레인지는 매년 동지 무렵 단 17분 동안만 햇빛이 내부 방을 가득 채울 만큼 정밀하게 건설되었습니다."
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:67
-#: src/features/weather/ui/details/conditions-detail.tsx:55
+#: src/features/weather/ui/details/conditions-detail.tsx:57
 #: src/features/weather/ui/details/precipitation-detail.tsx:63
 #: src/features/weather/ui/details/sun-detail.tsx:66
 #: src/features/weather/ui/details/temperature-detail.tsx:46
@@ -1317,6 +1323,10 @@ msgstr "이날 밤 이 지역에서 관측하기에 적합한 시간대를 찾�
 #: src/features/settings/ui/sections/developer-settings.tsx:20
 msgid "None"
 msgstr "없음"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:59
+msgid "Not now"
+msgstr "나중에"
 
 #: src/features/weather/ui/tile.tsx:145
 msgid "November"
@@ -1362,7 +1372,7 @@ msgstr "기타 공휴일"
 msgid "Other traditions honour Lakshmi, the goddess of prosperity and fortune, while Jain and Sikh communities observe Diwali through their own sacred histories."
 msgstr "다른 전통에서는 번영과 행운의 여신 락슈미를 기리고, 자이나교와 시크교 공동체는 자신들의 성스러운 역사 속에서 디왈리를 기념합니다."
 
-#: src/features/settings/ui/initialisation.tsx:253
+#: src/features/settings/ui/initialisation.tsx:232
 #: src/features/settings/ui/sections/general-settings.tsx:136
 msgid "Other units"
 msgstr "기타 단위"
@@ -1417,7 +1427,7 @@ msgstr "개요"
 msgid "partly cloudy"
 msgstr "구름이 조금"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:89
+#: src/features/weather/ui/details/air-quality-detail.tsx:92
 msgid "Peak AQI"
 msgstr "최대 AQI"
 
@@ -1462,15 +1472,15 @@ msgstr "페르세우스자리 유성우"
 msgid "Personal"
 msgstr "개인"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:111
+#: src/features/weather/ui/details/air-quality-detail.tsx:114
 msgid "PM10 / ozone / NO₂"
 msgstr "PM10 / 오존 / NO₂"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:105
+#: src/features/weather/ui/details/air-quality-detail.tsx:108
 msgid "PM2.5 now"
 msgstr "현재 PM2.5"
 
-#: src/features/dashboard/ui/view-indicator.tsx:34
+#: src/features/dashboard/ui/view-indicator.tsx:35
 msgid "precipitation"
 msgstr "강수"
 
@@ -1505,7 +1515,8 @@ msgstr "복사점 위치"
 msgid "Rather than a solemn farewell, it treats remembrance as something vibrant, communal, and alive."
 msgstr "엄숙한 작별이라기보다, 기억을 생동감 있고 공동체적이며 살아 있는 것으로 다룹니다."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:146
+#: src/features/integrations/ui/google-reconnect-notice.tsx:78
+#: src/features/settings/ui/sections/integrations-settings.tsx:147
 msgid "Reconnect"
 msgstr "다시 연결"
 
@@ -1517,16 +1528,16 @@ msgstr "붉은 봉투, 귤, 서예 대련은 풍요와 행복, 새로운 시작�
 msgid "Religious & cultural"
 msgstr "종교 및 문화"
 
-#: src/app/bug/page.tsx:53
+#: src/app/bug/page.tsx:58
 msgid "Report a bug"
 msgstr "버그 신고하기"
 
-#: src/pages/demo.tsx:321
-#: src/pages/demo.tsx:335
+#: src/pages/demo.tsx:329
+#: src/pages/demo.tsx:343
 msgid "Retry"
 msgstr "다시 시도"
 
-#: src/features/settings/ui/sections/about-settings.tsx:17
+#: src/features/settings/ui/sections/about-settings.tsx:18
 msgid "Reverse geocoding by OpenStreetMap contributors"
 msgstr "OpenStreetMap 기여자들의 역지오코딩"
 
@@ -1560,12 +1571,12 @@ msgstr "계절 이벤트"
 msgid "Seasons & nature"
 msgstr "계절과 자연"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:226
+#: src/features/settings/ui/sections/integrations-settings.tsx:229
 #: src/features/settings/ui/sections/weather-settings.tsx:39
 msgid "Securely stored"
 msgstr "안전하게 저장됨"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:217
+#: src/features/settings/ui/sections/integrations-settings.tsx:220
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "일기예보와 함께 예정된 캘린더 일정을 확인하세요. Weather Please는 캘린더 제공업체에 직접 연결되며 일정은 당사 서버를 거치지 않습니다."
 
@@ -1577,12 +1588,12 @@ msgstr "위에서 보면 디왈리 기간 동안 도시들은 완전히 달라�
 msgid "September"
 msgstr "9월"
 
-#: src/features/settings/ui/initialisation.tsx:275
+#: src/features/settings/ui/initialisation.tsx:254
 msgid "Set my location"
 msgstr "내 위치 설정"
 
-#: src/features/settings/ui/settings.tsx:129
-#: src/features/settings/ui/settings.tsx:148
+#: src/features/settings/ui/settings.tsx:123
+#: src/features/settings/ui/settings.tsx:142
 msgid "Settings"
 msgstr "설정"
 
@@ -1590,7 +1601,7 @@ msgstr "설정"
 msgid "Shared sweets, flowers, and small gifts keep the celebration intimate and personal."
 msgstr "함께 나누는 달콤한 간식과 꽃, 작은 선물은 축제를 친밀하고 개인적인 것으로 유지해 줍니다."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:255
+#: src/features/settings/ui/sections/integrations-settings.tsx:258
 msgid "Show calendar events"
 msgstr "캘린더 일정 표시"
 
@@ -1705,7 +1716,7 @@ msgstr "{timeUntilStrongWind} 시간 후 강한 바람이 시작됩니다"
 msgid "Strong wind gusts starting in 1 hour"
 msgstr "1시간 후 강한 바람이 시작됩니다"
 
-#: src/app/bug/page.tsx:80
+#: src/app/bug/page.tsx:90
 msgid "Submit"
 msgstr "제출"
 
@@ -1718,7 +1729,7 @@ msgstr "추천 관측 시간대"
 msgid "Summer Solstice"
 msgstr "하지"
 
-#: src/features/dashboard/ui/view-indicator.tsx:35
+#: src/features/dashboard/ui/view-indicator.tsx:36
 msgid "sun"
 msgstr "태양"
 
@@ -1758,11 +1769,11 @@ msgstr "상징과 의식"
 msgid "Symbols of luck"
 msgstr "행운의 상징"
 
-#: src/features/dashboard/ui/view-indicator.tsx:36
+#: src/features/dashboard/ui/view-indicator.tsx:37
 msgid "temperature"
 msgstr "온도"
 
-#: src/features/settings/ui/initialisation.tsx:245
+#: src/features/settings/ui/initialisation.tsx:224
 #: src/features/settings/ui/sections/general-settings.tsx:127
 #: src/features/weather/ui/details/temperature-detail.tsx:62
 #: src/features/weather/ui/details/temperature-detail.tsx:78
@@ -1858,11 +1869,11 @@ msgstr "사자자리 유성우는 역사적인 유성 폭풍으로 유명한데,
 msgid "The Leonids originate from Comet Tempel–Tuttle, and every few decades Earth passes through especially dense streams of its debris."
 msgstr "사자자리 유성우는 템펠–터틀(Tempel–Tuttle) 혜성에서 비롯되며, 수십 년마다 지구는 그 잔해의 특히 조밀한 흐름을 통과합니다."
 
-#: src/features/settings/ui/initialisation.tsx:178
+#: src/features/settings/ui/initialisation.tsx:157
 msgid "The location request timed out - this looks like a service issue rather than a problem on your end. Please try again in a moment."
 msgstr "위치 요청이 시간 초과되었습니다. 기기 문제가 아닌 서비스 문제로 보입니다. 잠시 후 다시 시도해 주세요."
 
-#: src/features/settings/ui/initialisation.tsx:186
+#: src/features/settings/ui/initialisation.tsx:165
 msgid "The location request timed out. Please check your internet connection and try again."
 msgstr "위치 요청 시간이 초과되었습니다. 인터넷 연결을 확인하고 다시 시도하세요."
 
@@ -2086,7 +2097,7 @@ msgstr "대체로 조용한 유성우로, 인내심 있는 하늘 관측에 보�
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "절정은 5월 초에 오며 남반구에서 특히 잘 보이지만, 북반구에서도 꽤 많은 유성을 볼 수 있습니다."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:135
+#: src/features/settings/ui/sections/integrations-settings.tsx:136
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "이 계정의 로그인이 만료되었습니다. 다시 연결하세요."
 
@@ -2130,7 +2141,7 @@ msgstr "약한 우박을 동반한 천둥번개"
 msgid "Thursday"
 msgstr "목요일"
 
-#: src/features/settings/ui/initialisation.tsx:223
+#: src/features/settings/ui/initialisation.tsx:202
 msgid "To get started, let's set your language, units, and location."
 msgstr "시작하려면 언어, 단위 및 위치를 설정해 보세요."
 
@@ -2183,8 +2194,9 @@ msgstr "전통"
 msgid "Traditions such as Nowruz continue to celebrate themes of renewal on or around the equinox."
 msgstr "노루즈(Nowruz) 같은 전통은 춘분 무렵에도 새로움의 주제를 기념합니다."
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:76
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:56
-#: src/features/settings/ui/initialisation.tsx:273
+#: src/features/settings/ui/initialisation.tsx:252
 msgid "Try again"
 msgstr "다시 시도"
 
@@ -2208,6 +2220,11 @@ msgstr "박명"
 msgid "Twilight overlaps this window, so fainter meteors may be harder to see."
 msgstr "이 시간대는 박명과 겹치므로 희미한 유성은 보기 더 어려울 수 있습니다."
 
+#: src/features/weather/ui/details/air-quality-detail.tsx:80
+#: src/features/weather/ui/details/air-quality-detail.tsx:122
+#: src/features/weather/ui/details/conditions-detail.tsx:66
+#: src/features/weather/ui/details/conditions-detail.tsx:85
+#: src/features/weather/ui/details/conditions-detail.tsx:111
 #: src/features/weather/ui/details/detail-labels.tsx:6
 msgid "Unavailable"
 msgstr "사용 불가"
@@ -2286,13 +2303,13 @@ msgstr "관측 안내를 불러오지 못했습니다."
 msgid "violent rain showers"
 msgstr "강한 비소나기"
 
-#: src/features/weather/ui/details/conditions-detail.tsx:103
+#: src/features/weather/ui/details/conditions-detail.tsx:117
 msgid "Visibility"
 msgstr "가시거리"
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:119
-msgid "Waiting for air quality data"
-msgstr "대기질 데이터 불러오는 중"
+#~ msgid "Waiting for air quality data"
+#~ msgstr "대기질 데이터 불러오는 중"
 
 #: src/features/weather/ui/weather-map/weather-map.tsx:426
 msgid "Waiting for map data"
@@ -2306,7 +2323,7 @@ msgstr "관측 방법"
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "캘린더 계정에 연결할 수 없습니다. 다시 시도하세요."
 
-#: src/features/settings/ui/initialisation.tsx:162
+#: src/features/settings/ui/initialisation.tsx:141
 msgid "We couldn't reach the location service right now - this isn't an issue with your device. Please try again in a moment."
 msgstr "현재 위치 서비스에 연결할 수 없습니다. 기기 문제가 아닙니다. 잠시 후 다시 시도해 주세요."
 
@@ -2314,11 +2331,19 @@ msgstr "현재 위치 서비스에 연결할 수 없습니다. 기기 문제가 
 msgid "We couldn't reach the weather service. Please check your internet connection and try again."
 msgstr "날씨 서비스에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요."
 
+#: src/features/integrations/ui/google-reconnect-notice.tsx:48
+msgid "We couldn’t reconnect your calendar."
+msgstr "캘린더를 다시 연결하지 못했습니다."
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:41
+msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
+msgstr "더 안전한 Chrome 로그인으로 Google 로그인을 옮겼습니다. 일정을 다시 보려면 한 번만 다시 연결하세요."
+
 #: src/features/settings/ui/settings.tsx:46
 msgid "Weather"
 msgstr "날씨"
 
-#: src/features/settings/ui/sections/about-settings.tsx:13
+#: src/features/settings/ui/sections/about-settings.tsx:14
 msgid "Weather data by Open-Meteo"
 msgstr "Open-Meteo의 날씨 데이터"
 
@@ -2390,7 +2415,7 @@ msgstr "붉게 변하는 이유"
 msgid "Why the peak is brief"
 msgstr "절정이 짧은 이유"
 
-#: src/features/dashboard/ui/view-indicator.tsx:37
+#: src/features/dashboard/ui/view-indicator.tsx:38
 msgid "wind"
 msgstr "바람"
 
@@ -2417,27 +2442,27 @@ msgstr "밖에 나선 지 몇 분 안에 모든 사람이 똑같이 보입니다
 msgid "Work"
 msgstr "직장"
 
-#: src/features/settings/ui/review-prompt.tsx:37
+#: src/features/settings/ui/review-prompt.tsx:32
 msgid "Would you like to leave a review?"
 msgstr "리뷰를 남기시겠습니까?"
 
-#: src/features/settings/ui/review-prompt.tsx:34
+#: src/features/settings/ui/review-prompt.tsx:29
 msgid "You've been using Weather Please for a while"
 msgstr "당신은 Weather Please를 잠시동안 사용해왔습니다"
 
-#: src/app/bug/page.tsx:56
+#: src/app/bug/page.tsx:61
 msgid "Your email (optional)"
 msgstr "이메일 주소 (선택 사항)"
 
-#: src/features/settings/ui/initialisation.tsx:261
+#: src/features/settings/ui/initialisation.tsx:240
 msgid "Your location data is securely stored exclusively on your personal device."
 msgstr "귀하의 위치 데이터는 귀하의 개인 장치에만 안전하게 저장됩니다."
 
-#: src/features/settings/ui/initialisation.tsx:170
+#: src/features/settings/ui/initialisation.tsx:149
 msgid "Your location is currently unavailable. Please check that location services are enabled on your device and try again."
 msgstr "현재 위치를 사용할 수 없습니다. 기기에서 위치 서비스가 활성화되어 있는지 확인하고 다시 시도하세요."
 
-#: src/app/bug/page.tsx:61
+#: src/app/bug/page.tsx:66
 msgid "Your message"
 msgstr "메시지 내용"
 

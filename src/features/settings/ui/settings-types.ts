@@ -27,7 +27,6 @@ export type SettingsContentProps = {
 	hasSoftwareRenderer: boolean
 	input: Config
 	localeKeys: LocaleKey[]
-	platformReviewLink: string
 }
 
 export interface SettingsProps {

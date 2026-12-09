@@ -5,6 +5,7 @@ import { Trans } from '@lingui/react/macro'
 import type { SettingsContentProps } from '../settings-types'
 
 import { locales } from '../../../../shared/lib/i18n'
+import { CHROME_STORE_URL } from '../../../landing/model/site'
 import { SettingsSectionLayout, SettingsSubsection } from './section-layout'
 
 export const ATTRIBUTION_LINKS = [
@@ -20,14 +21,13 @@ export const ATTRIBUTION_LINKS = [
 
 export const AboutSettingsSection = ({
 	input,
-	platformReviewLink,
-}: Pick<SettingsContentProps, 'input' | 'platformReviewLink'>) => (
+}: Pick<SettingsContentProps, 'input'>) => (
 	<SettingsSectionLayout>
 		<SettingsSubsection title={<Trans>Feedback</Trans>}>
 			<>
 				<a
 					className="flex text-sm text-blue-300 hover:underline"
-					href={platformReviewLink}
+					href={`${CHROME_STORE_URL}/reviews`}
 					rel="noopener noreferrer"
 					target="_blank"
 				>

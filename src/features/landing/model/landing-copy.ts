@@ -7,7 +7,7 @@ export const HERO_COPY = {
 
 export const CLOSING_COPY = {
 	description:
-		'Free on Chrome and Firefox. Your forecast and calendar, every time you open a new tab.',
+		'Add Weather Please to Chrome for free and see your forecast and calendar on every new tab.',
 	title: 'Get Weather Please',
 } as const
 
@@ -35,7 +35,7 @@ export const FEATURE_SCENE_COPY = [
 	},
 	{
 		description:
-			'Connect personal and work accounts from Google or Microsoft, and see what’s coming up next to the forecast.',
+			'See upcoming events alongside your forecast. Connect your Outlook accounts and the Google Calendar for your Chrome profile.',
 		hasGoogleApiDisclosure: true,
 		id: 'calendar',
 		label: 'Calendar',

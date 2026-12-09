@@ -1,6 +1,6 @@
 # Política de Privacidade da extensão de navegador "Weather Please"
 
-_Última atualização: 1º de agosto de 2026_
+_Última atualização: 4 de dezembro de 2026_
 
 Esta política explica quais dados a extensão "Weather Please" acessa, como os
 utiliza e protege e quais opções estão disponíveis para você.
@@ -32,10 +32,11 @@ localização além dessas solicitações.
 
 ## 3. Dados de usuário do Google e integração com o Google Agenda (opcional)
 
-Você pode conectar uma Conta do Google para exibir os próximos eventos na página
-de nova guia. A extensão usa o Google OAuth 2.0 e solicita o escopo
-`calendar.events.readonly`. Os recursos meteorológicos não exigem acesso ao
-calendário.
+No Chrome, você pode conectar a Conta do Google do perfil atual do navegador
+para ver os próximos eventos ao abrir uma nova guia. A extensão solicita as
+permissões `openid` e `email` para identificar sua conta e
+`calendar.events.readonly` para ler seus eventos. Você pode usar todos os
+recursos meteorológicos sem conectar um calendário.
 
 <a id="google-user-data-access"></a>
 
@@ -43,10 +44,11 @@ calendário.
 
 Se você conectar uma conta, acessaremos:
 
-- o identificador estável da conta e seu endereço de e-mail ou nome, somente
-  para identificar e nomear a conta conectada;
-- tokens de acesso e atualização OAuth, para autenticar solicitações e manter a
-  conexão;
+- o identificador estável e o endereço de e-mail da sua Conta do Google, usados
+  para identificar e rotular a conta na extensão,
+- tokens de acesso OAuth de curta duração fornecidos pelo Chrome para que a
+  extensão solicite os dados da sua conta e os eventos da sua agenda diretamente
+  ao Google,
 - até 10 próximos eventos do calendário principal nos três dias seguintes:
   título, descrição, início e término, status de dia inteiro, localização,
   status e identificadores do evento e link de origem do Google Agenda.
@@ -58,10 +60,10 @@ eventos ou calendários.
 
 ### 3.2 Como usamos os dados de usuário do Google
 
-Os dados da conta e os tokens são usados exclusivamente para conectar a conta,
-renovar a conexão e fazer solicitações de leitura autorizadas. Os eventos são
-apenas exibidos, agrupados e ordenados, com a remoção de duplicatas, e é
-fornecido um link para abrir o evento original no Google Agenda.
+Usamos os dados da sua conta e os tokens de acesso apenas para identificar sua
+conta e ler sua agenda. Usamos os dados dos eventos somente para exibir, agrupar
+e ordenar os próximos eventos, remover duplicatas e fornecer links para os
+eventos originais no Google Agenda.
 
 Não usamos dados do Google para publicidade, criação de perfis, decisões de
 crédito ou elegibilidade, nem para desenvolver, aprimorar ou treinar modelos
@@ -80,26 +82,25 @@ dados ou outros usuários. Não permitimos que pessoas leiam seus dados do Googl
 
 ### 3.4 Armazenamento e proteção
 
-A autenticação usa o fluxo de código de autorização OAuth 2.0 com PKCE; a
-extensão nunca recebe nem armazena sua senha do Google. As solicitações usam
-HTTPS/TLS e apenas o escopo de leitura necessário é solicitado.
+O Chrome gerencia o login no Google, mantém os tokens de acesso na memória e os
+renova quando necessário. A extensão nunca recebe sua senha do Google nem um
+token de atualização do Google. As solicitações ao Google usam HTTPS/TLS.
 
-Os detalhes dos eventos são mantidos somente na memória do navegador. Os tokens,
-o identificador e o nome da conta são armazenados localmente no armazenamento do
-navegador, isolados na origem da extensão e protegidos pelo perfil do navegador
-e pelos controles do sistema operacional. Os dados do Google não são incluídos
-em análises, diagnósticos nem registros.
+A extensão mantém os detalhes dos eventos e os tokens de acesso do Google apenas
+na memória. Ela salva o identificador da conta, o endereço de e-mail e a
+categoria escolhida no armazenamento local da extensão, protegido pelo perfil do
+navegador e pelo sistema operacional. Os dados de usuário do Google não são
+incluídos em análises, relatórios de diagnóstico nem registros do aplicativo.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Retenção e exclusão
 
-Os detalhes dos eventos permanecem na memória somente enquanto a página está
-aberta. Eles são descartados quando a página é fechada ou recarregada, quando
-são substituídos por dados atualizados ou quando a conta é desconectada. Os
-tokens e os dados da conta são mantidos localmente somente enquanto a conexão
-existir. Desconectar a conta nas configurações da extensão exclui esses dados
-locais; desinstalar a extensão também exclui seu armazenamento local.
+A extensão descarta os detalhes dos eventos quando você fecha ou recarrega a
+página, quando novos dados os substituem ou quando você desconecta a conta. Ao
+desconectar a conta nas configurações da extensão, você interrompe as
+solicitações ao Google Agenda e exclui os dados da conta salvos localmente. A
+remoção da extensão também exclui o armazenamento local dela.
 
 Você também pode revogar o acesso em
 [Conexões da sua Conta do Google](https://myaccount.google.com/connections), o

@@ -75,7 +75,12 @@ describe('Settings modal navigation', () => {
 
 		fireEvent.click(screen.getByRole('button', { name: 'About' }))
 
-		expect(screen.getByText(/Leave a review/i)).toBeInTheDocument()
+		expect(
+			screen.getByRole('link', { name: /Leave a review/i }),
+		).toHaveAttribute(
+			'href',
+			'https://chromewebstore.google.com/detail/weather-please/pgpheojdhgdjjahjpacijmgenmegnchn/reviews',
+		)
 		expect(screen.queryByLabelText('Latitude')).not.toBeInTheDocument()
 		expect(screen.queryByLabelText('Language')).not.toBeInTheDocument()
 	})
@@ -340,7 +345,10 @@ describe('Settings modal navigation', () => {
 					category: CalendarAccountCategory.Work,
 				}),
 			],
-			configuredProviders: [CalendarProvider.Microsoft],
+			configuredProviders: [
+				CalendarProvider.Google,
+				CalendarProvider.Microsoft,
+			],
 		})
 
 		renderSettings({ calendarConnection })
@@ -352,8 +360,15 @@ describe('Settings modal navigation', () => {
 		expect(screen.getByText('gus@work.example')).toBeInTheDocument()
 		expect(screen.getByText('Google Calendar')).toBeInTheDocument()
 		expect(
-			screen.getByRole('button', { name: 'Add account' }),
+			within(
+				screen.getByRole('region', { name: 'Microsoft Outlook' }),
+			).getByRole('button', { name: 'Add account' }),
 		).toBeInTheDocument()
+		expect(
+			within(
+				screen.getByRole('region', { name: 'Google Calendar' }),
+			).queryByRole('button', { name: 'Add account' }),
+		).not.toBeInTheDocument()
 		expect(screen.getByLabelText('Show calendar events')).toBeInTheDocument()
 		expect(
 			within(screen.getByRole('region', { name: 'Google Calendar' })).getByText(
@@ -382,6 +397,27 @@ describe('Settings modal navigation', () => {
 		)
 
 		expect(calendarConnection.disconnect).toHaveBeenCalledWith('work-account')
+	})
+
+	it('allows disconnecting an expired account when its provider is unavailable', () => {
+		const calendarConnection = createCalendarConnection({
+			accounts: [
+				createCalendarAccount({
+					isSessionExpired: true,
+					provider: CalendarProvider.Google,
+				}),
+			],
+		})
+
+		renderSettings({ calendarConnection })
+		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+		fireEvent.click(screen.getByRole('button', { name: 'Integrations' }))
+
+		expect(
+			screen.queryByRole('button', { name: 'Reconnect' }),
+		).not.toBeInTheDocument()
+		fireEvent.click(screen.getByRole('button', { name: 'Disconnect' }))
+		expect(calendarConnection.disconnect).toHaveBeenCalledWith('account-1')
 	})
 
 	it('prompts to reconnect an account whose session expired', () => {
@@ -474,12 +510,14 @@ const createCalendarConnection = (
 	configuredProviders: [],
 	connect: vi.fn(async () => {}),
 	disconnect: vi.fn(),
+	dismissGoogleReconnectNotice: vi.fn(),
 	error: null,
 	events: [],
 	eventsStatus: AsyncStatus.Idle,
 	isConnecting: false,
 	retryEvents: vi.fn(),
 	setAccountCategory: vi.fn(),
+	shouldShowGoogleReconnectNotice: false,
 	...overrides,
 })
 

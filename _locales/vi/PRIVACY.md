@@ -1,6 +1,6 @@
 # Chính sách quyền riêng tư của tiện ích "Weather Please"
 
-_Cập nhật lần cuối: 1 tháng 8 năm 2026_
+_Cập nhật lần cuối: 4 tháng 12 năm 2026_
 
 Chính sách này giải thích dữ liệu mà tiện ích truy cập, cách sử dụng và bảo vệ
 dữ liệu, cùng các lựa chọn của bạn.
@@ -25,17 +25,20 @@ Nominatim chuyển tọa độ thành tên địa điểm (mã hóa địa lý n
 
 ## 3. Dữ liệu người dùng Google và tích hợp Lịch (không bắt buộc)
 
-Bạn có thể kết nối Google để hiển thị sự kiện sắp tới trên tab mới. Tiện ích
-dùng Google OAuth 2.0 và phạm vi `calendar.events.readonly`. Tính năng thời tiết
-không cần quyền lịch.
+Trong Chrome, bạn có thể kết nối Tài khoản Google của hồ sơ trình duyệt hiện tại
+để xem các sự kiện sắp tới trên trang thẻ mới. Tiện ích yêu cầu các quyền
+`openid` và `email` để nhận diện tài khoản của bạn và `calendar.events.readonly`
+để đọc các sự kiện. Bạn có thể sử dụng mọi tính năng thời tiết mà không cần kết
+nối lịch.
 
 <a id="google-user-data-access"></a>
 
 ### 3.1 Dữ liệu Google chúng tôi truy cập
 
-- mã tài khoản ổn định và email hoặc tên, chỉ để nhận diện và gắn nhãn tài
-  khoản;
-- mã truy cập và làm mới OAuth, để xác thực và duy trì kết nối;
+- mã định danh cố định và địa chỉ email của Tài khoản Google để nhận diện và gắn
+  nhãn tài khoản trong tiện ích
+- mã truy cập OAuth có thời hạn ngắn do Chrome cung cấp để tiện ích có thể yêu
+  cầu thông tin tài khoản và sự kiện trên lịch trực tiếp từ Google
 - tối đa 10 sự kiện trong lịch chính trong ba ngày tới: tiêu đề, mô tả, bắt
   đầu/kết thúc, cả ngày, địa điểm, trạng thái, mã sự kiện và liên kết nguồn.
 
@@ -45,9 +48,10 @@ Quyền chỉ đọc; tiện ích không thể tạo, sửa hoặc xóa lịch h
 
 ### 3.2 Cách sử dụng dữ liệu Google
 
-Thông tin tài khoản và mã chỉ dùng để kết nối, làm mới và gửi yêu cầu đọc được
-cho phép. Sự kiện chỉ được hiển thị, nhóm, sắp xếp, loại trùng và cung cấp liên
-kết nguồn.
+Chúng tôi chỉ dùng thông tin tài khoản và mã truy cập để nhận diện tài khoản và
+đọc lịch của bạn. Dữ liệu sự kiện chỉ được dùng để hiển thị, nhóm, sắp xếp và
+loại bỏ các sự kiện sắp tới bị trùng lặp, cũng như cung cấp liên kết đến sự kiện
+gốc trong Lịch Google.
 
 Dữ liệu không dùng cho quảng cáo, lập hồ sơ, quyết định tín dụng/đủ điều kiện,
 hoặc phát triển, cải thiện hay huấn luyện mô hình AI/ML đa dụng.
@@ -65,21 +69,25 @@ cho phép con người đọc dữ liệu.
 
 ### 3.4 Lưu trữ và bảo vệ
 
-Xác thực dùng OAuth 2.0 Authorization Code với PKCE nên mật khẩu Google không
-được nhận hoặc lưu. Yêu cầu dùng HTTPS/TLS và chỉ xin quyền đọc cần thiết.
+Chrome xử lý việc đăng nhập vào Google, lưu tạm mã truy cập trong bộ nhớ và gia
+hạn mã khi cần. Tiện ích không bao giờ nhận mật khẩu Google hoặc mã làm mới của
+Google. Các yêu cầu gửi đến Google sử dụng HTTPS/TLS.
 
-Chi tiết sự kiện chỉ ở trong bộ nhớ trình duyệt. Mã, ID và nhãn tài khoản được
-lưu cục bộ, cô lập theo nguồn của tiện ích và được bảo vệ bởi hồ sơ trình duyệt
-cùng kiểm soát hệ điều hành. Dữ liệu Google không được đưa vào phân tích, chẩn
-đoán hoặc nhật ký.
+Tiện ích chỉ giữ thông tin chi tiết về sự kiện và mã truy cập Google trong bộ
+nhớ. Mã định danh tài khoản, địa chỉ email và danh mục bạn chọn được lưu trong
+bộ nhớ cục bộ của tiện ích, được hồ sơ trình duyệt và hệ điều hành bảo vệ. Dữ
+liệu người dùng Google không xuất hiện trong dữ liệu phân tích, báo cáo chẩn
+đoán hoặc nhật ký ứng dụng.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Lưu giữ và xóa
 
-Sự kiện bị loại khỏi bộ nhớ khi đóng/tải lại trang, khi có dữ liệu mới hoặc khi
-ngắt kết nối. Mã và thông tin tài khoản chỉ được giữ cục bộ trong thời gian kết
-nối và bị xóa khi ngắt. Gỡ tiện ích cũng xóa kho lưu trữ cục bộ của tiện ích.
+Tiện ích loại bỏ thông tin chi tiết về sự kiện khi bạn đóng hoặc tải lại trang,
+khi dữ liệu mới thay thế dữ liệu cũ hoặc khi bạn ngắt kết nối. Khi bạn ngắt kết
+nối trong phần cài đặt của tiện ích, tiện ích sẽ ngừng gửi yêu cầu đến lịch và
+xóa thông tin tài khoản đã lưu cục bộ. Khi bạn gỡ tiện ích, bộ nhớ cục bộ của
+tiện ích cũng bị xóa.
 
 Bạn cũng có thể thu hồi tại
 [Kết nối Tài khoản Google](https://myaccount.google.com/connections). Chúng tôi

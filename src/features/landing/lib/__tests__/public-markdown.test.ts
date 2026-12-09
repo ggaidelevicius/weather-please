@@ -6,6 +6,7 @@ import {
 	FEATURE_SCENE_COPY,
 	HERO_COPY,
 } from '../../model/landing-copy'
+import { CHROME_STORE_URL } from '../../model/site'
 import { markdownResponse } from '../markdown-response'
 import { getHomeMarkdown, getPrivacyMarkdown } from '../public-markdown'
 
@@ -30,8 +31,8 @@ describe('public Markdown', () => {
 		)
 		expect(markdown).toContain(`## ${CLOSING_COPY.title}`)
 		expect(markdown).toContain(CLOSING_COPY.description)
-		expect(markdown).toContain(
-			'[Add to Firefox](https://addons.mozilla.org/en-US/firefox/addon/weather-please/)',
+		expect(markdown.trimEnd().split('\n').at(-1)).toBe(
+			`[Add to Chrome](${CHROME_STORE_URL})`,
 		)
 		expect(markdown).not.toMatch(/<[a-z]/i)
 	})

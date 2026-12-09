@@ -1,6 +1,6 @@
 # Kebijakan Privasi Ekstensi Browser "Weather Please"
 
-_Terakhir diperbarui: 1 Agustus 2026_
+_Terakhir diperbarui: 4 Desember 2026_
 
 Kebijakan ini menjelaskan data yang diakses ekstensi "Weather Please", cara data
 digunakan dan dilindungi, serta pilihan yang tersedia bagi Anda.
@@ -26,9 +26,11 @@ hanya dikirim untuk permintaan tersebut.
 
 ## 3. Data pengguna Google dan integrasi Kalender (opsional)
 
-Anda dapat menghubungkan Akun Google untuk menampilkan acara mendatang di tab
-baru. Ekstensi memakai Google OAuth 2.0 dan meminta cakupan
-`calendar.events.readonly`. Fitur cuaca tidak memerlukan akses kalender.
+Di Chrome, Anda dapat menghubungkan Akun Google yang digunakan di profil browser
+saat ini untuk melihat acara mendatang di halaman tab baru. Ekstensi meminta
+cakupan `openid` dan `email` untuk mengenali akun Anda serta
+`calendar.events.readonly` untuk membaca acara Anda. Semua fitur cuaca dapat
+digunakan tanpa menghubungkan kalender.
 
 <a id="google-user-data-access"></a>
 
@@ -36,10 +38,10 @@ baru. Ekstensi memakai Google OAuth 2.0 dan meminta cakupan
 
 Jika Anda menghubungkan akun, kami mengakses:
 
-- pengenal akun stabil serta alamat email atau nama, hanya untuk mengenali dan
-  memberi label akun yang terhubung;
-- token akses dan refresh OAuth untuk mengautentikasi permintaan dan menjaga
-  koneksi;
+- pengenal tetap dan alamat email Akun Google Anda untuk mengenali dan memberi
+  label pada akun di ekstensi
+- token akses OAuth berumur pendek yang disediakan Chrome agar ekstensi dapat
+  meminta detail akun dan acara kalender Anda langsung dari Google
 - hingga 10 acara kalender utama dalam tiga hari mendatang: judul, deskripsi,
   waktu mulai/selesai, status sepanjang hari, lokasi, status dan pengenal acara,
   serta tautan sumber Google Kalender.
@@ -51,9 +53,10 @@ menghapus acara maupun kalender.
 
 ### 3.2 Cara kami menggunakan data pengguna Google
 
-Data akun dan token hanya digunakan untuk menghubungkan akun, memperbarui
-koneksi, dan melakukan permintaan baca yang diizinkan. Acara hanya ditampilkan,
-dikelompokkan, diurutkan, dihapus duplikatnya, serta diberi tautan ke sumber.
+Kami menggunakan informasi akun dan token akses hanya untuk mengenali akun dan
+membaca kalender Anda. Data acara hanya digunakan untuk menampilkan,
+mengelompokkan, mengurutkan, dan menghilangkan duplikat acara mendatang serta
+menyediakan tautan ke acara asli di Google Kalender.
 
 Data Google tidak digunakan untuk iklan, pembuatan profil, keputusan kredit atau
 kelayakan, maupun mengembangkan, meningkatkan, atau melatih model AI/ML umum.
@@ -71,23 +74,26 @@ lain. Kami tidak mengizinkan manusia membaca data Google Anda.
 
 ### 3.4 Penyimpanan dan perlindungan
 
-Autentikasi memakai alur OAuth 2.0 Authorization Code dengan PKCE; ekstensi
-tidak pernah menerima atau menyimpan kata sandi Google. Permintaan memakai
-HTTPS/TLS dan hanya akses baca yang diperlukan yang diminta.
+Chrome menangani proses login ke Google, menyimpan token akses sementara di
+memori, dan memperbaruinya sesuai kebutuhan. Ekstensi tidak pernah menerima kata
+sandi Google Anda atau token refresh Google. Permintaan ke Google menggunakan
+HTTPS/TLS.
 
-Detail acara hanya berada di memori browser. Token, pengenal, dan label akun
-disimpan secara lokal di penyimpanan browser, terisolasi pada origin ekstensi
-dan dilindungi profil browser serta kontrol sistem operasi. Data Google tidak
-dimasukkan ke analitik, diagnostik, atau log aplikasi.
+Ekstensi menyimpan detail acara dan token akses Google hanya di memori. Pengenal
+akun, alamat email, dan kategori yang Anda pilih disimpan di penyimpanan lokal
+ekstensi yang dilindungi oleh profil browser dan sistem operasi Anda. Data
+pengguna Google tidak disertakan dalam analitik, laporan diagnostik, atau log
+aplikasi.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Retensi dan penghapusan
 
-Detail acara dibuang saat halaman ditutup/dimuat ulang, diganti data baru, atau
-akun diputus. Token dan informasi akun hanya disimpan lokal selama akun
-terhubung. Memutus akun akan menghapusnya; menghapus ekstensi juga menghapus
-penyimpanan lokal ekstensi.
+Ekstensi membuang detail acara saat Anda menutup atau memuat ulang halaman, saat
+data baru menggantikan data lama, atau saat Anda memutuskan koneksi. Jika Anda
+memutuskan koneksi di pengaturan ekstensi, ekstensi berhenti mengirim permintaan
+kalender dan menghapus informasi akun yang disimpan secara lokal. Menghapus
+ekstensi juga akan menghapus penyimpanan lokalnya.
 
 Anda juga dapat mencabut akses di
 [Koneksi Akun Google](https://myaccount.google.com/connections), yang
