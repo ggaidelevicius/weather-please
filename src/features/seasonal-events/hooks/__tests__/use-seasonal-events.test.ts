@@ -1,7 +1,10 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { SeasonalBackground } from '../../core/types'
+import type {
+	SeasonalBackground,
+	SeasonalEventLocation,
+} from '../../core/types'
 
 import {
 	Hemisphere,
@@ -17,6 +20,7 @@ const effects = vi.hoisted(() => ({
 		(params: {
 			eventId: SeasonalEventId
 			hemisphere?: Hemisphere
+			location?: SeasonalEventLocation
 		}) => Promise<() => void>
 	>(),
 }))
@@ -88,6 +92,55 @@ describe('seasonal calendar midnight', () => {
 		expect(result.current).toBe(SeasonalEventId.DayOfTheDead)
 		unmount()
 		expect(vi.getTimerCount()).toBe(0)
+	})
+})
+
+describe('seasonal event locations', () => {
+	const sydney = { latitude: -33.87, longitude: 151.21 }
+
+	it.each([SeasonalEventId.NewYearsDay, SeasonalEventId.NewYearsEve])(
+		'restarts %s only when the coordinates change',
+		async (seasonalEventOverride) => {
+			const { rerender } = renderHook(
+				({ location }) =>
+					useSeasonalEvents({
+						isEnabled: true,
+						location,
+						seasonalEventOverride,
+					}),
+				{ initialProps: { location: sydney } },
+			)
+			await waitFor(() => expect(effects.run).toHaveBeenCalledOnce())
+			expect(effects.run).toHaveBeenLastCalledWith({
+				eventId: seasonalEventOverride,
+				hemisphere: undefined,
+				location: sydney,
+			})
+
+			await act(async () => rerender({ location: { ...sydney } }))
+			expect(effects.run).toHaveBeenCalledOnce()
+
+			const london = { latitude: 51.5, longitude: -0.12 }
+			await act(async () => rerender({ location: london }))
+			expect(effects.run).toHaveBeenCalledTimes(2)
+			expect(effects.run).toHaveBeenLastCalledWith({
+				eventId: seasonalEventOverride,
+				hemisphere: undefined,
+				location: london,
+			})
+		},
+	)
+
+	it('does not restart other events when the location changes', async () => {
+		const { rerender } = renderHook(
+			({ location }) => useSeasonalEvents({ isEnabled: true, location }),
+			{ initialProps: { location: sydney } },
+		)
+		await waitFor(() => expect(effects.run).toHaveBeenCalledOnce())
+		await act(async () =>
+			rerender({ location: { latitude: -37.8, longitude: 144.96 } }),
+		)
+		expect(effects.run).toHaveBeenCalledOnce()
 	})
 })
 

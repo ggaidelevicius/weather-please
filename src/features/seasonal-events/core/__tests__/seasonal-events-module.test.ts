@@ -35,6 +35,7 @@ describe('seasonal calendar dates', () => {
 		['2026-11-01', SeasonalEventId.DayOfTheDead],
 		['2026-11-02', SeasonalEventId.DayOfTheDead],
 		['2026-12-25', SeasonalEventId.ChristmasDay],
+		['2026-12-31', SeasonalEventId.NewYearsEve],
 	] as const)(
 		'matches %s using one-based calendar months',
 		(value, eventId) => {

@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0}（<0/>の間）"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:549
+#: src/features/weather/ui/tile.tsx:551
 msgid "{0} km/h"
 msgstr "{0} キロメートル/時"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:551
+#: src/features/weather/ui/tile.tsx:553
 msgid "{0} mph"
 msgstr "{0} マイル/時"
 
@@ -297,7 +297,7 @@ msgstr "AQIは0〜500のスケールで測定されます。数値が低いほ�
 msgid "As sunlight passes through Earth’s atmosphere, the shorter blue wavelengths scatter away while the longer red wavelengths bend toward the Moon."
 msgstr "太陽光が地球の大気を通ると、短い青の波長は散乱し、長い赤の波長が月へと曲がり込みます。"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:81
+#: src/features/settings/ui/sections/seasonal-settings.tsx:82
 msgid "Astronomy"
 msgstr "天文"
 
@@ -322,7 +322,7 @@ msgid "Automatic (seasonal)"
 msgstr "自動（季節に合わせる）"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:26
-#: src/features/weather/ui/tile.tsx:180
+#: src/features/weather/ui/tile.tsx:181
 msgid "Autumn Equinox"
 msgstr "秋分"
 
@@ -331,8 +331,8 @@ msgid "Average wind"
 msgstr "平均風速"
 
 #: src/features/settings/ui/sections/general-settings.tsx:68
-#: src/features/settings/ui/sections/seasonal-settings.tsx:169
-#: src/features/weather/ui/tile.tsx:598
+#: src/features/settings/ui/sections/seasonal-settings.tsx:171
+#: src/features/weather/ui/tile.tsx:600
 msgid "Background"
 msgstr "背景"
 
@@ -347,6 +347,10 @@ msgstr "重力が光の経路を曲げるため、降着円盤の一部はブラ
 #: src/features/seasonal-events/definitions/geminids.tsx:74
 msgid "Because it behaves like both an asteroid and a comet, it is sometimes described as a “rock comet”."
 msgstr "小惑星と彗星の両方のように振る舞うため、「ロック・コメット（岩の彗星）」と呼ばれることもあります。"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:27
+msgid "Bells, bonfires, and fireworks have long marked the turn of the year. In many traditions, the noise was meant to chase away bad luck before the new year began."
+msgstr "鐘やかがり火、花火は、古くから年の変わり目を告げてきました。多くの伝統では、新年を迎える前に大きな音で不運を追い払うとされていました。"
 
 #: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:220
 msgid "Below the horizon throughout this window."
@@ -402,7 +406,7 @@ msgid "Chinese records from 687 BC describe \"stars falling like rain\" — the 
 msgstr "紀元前687年の中国の記録には「星が雨のように降った」と描写されています — これはこと座流星群の最古の記録であり、あらゆる種類の流星観測の中でも最古の記録の一つです。"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:27
-#: src/features/weather/ui/tile.tsx:181
+#: src/features/weather/ui/tile.tsx:182
 msgid "Christmas Day"
 msgstr "クリスマス"
 
@@ -475,7 +479,7 @@ msgid "Day"
 msgstr "日"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:28
-#: src/features/weather/ui/tile.tsx:182
+#: src/features/weather/ui/tile.tsx:183
 msgid "Day of the Dead"
 msgstr "死者の日"
 
@@ -523,12 +527,12 @@ msgstr "接続解除"
 msgid "Dismiss"
 msgstr "閉じる"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:124
+#: src/features/settings/ui/sections/seasonal-settings.tsx:126
 msgid "Display"
 msgstr "表示"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:29
-#: src/features/weather/ui/tile.tsx:183
+#: src/features/weather/ui/tile.tsx:184
 msgid "Diwali"
 msgstr "ディワリ"
 
@@ -565,7 +569,7 @@ msgid "Each Orionid meteor is a tiny grain of dust shed by Halley's Comet — th
 msgstr "オリオン座流星群の各流星は、ハレー彗星が放出したごく小さな塵の粒です — 少なくとも紀元前240年から人々が観察し記録してきた同じ天体です。"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:30
-#: src/features/weather/ui/tile.tsx:184
+#: src/features/weather/ui/tile.tsx:185
 msgid "Earth Day"
 msgstr "アースデイ"
 
@@ -574,7 +578,7 @@ msgid "Earth Day invites a pause to notice the planet that sustains us, and to c
 msgstr "アースデイは、私たちを支える地球という惑星に目を向け、どう大切にしていくかを考えるための立ち止まる機会を与えてくれます。"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:31
-#: src/features/weather/ui/tile.tsx:185
+#: src/features/weather/ui/tile.tsx:186
 msgid "Easter"
 msgstr "イースター"
 
@@ -587,7 +591,7 @@ msgid "Eclipse glasses are essential during all partial phases. Only during the 
 msgstr "皆既食以外のすべての部分食の段階では日食グラスが必須です。完全に覆われる短い瞬間だけが、肉眼で見ても安全です。"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:32
-#: src/features/weather/ui/tile.tsx:186
+#: src/features/weather/ui/tile.tsx:187
 msgid "Eid al-Adha"
 msgstr "イード・アル＝アドハー"
 
@@ -596,7 +600,7 @@ msgid "Eid al-Adha is one of the most important festivals in Islam, closely link
 msgstr "イード・アル＝アドハーはイスラム教で最も重要な祝祭の一つで、ハッジ（巡礼）の季節と密接に結び付いています。"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:33
-#: src/features/weather/ui/tile.tsx:187
+#: src/features/weather/ui/tile.tsx:188
 msgid "Eid al-Fitr"
 msgstr "イード・アル＝フィトル"
 
@@ -612,7 +616,7 @@ msgstr "例年の極大期付近の目安であり、流星の活動や雲の予
 msgid "Eta Aquariids meteor shower"
 msgstr "みずがめ座η流星群"
 
-#: src/features/weather/ui/tile.tsx:188
+#: src/features/weather/ui/tile.tsx:189
 msgid "Eta Aquariids Meteor Shower"
 msgstr "みずがめ座η流星群"
 
@@ -625,7 +629,7 @@ msgid "Event description"
 msgstr "予定の説明"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:35
-#: src/features/weather/ui/tile.tsx:189
+#: src/features/weather/ui/tile.tsx:190
 msgid "Event Horizon Day"
 msgstr "イベント・ホライズン・デー"
 
@@ -774,7 +778,7 @@ msgstr "ふたご座流星群の流星は大多数のシャワーより遅く動
 msgid "Geminids meteor shower"
 msgstr "ふたご座流星群"
 
-#: src/features/weather/ui/tile.tsx:190
+#: src/features/weather/ui/tile.tsx:191
 msgid "Geminids Meteor Shower"
 msgstr "ふたご座流星群"
 
@@ -823,6 +827,7 @@ msgstr "良い"
 #: src/features/seasonal-events/definitions/leonids.tsx:98
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:80
 #: src/features/seasonal-events/definitions/lyrids.tsx:80
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:41
 #: src/features/seasonal-events/definitions/new-years.tsx:48
 #: src/features/seasonal-events/definitions/orionids.tsx:81
 #: src/features/seasonal-events/definitions/perseids.tsx:98
@@ -849,7 +854,7 @@ msgid "Halley’s Comet itself returns roughly every seventy-six years, but the 
 msgstr "ハレー彗星そのものは約76年ごとに戻ってきますが、残した塵の流れは毎年地球の軌道と交差します。"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:37
-#: src/features/weather/ui/tile.tsx:191
+#: src/features/weather/ui/tile.tsx:192
 msgid "Halloween"
 msgstr "ハロウィン"
 
@@ -858,7 +863,7 @@ msgid "Halloween is a night shaped by costumes, stories, and a playful sense of 
 msgstr "ハロウィンの夜は、衣装と物語、そして遊び心のある不穏さに形づくられています。"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:38
-#: src/features/weather/ui/tile.tsx:192
+#: src/features/weather/ui/tile.tsx:193
 msgid "Hanukkah"
 msgstr "ハヌカー"
 
@@ -917,6 +922,7 @@ msgstr "ペルセウス座流星群の記録は約2,000年前までさかのぼ�
 #: src/features/seasonal-events/definitions/holi.tsx:40
 #: src/features/seasonal-events/definitions/leonids.tsx:65
 #: src/features/seasonal-events/definitions/lyrids.tsx:64
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:24
 #: src/features/seasonal-events/definitions/new-years.tsx:31
 #: src/features/seasonal-events/definitions/orionids.tsx:65
 #: src/features/seasonal-events/definitions/perseids.tsx:65
@@ -931,7 +937,7 @@ msgid "History and meaning"
 msgstr "歴史と意味"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:39
-#: src/features/weather/ui/tile.tsx:193
+#: src/features/weather/ui/tile.tsx:194
 msgid "Holi"
 msgstr "ホーリー"
 
@@ -975,6 +981,10 @@ msgstr "多くの伝統で、春分・秋分は収穫したものだけでなく
 #: src/features/seasonal-events/definitions/leonids.tsx:101
 msgid "In most years, the Leonids produce only 10–15 meteors per hour. But during the 1966 storm, observers reported rates of thousands per minute — so many that some people thought the world was ending."
 msgstr "ほとんどの年、しし座流星群は時間当たり10〜15個の流星しか生まれません。しかし1966年のストームでは、観測者は毎分数千個を報告し、世界の終わりだと思った人もいました。"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:34
+msgid "In Spain, people eat twelve grapes at midnight, one for each chime of the clock. In Japan, temple bells ring 108 times."
+msgstr "スペインでは、真夜中の鐘の音に合わせて12粒のぶどうを食べます。日本では、寺の鐘が108回鳴らされます。"
 
 #: src/features/settings/ui/settings.tsx:56
 msgid "Integrations"
@@ -1090,7 +1100,7 @@ msgstr "伝説と風習"
 msgid "Leonids meteor shower"
 msgstr "しし座流星群"
 
-#: src/features/weather/ui/tile.tsx:194
+#: src/features/weather/ui/tile.tsx:195
 msgid "Leonids Meteor Shower"
 msgstr "しし座流星群"
 
@@ -1168,7 +1178,7 @@ msgid "Lowest visibility"
 msgstr "最低視程"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:41
-#: src/features/weather/ui/tile.tsx:195
+#: src/features/weather/ui/tile.tsx:196
 msgid "Lunar New Year"
 msgstr "旧正月"
 
@@ -1180,7 +1190,7 @@ msgstr "旧暦の最初の新月から始まり、最大15日間にわたる祝�
 msgid "Lyrids meteor shower"
 msgstr "こと座流星群"
 
-#: src/features/weather/ui/tile.tsx:196
+#: src/features/weather/ui/tile.tsx:197
 msgid "Lyrids Meteor Shower"
 msgstr "こと座流星群"
 
@@ -1221,6 +1231,10 @@ msgstr "一方、数十億羽の鳥が渡り鳥の最中で、星、磁場、世
 #: src/features/settings/ui/sections/general-settings.tsx:36
 msgid "Metric (km/h, mm)"
 msgstr "メートル法 (km/h, mm)"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:44
+msgid "Midnight reaches Kiribati’s Line Islands first. American Samoa waits another 25 hours."
+msgstr "最初に真夜中を迎えるのは、キリバスのライン諸島です。アメリカ領サモアが迎えるのは、その25時間後です。"
 
 #: src/features/weather/ui/details/detail-labels.tsx:14
 msgid "Moderate"
@@ -1271,13 +1285,22 @@ msgid "Never show this again"
 msgstr "再度表示しない"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:43
-#: src/features/weather/ui/tile.tsx:197
+#: src/features/weather/ui/tile.tsx:198
 msgid "New Year's Day"
 msgstr "元日"
 
 #: src/features/seasonal-events/definitions/new-years.tsx:17
 msgid "New Year’s Day serves as the calendar’s reset, marked by the first sunrise of the year and a shared moment of looking forward."
 msgstr "元日はいわば暦のリセットであり、最初の日の出や前夜の祝祭、そして未来へ目を向ける共有の瞬間で印づけられます。"
+
+#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/weather/ui/tile.tsx:199
+msgid "New Year's Eve"
+msgstr "大晦日"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:17
+msgid "New Year’s Eve is the last evening of the calendar year, spent waiting for midnight with friends, family, or a good view of the sky."
+msgstr "大晦日は一年の最後の夜です。友人や家族と、あるいは空のよく見える場所で、年が明ける瞬間を待ちます。"
 
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:95
 msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precisely that sunlight floods its inner chamber for just seventeen minutes around the winter solstice each year."
@@ -1356,15 +1379,15 @@ msgstr "翌日には色粉が空に舞い、人々は社会的な境界を越え
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "最も長い日には、薄暮が何時間も続き、完全な暗闇が訪れないこともあります。"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/settings/ui/sections/seasonal-settings.tsx:45
 msgid "Orionids meteor shower"
 msgstr "オリオン座流星群"
 
-#: src/features/weather/ui/tile.tsx:198
+#: src/features/weather/ui/tile.tsx:200
 msgid "Orionids Meteor Shower"
 msgstr "オリオン座流星群"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:105
+#: src/features/settings/ui/sections/seasonal-settings.tsx:107
 msgid "Other holidays"
 msgstr "その他の祝日"
 
@@ -1410,6 +1433,7 @@ msgstr "上書き設定"
 #: src/features/seasonal-events/definitions/leonids.tsx:49
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:31
 #: src/features/seasonal-events/definitions/lyrids.tsx:49
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:14
 #: src/features/seasonal-events/definitions/new-years.tsx:14
 #: src/features/seasonal-events/definitions/orionids.tsx:49
 #: src/features/seasonal-events/definitions/perseids.tsx:48
@@ -1460,11 +1484,11 @@ msgstr "定期的に位置情報を自動更新"
 msgid "Perseid meteors enter the atmosphere at roughly 60 km/s — fast enough that the larger ones compress the air ahead of them into a bright, explosive fireball."
 msgstr "ペルセウス座流星群の流星は毎秒約60kmで大気圏に入ります — 大きいものは前の空気を圧縮して明るく爆発的な火球を作るほどの速さです。"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:45
+#: src/features/settings/ui/sections/seasonal-settings.tsx:46
 msgid "Perseids meteor shower"
 msgstr "ペルセウス座流星群"
 
-#: src/features/weather/ui/tile.tsx:199
+#: src/features/weather/ui/tile.tsx:201
 msgid "Perseids Meteor Shower"
 msgstr "ペルセウス座流星群"
 
@@ -1499,11 +1523,11 @@ msgstr "降水確率"
 msgid "Precipitation includes rain and snow."
 msgstr "降水量には雨と雪が含まれます。"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:46
+#: src/features/settings/ui/sections/seasonal-settings.tsx:47
 msgid "Quadrantids meteor shower"
 msgstr "しぶんぎ座流星群"
 
-#: src/features/weather/ui/tile.tsx:200
+#: src/features/weather/ui/tile.tsx:202
 msgid "Quadrantids Meteor Shower"
 msgstr "しぶんぎ座流星群"
 
@@ -1524,7 +1548,7 @@ msgstr "再接続"
 msgid "Red envelopes, tangerines, and calligraphy couplets express wishes for abundance, happiness, and fresh beginnings."
 msgstr "紅包（赤い封筒）、みかん、対句の書は、豊かさや幸福、新たな始まりへの願いを表します。"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:95
+#: src/features/settings/ui/sections/seasonal-settings.tsx:96
 msgid "Religious & cultural"
 msgstr "宗教・文化"
 
@@ -1555,7 +1579,7 @@ msgid "School"
 msgstr "学校"
 
 #: src/features/settings/ui/sections/general-settings.tsx:105
-#: src/features/settings/ui/sections/seasonal-settings.tsx:134
+#: src/features/settings/ui/sections/seasonal-settings.tsx:136
 msgid "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
 msgstr "季節のエフェクトは、ブラウザーがソフトウェアレンダラーを使用しているように見えるため無効になっています。これらのエフェクトを見るにはハードウェアアクセラレーションを有効にしてください。"
 
@@ -1567,7 +1591,7 @@ msgstr "季節イベントの上書き"
 msgid "Seasonal events"
 msgstr "季節のイベント"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:65
+#: src/features/settings/ui/sections/seasonal-settings.tsx:66
 msgid "Seasons & nature"
 msgstr "季節と自然"
 
@@ -1617,11 +1641,11 @@ msgstr "高降水量アラートを表示"
 msgid "Show low visibility alerts"
 msgstr "低視認性アラートを表示"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:128
+#: src/features/settings/ui/sections/seasonal-settings.tsx:130
 msgid "Show seasonal events"
 msgstr "季節のイベントを表示"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:144
+#: src/features/settings/ui/sections/seasonal-settings.tsx:146
 msgid "Show seasonal tile glow"
 msgstr "季節のタイルの光を表示"
 
@@ -1629,8 +1653,8 @@ msgstr "季節のタイルの光を表示"
 msgid "Show strong wind alerts"
 msgstr "強風警報を表示する"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:180
-#: src/features/weather/ui/tile.tsx:590
+#: src/features/settings/ui/sections/seasonal-settings.tsx:182
+#: src/features/weather/ui/tile.tsx:592
 msgid "Show this event"
 msgstr "このイベントを表示"
 
@@ -1687,8 +1711,8 @@ msgstr "一部の予定を読み込めませんでした。しばらくしてか
 msgid "Spoof upcoming calendar events"
 msgstr "今後の予定を模擬表示"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:47
-#: src/features/weather/ui/tile.tsx:201
+#: src/features/settings/ui/sections/seasonal-settings.tsx:48
+#: src/features/weather/ui/tile.tsx:203
 msgid "Spring Equinox"
 msgstr "春分"
 
@@ -1724,8 +1748,8 @@ msgstr "提出"
 msgid "Suggested viewing window"
 msgstr "おすすめの観測時間帯"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:48
-#: src/features/weather/ui/tile.tsx:202
+#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/weather/ui/tile.tsx:204
 msgid "Summer Solstice"
 msgstr "夏至"
 
@@ -1821,7 +1845,7 @@ msgid "The exact shade of red depends on what's in Earth's atmosphere at the tim
 msgstr "正確な赤の色合いは、その時の地球の大気に何があるかによって異なります。大きな火山噴火の後は、月が特に暗く、ほとんど茶褐色の赤になることがあります。"
 
 #. placeholder {0}: descriptionMap[description as keyof typeof descriptionMap] ?? ( <Trans>unknown conditions</Trans> )
-#: src/features/weather/ui/tile.tsx:517
+#: src/features/weather/ui/tile.tsx:519
 msgid "The expected type of weather is {0}."
 msgstr "予想される天気は{0}です。"
 
@@ -1890,27 +1914,27 @@ msgid "The math is oddly encouraging — the trees planted on Earth Day since 19
 msgstr "数字は意外にも希望が持てます — 1970年以来のアースデイに植えられた木は今や数十億本に上ります。"
 
 #. placeholder {0}: Math.round(max)
-#: src/features/weather/ui/tile.tsx:479
+#: src/features/weather/ui/tile.tsx:481
 msgid "The maximum temperature will be {0} degrees celsius."
 msgstr "最高気温は{0}度Cになります。"
 
 #. placeholder {0}: Math.round((max * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:485
+#: src/features/weather/ui/tile.tsx:487
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "最高気温は{0}度ファーレンハイトになります。"
 
 #. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:543
+#: src/features/weather/ui/tile.tsx:545
 msgid "The maximum UV index will be {0}."
 msgstr "最大UV指数は{0}になります。"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:556
+#: src/features/weather/ui/tile.tsx:558
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "最大風速は時速{0}キロメートルになります。"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:562
+#: src/features/weather/ui/tile.tsx:564
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "最大風速は時速{0}マイルになります。"
 
@@ -1927,12 +1951,12 @@ msgid "The meteors enter the atmosphere at about 66 km/s, among the fastest of a
 msgstr "流星は毎秒約66kmで大気圏に入ります — 年間流星群の中でも最速の部類で、そのため長く残る光のトレイルを残すことが多いです。"
 
 #. placeholder {0}: Math.round(min)
-#: src/features/weather/ui/tile.tsx:498
+#: src/features/weather/ui/tile.tsx:500
 msgid "The minimum temperature will be {0} degrees celsius."
 msgstr "最低気温は{0}度セルシウスになります。"
 
 #. placeholder {0}: Math.round((min * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:504
+#: src/features/weather/ui/tile.tsx:506
 msgid "The minimum temperature will be {0} degrees fahrenheit."
 msgstr "最低気温は{0}度ファーレンハイトになります。"
 
@@ -2073,7 +2097,7 @@ msgid "Their radiant lies in the constellation Perseus. The shower is best place
 msgstr "放射点はペルセウス座にあります。この流星群は北半球で最も観測しやすく、南へ行くほど見えにくくなります。"
 
 #. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:576
+#: src/features/weather/ui/tile.tsx:578
 msgid "There is a {0}% chance of precipitation."
 msgstr "降水確率は{0}%です。"
 
@@ -2161,11 +2185,11 @@ msgstr "今日では、多くの人が皆既帯の中に立つために遠くま
 msgid "Tomorrow • {dateLabel}"
 msgstr "明日 • {dateLabel}"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/settings/ui/sections/seasonal-settings.tsx:50
 msgid "Total lunar eclipse"
 msgstr "皆既月食"
 
-#: src/features/weather/ui/tile.tsx:203
+#: src/features/weather/ui/tile.tsx:205
 msgid "Total Lunar Eclipse"
 msgstr "皆既月食"
 
@@ -2174,11 +2198,11 @@ msgstr "皆既月食"
 msgid "Total precipitation"
 msgstr "総降水量"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:50
+#: src/features/settings/ui/sections/seasonal-settings.tsx:51
 msgid "Total solar eclipse"
 msgstr "皆既日食"
 
-#: src/features/weather/ui/tile.tsx:204
+#: src/features/weather/ui/tile.tsx:206
 msgid "Total Solar Eclipse"
 msgstr "皆既日食"
 
@@ -2237,8 +2261,8 @@ msgstr "有害"
 msgid "Unhealthy for sensitive groups"
 msgstr "敏感な人に有害"
 
-#: src/features/weather/ui/tile.tsx:513
-#: src/features/weather/ui/tile.tsx:520
+#: src/features/weather/ui/tile.tsx:515
+#: src/features/weather/ui/tile.tsx:522
 msgid "unknown conditions"
 msgstr "不明な状態"
 
@@ -2274,8 +2298,8 @@ msgstr "例年の極大：{peakLabel}ごろ。"
 msgid "UV"
 msgstr "UV"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:51
-#: src/features/weather/ui/tile.tsx:205
+#: src/features/settings/ui/sections/seasonal-settings.tsx:52
+#: src/features/weather/ui/tile.tsx:207
 msgid "Valentine's Day"
 msgstr "バレンタインデー"
 
@@ -2429,8 +2453,8 @@ msgstr "風"
 msgid "Wind is making it feel cooler than the measured temperature right now."
 msgstr "風により、現在の実測気温よりも涼しく感じられます。"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:52
-#: src/features/weather/ui/tile.tsx:206
+#: src/features/settings/ui/sections/seasonal-settings.tsx:53
+#: src/features/weather/ui/tile.tsx:208
 msgid "Winter Solstice"
 msgstr "冬至"
 

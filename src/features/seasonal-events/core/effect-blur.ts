@@ -1,3 +1,7 @@
+// Bright effects set this so text in the detail views stays readable.
+export const SEASONAL_EVENT_DETAIL_BRIGHTNESS_ATTRIBUTE =
+	'data-seasonal-detail-brightness'
+
 const SEASONAL_EVENT_DETAIL_BLUR_FILTER = 'blur(20px)'
 const SEASONAL_EVENT_FILTER_TRANSITION_MS = 350
 const SEASONAL_EVENT_FILTER_TRANSITION = 'filter 350ms ease'
@@ -37,7 +41,7 @@ export const applySeasonalEventEffectBlur = ({
 		clearTransitionRestore(element)
 		element.style.transition = getBlurTransition(baseTransition)
 		element.style.filter = shouldBlurEffects
-			? getBlurredFilter(baseFilter)
+			? getDetailFilter({ baseFilter, element })
 			: baseFilter
 
 		if (!shouldBlurEffects) {
@@ -113,12 +117,21 @@ const getBaseStyleValue = ({
 	return styleValue
 }
 
-const getBlurredFilter = (baseFilter: string) => {
-	if (!baseFilter || baseFilter === 'none') {
-		return SEASONAL_EVENT_DETAIL_BLUR_FILTER
-	}
+const getDetailFilter = ({
+	baseFilter,
+	element,
+}: Readonly<{ baseFilter: string; element: HTMLElement }>) => {
+	const brightness = element.getAttribute(
+		SEASONAL_EVENT_DETAIL_BRIGHTNESS_ATTRIBUTE,
+	)
 
-	return `${baseFilter} ${SEASONAL_EVENT_DETAIL_BLUR_FILTER}`
+	return [
+		baseFilter === 'none' ? '' : baseFilter,
+		SEASONAL_EVENT_DETAIL_BLUR_FILTER,
+		brightness ? `brightness(${brightness})` : '',
+	]
+		.filter(Boolean)
+		.join(' ')
 }
 
 const getBlurTransition = (baseTransition: string) => {

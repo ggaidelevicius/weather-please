@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0} (<0/> 사이)"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:549
+#: src/features/weather/ui/tile.tsx:551
 msgid "{0} km/h"
 msgstr "{0} km/h"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:551
+#: src/features/weather/ui/tile.tsx:553
 msgid "{0} mph"
 msgstr "{0} mph"
 
@@ -297,7 +297,7 @@ msgstr "AQI는 0에서 500의 척도로 측정됩니다. 숫자가 낮을수록 
 msgid "As sunlight passes through Earth’s atmosphere, the shorter blue wavelengths scatter away while the longer red wavelengths bend toward the Moon."
 msgstr "햇빛이 지구 대기를 통과할 때 짧은 파장의 푸른빛은 산란되고, 더 긴 파장의 붉은빛은 굴절돼 달로 향합니다."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:81
+#: src/features/settings/ui/sections/seasonal-settings.tsx:82
 msgid "Astronomy"
 msgstr "천문학"
 
@@ -322,7 +322,7 @@ msgid "Automatic (seasonal)"
 msgstr "자동 (계절별)"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:26
-#: src/features/weather/ui/tile.tsx:180
+#: src/features/weather/ui/tile.tsx:181
 msgid "Autumn Equinox"
 msgstr "추분"
 
@@ -331,8 +331,8 @@ msgid "Average wind"
 msgstr "평균 풍속"
 
 #: src/features/settings/ui/sections/general-settings.tsx:68
-#: src/features/settings/ui/sections/seasonal-settings.tsx:169
-#: src/features/weather/ui/tile.tsx:598
+#: src/features/settings/ui/sections/seasonal-settings.tsx:171
+#: src/features/weather/ui/tile.tsx:600
 msgid "Background"
 msgstr "배경"
 
@@ -347,6 +347,10 @@ msgstr "중력이 빛의 경로를 구부리기 때문에 원반의 일부가 �
 #: src/features/seasonal-events/definitions/geminids.tsx:74
 msgid "Because it behaves like both an asteroid and a comet, it is sometimes described as a “rock comet”."
 msgstr "소행성과 혜성의 성격을 함께 보여 ‘바위 혜성’이라고도 불립니다."
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:27
+msgid "Bells, bonfires, and fireworks have long marked the turn of the year. In many traditions, the noise was meant to chase away bad luck before the new year began."
+msgstr "종소리와 모닥불, 불꽃놀이는 오래전부터 해가 바뀌는 순간을 알려 왔습니다. 많은 전통에서 큰 소리는 새해가 시작되기 전에 불운을 쫓기 위한 것이었습니다."
 
 #: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:220
 msgid "Below the horizon throughout this window."
@@ -402,7 +406,7 @@ msgid "Chinese records from 687 BC describe \"stars falling like rain\" — the 
 msgstr "기원전 687년 중국 기록에는 \"별들이 비처럼 쏟아졌다\"고 묘사되어 있습니다 — 가장 오래된 거문고자리 유성우 기록이자 어떤 종류의 유성 관측 중에서도 가장 오래된 기록 중 하나입니다."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:27
-#: src/features/weather/ui/tile.tsx:181
+#: src/features/weather/ui/tile.tsx:182
 msgid "Christmas Day"
 msgstr "크리스마스"
 
@@ -475,7 +479,7 @@ msgid "Day"
 msgstr "날"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:28
-#: src/features/weather/ui/tile.tsx:182
+#: src/features/weather/ui/tile.tsx:183
 msgid "Day of the Dead"
 msgstr "망자의 날"
 
@@ -523,12 +527,12 @@ msgstr "연결 해제"
 msgid "Dismiss"
 msgstr "닫기"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:124
+#: src/features/settings/ui/sections/seasonal-settings.tsx:126
 msgid "Display"
 msgstr "화면"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:29
-#: src/features/weather/ui/tile.tsx:183
+#: src/features/weather/ui/tile.tsx:184
 msgid "Diwali"
 msgstr "디왈리"
 
@@ -565,7 +569,7 @@ msgid "Each Orionid meteor is a tiny grain of dust shed by Halley's Comet — th
 msgstr "오리온자리 유성우의 각 유성은 핼리 혜성이 흘린 아주 작은 먼지 알갱이입니다 — 적어도 기원전 240년부터 사람들이 관측하고 기록해 온 바로 그 천체입니다."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:30
-#: src/features/weather/ui/tile.tsx:184
+#: src/features/weather/ui/tile.tsx:185
 msgid "Earth Day"
 msgstr "지구의 날"
 
@@ -574,7 +578,7 @@ msgid "Earth Day invites a pause to notice the planet that sustains us, and to c
 msgstr "지구의 날은 우리를 지탱하는 행성을 잠시 바라보고, 우리가 어떻게 돌볼지 생각해 보게 합니다."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:31
-#: src/features/weather/ui/tile.tsx:185
+#: src/features/weather/ui/tile.tsx:186
 msgid "Easter"
 msgstr "부활절"
 
@@ -587,7 +591,7 @@ msgid "Eclipse glasses are essential during all partial phases. Only during the 
 msgstr "부분 일식의 모든 단계에서 일식 안경은 필수입니다. 완전히 가려지는 짧은 순간에만 맨눈으로 봐도 안전합니다."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:32
-#: src/features/weather/ui/tile.tsx:186
+#: src/features/weather/ui/tile.tsx:187
 msgid "Eid al-Adha"
 msgstr "이드 알아드하"
 
@@ -596,7 +600,7 @@ msgid "Eid al-Adha is one of the most important festivals in Islam, closely link
 msgstr "이드 알아드하는 이슬람에서 가장 중요한 축제 중 하나로, 하지(Hajj) 순례의 시기와 밀접하게 연결돼 있습니다."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:33
-#: src/features/weather/ui/tile.tsx:187
+#: src/features/weather/ui/tile.tsx:188
 msgid "Eid al-Fitr"
 msgstr "이드 알피트르"
 
@@ -612,7 +616,7 @@ msgstr "일반적인 극대기 무렵의 추정치이며, 유성 활동이나 �
 msgid "Eta Aquariids meteor shower"
 msgstr "물병자리 에타 유성우"
 
-#: src/features/weather/ui/tile.tsx:188
+#: src/features/weather/ui/tile.tsx:189
 msgid "Eta Aquariids Meteor Shower"
 msgstr "물병자리 에타 유성우"
 
@@ -625,7 +629,7 @@ msgid "Event description"
 msgstr "일정 설명"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:35
-#: src/features/weather/ui/tile.tsx:189
+#: src/features/weather/ui/tile.tsx:190
 msgid "Event Horizon Day"
 msgstr "이벤트 호라이즌 데이"
 
@@ -774,7 +778,7 @@ msgstr "쌍둥이자리 유성우는 대부분의 유성우보다 느리게 움�
 msgid "Geminids meteor shower"
 msgstr "쌍둥이자리 유성우"
 
-#: src/features/weather/ui/tile.tsx:190
+#: src/features/weather/ui/tile.tsx:191
 msgid "Geminids Meteor Shower"
 msgstr "쌍둥이자리 유성우"
 
@@ -823,6 +827,7 @@ msgstr "좋음"
 #: src/features/seasonal-events/definitions/leonids.tsx:98
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:80
 #: src/features/seasonal-events/definitions/lyrids.tsx:80
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:41
 #: src/features/seasonal-events/definitions/new-years.tsx:48
 #: src/features/seasonal-events/definitions/orionids.tsx:81
 #: src/features/seasonal-events/definitions/perseids.tsx:98
@@ -849,7 +854,7 @@ msgid "Halley’s Comet itself returns roughly every seventy-six years, but the 
 msgstr "핼리 혜성은 약 76년마다 돌아오지만, 그가 남긴 먼지의 흐름은 매년 지구의 궤도를 가로지릅니다."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:37
-#: src/features/weather/ui/tile.tsx:191
+#: src/features/weather/ui/tile.tsx:192
 msgid "Halloween"
 msgstr "할로윈"
 
@@ -858,7 +863,7 @@ msgid "Halloween is a night shaped by costumes, stories, and a playful sense of 
 msgstr "할로윈은 의상과 이야기, 장난스러운 불안감이 빚어내는 밤입니다."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:38
-#: src/features/weather/ui/tile.tsx:192
+#: src/features/weather/ui/tile.tsx:193
 msgid "Hanukkah"
 msgstr "하누카"
 
@@ -917,6 +922,7 @@ msgstr "페르세우스자리 유성우의 기록은 거의 2,000년 전까지 �
 #: src/features/seasonal-events/definitions/holi.tsx:40
 #: src/features/seasonal-events/definitions/leonids.tsx:65
 #: src/features/seasonal-events/definitions/lyrids.tsx:64
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:24
 #: src/features/seasonal-events/definitions/new-years.tsx:31
 #: src/features/seasonal-events/definitions/orionids.tsx:65
 #: src/features/seasonal-events/definitions/perseids.tsx:65
@@ -931,7 +937,7 @@ msgid "History and meaning"
 msgstr "역사와 의미"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:39
-#: src/features/weather/ui/tile.tsx:193
+#: src/features/weather/ui/tile.tsx:194
 msgid "Holi"
 msgstr "홀리"
 
@@ -975,6 +981,10 @@ msgstr "많은 전통에서 춘분·추분은 거둔 것만을 뜻하지 않습�
 #: src/features/seasonal-events/definitions/leonids.tsx:101
 msgid "In most years, the Leonids produce only 10–15 meteors per hour. But during the 1966 storm, observers reported rates of thousands per minute — so many that some people thought the world was ending."
 msgstr "대부분의 해에 사자자리 유성우는 시간당 10~15개의 유성만을 만들어냅니다. 하지만 1966년 폭풍 때는 분당 수천 개가 관측되어 세상이 끝나는 줄 알았던 사람들도 있었습니다."
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:34
+msgid "In Spain, people eat twelve grapes at midnight, one for each chime of the clock. In Japan, temple bells ring 108 times."
+msgstr "스페인에서는 자정에 시계가 한 번 울릴 때마다 한 알씩, 포도 열두 알을 먹습니다. 일본에서는 사찰의 종이 108번 울립니다."
 
 #: src/features/settings/ui/settings.tsx:56
 msgid "Integrations"
@@ -1090,7 +1100,7 @@ msgstr "전설과 풍습"
 msgid "Leonids meteor shower"
 msgstr "사자자리 유성우"
 
-#: src/features/weather/ui/tile.tsx:194
+#: src/features/weather/ui/tile.tsx:195
 msgid "Leonids Meteor Shower"
 msgstr "사자자리 유성우"
 
@@ -1168,7 +1178,7 @@ msgid "Lowest visibility"
 msgstr "최저 가시거리"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:41
-#: src/features/weather/ui/tile.tsx:195
+#: src/features/weather/ui/tile.tsx:196
 msgid "Lunar New Year"
 msgstr "음력 새해"
 
@@ -1180,7 +1190,7 @@ msgstr "음력 새해는 음력 첫 초승달(신월)로 시작해, 최대 15일
 msgid "Lyrids meteor shower"
 msgstr "거문고자리 유성우"
 
-#: src/features/weather/ui/tile.tsx:196
+#: src/features/weather/ui/tile.tsx:197
 msgid "Lyrids Meteor Shower"
 msgstr "거문고자리 유성우"
 
@@ -1221,6 +1231,10 @@ msgstr "한편 수십억 마리의 새들이 이동 중이며, 별, 자기장, �
 #: src/features/settings/ui/sections/general-settings.tsx:36
 msgid "Metric (km/h, mm)"
 msgstr "미터법 (km/h, mm)"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:44
+msgid "Midnight reaches Kiribati’s Line Islands first. American Samoa waits another 25 hours."
+msgstr "자정은 키리바시의 라인 제도에 가장 먼저 찾아옵니다. 아메리칸사모아는 25시간을 더 기다립니다."
 
 #: src/features/weather/ui/details/detail-labels.tsx:14
 msgid "Moderate"
@@ -1271,13 +1285,22 @@ msgid "Never show this again"
 msgstr "다시 보지 않기"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:43
-#: src/features/weather/ui/tile.tsx:197
+#: src/features/weather/ui/tile.tsx:198
 msgid "New Year's Day"
 msgstr "새해 첫날"
 
 #: src/features/seasonal-events/definitions/new-years.tsx:17
 msgid "New Year’s Day serves as the calendar’s reset, marked by the first sunrise of the year and a shared moment of looking forward."
 msgstr "새해 첫날은 달력의 리셋처럼, 그 해의 첫 일출과 함께 앞으로를 바라보는 공동의 순간으로 표시됩니다."
+
+#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/weather/ui/tile.tsx:199
+msgid "New Year's Eve"
+msgstr "새해 전야"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:17
+msgid "New Year’s Eve is the last evening of the calendar year, spent waiting for midnight with friends, family, or a good view of the sky."
+msgstr "새해 전야는 한 해의 마지막 저녁으로, 친구나 가족과 함께 또는 하늘이 잘 보이는 곳에서 자정을 기다리는 시간입니다."
 
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:95
 msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precisely that sunlight floods its inner chamber for just seventeen minutes around the winter solstice each year."
@@ -1356,15 +1379,15 @@ msgstr "다음 날에는 색가루가 공기 가득 퍼지며, 사람들은 사�
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "가장 긴 날에는 황혼이 몇 시간씩 이어지고 완전한 어둠은 오지 않을 수도 있습니다."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/settings/ui/sections/seasonal-settings.tsx:45
 msgid "Orionids meteor shower"
 msgstr "오리온자리 유성우"
 
-#: src/features/weather/ui/tile.tsx:198
+#: src/features/weather/ui/tile.tsx:200
 msgid "Orionids Meteor Shower"
 msgstr "오리온자리 유성우"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:105
+#: src/features/settings/ui/sections/seasonal-settings.tsx:107
 msgid "Other holidays"
 msgstr "기타 공휴일"
 
@@ -1410,6 +1433,7 @@ msgstr "재정의"
 #: src/features/seasonal-events/definitions/leonids.tsx:49
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:31
 #: src/features/seasonal-events/definitions/lyrids.tsx:49
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:14
 #: src/features/seasonal-events/definitions/new-years.tsx:14
 #: src/features/seasonal-events/definitions/orionids.tsx:49
 #: src/features/seasonal-events/definitions/perseids.tsx:48
@@ -1460,11 +1484,11 @@ msgstr "주기적으로 위치 자동 업데이트"
 msgid "Perseid meteors enter the atmosphere at roughly 60 km/s — fast enough that the larger ones compress the air ahead of them into a bright, explosive fireball."
 msgstr "페르세우스자리 유성우의 유성은 초속 약 60km로 대기권에 진입합니다 — 큰 것들은 앞의 공기를 압축하여 밝고 폭발적인 화구를 만들 만큼 빠릅니다."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:45
+#: src/features/settings/ui/sections/seasonal-settings.tsx:46
 msgid "Perseids meteor shower"
 msgstr "페르세우스자리 유성우"
 
-#: src/features/weather/ui/tile.tsx:199
+#: src/features/weather/ui/tile.tsx:201
 msgid "Perseids Meteor Shower"
 msgstr "페르세우스자리 유성우"
 
@@ -1499,11 +1523,11 @@ msgstr "강수 확률"
 msgid "Precipitation includes rain and snow."
 msgstr "강수량에는 비와 눈이 포함됩니다."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:46
+#: src/features/settings/ui/sections/seasonal-settings.tsx:47
 msgid "Quadrantids meteor shower"
 msgstr "사분의자리 유성우"
 
-#: src/features/weather/ui/tile.tsx:200
+#: src/features/weather/ui/tile.tsx:202
 msgid "Quadrantids Meteor Shower"
 msgstr "사분의자리 유성우"
 
@@ -1524,7 +1548,7 @@ msgstr "다시 연결"
 msgid "Red envelopes, tangerines, and calligraphy couplets express wishes for abundance, happiness, and fresh beginnings."
 msgstr "붉은 봉투, 귤, 서예 대련은 풍요와 행복, 새로운 시작을 기원하는 마음을 담습니다."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:95
+#: src/features/settings/ui/sections/seasonal-settings.tsx:96
 msgid "Religious & cultural"
 msgstr "종교 및 문화"
 
@@ -1555,7 +1579,7 @@ msgid "School"
 msgstr "학교"
 
 #: src/features/settings/ui/sections/general-settings.tsx:105
-#: src/features/settings/ui/sections/seasonal-settings.tsx:134
+#: src/features/settings/ui/sections/seasonal-settings.tsx:136
 msgid "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
 msgstr "브라우저가 소프트웨어 렌더러를 사용하는 것으로 보여 계절 효과가 비활성화되었습니다. 이 효과를 보려면 하드웨어 가속을 활성화하세요."
 
@@ -1567,7 +1591,7 @@ msgstr "계절 이벤트 재정의"
 msgid "Seasonal events"
 msgstr "계절 이벤트"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:65
+#: src/features/settings/ui/sections/seasonal-settings.tsx:66
 msgid "Seasons & nature"
 msgstr "계절과 자연"
 
@@ -1617,11 +1641,11 @@ msgstr "강수량이 많은 경보 표시"
 msgid "Show low visibility alerts"
 msgstr "저시력 경보 표시"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:128
+#: src/features/settings/ui/sections/seasonal-settings.tsx:130
 msgid "Show seasonal events"
 msgstr "계절 이벤트 표시"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:144
+#: src/features/settings/ui/sections/seasonal-settings.tsx:146
 msgid "Show seasonal tile glow"
 msgstr "계절 타일 글로우 표시"
 
@@ -1629,8 +1653,8 @@ msgstr "계절 타일 글로우 표시"
 msgid "Show strong wind alerts"
 msgstr "강풍 경보 보이기"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:180
-#: src/features/weather/ui/tile.tsx:590
+#: src/features/settings/ui/sections/seasonal-settings.tsx:182
+#: src/features/weather/ui/tile.tsx:592
 msgid "Show this event"
 msgstr "이 이벤트 표시"
 
@@ -1687,8 +1711,8 @@ msgstr "일부 캘린더 일정을 불러올 수 없습니다. 잠시 후 다시
 msgid "Spoof upcoming calendar events"
 msgstr "예정된 캘린더 일정 모의 표시"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:47
-#: src/features/weather/ui/tile.tsx:201
+#: src/features/settings/ui/sections/seasonal-settings.tsx:48
+#: src/features/weather/ui/tile.tsx:203
 msgid "Spring Equinox"
 msgstr "춘분"
 
@@ -1724,8 +1748,8 @@ msgstr "제출"
 msgid "Suggested viewing window"
 msgstr "추천 관측 시간대"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:48
-#: src/features/weather/ui/tile.tsx:202
+#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/weather/ui/tile.tsx:204
 msgid "Summer Solstice"
 msgstr "하지"
 
@@ -1821,7 +1845,7 @@ msgid "The exact shade of red depends on what's in Earth's atmosphere at the tim
 msgstr "정확한 빨간색 음영은 그 시점에 지구 대기에 무엇이 있느냐에 달려 있습니다. 대형 화산 폭발 후에는 달이 특히 짙고 거의 갈색빛 빨간색으로 변할 수 있습니다."
 
 #. placeholder {0}: descriptionMap[description as keyof typeof descriptionMap] ?? ( <Trans>unknown conditions</Trans> )
-#: src/features/weather/ui/tile.tsx:517
+#: src/features/weather/ui/tile.tsx:519
 msgid "The expected type of weather is {0}."
 msgstr "예상되는 날씨 유형은 {0}입니다."
 
@@ -1890,27 +1914,27 @@ msgid "The math is oddly encouraging — the trees planted on Earth Day since 19
 msgstr "수치는 뜻밖에 희망적입니다 — 1970년부터 지구의 날에 심어진 나무는 이제 수십억 그루에 달합니다."
 
 #. placeholder {0}: Math.round(max)
-#: src/features/weather/ui/tile.tsx:479
+#: src/features/weather/ui/tile.tsx:481
 msgid "The maximum temperature will be {0} degrees celsius."
 msgstr "최고 기온은 {0}도 섭씨가 될 것입니다."
 
 #. placeholder {0}: Math.round((max * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:485
+#: src/features/weather/ui/tile.tsx:487
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "최고 기온은 {0}도 화씨가 될 것입니다."
 
 #. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:543
+#: src/features/weather/ui/tile.tsx:545
 msgid "The maximum UV index will be {0}."
 msgstr "최대 UV 지수는 {0}이 될 것입니다."
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:556
+#: src/features/weather/ui/tile.tsx:558
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "최대 풍속은 {0}킬로미터/시간이 될 것입니다."
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:562
+#: src/features/weather/ui/tile.tsx:564
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "최대 풍속은 {0}마일/시간이 될 것입니다."
 
@@ -1927,12 +1951,12 @@ msgid "The meteors enter the atmosphere at about 66 km/s, among the fastest of a
 msgstr "유성들은 초속 약 66km로 대기권에 진입합니다 — 연간 유성우 중 가장 빠른 편에 속하며, 이 때문에 종종 오래 지속되는 빛나는 흔적을 남깁니다."
 
 #. placeholder {0}: Math.round(min)
-#: src/features/weather/ui/tile.tsx:498
+#: src/features/weather/ui/tile.tsx:500
 msgid "The minimum temperature will be {0} degrees celsius."
 msgstr "최저 기온은 {0}도 섭씨가 될 것입니다."
 
 #. placeholder {0}: Math.round((min * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:504
+#: src/features/weather/ui/tile.tsx:506
 msgid "The minimum temperature will be {0} degrees fahrenheit."
 msgstr "최저 기온은 {0}도 화씨가 될 것입니다."
 
@@ -2073,7 +2097,7 @@ msgid "Their radiant lies in the constellation Perseus. The shower is best place
 msgstr "복사점은 페르세우스자리에 있습니다. 이 유성우는 북반구에서 관측하기 가장 좋으며, 남쪽으로 갈수록 관측하기 어려워집니다."
 
 #. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:576
+#: src/features/weather/ui/tile.tsx:578
 msgid "There is a {0}% chance of precipitation."
 msgstr "강수 확률은 {0}%입니다."
 
@@ -2161,11 +2185,11 @@ msgstr "오늘날 많은 사람들은 개기 경로 안에 서기 위해 먼 거
 msgid "Tomorrow • {dateLabel}"
 msgstr "내일 • {dateLabel}"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/settings/ui/sections/seasonal-settings.tsx:50
 msgid "Total lunar eclipse"
 msgstr "개기월식"
 
-#: src/features/weather/ui/tile.tsx:203
+#: src/features/weather/ui/tile.tsx:205
 msgid "Total Lunar Eclipse"
 msgstr "개기월식"
 
@@ -2174,11 +2198,11 @@ msgstr "개기월식"
 msgid "Total precipitation"
 msgstr "총 강수량"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:50
+#: src/features/settings/ui/sections/seasonal-settings.tsx:51
 msgid "Total solar eclipse"
 msgstr "개기일식"
 
-#: src/features/weather/ui/tile.tsx:204
+#: src/features/weather/ui/tile.tsx:206
 msgid "Total Solar Eclipse"
 msgstr "개기일식"
 
@@ -2237,8 +2261,8 @@ msgstr "나쁨"
 msgid "Unhealthy for sensitive groups"
 msgstr "민감군에 나쁨"
 
-#: src/features/weather/ui/tile.tsx:513
-#: src/features/weather/ui/tile.tsx:520
+#: src/features/weather/ui/tile.tsx:515
+#: src/features/weather/ui/tile.tsx:522
 msgid "unknown conditions"
 msgstr "알 수 없는 상태"
 
@@ -2274,8 +2298,8 @@ msgstr "일반적인 극대기: {peakLabel} 무렵."
 msgid "UV"
 msgstr "UV"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:51
-#: src/features/weather/ui/tile.tsx:205
+#: src/features/settings/ui/sections/seasonal-settings.tsx:52
+#: src/features/weather/ui/tile.tsx:207
 msgid "Valentine's Day"
 msgstr "발렌타인데이"
 
@@ -2429,8 +2453,8 @@ msgstr "바람"
 msgid "Wind is making it feel cooler than the measured temperature right now."
 msgstr "바람으로 인해 현재 측정된 기온보다 더 시원하게 느껴집니다."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:52
-#: src/features/weather/ui/tile.tsx:206
+#: src/features/settings/ui/sections/seasonal-settings.tsx:53
+#: src/features/weather/ui/tile.tsx:208
 msgid "Winter Solstice"
 msgstr "동지"
 

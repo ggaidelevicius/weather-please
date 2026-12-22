@@ -41,6 +41,7 @@ export const SEASONAL_EVENT_OPTION_LABELS = {
 	[SeasonalEventId.LunarNewYear]: <Trans>Lunar New Year</Trans>,
 	[SeasonalEventId.Lyrids]: <Trans>Lyrids meteor shower</Trans>,
 	[SeasonalEventId.NewYearsDay]: <Trans>New Year&apos;s Day</Trans>,
+	[SeasonalEventId.NewYearsEve]: <Trans>New Year&apos;s Eve</Trans>,
 	[SeasonalEventId.Orionids]: <Trans>Orionids meteor shower</Trans>,
 	[SeasonalEventId.Perseids]: <Trans>Perseids meteor shower</Trans>,
 	[SeasonalEventId.Quadrantids]: <Trans>Quadrantids meteor shower</Trans>,
@@ -96,6 +97,7 @@ export const SEASONAL_EVENT_SECTIONS = [
 	},
 	{
 		eventIds: [
+			SeasonalEventId.NewYearsEve,
 			SeasonalEventId.NewYearsDay,
 			SeasonalEventId.ValentinesDay,
 			SeasonalEventId.Halloween,

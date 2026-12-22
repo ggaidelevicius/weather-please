@@ -22,6 +22,7 @@ export enum SeasonalEventId {
 	LunarNewYear = 'lunar-new-year',
 	Lyrids = 'lyrids',
 	NewYearsDay = 'new-years-day',
+	NewYearsEve = 'new-years-eve',
 	Orionids = 'orionids',
 	Perseids = 'perseids',
 	Quadrantids = 'quadrantids',
@@ -45,7 +46,7 @@ export type SeasonalEvent = {
 	details?: SeasonalEventDetails
 	id: SeasonalEventId
 	isActive: (context: SeasonalEventContext) => boolean
-	run: (context: { hemisphere: Hemisphere }) => Promise<() => void>
+	run: (context: SeasonalEventRunContext) => Promise<() => void>
 	tileAccent?: SeasonalEventTileAccent
 }
 
@@ -58,9 +59,19 @@ export type SeasonalEventContext = {
 
 export type SeasonalEventDetails = () => ReactElement
 
+export type SeasonalEventLocation = {
+	latitude: number
+	longitude: number
+}
+
 export type SeasonalEventOverride =
 	| SeasonalEventId
 	| typeof SEASONAL_EVENT_OVERRIDE_NONE
+
+export type SeasonalEventRunContext = {
+	hemisphere: Hemisphere
+	location?: SeasonalEventLocation
+}
 
 export type SeasonalEventTileAccent = {
 	colors: readonly string[]

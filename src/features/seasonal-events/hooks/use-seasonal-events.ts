@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 
-import type { SeasonalBackground, SeasonalEventOverride } from '../core/types'
+import type {
+	SeasonalBackground,
+	SeasonalEventLocation,
+	SeasonalEventOverride,
+} from '../core/types'
 
 import { getCurrentDate, getCurrentDateTime } from '../../../shared/lib/time'
 import { applySeasonalEventEffectBlur } from '../core/effect-blur'
@@ -20,6 +24,7 @@ type UseSeasonalEventsOptions = {
 	isEnabled: boolean
 	isHydrated?: boolean
 	isOnboarded?: boolean
+	location?: SeasonalEventLocation
 	seasonalBackground?: SeasonalBackground
 	seasonalEventOverride?: SeasonalEventOverride
 	shouldBlurEffects?: boolean
@@ -42,6 +47,7 @@ export const useSeasonalEvents = ({
 	isEnabled,
 	isHydrated = true,
 	isOnboarded = true,
+	location,
 	seasonalBackground = SEASONAL_BACKGROUND_AUTOMATIC,
 	seasonalEventOverride = SEASONAL_EVENT_OVERRIDE_NONE,
 	shouldBlurEffects = false,
@@ -69,6 +75,11 @@ export const useSeasonalEvents = ({
 		effectiveActiveEvent === SeasonalEventId.ChristmasDay
 			? (hemisphere ?? Hemisphere.Northern)
 			: undefined
+	const usesSunTimes =
+		effectiveActiveEvent === SeasonalEventId.NewYearsDay ||
+		effectiveActiveEvent === SeasonalEventId.NewYearsEve
+	const effectLatitude = usesSunTimes ? location?.latitude : undefined
+	const effectLongitude = usesSunTimes ? location?.longitude : undefined
 
 	useEffect(() => {
 		if (!shouldResolveActiveEvent) {
@@ -161,6 +172,10 @@ export const useSeasonalEvents = ({
 				const nextCleanup = await seasonalEvents.runSeasonalEvent({
 					eventId: effectiveActiveEvent,
 					hemisphere: effectHemisphere,
+					location:
+						effectLatitude === undefined || effectLongitude === undefined
+							? undefined
+							: { latitude: effectLatitude, longitude: effectLongitude },
 				})
 
 				if (hasCanceled) {
@@ -180,7 +195,7 @@ export const useSeasonalEvents = ({
 			hasCanceled = true
 			cleanup()
 		}
-	}, [effectiveActiveEvent, effectHemisphere])
+	}, [effectiveActiveEvent, effectHemisphere, effectLatitude, effectLongitude])
 
 	useEffect(() => {
 		if (!effectiveActiveEvent || typeof document === 'undefined') {

@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0} antara <0/>"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:549
+#: src/features/weather/ui/tile.tsx:551
 msgid "{0} km/h"
 msgstr "{0} km/j"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:551
+#: src/features/weather/ui/tile.tsx:553
 msgid "{0} mph"
 msgstr "{0} mph"
 
@@ -297,7 +297,7 @@ msgstr "AQI diukur pada skala 0–500. Angka yang lebih rendah berarti udara yan
 msgid "As sunlight passes through Earth’s atmosphere, the shorter blue wavelengths scatter away while the longer red wavelengths bend toward the Moon."
 msgstr "Saat sinar matahari melewati atmosfer Bumi, panjang gelombang biru yang lebih pendek tersebar, sementara panjang gelombang merah yang lebih panjang dibelokkan menuju Bulan."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:81
+#: src/features/settings/ui/sections/seasonal-settings.tsx:82
 msgid "Astronomy"
 msgstr "Astronomi"
 
@@ -322,7 +322,7 @@ msgid "Automatic (seasonal)"
 msgstr "Otomatis (musiman)"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:26
-#: src/features/weather/ui/tile.tsx:180
+#: src/features/weather/ui/tile.tsx:181
 msgid "Autumn Equinox"
 msgstr "Ekuinoks musim gugur"
 
@@ -331,8 +331,8 @@ msgid "Average wind"
 msgstr "Angin rata-rata"
 
 #: src/features/settings/ui/sections/general-settings.tsx:68
-#: src/features/settings/ui/sections/seasonal-settings.tsx:169
-#: src/features/weather/ui/tile.tsx:598
+#: src/features/settings/ui/sections/seasonal-settings.tsx:171
+#: src/features/weather/ui/tile.tsx:600
 msgid "Background"
 msgstr "Latar belakang"
 
@@ -347,6 +347,10 @@ msgstr "Karena gravitasi membelokkan jalur cahaya, bagian-bagian cakram tampak m
 #: src/features/seasonal-events/definitions/geminids.tsx:74
 msgid "Because it behaves like both an asteroid and a comet, it is sometimes described as a “rock comet”."
 msgstr "Karena perilakunya seperti asteroid sekaligus komet, ia kadang disebut sebagai “komet batu”."
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:27
+msgid "Bells, bonfires, and fireworks have long marked the turn of the year. In many traditions, the noise was meant to chase away bad luck before the new year began."
+msgstr "Lonceng, api unggun, dan kembang api sudah lama menandai pergantian tahun. Dalam banyak tradisi, suara bising dimaksudkan untuk mengusir nasib buruk sebelum tahun baru dimulai."
 
 #: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:220
 msgid "Below the horizon throughout this window."
@@ -402,7 +406,7 @@ msgid "Chinese records from 687 BC describe \"stars falling like rain\" — the 
 msgstr "Catatan Tiongkok dari tahun 687 SM menggambarkan \"bintang-bintang jatuh seperti hujan\" — laporan tertua yang diketahui tentang Lyrid, dan salah satu pengamatan meteor tertua yang pernah didokumentasikan."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:27
-#: src/features/weather/ui/tile.tsx:181
+#: src/features/weather/ui/tile.tsx:182
 msgid "Christmas Day"
 msgstr "Hari Natal"
 
@@ -475,7 +479,7 @@ msgid "Day"
 msgstr "Hari"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:28
-#: src/features/weather/ui/tile.tsx:182
+#: src/features/weather/ui/tile.tsx:183
 msgid "Day of the Dead"
 msgstr "Hari Orang Mati"
 
@@ -523,12 +527,12 @@ msgstr "Putuskan"
 msgid "Dismiss"
 msgstr "Tutup"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:124
+#: src/features/settings/ui/sections/seasonal-settings.tsx:126
 msgid "Display"
 msgstr "Tampilan"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:29
-#: src/features/weather/ui/tile.tsx:183
+#: src/features/weather/ui/tile.tsx:184
 msgid "Diwali"
 msgstr "Diwali"
 
@@ -565,7 +569,7 @@ msgid "Each Orionid meteor is a tiny grain of dust shed by Halley's Comet — th
 msgstr "Setiap meteor Orionid adalah butiran debu kecil yang ditinggalkan oleh Komet Halley — objek yang sama yang telah diamati dan dicatat orang sejak setidaknya tahun 240 SM."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:30
-#: src/features/weather/ui/tile.tsx:184
+#: src/features/weather/ui/tile.tsx:185
 msgid "Earth Day"
 msgstr "Hari Bumi"
 
@@ -574,7 +578,7 @@ msgid "Earth Day invites a pause to notice the planet that sustains us, and to c
 msgstr "Hari Bumi mengajak berhenti sejenak untuk memperhatikan planet yang menopang kita, dan mempertimbangkan bagaimana kita merawatnya."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:31
-#: src/features/weather/ui/tile.tsx:185
+#: src/features/weather/ui/tile.tsx:186
 msgid "Easter"
 msgstr "Paskah"
 
@@ -587,7 +591,7 @@ msgid "Eclipse glasses are essential during all partial phases. Only during the 
 msgstr "Kacamata gerhana sangat penting selama semua fase parsial. Hanya selama beberapa detik singkat saat cakupan total sajalah aman untuk melihat dengan mata telanjang."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:32
-#: src/features/weather/ui/tile.tsx:186
+#: src/features/weather/ui/tile.tsx:187
 msgid "Eid al-Adha"
 msgstr "Idul Adha"
 
@@ -596,7 +600,7 @@ msgid "Eid al-Adha is one of the most important festivals in Islam, closely link
 msgstr "Idul Adha adalah salah satu festival terpenting dalam Islam, yang terkait erat dengan musim ibadah haji."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:33
-#: src/features/weather/ui/tile.tsx:187
+#: src/features/weather/ui/tile.tsx:188
 msgid "Eid al-Fitr"
 msgstr "Idul Fitri"
 
@@ -612,7 +616,7 @@ msgstr "Perkiraan untuk waktu sekitar puncak biasanya, bukan prakiraan aktivitas
 msgid "Eta Aquariids meteor shower"
 msgstr "Hujan meteor Eta Aquariid"
 
-#: src/features/weather/ui/tile.tsx:188
+#: src/features/weather/ui/tile.tsx:189
 msgid "Eta Aquariids Meteor Shower"
 msgstr "Hujan meteor Eta Aquariid"
 
@@ -625,7 +629,7 @@ msgid "Event description"
 msgstr "Deskripsi acara"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:35
-#: src/features/weather/ui/tile.tsx:189
+#: src/features/weather/ui/tile.tsx:190
 msgid "Event Horizon Day"
 msgstr "Hari Cakrawala Peristiwa"
 
@@ -774,7 +778,7 @@ msgstr "Meteor Geminid bergerak lebih lambat dari kebanyakan hujan meteor, yang 
 msgid "Geminids meteor shower"
 msgstr "Hujan meteor Geminid"
 
-#: src/features/weather/ui/tile.tsx:190
+#: src/features/weather/ui/tile.tsx:191
 msgid "Geminids Meteor Shower"
 msgstr "Hujan meteor Geminid"
 
@@ -823,6 +827,7 @@ msgstr "Baik"
 #: src/features/seasonal-events/definitions/leonids.tsx:98
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:80
 #: src/features/seasonal-events/definitions/lyrids.tsx:80
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:41
 #: src/features/seasonal-events/definitions/new-years.tsx:48
 #: src/features/seasonal-events/definitions/orionids.tsx:81
 #: src/features/seasonal-events/definitions/perseids.tsx:98
@@ -849,7 +854,7 @@ msgid "Halley’s Comet itself returns roughly every seventy-six years, but the 
 msgstr "Komet Halley sendiri kembali kira-kira setiap tujuh puluh enam tahun, tetapi aliran debu yang ditinggalkannya melintasi jalur Bumi setiap tahun."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:37
-#: src/features/weather/ui/tile.tsx:191
+#: src/features/weather/ui/tile.tsx:192
 msgid "Halloween"
 msgstr "Halloween"
 
@@ -858,7 +863,7 @@ msgid "Halloween is a night shaped by costumes, stories, and a playful sense of 
 msgstr "Halloween adalah malam yang dibentuk oleh kostum, cerita, dan rasa tidak nyaman yang menyenangkan."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:38
-#: src/features/weather/ui/tile.tsx:192
+#: src/features/weather/ui/tile.tsx:193
 msgid "Hanukkah"
 msgstr "Hanukkah"
 
@@ -917,6 +922,7 @@ msgstr "Catatan sejarah tentang Perseid membentang hampir dua ribu tahun, menjad
 #: src/features/seasonal-events/definitions/holi.tsx:40
 #: src/features/seasonal-events/definitions/leonids.tsx:65
 #: src/features/seasonal-events/definitions/lyrids.tsx:64
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:24
 #: src/features/seasonal-events/definitions/new-years.tsx:31
 #: src/features/seasonal-events/definitions/orionids.tsx:65
 #: src/features/seasonal-events/definitions/perseids.tsx:65
@@ -931,7 +937,7 @@ msgid "History and meaning"
 msgstr "Sejarah dan makna"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:39
-#: src/features/weather/ui/tile.tsx:193
+#: src/features/weather/ui/tile.tsx:194
 msgid "Holi"
 msgstr "Holi"
 
@@ -975,6 +981,10 @@ msgstr "Dalam banyak tradisi, ekuinoks bukan hanya tentang apa yang telah dipane
 #: src/features/seasonal-events/definitions/leonids.tsx:101
 msgid "In most years, the Leonids produce only 10–15 meteors per hour. But during the 1966 storm, observers reported rates of thousands per minute — so many that some people thought the world was ending."
 msgstr "Di sebagian besar tahun, Leonid hanya menghasilkan 10–15 meteor per jam. Namun selama badai tahun 1966, para pengamat melaporkan tingkat ribuan per menit — begitu banyak sehingga beberapa orang mengira dunia akan berakhir."
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:34
+msgid "In Spain, people eat twelve grapes at midnight, one for each chime of the clock. In Japan, temple bells ring 108 times."
+msgstr "Di Spanyol, orang makan dua belas butir anggur pada tengah malam, satu untuk setiap dentang jam. Di Jepang, lonceng kuil berbunyi 108 kali."
 
 #: src/features/settings/ui/settings.tsx:56
 msgid "Integrations"
@@ -1090,7 +1100,7 @@ msgstr "Legenda dan tradisi"
 msgid "Leonids meteor shower"
 msgstr "Hujan meteor Leonid"
 
-#: src/features/weather/ui/tile.tsx:194
+#: src/features/weather/ui/tile.tsx:195
 msgid "Leonids Meteor Shower"
 msgstr "Hujan meteor Leonid"
 
@@ -1168,7 +1178,7 @@ msgid "Lowest visibility"
 msgstr "Jarak pandang terendah"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:41
-#: src/features/weather/ui/tile.tsx:195
+#: src/features/weather/ui/tile.tsx:196
 msgid "Lunar New Year"
 msgstr "Tahun Baru Imlek"
 
@@ -1180,7 +1190,7 @@ msgstr "Tahun Baru Imlek dimulai dengan bulan baru pertama dalam kalender lunar 
 msgid "Lyrids meteor shower"
 msgstr "Hujan meteor Lyrid"
 
-#: src/features/weather/ui/tile.tsx:196
+#: src/features/weather/ui/tile.tsx:197
 msgid "Lyrids Meteor Shower"
 msgstr "Hujan meteor Lyrid"
 
@@ -1221,6 +1231,10 @@ msgstr "Sementara itu, miliaran burung sedang dalam proses migrasi, menavigasi m
 #: src/features/settings/ui/sections/general-settings.tsx:36
 msgid "Metric (km/h, mm)"
 msgstr "Metrik (km/h, mm)"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:44
+msgid "Midnight reaches Kiribati’s Line Islands first. American Samoa waits another 25 hours."
+msgstr "Tengah malam lebih dulu tiba di Kepulauan Line, Kiribati. Samoa Amerika menunggu 25 jam lagi."
 
 #: src/features/weather/ui/details/detail-labels.tsx:14
 msgid "Moderate"
@@ -1271,13 +1285,22 @@ msgid "Never show this again"
 msgstr "Jangan tampilkan ini lagi"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:43
-#: src/features/weather/ui/tile.tsx:197
+#: src/features/weather/ui/tile.tsx:198
 msgid "New Year's Day"
 msgstr "Tahun Baru"
 
 #: src/features/seasonal-events/definitions/new-years.tsx:17
 msgid "New Year’s Day serves as the calendar’s reset, marked by the first sunrise of the year and a shared moment of looking forward."
 msgstr "Hari Tahun Baru berfungsi sebagai reset kalender, ditandai oleh matahari terbit pertama tahun ini dan momen bersama untuk menatap ke depan."
+
+#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/weather/ui/tile.tsx:199
+msgid "New Year's Eve"
+msgstr "Malam Tahun Baru"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:17
+msgid "New Year’s Eve is the last evening of the calendar year, spent waiting for midnight with friends, family, or a good view of the sky."
+msgstr "Malam Tahun Baru adalah malam terakhir dalam tahun kalender, saat orang menunggu tengah malam bersama teman, keluarga, atau pemandangan langit yang indah."
 
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:95
 msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precisely that sunlight floods its inner chamber for just seventeen minutes around the winter solstice each year."
@@ -1356,15 +1379,15 @@ msgstr "Keesokan harinya, bubuk warna memenuhi udara saat orang-orang melampaui 
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "Pada hari terpanjang, senja berlangsung selama berjam-jam dan kegelapan penuh mungkin tidak pernah tiba."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/settings/ui/sections/seasonal-settings.tsx:45
 msgid "Orionids meteor shower"
 msgstr "Hujan meteor Orionid"
 
-#: src/features/weather/ui/tile.tsx:198
+#: src/features/weather/ui/tile.tsx:200
 msgid "Orionids Meteor Shower"
 msgstr "Hujan meteor Orionid"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:105
+#: src/features/settings/ui/sections/seasonal-settings.tsx:107
 msgid "Other holidays"
 msgstr "Hari libur lainnya"
 
@@ -1410,6 +1433,7 @@ msgstr "Penimpaan"
 #: src/features/seasonal-events/definitions/leonids.tsx:49
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:31
 #: src/features/seasonal-events/definitions/lyrids.tsx:49
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:14
 #: src/features/seasonal-events/definitions/new-years.tsx:14
 #: src/features/seasonal-events/definitions/orionids.tsx:49
 #: src/features/seasonal-events/definitions/perseids.tsx:48
@@ -1460,11 +1484,11 @@ msgstr "Secara berkala perbarui lokasi secara otomatis"
 msgid "Perseid meteors enter the atmosphere at roughly 60 km/s — fast enough that the larger ones compress the air ahead of them into a bright, explosive fireball."
 msgstr "Meteor Perseid memasuki atmosfer dengan kecepatan sekitar 60 km/s — cukup cepat sehingga yang lebih besar menekan udara di depannya menjadi bola api yang terang dan eksplosif."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:45
+#: src/features/settings/ui/sections/seasonal-settings.tsx:46
 msgid "Perseids meteor shower"
 msgstr "Hujan meteor Perseid"
 
-#: src/features/weather/ui/tile.tsx:199
+#: src/features/weather/ui/tile.tsx:201
 msgid "Perseids Meteor Shower"
 msgstr "Hujan meteor Perseid"
 
@@ -1499,11 +1523,11 @@ msgstr "Peluang hujan"
 msgid "Precipitation includes rain and snow."
 msgstr "Curah hujan mencakup hujan dan salju."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:46
+#: src/features/settings/ui/sections/seasonal-settings.tsx:47
 msgid "Quadrantids meteor shower"
 msgstr "Hujan meteor Quadrantid"
 
-#: src/features/weather/ui/tile.tsx:200
+#: src/features/weather/ui/tile.tsx:202
 msgid "Quadrantids Meteor Shower"
 msgstr "Hujan meteor Quadrantid"
 
@@ -1524,7 +1548,7 @@ msgstr "Hubungkan kembali"
 msgid "Red envelopes, tangerines, and calligraphy couplets express wishes for abundance, happiness, and fresh beginnings."
 msgstr "Angpao merah, jeruk mandarin, dan kuplet kaligrafi menyampaikan harapan akan kelimpahan, kebahagiaan, dan awal yang segar."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:95
+#: src/features/settings/ui/sections/seasonal-settings.tsx:96
 msgid "Religious & cultural"
 msgstr "Keagamaan & budaya"
 
@@ -1555,7 +1579,7 @@ msgid "School"
 msgstr "Sekolah"
 
 #: src/features/settings/ui/sections/general-settings.tsx:105
-#: src/features/settings/ui/sections/seasonal-settings.tsx:134
+#: src/features/settings/ui/sections/seasonal-settings.tsx:136
 msgid "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
 msgstr "Efek musiman dinonaktifkan karena browser Anda tampaknya menggunakan renderer perangkat lunak. Aktifkan akselerasi perangkat keras untuk melihat efek ini."
 
@@ -1567,7 +1591,7 @@ msgstr "Penimpaan acara musiman"
 msgid "Seasonal events"
 msgstr "Acara musiman"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:65
+#: src/features/settings/ui/sections/seasonal-settings.tsx:66
 msgid "Seasons & nature"
 msgstr "Musim & alam"
 
@@ -1617,11 +1641,11 @@ msgstr "Tampilkan peringatan presipitasi tinggi"
 msgid "Show low visibility alerts"
 msgstr "Tampilkan peringatan visibilitas rendah"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:128
+#: src/features/settings/ui/sections/seasonal-settings.tsx:130
 msgid "Show seasonal events"
 msgstr "Tampilkan acara musiman"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:144
+#: src/features/settings/ui/sections/seasonal-settings.tsx:146
 msgid "Show seasonal tile glow"
 msgstr "Tampilkan cahaya ubin musiman"
 
@@ -1629,8 +1653,8 @@ msgstr "Tampilkan cahaya ubin musiman"
 msgid "Show strong wind alerts"
 msgstr "Tampilkan peringatan angin kencang"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:180
-#: src/features/weather/ui/tile.tsx:590
+#: src/features/settings/ui/sections/seasonal-settings.tsx:182
+#: src/features/weather/ui/tile.tsx:592
 msgid "Show this event"
 msgstr "Tampilkan acara ini"
 
@@ -1687,8 +1711,8 @@ msgstr "Beberapa acara kalender tidak dapat dimuat. Coba lagi sebentar lagi."
 msgid "Spoof upcoming calendar events"
 msgstr "Tirukan acara kalender mendatang"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:47
-#: src/features/weather/ui/tile.tsx:201
+#: src/features/settings/ui/sections/seasonal-settings.tsx:48
+#: src/features/weather/ui/tile.tsx:203
 msgid "Spring Equinox"
 msgstr "Ekuinoks musim semi"
 
@@ -1724,8 +1748,8 @@ msgstr "Kirim"
 msgid "Suggested viewing window"
 msgstr "Waktu pengamatan yang disarankan"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:48
-#: src/features/weather/ui/tile.tsx:202
+#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/weather/ui/tile.tsx:204
 msgid "Summer Solstice"
 msgstr "Solstis musim panas"
 
@@ -1821,7 +1845,7 @@ msgid "The exact shade of red depends on what's in Earth's atmosphere at the tim
 msgstr "Nuansa merah yang tepat bergantung pada apa yang ada di atmosfer Bumi saat itu. Setelah letusan gunung berapi besar, Bulan bisa berubah menjadi merah yang sangat gelap, hampir kecokelatan."
 
 #. placeholder {0}: descriptionMap[description as keyof typeof descriptionMap] ?? ( <Trans>unknown conditions</Trans> )
-#: src/features/weather/ui/tile.tsx:517
+#: src/features/weather/ui/tile.tsx:519
 msgid "The expected type of weather is {0}."
 msgstr "Tipe cuaca yang diharapkan adalah {0}."
 
@@ -1890,27 +1914,27 @@ msgid "The math is oddly encouraging — the trees planted on Earth Day since 19
 msgstr "Angkanya ternyata sangat menggembirakan — pohon-pohon yang ditanam sejak Hari Bumi 1970 kini berjumlah miliaran."
 
 #. placeholder {0}: Math.round(max)
-#: src/features/weather/ui/tile.tsx:479
+#: src/features/weather/ui/tile.tsx:481
 msgid "The maximum temperature will be {0} degrees celsius."
 msgstr "Suhu maksimum akan mencapai {0} derajat celsius."
 
 #. placeholder {0}: Math.round((max * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:485
+#: src/features/weather/ui/tile.tsx:487
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "Suhu maksimum akan mencapai {0} derajat fahrenheit."
 
 #. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:543
+#: src/features/weather/ui/tile.tsx:545
 msgid "The maximum UV index will be {0}."
 msgstr "Indeks UV maksimum akan mencapai {0}."
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:556
+#: src/features/weather/ui/tile.tsx:558
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "Kecepatan angin maksimum akan mencapai {0} kilometer per jam."
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:562
+#: src/features/weather/ui/tile.tsx:564
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "Kecepatan angin maksimum akan mencapai {0} mil per jam."
 
@@ -1927,12 +1951,12 @@ msgid "The meteors enter the atmosphere at about 66 km/s, among the fastest of a
 msgstr "Meteor-meteor memasuki atmosfer dengan kecepatan sekitar 66 km/s, termasuk yang tercepat dari hujan meteor tahunan mana pun, itulah mengapa mereka sering meninggalkan jejak cahaya yang bertahan lama."
 
 #. placeholder {0}: Math.round(min)
-#: src/features/weather/ui/tile.tsx:498
+#: src/features/weather/ui/tile.tsx:500
 msgid "The minimum temperature will be {0} degrees celsius."
 msgstr "Suhu minimum akan mencapai {0} derajat celsius."
 
 #. placeholder {0}: Math.round((min * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:504
+#: src/features/weather/ui/tile.tsx:506
 msgid "The minimum temperature will be {0} degrees fahrenheit."
 msgstr "Suhu minimum akan mencapai {0} derajat fahrenheit."
 
@@ -2073,7 +2097,7 @@ msgid "Their radiant lies in the constellation Perseus. The shower is best place
 msgstr "Radiannya berada di rasi Perseus. Hujan meteor ini paling baik diamati dari belahan Bumi utara, dan semakin sulit terlihat ke arah selatan."
 
 #. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:576
+#: src/features/weather/ui/tile.tsx:578
 msgid "There is a {0}% chance of precipitation."
 msgstr "Ada kemungkinan {0}% akan terjadi presipitasi."
 
@@ -2161,11 +2185,11 @@ msgstr "Saat ini, banyak orang menempuh perjalanan jauh untuk berdiri di dalam j
 msgid "Tomorrow • {dateLabel}"
 msgstr "Besok • {dateLabel}"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/settings/ui/sections/seasonal-settings.tsx:50
 msgid "Total lunar eclipse"
 msgstr "Gerhana Bulan Total"
 
-#: src/features/weather/ui/tile.tsx:203
+#: src/features/weather/ui/tile.tsx:205
 msgid "Total Lunar Eclipse"
 msgstr "Gerhana Bulan Total"
 
@@ -2174,11 +2198,11 @@ msgstr "Gerhana Bulan Total"
 msgid "Total precipitation"
 msgstr "Total curah hujan"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:50
+#: src/features/settings/ui/sections/seasonal-settings.tsx:51
 msgid "Total solar eclipse"
 msgstr "Gerhana Matahari Total"
 
-#: src/features/weather/ui/tile.tsx:204
+#: src/features/weather/ui/tile.tsx:206
 msgid "Total Solar Eclipse"
 msgstr "Gerhana Matahari Total"
 
@@ -2237,8 +2261,8 @@ msgstr "Tidak sehat"
 msgid "Unhealthy for sensitive groups"
 msgstr "Tidak sehat untuk kelompok sensitif"
 
-#: src/features/weather/ui/tile.tsx:513
-#: src/features/weather/ui/tile.tsx:520
+#: src/features/weather/ui/tile.tsx:515
+#: src/features/weather/ui/tile.tsx:522
 msgid "unknown conditions"
 msgstr "kondisi tidak diketahui"
 
@@ -2274,8 +2298,8 @@ msgstr "Puncak biasanya: sekitar {peakLabel}."
 msgid "UV"
 msgstr "UV"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:51
-#: src/features/weather/ui/tile.tsx:205
+#: src/features/settings/ui/sections/seasonal-settings.tsx:52
+#: src/features/weather/ui/tile.tsx:207
 msgid "Valentine's Day"
 msgstr "Hari Valentine"
 
@@ -2429,8 +2453,8 @@ msgstr "Angin"
 msgid "Wind is making it feel cooler than the measured temperature right now."
 msgstr "Angin membuat suhu terasa lebih dingin dari suhu yang terukur saat ini."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:52
-#: src/features/weather/ui/tile.tsx:206
+#: src/features/settings/ui/sections/seasonal-settings.tsx:53
+#: src/features/weather/ui/tile.tsx:208
 msgid "Winter Solstice"
 msgstr "Solstis musim dingin"
 

@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0} в период <0/>"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:549
+#: src/features/weather/ui/tile.tsx:551
 msgid "{0} km/h"
 msgstr "{0} км/ч"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:551
+#: src/features/weather/ui/tile.tsx:553
 msgid "{0} mph"
 msgstr "{0} миль/ч"
 
@@ -297,7 +297,7 @@ msgstr "AQI измеряется по шкале от 0 до 500. Меньшие
 msgid "As sunlight passes through Earth’s atmosphere, the shorter blue wavelengths scatter away while the longer red wavelengths bend toward the Moon."
 msgstr "Когда солнечный свет проходит через атмосферу Земли, короткие синие волны рассеиваются... а более длинные красные изгибаются в сторону Луны."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:81
+#: src/features/settings/ui/sections/seasonal-settings.tsx:82
 msgid "Astronomy"
 msgstr "Астрономия"
 
@@ -322,7 +322,7 @@ msgid "Automatic (seasonal)"
 msgstr "Автоматически (по сезону)"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:26
-#: src/features/weather/ui/tile.tsx:180
+#: src/features/weather/ui/tile.tsx:181
 msgid "Autumn Equinox"
 msgstr "Осеннее равноденствие"
 
@@ -331,8 +331,8 @@ msgid "Average wind"
 msgstr "Средний ветер"
 
 #: src/features/settings/ui/sections/general-settings.tsx:68
-#: src/features/settings/ui/sections/seasonal-settings.tsx:169
-#: src/features/weather/ui/tile.tsx:598
+#: src/features/settings/ui/sections/seasonal-settings.tsx:171
+#: src/features/weather/ui/tile.tsx:600
 msgid "Background"
 msgstr "Фон"
 
@@ -347,6 +347,10 @@ msgstr "Поскольку гравитация искривляет пути с
 #: src/features/seasonal-events/definitions/geminids.tsx:74
 msgid "Because it behaves like both an asteroid and a comet, it is sometimes described as a “rock comet”."
 msgstr "Поскольку он ведёт себя и как астероид, и как комета, его иногда называют «каменной кометой»."
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:27
+msgid "Bells, bonfires, and fireworks have long marked the turn of the year. In many traditions, the noise was meant to chase away bad luck before the new year began."
+msgstr "Колокола, костры и фейерверки издавна отмечают смену года. Во многих традициях шум должен был прогнать неудачи до наступления нового года."
 
 #: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:220
 msgid "Below the horizon throughout this window."
@@ -402,7 +406,7 @@ msgid "Chinese records from 687 BC describe \"stars falling like rain\" — the 
 msgstr "Китайские записи 687 года до н. э. описывают \"звёзды, падающие как дождь\" — старейшее известное упоминание Лиридов и одно из старейших задокументированных наблюдений метеоров вообще."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:27
-#: src/features/weather/ui/tile.tsx:181
+#: src/features/weather/ui/tile.tsx:182
 msgid "Christmas Day"
 msgstr "Рождество"
 
@@ -475,7 +479,7 @@ msgid "Day"
 msgstr "День"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:28
-#: src/features/weather/ui/tile.tsx:182
+#: src/features/weather/ui/tile.tsx:183
 msgid "Day of the Dead"
 msgstr "День мертвых"
 
@@ -523,12 +527,12 @@ msgstr "Отключить"
 msgid "Dismiss"
 msgstr "Закрыть"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:124
+#: src/features/settings/ui/sections/seasonal-settings.tsx:126
 msgid "Display"
 msgstr "Отображение"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:29
-#: src/features/weather/ui/tile.tsx:183
+#: src/features/weather/ui/tile.tsx:184
 msgid "Diwali"
 msgstr "Дивали"
 
@@ -565,7 +569,7 @@ msgid "Each Orionid meteor is a tiny grain of dust shed by Halley's Comet — th
 msgstr "Каждый метеор Орионид — крошечная пылинка, отброшенная кометой Галлея — тем же объектом, который люди наблюдают и записывают как минимум с 240 года до н. э."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:30
-#: src/features/weather/ui/tile.tsx:184
+#: src/features/weather/ui/tile.tsx:185
 msgid "Earth Day"
 msgstr "День Земли"
 
@@ -574,7 +578,7 @@ msgid "Earth Day invites a pause to notice the planet that sustains us, and to c
 msgstr "День Земли предлагает остановиться, заметить планету, которая нас поддерживает, и задуматься о том, как мы о ней заботимся."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:31
-#: src/features/weather/ui/tile.tsx:185
+#: src/features/weather/ui/tile.tsx:186
 msgid "Easter"
 msgstr "Пасха"
 
@@ -587,7 +591,7 @@ msgid "Eclipse glasses are essential during all partial phases. Only during the 
 msgstr "Очки для наблюдения за затмением необходимы на всех фазах частного затмения. Только в краткие секунды полного перекрытия безопасно смотреть невооружённым глазом."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:32
-#: src/features/weather/ui/tile.tsx:186
+#: src/features/weather/ui/tile.tsx:187
 msgid "Eid al-Adha"
 msgstr "Ид аль-Адха"
 
@@ -596,7 +600,7 @@ msgid "Eid al-Adha is one of the most important festivals in Islam, closely link
 msgstr "Ид аль-Адха — один из важнейших праздников в исламе, тесно связанный с сезоном хаджа."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:33
-#: src/features/weather/ui/tile.tsx:187
+#: src/features/weather/ui/tile.tsx:188
 msgid "Eid al-Fitr"
 msgstr "Ид аль-Фитр"
 
@@ -612,7 +616,7 @@ msgstr "Это оценки для периода вблизи обычного 
 msgid "Eta Aquariids meteor shower"
 msgstr "Метеорный поток Эта-Аквариды"
 
-#: src/features/weather/ui/tile.tsx:188
+#: src/features/weather/ui/tile.tsx:189
 msgid "Eta Aquariids Meteor Shower"
 msgstr "Метеорный поток Эта-Аквариды"
 
@@ -625,7 +629,7 @@ msgid "Event description"
 msgstr "Описание события"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:35
-#: src/features/weather/ui/tile.tsx:189
+#: src/features/weather/ui/tile.tsx:190
 msgid "Event Horizon Day"
 msgstr "День горизонта событий"
 
@@ -774,7 +778,7 @@ msgstr "Метеоры Геминид движутся медленнее, че�
 msgid "Geminids meteor shower"
 msgstr "Метеорный поток Геминиды"
 
-#: src/features/weather/ui/tile.tsx:190
+#: src/features/weather/ui/tile.tsx:191
 msgid "Geminids Meteor Shower"
 msgstr "Метеорный поток Геминиды"
 
@@ -823,6 +827,7 @@ msgstr "Хорошее"
 #: src/features/seasonal-events/definitions/leonids.tsx:98
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:80
 #: src/features/seasonal-events/definitions/lyrids.tsx:80
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:41
 #: src/features/seasonal-events/definitions/new-years.tsx:48
 #: src/features/seasonal-events/definitions/orionids.tsx:81
 #: src/features/seasonal-events/definitions/perseids.tsx:98
@@ -849,7 +854,7 @@ msgid "Halley’s Comet itself returns roughly every seventy-six years, but the 
 msgstr "Сама комета Галлея возвращается примерно раз в 76 лет... но поток оставленной ею пыли пересекает орбиту Земли каждый год."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:37
-#: src/features/weather/ui/tile.tsx:191
+#: src/features/weather/ui/tile.tsx:192
 msgid "Halloween"
 msgstr "Хэллоуин"
 
@@ -858,7 +863,7 @@ msgid "Halloween is a night shaped by costumes, stories, and a playful sense of 
 msgstr "Хэллоуин — ночь костюмов, историй и игривого ощущения тревожности."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:38
-#: src/features/weather/ui/tile.tsx:192
+#: src/features/weather/ui/tile.tsx:193
 msgid "Hanukkah"
 msgstr "Ханука"
 
@@ -917,6 +922,7 @@ msgstr "Исторические записи о Персеидах уходят
 #: src/features/seasonal-events/definitions/holi.tsx:40
 #: src/features/seasonal-events/definitions/leonids.tsx:65
 #: src/features/seasonal-events/definitions/lyrids.tsx:64
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:24
 #: src/features/seasonal-events/definitions/new-years.tsx:31
 #: src/features/seasonal-events/definitions/orionids.tsx:65
 #: src/features/seasonal-events/definitions/perseids.tsx:65
@@ -931,7 +937,7 @@ msgid "History and meaning"
 msgstr "История и значение"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:39
-#: src/features/weather/ui/tile.tsx:193
+#: src/features/weather/ui/tile.tsx:194
 msgid "Holi"
 msgstr "Холи"
 
@@ -975,6 +981,10 @@ msgstr "Во многих традициях равноденствие — эт
 #: src/features/seasonal-events/definitions/leonids.tsx:101
 msgid "In most years, the Leonids produce only 10–15 meteors per hour. But during the 1966 storm, observers reported rates of thousands per minute — so many that some people thought the world was ending."
 msgstr "В большинстве лет Леониды дают всего 10–15 метеоров в час. Но во время шторма 1966 года наблюдатели сообщали о тысячах в минуту — столько, что некоторые решили, будто наступает конец света."
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:34
+msgid "In Spain, people eat twelve grapes at midnight, one for each chime of the clock. In Japan, temple bells ring 108 times."
+msgstr "В Испании в полночь съедают двенадцать виноградин, по одной на каждый удар часов. В Японии храмовые колокола звонят 108 раз."
 
 #: src/features/settings/ui/settings.tsx:56
 msgid "Integrations"
@@ -1090,7 +1100,7 @@ msgstr "Легенды и обычаи"
 msgid "Leonids meteor shower"
 msgstr "Метеорный поток Леониды"
 
-#: src/features/weather/ui/tile.tsx:194
+#: src/features/weather/ui/tile.tsx:195
 msgid "Leonids Meteor Shower"
 msgstr "Метеорный поток Леониды"
 
@@ -1168,7 +1178,7 @@ msgid "Lowest visibility"
 msgstr "Наименьшая видимость"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:41
-#: src/features/weather/ui/tile.tsx:195
+#: src/features/weather/ui/tile.tsx:196
 msgid "Lunar New Year"
 msgstr "Лунный Новый год"
 
@@ -1180,7 +1190,7 @@ msgstr "Лунный Новый год начинается с первого н
 msgid "Lyrids meteor shower"
 msgstr "Метеорный поток Лириды"
 
-#: src/features/weather/ui/tile.tsx:196
+#: src/features/weather/ui/tile.tsx:197
 msgid "Lyrids Meteor Shower"
 msgstr "Метеорный поток Лириды"
 
@@ -1221,6 +1231,10 @@ msgstr "Тем временем миллиарды птиц находятся �
 #: src/features/settings/ui/sections/general-settings.tsx:36
 msgid "Metric (km/h, mm)"
 msgstr "Метрическая система (km/h, mm)"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:44
+msgid "Midnight reaches Kiribati’s Line Islands first. American Samoa waits another 25 hours."
+msgstr "Первыми полночь встречают острова Лайн в Кирибати. Американское Самоа ждёт ещё 25 часов."
 
 #: src/features/weather/ui/details/detail-labels.tsx:14
 msgid "Moderate"
@@ -1271,13 +1285,22 @@ msgid "Never show this again"
 msgstr "Больше не показывать это"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:43
-#: src/features/weather/ui/tile.tsx:197
+#: src/features/weather/ui/tile.tsx:198
 msgid "New Year's Day"
 msgstr "Новый год"
 
 #: src/features/seasonal-events/definitions/new-years.tsx:17
 msgid "New Year’s Day serves as the calendar’s reset, marked by the first sunrise of the year and a shared moment of looking forward."
 msgstr "Новый год служит перезагрузкой календаря, отмечаемой... первым восходом года и общим моментом ожидания будущего."
+
+#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/weather/ui/tile.tsx:199
+msgid "New Year's Eve"
+msgstr "Канун Нового года"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:17
+msgid "New Year’s Eve is the last evening of the calendar year, spent waiting for midnight with friends, family, or a good view of the sky."
+msgstr "Канун Нового года — последний вечер календарного года, когда полночь ждут с друзьями, с семьёй или просто глядя в небо."
 
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:95
 msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precisely that sunlight floods its inner chamber for just seventeen minutes around the winter solstice each year."
@@ -1356,15 +1379,15 @@ msgstr "На следующий день в воздух летит цветна
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "В самый длинный день сумерки растягиваются на часы, а полная темнота может так и не наступить."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/settings/ui/sections/seasonal-settings.tsx:45
 msgid "Orionids meteor shower"
 msgstr "Метеорный поток Ориониды"
 
-#: src/features/weather/ui/tile.tsx:198
+#: src/features/weather/ui/tile.tsx:200
 msgid "Orionids Meteor Shower"
 msgstr "Метеорный поток Ориониды"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:105
+#: src/features/settings/ui/sections/seasonal-settings.tsx:107
 msgid "Other holidays"
 msgstr "Другие праздники"
 
@@ -1410,6 +1433,7 @@ msgstr "Переопределения"
 #: src/features/seasonal-events/definitions/leonids.tsx:49
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:31
 #: src/features/seasonal-events/definitions/lyrids.tsx:49
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:14
 #: src/features/seasonal-events/definitions/new-years.tsx:14
 #: src/features/seasonal-events/definitions/orionids.tsx:49
 #: src/features/seasonal-events/definitions/perseids.tsx:48
@@ -1460,11 +1484,11 @@ msgstr "Периодически обновлять местоположение
 msgid "Perseid meteors enter the atmosphere at roughly 60 km/s — fast enough that the larger ones compress the air ahead of them into a bright, explosive fireball."
 msgstr "Метеоры Персеид входят в атмосферу примерно на скорости 60 км/с — достаточно быстро, чтобы крупные из них сжимали воздух перед собой в яркий взрывной огненный шар."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:45
+#: src/features/settings/ui/sections/seasonal-settings.tsx:46
 msgid "Perseids meteor shower"
 msgstr "Метеорный поток Персеиды"
 
-#: src/features/weather/ui/tile.tsx:199
+#: src/features/weather/ui/tile.tsx:201
 msgid "Perseids Meteor Shower"
 msgstr "Метеорный поток Персеиды"
 
@@ -1499,11 +1523,11 @@ msgstr "Вероятность осадков"
 msgid "Precipitation includes rain and snow."
 msgstr "Осадки включают дождь и снег."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:46
+#: src/features/settings/ui/sections/seasonal-settings.tsx:47
 msgid "Quadrantids meteor shower"
 msgstr "Метеорный поток Квадрантиды"
 
-#: src/features/weather/ui/tile.tsx:200
+#: src/features/weather/ui/tile.tsx:202
 msgid "Quadrantids Meteor Shower"
 msgstr "Метеорный поток Квадрантиды"
 
@@ -1524,7 +1548,7 @@ msgstr "Подключить снова"
 msgid "Red envelopes, tangerines, and calligraphy couplets express wishes for abundance, happiness, and fresh beginnings."
 msgstr "Красные конверты, мандарины и каллиграфические парные надписи выражают пожелания изобилия, счастья и новых начал."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:95
+#: src/features/settings/ui/sections/seasonal-settings.tsx:96
 msgid "Religious & cultural"
 msgstr "Религиозные и культурные"
 
@@ -1555,7 +1579,7 @@ msgid "School"
 msgstr "Учеба"
 
 #: src/features/settings/ui/sections/general-settings.tsx:105
-#: src/features/settings/ui/sections/seasonal-settings.tsx:134
+#: src/features/settings/ui/sections/seasonal-settings.tsx:136
 msgid "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
 msgstr "Сезонные эффекты отключены, потому что ваш браузер, похоже, использует программный рендерер. Включите аппаратное ускорение, чтобы увидеть эти эффекты."
 
@@ -1567,7 +1591,7 @@ msgstr "Переопределение сезонного события"
 msgid "Seasonal events"
 msgstr "Сезонные события"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:65
+#: src/features/settings/ui/sections/seasonal-settings.tsx:66
 msgid "Seasons & nature"
 msgstr "Времена года и природа"
 
@@ -1617,11 +1641,11 @@ msgstr "Показывать предупреждения о больших ос
 msgid "Show low visibility alerts"
 msgstr "Показывать предупреждения о низкой видимости"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:128
+#: src/features/settings/ui/sections/seasonal-settings.tsx:130
 msgid "Show seasonal events"
 msgstr "Показывать сезонные события"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:144
+#: src/features/settings/ui/sections/seasonal-settings.tsx:146
 msgid "Show seasonal tile glow"
 msgstr "Показывать сезонное свечение плиток"
 
@@ -1629,8 +1653,8 @@ msgstr "Показывать сезонное свечение плиток"
 msgid "Show strong wind alerts"
 msgstr "Показать предупреждения о сильном ветре"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:180
-#: src/features/weather/ui/tile.tsx:590
+#: src/features/settings/ui/sections/seasonal-settings.tsx:182
+#: src/features/weather/ui/tile.tsx:592
 msgid "Show this event"
 msgstr "Показать это событие"
 
@@ -1687,8 +1711,8 @@ msgstr "Не удалось загрузить некоторые события
 msgid "Spoof upcoming calendar events"
 msgstr "Имитировать предстоящие события"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:47
-#: src/features/weather/ui/tile.tsx:201
+#: src/features/settings/ui/sections/seasonal-settings.tsx:48
+#: src/features/weather/ui/tile.tsx:203
 msgid "Spring Equinox"
 msgstr "Весеннее равноденствие"
 
@@ -1724,8 +1748,8 @@ msgstr "Отправить"
 msgid "Suggested viewing window"
 msgstr "Рекомендуемое время наблюдения"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:48
-#: src/features/weather/ui/tile.tsx:202
+#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/weather/ui/tile.tsx:204
 msgid "Summer Solstice"
 msgstr "Летнее солнцестояние"
 
@@ -1821,7 +1845,7 @@ msgid "The exact shade of red depends on what's in Earth's atmosphere at the tim
 msgstr "Точный оттенок красного зависит от того, что в данный момент находится в атмосфере Земли. После крупных вулканических извержений Луна может приобрести особенно тёмный, почти коричневато-красный цвет."
 
 #. placeholder {0}: descriptionMap[description as keyof typeof descriptionMap] ?? ( <Trans>unknown conditions</Trans> )
-#: src/features/weather/ui/tile.tsx:517
+#: src/features/weather/ui/tile.tsx:519
 msgid "The expected type of weather is {0}."
 msgstr "Ожидаемый тип погоды — {0}."
 
@@ -1890,27 +1914,27 @@ msgid "The math is oddly encouraging — the trees planted on Earth Day since 19
 msgstr "Цифры неожиданно обнадёживают: деревья, посаженные в День Земли с 1970 года, теперь насчитываются миллиардами."
 
 #. placeholder {0}: Math.round(max)
-#: src/features/weather/ui/tile.tsx:479
+#: src/features/weather/ui/tile.tsx:481
 msgid "The maximum temperature will be {0} degrees celsius."
 msgstr "Максимальная температура составит {0} градусов по Цельсию."
 
 #. placeholder {0}: Math.round((max * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:485
+#: src/features/weather/ui/tile.tsx:487
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "Максимальная температура составит {0} градусов по Фаренгейту."
 
 #. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:543
+#: src/features/weather/ui/tile.tsx:545
 msgid "The maximum UV index will be {0}."
 msgstr "Максимальный индекс УФ будет {0}."
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:556
+#: src/features/weather/ui/tile.tsx:558
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "Максимальная скорость ветра составит {0} километров в час."
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:562
+#: src/features/weather/ui/tile.tsx:564
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "Максимальная скорость ветра составит {0} миль в час."
 
@@ -1927,12 +1951,12 @@ msgid "The meteors enter the atmosphere at about 66 km/s, among the fastest of a
 msgstr "Метеоры входят в атмосферу примерно на скорости 66 км/с — это одни из самых быстрых среди всех ежегодных потоков, поэтому они нередко оставляют стойкие светящиеся следы."
 
 #. placeholder {0}: Math.round(min)
-#: src/features/weather/ui/tile.tsx:498
+#: src/features/weather/ui/tile.tsx:500
 msgid "The minimum temperature will be {0} degrees celsius."
 msgstr "Минимальная температура будет {0} градусов по Цельсию."
 
 #. placeholder {0}: Math.round((min * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:504
+#: src/features/weather/ui/tile.tsx:506
 msgid "The minimum temperature will be {0} degrees fahrenheit."
 msgstr "Минимальная температура будет {0} градусов по Фаренгейту."
 
@@ -2073,7 +2097,7 @@ msgid "Their radiant lies in the constellation Perseus. The shower is best place
 msgstr "Их радиант находится в созвездии Персея. Поток лучше всего виден в северном полушарии; чем дальше на юг, тем хуже условия наблюдения."
 
 #. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:576
+#: src/features/weather/ui/tile.tsx:578
 msgid "There is a {0}% chance of precipitation."
 msgstr "Вероятность осадков составляет {0}%."
 
@@ -2161,11 +2185,11 @@ msgstr "Сегодня многие преодолевают большие ра
 msgid "Tomorrow • {dateLabel}"
 msgstr "Завтра • {dateLabel}"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/settings/ui/sections/seasonal-settings.tsx:50
 msgid "Total lunar eclipse"
 msgstr "Полное лунное затмение"
 
-#: src/features/weather/ui/tile.tsx:203
+#: src/features/weather/ui/tile.tsx:205
 msgid "Total Lunar Eclipse"
 msgstr "Полное лунное затмение"
 
@@ -2174,11 +2198,11 @@ msgstr "Полное лунное затмение"
 msgid "Total precipitation"
 msgstr "Всего осадков"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:50
+#: src/features/settings/ui/sections/seasonal-settings.tsx:51
 msgid "Total solar eclipse"
 msgstr "Полное солнечное затмение"
 
-#: src/features/weather/ui/tile.tsx:204
+#: src/features/weather/ui/tile.tsx:206
 msgid "Total Solar Eclipse"
 msgstr "Полное солнечное затмение"
 
@@ -2237,8 +2261,8 @@ msgstr "Вредное"
 msgid "Unhealthy for sensitive groups"
 msgstr "Вредное для чувствительных групп"
 
-#: src/features/weather/ui/tile.tsx:513
-#: src/features/weather/ui/tile.tsx:520
+#: src/features/weather/ui/tile.tsx:515
+#: src/features/weather/ui/tile.tsx:522
 msgid "unknown conditions"
 msgstr "неизвестные условия"
 
@@ -2274,8 +2298,8 @@ msgstr "Обычный максимум: около {peakLabel}."
 msgid "UV"
 msgstr "UV"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:51
-#: src/features/weather/ui/tile.tsx:205
+#: src/features/settings/ui/sections/seasonal-settings.tsx:52
+#: src/features/weather/ui/tile.tsx:207
 msgid "Valentine's Day"
 msgstr "День святого Валентина"
 
@@ -2429,8 +2453,8 @@ msgstr "Ветер"
 msgid "Wind is making it feel cooler than the measured temperature right now."
 msgstr "Ветер сейчас делает ощущаемую температуру ниже измеренной."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:52
-#: src/features/weather/ui/tile.tsx:206
+#: src/features/settings/ui/sections/seasonal-settings.tsx:53
+#: src/features/weather/ui/tile.tsx:208
 msgid "Winter Solstice"
 msgstr "Зимнее солнцестояние"
 

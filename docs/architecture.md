@@ -91,6 +91,10 @@ Seasonal definitions contain dates, descriptions, and tile accents. They import
 animation implementations dynamically only when an event runs. Date selection
 does not load Three.js or every animation implementation.
 
+New Year's Eve and New Year's Day share one scene, driven by the clock and the
+saved location's sunrise and sunset. Its landscape is seeded, so the new canvas
+matches the old one when the event changes at midnight.
+
 ## Extension build constraint
 
 Manifest V3's default CSP forbids executable inline scripts. Pages Router

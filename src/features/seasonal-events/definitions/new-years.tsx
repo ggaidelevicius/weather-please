@@ -66,12 +66,15 @@ export const newYearsEvent: SeasonalEvent = {
 	details: EventDetails,
 	id: SeasonalEventId.NewYearsDay,
 	isActive: isNewYearsDay,
-	run: () =>
-		import('../events/new-years').then((module) =>
-			module.launchNewYearsCelebration(),
+	run: ({ location }) =>
+		import('../events/new-year-bay').then((module) =>
+			module.launchNewYearBay({
+				event: SeasonalEventId.NewYearsDay,
+				location,
+			}),
 		),
 	tileAccent: {
-		colors: ['#fde68a', '#f59e0b', '#60a5fa', '#a78bfa', '#fde68a'],
+		colors: ['#ffd08a', '#dd8558', '#684a63', '#9cc9ff', '#ffd08a'],
 	},
 }
 

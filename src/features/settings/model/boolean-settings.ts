@@ -28,6 +28,11 @@ const SEASONAL_EVENT_SETTING_DEFINITIONS = [
 		seasonalEventId: SeasonalEventId.NewYearsDay,
 	},
 	{
+		backgroundKey: 'showNewYearsEveEventBackground',
+		eventKey: 'showNewYearsEveEvent',
+		seasonalEventId: SeasonalEventId.NewYearsEve,
+	},
+	{
 		backgroundKey: 'showValentinesEventBackground',
 		eventKey: 'showValentinesEvent',
 		seasonalEventId: SeasonalEventId.ValentinesDay,

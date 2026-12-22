@@ -29,6 +29,7 @@ const createConfig = (
 	showLeonidsEvent: false,
 	showLunarNewYearEvent: false,
 	showLyridsEvent: false,
+	showNewYearsEveEvent: false,
 	showNewYearsEvent: false,
 	showOrionidsEvent: false,
 	showPerseidsEvent: false,

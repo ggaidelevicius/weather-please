@@ -114,6 +114,9 @@ const WeatherDashboard = () => {
 	)
 	const isOnboarded = Boolean(config.lat && config.lon)
 	const hemisphere = getHemisphereFromLatitude(config.lat)
+	const observingLocation = hasValidCoordinates(config)
+		? { latitude: Number(config.lat), longitude: Number(config.lon) }
+		: undefined
 	const isSoftwareRenderer = isLikelySoftwareRenderer()
 	const canShowSeasonalEvents =
 		config.showSeasonalEvents && isHydrated && isOnboarded
@@ -146,6 +149,7 @@ const WeatherDashboard = () => {
 		isEnabled: config.showSeasonalEvents,
 		isHydrated,
 		isOnboarded: isHydrated && isOnboarded,
+		location: observingLocation,
 		seasonalBackground: config.seasonalBackground,
 		seasonalEventOverride: config.seasonalEventOverride,
 		shouldBlurEffects: shouldBlurSeasonalEffects,
@@ -237,11 +241,7 @@ const WeatherDashboard = () => {
 					isSeasonalEventBackgroundEnabled={isSeasonalEventBackgroundEnabled}
 					isSeasonalEventEnabled={isSeasonalEventEnabled}
 					key={day.day}
-					observingLocation={
-						hasValidCoordinates(config)
-							? { latitude: Number(config.lat), longitude: Number(config.lon) }
-							: undefined
-					}
+					observingLocation={observingLocation}
 					onToggleSeasonalEvent={toggleSeasonalEvent}
 					onToggleSeasonalEventBackground={toggleSeasonalEventBackground}
 					seasonalEventOverride={config.seasonalEventOverride}

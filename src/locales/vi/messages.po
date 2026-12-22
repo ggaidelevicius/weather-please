@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0} trong khoảng <0/>"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:549
+#: src/features/weather/ui/tile.tsx:551
 msgid "{0} km/h"
 msgstr "{0} km/h"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:551
+#: src/features/weather/ui/tile.tsx:553
 msgid "{0} mph"
 msgstr "{0} mph"
 
@@ -297,7 +297,7 @@ msgstr "AQI được đo trên thang điểm từ 0 đến 500. Số thấp hơn
 msgid "As sunlight passes through Earth’s atmosphere, the shorter blue wavelengths scatter away while the longer red wavelengths bend toward the Moon."
 msgstr "Khi ánh sáng Mặt Trời đi qua khí quyển Trái Đất, các bước sóng xanh ngắn bị tán xạ đi, còn các bước sóng đỏ dài hơn uốn cong hướng về phía Mặt Trăng."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:81
+#: src/features/settings/ui/sections/seasonal-settings.tsx:82
 msgid "Astronomy"
 msgstr "Thiên văn"
 
@@ -322,7 +322,7 @@ msgid "Automatic (seasonal)"
 msgstr "Tự động (theo mùa)"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:26
-#: src/features/weather/ui/tile.tsx:180
+#: src/features/weather/ui/tile.tsx:181
 msgid "Autumn Equinox"
 msgstr "Thu phân"
 
@@ -331,8 +331,8 @@ msgid "Average wind"
 msgstr "Gió trung bình"
 
 #: src/features/settings/ui/sections/general-settings.tsx:68
-#: src/features/settings/ui/sections/seasonal-settings.tsx:169
-#: src/features/weather/ui/tile.tsx:598
+#: src/features/settings/ui/sections/seasonal-settings.tsx:171
+#: src/features/weather/ui/tile.tsx:600
 msgid "Background"
 msgstr "Nền"
 
@@ -347,6 +347,10 @@ msgstr "Vì lực hấp dẫn uốn cong đường đi của ánh sáng, các ph
 #: src/features/seasonal-events/definitions/geminids.tsx:74
 msgid "Because it behaves like both an asteroid and a comet, it is sometimes described as a “rock comet”."
 msgstr "Vì vừa giống tiểu hành tinh vừa giống sao chổi, đôi khi nó được gọi là “sao chổi đá”."
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:27
+msgid "Bells, bonfires, and fireworks have long marked the turn of the year. In many traditions, the noise was meant to chase away bad luck before the new year began."
+msgstr "Chuông, lửa trại và pháo hoa từ lâu đã đánh dấu thời khắc chuyển năm. Trong nhiều truyền thống, tiếng ồn được cho là để xua đi vận rủi trước khi năm mới bắt đầu."
 
 #: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:220
 msgid "Below the horizon throughout this window."
@@ -402,7 +406,7 @@ msgid "Chinese records from 687 BC describe \"stars falling like rain\" — the 
 msgstr "Các ghi chép của Trung Quốc từ năm 687 trước Công nguyên mô tả \"những ngôi sao rơi như mưa\" — đây là ghi chép sớm nhất được biết đến về mưa sao băng Lyrid, và là một trong những quan sát sao băng được ghi chép lại sớm nhất."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:27
-#: src/features/weather/ui/tile.tsx:181
+#: src/features/weather/ui/tile.tsx:182
 msgid "Christmas Day"
 msgstr "Giáng sinh"
 
@@ -475,7 +479,7 @@ msgid "Day"
 msgstr "Ngày (e.g. Thứ Hai)"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:28
-#: src/features/weather/ui/tile.tsx:182
+#: src/features/weather/ui/tile.tsx:183
 msgid "Day of the Dead"
 msgstr "Ngày của Người Chết"
 
@@ -523,12 +527,12 @@ msgstr "Ngắt kết nối"
 msgid "Dismiss"
 msgstr "Đóng"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:124
+#: src/features/settings/ui/sections/seasonal-settings.tsx:126
 msgid "Display"
 msgstr "Hiển thị"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:29
-#: src/features/weather/ui/tile.tsx:183
+#: src/features/weather/ui/tile.tsx:184
 msgid "Diwali"
 msgstr "Diwali"
 
@@ -565,7 +569,7 @@ msgid "Each Orionid meteor is a tiny grain of dust shed by Halley's Comet — th
 msgstr "Mỗi sao băng Orionid là một hạt bụi nhỏ bé được phóng ra bởi sao chổi Halley — cùng một thiên thể mà con người đã quan sát và ghi lại ít nhất từ năm 240 trước Công nguyên."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:30
-#: src/features/weather/ui/tile.tsx:184
+#: src/features/weather/ui/tile.tsx:185
 msgid "Earth Day"
 msgstr "Ngày Trái Đất"
 
@@ -574,7 +578,7 @@ msgid "Earth Day invites a pause to notice the planet that sustains us, and to c
 msgstr "Ngày Trái Đất mời gọi ta dừng lại để nhận ra hành tinh đang nuôi dưỡng mình, và suy ngẫm cách ta chăm sóc nó."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:31
-#: src/features/weather/ui/tile.tsx:185
+#: src/features/weather/ui/tile.tsx:186
 msgid "Easter"
 msgstr "Lễ Phục Sinh"
 
@@ -587,7 +591,7 @@ msgid "Eclipse glasses are essential during all partial phases. Only during the 
 msgstr "Kính nhật thực là bắt buộc trong suốt các giai đoạn nhật thực một phần. Chỉ trong những giây ngắn ngủi của nhật thực toàn phần mới an toàn để nhìn bằng mắt thường."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:32
-#: src/features/weather/ui/tile.tsx:186
+#: src/features/weather/ui/tile.tsx:187
 msgid "Eid al-Adha"
 msgstr "Lễ Eid al-Adha"
 
@@ -596,7 +600,7 @@ msgid "Eid al-Adha is one of the most important festivals in Islam, closely link
 msgstr "Eid al-Adha là một trong những lễ hội quan trọng nhất của Hồi giáo, gắn chặt với mùa hành hương Hajj."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:33
-#: src/features/weather/ui/tile.tsx:187
+#: src/features/weather/ui/tile.tsx:188
 msgid "Eid al-Fitr"
 msgstr "Lễ Eid al-Fitr"
 
@@ -612,7 +616,7 @@ msgstr "Đây là ước tính cho thời gian gần cực đại thường lệ
 msgid "Eta Aquariids meteor shower"
 msgstr "Mưa sao băng Eta Aquariid"
 
-#: src/features/weather/ui/tile.tsx:188
+#: src/features/weather/ui/tile.tsx:189
 msgid "Eta Aquariids Meteor Shower"
 msgstr "Mưa sao băng Eta Aquariid"
 
@@ -625,7 +629,7 @@ msgid "Event description"
 msgstr "Mô tả sự kiện"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:35
-#: src/features/weather/ui/tile.tsx:189
+#: src/features/weather/ui/tile.tsx:190
 msgid "Event Horizon Day"
 msgstr "Ngày Chân Trời Sự Kiện"
 
@@ -774,7 +778,7 @@ msgstr "Sao băng Geminid di chuyển chậm hơn hầu hết các trận mưa s
 msgid "Geminids meteor shower"
 msgstr "Mưa sao băng Geminid"
 
-#: src/features/weather/ui/tile.tsx:190
+#: src/features/weather/ui/tile.tsx:191
 msgid "Geminids Meteor Shower"
 msgstr "Mưa sao băng Geminid"
 
@@ -823,6 +827,7 @@ msgstr "Tốt"
 #: src/features/seasonal-events/definitions/leonids.tsx:98
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:80
 #: src/features/seasonal-events/definitions/lyrids.tsx:80
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:41
 #: src/features/seasonal-events/definitions/new-years.tsx:48
 #: src/features/seasonal-events/definitions/orionids.tsx:81
 #: src/features/seasonal-events/definitions/perseids.tsx:98
@@ -849,7 +854,7 @@ msgid "Halley’s Comet itself returns roughly every seventy-six years, but the 
 msgstr "Sao chổi Halley tự nó quay lại khoảng mỗi bảy mươi sáu năm, nhưng dòng bụi nó để lại cắt qua quỹ đạo Trái Đất hằng năm."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:37
-#: src/features/weather/ui/tile.tsx:191
+#: src/features/weather/ui/tile.tsx:192
 msgid "Halloween"
 msgstr "Halloween"
 
@@ -858,7 +863,7 @@ msgid "Halloween is a night shaped by costumes, stories, and a playful sense of 
 msgstr "Halloween là một đêm được định hình bởi trang phục, câu chuyện và cảm giác rờn rợn đầy vui vẻ."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:38
-#: src/features/weather/ui/tile.tsx:192
+#: src/features/weather/ui/tile.tsx:193
 msgid "Hanukkah"
 msgstr "Hanukkah"
 
@@ -917,6 +922,7 @@ msgstr "Ghi chép về Perseids có từ gần hai nghìn năm trước, khiến
 #: src/features/seasonal-events/definitions/holi.tsx:40
 #: src/features/seasonal-events/definitions/leonids.tsx:65
 #: src/features/seasonal-events/definitions/lyrids.tsx:64
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:24
 #: src/features/seasonal-events/definitions/new-years.tsx:31
 #: src/features/seasonal-events/definitions/orionids.tsx:65
 #: src/features/seasonal-events/definitions/perseids.tsx:65
@@ -931,7 +937,7 @@ msgid "History and meaning"
 msgstr "Lịch sử và ý nghĩa"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:39
-#: src/features/weather/ui/tile.tsx:193
+#: src/features/weather/ui/tile.tsx:194
 msgid "Holi"
 msgstr "Holi"
 
@@ -975,6 +981,10 @@ msgstr "Trong nhiều truyền thống, điểm phân không chỉ nói về nh�
 #: src/features/seasonal-events/definitions/leonids.tsx:101
 msgid "In most years, the Leonids produce only 10–15 meteors per hour. But during the 1966 storm, observers reported rates of thousands per minute — so many that some people thought the world was ending."
 msgstr "Trong hầu hết các năm, mưa sao băng Leonid chỉ tạo ra 10–15 sao băng mỗi giờ. Nhưng trong cơn bão sao băng năm 1966, các nhà quan sát báo cáo hàng nghìn sao băng mỗi phút — nhiều đến mức một số người nghĩ ngày tận thế đã đến."
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:34
+msgid "In Spain, people eat twelve grapes at midnight, one for each chime of the clock. In Japan, temple bells ring 108 times."
+msgstr "Ở Tây Ban Nha, người ta ăn mười hai quả nho lúc nửa đêm, mỗi quả ứng với một tiếng chuông đồng hồ. Ở Nhật Bản, chuông chùa vang lên 108 lần."
 
 #: src/features/settings/ui/settings.tsx:56
 msgid "Integrations"
@@ -1090,7 +1100,7 @@ msgstr "Truyền thuyết và phong tục"
 msgid "Leonids meteor shower"
 msgstr "Mưa sao băng Leonid"
 
-#: src/features/weather/ui/tile.tsx:194
+#: src/features/weather/ui/tile.tsx:195
 msgid "Leonids Meteor Shower"
 msgstr "Mưa sao băng Leonid"
 
@@ -1168,7 +1178,7 @@ msgid "Lowest visibility"
 msgstr "Tầm nhìn thấp nhất"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:41
-#: src/features/weather/ui/tile.tsx:195
+#: src/features/weather/ui/tile.tsx:196
 msgid "Lunar New Year"
 msgstr "Tết Nguyên đán"
 
@@ -1180,7 +1190,7 @@ msgstr "Tết Nguyên Đán bắt đầu với kỳ trăng non đầu tiên củ
 msgid "Lyrids meteor shower"
 msgstr "Mưa sao băng Lyrid"
 
-#: src/features/weather/ui/tile.tsx:196
+#: src/features/weather/ui/tile.tsx:197
 msgid "Lyrids Meteor Shower"
 msgstr "Mưa sao băng Lyrid"
 
@@ -1221,6 +1231,10 @@ msgstr "Trong khi đó, hàng tỷ con chim đang trong hành trình di cư, đ�
 #: src/features/settings/ui/sections/general-settings.tsx:36
 msgid "Metric (km/h, mm)"
 msgstr "Hệ mét (km/h, mm)"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:44
+msgid "Midnight reaches Kiribati’s Line Islands first. American Samoa waits another 25 hours."
+msgstr "Nửa đêm đến quần đảo Line của Kiribati đầu tiên. Samoa thuộc Mỹ phải chờ thêm 25 giờ."
 
 #: src/features/weather/ui/details/detail-labels.tsx:14
 msgid "Moderate"
@@ -1271,13 +1285,22 @@ msgid "Never show this again"
 msgstr "Không hiển thị lại lần nữa"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:43
-#: src/features/weather/ui/tile.tsx:197
+#: src/features/weather/ui/tile.tsx:198
 msgid "New Year's Day"
 msgstr "Tết Dương lịch"
 
 #: src/features/seasonal-events/definitions/new-years.tsx:17
 msgid "New Year’s Day serves as the calendar’s reset, marked by the first sunrise of the year and a shared moment of looking forward."
 msgstr "Ngày đầu năm như nút đặt lại của lịch, được đánh dấu bằng bình minh đầu tiên của năm và khoảnh khắc chung để hướng tới phía trước."
+
+#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/weather/ui/tile.tsx:199
+msgid "New Year's Eve"
+msgstr "Đêm giao thừa Dương lịch"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:17
+msgid "New Year’s Eve is the last evening of the calendar year, spent waiting for midnight with friends, family, or a good view of the sky."
+msgstr "Đêm giao thừa Dương lịch là buổi tối cuối cùng của năm, khi mọi người chờ nửa đêm cùng bạn bè, gia đình hoặc bên một khung trời đẹp."
 
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:95
 msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precisely that sunlight floods its inner chamber for just seventeen minutes around the winter solstice each year."
@@ -1356,15 +1379,15 @@ msgstr "Vào ngày hôm sau, bột màu bay đầy không khí khi mọi ngườ
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "Vào ngày dài nhất, hoàng hôn kéo dài hàng giờ và bóng tối hoàn toàn có thể không bao giờ đến."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/settings/ui/sections/seasonal-settings.tsx:45
 msgid "Orionids meteor shower"
 msgstr "Mưa sao băng Orionid"
 
-#: src/features/weather/ui/tile.tsx:198
+#: src/features/weather/ui/tile.tsx:200
 msgid "Orionids Meteor Shower"
 msgstr "Mưa sao băng Orionid"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:105
+#: src/features/settings/ui/sections/seasonal-settings.tsx:107
 msgid "Other holidays"
 msgstr "Các ngày lễ khác"
 
@@ -1410,6 +1433,7 @@ msgstr "Ghi đè"
 #: src/features/seasonal-events/definitions/leonids.tsx:49
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:31
 #: src/features/seasonal-events/definitions/lyrids.tsx:49
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:14
 #: src/features/seasonal-events/definitions/new-years.tsx:14
 #: src/features/seasonal-events/definitions/orionids.tsx:49
 #: src/features/seasonal-events/definitions/perseids.tsx:48
@@ -1460,11 +1484,11 @@ msgstr "Tự động cập nhật vị trí định kỳ"
 msgid "Perseid meteors enter the atmosphere at roughly 60 km/s — fast enough that the larger ones compress the air ahead of them into a bright, explosive fireball."
 msgstr "Sao băng Perseid đi vào khí quyển với vận tốc khoảng 60 km/s — đủ nhanh để những sao băng lớn hơn nén không khí phía trước thành một quả cầu lửa sáng rực, nổ bùng."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:45
+#: src/features/settings/ui/sections/seasonal-settings.tsx:46
 msgid "Perseids meteor shower"
 msgstr "Mưa sao băng Perseid"
 
-#: src/features/weather/ui/tile.tsx:199
+#: src/features/weather/ui/tile.tsx:201
 msgid "Perseids Meteor Shower"
 msgstr "Mưa sao băng Perseid"
 
@@ -1499,11 +1523,11 @@ msgstr "Xác suất mưa"
 msgid "Precipitation includes rain and snow."
 msgstr "Lượng mưa bao gồm cả mưa và tuyết."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:46
+#: src/features/settings/ui/sections/seasonal-settings.tsx:47
 msgid "Quadrantids meteor shower"
 msgstr "Mưa sao băng Quadrantid"
 
-#: src/features/weather/ui/tile.tsx:200
+#: src/features/weather/ui/tile.tsx:202
 msgid "Quadrantids Meteor Shower"
 msgstr "Mưa sao băng Quadrantid"
 
@@ -1524,7 +1548,7 @@ msgstr "Kết nối lại"
 msgid "Red envelopes, tangerines, and calligraphy couplets express wishes for abundance, happiness, and fresh beginnings."
 msgstr "Phong bao đỏ, quýt và câu đối thư pháp gửi gắm lời chúc sung túc, hạnh phúc và những khởi đầu mới."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:95
+#: src/features/settings/ui/sections/seasonal-settings.tsx:96
 msgid "Religious & cultural"
 msgstr "Tôn giáo & văn hóa"
 
@@ -1555,7 +1579,7 @@ msgid "School"
 msgstr "Trường học"
 
 #: src/features/settings/ui/sections/general-settings.tsx:105
-#: src/features/settings/ui/sections/seasonal-settings.tsx:134
+#: src/features/settings/ui/sections/seasonal-settings.tsx:136
 msgid "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
 msgstr "Hiệu ứng theo mùa bị tắt vì trình duyệt của bạn có vẻ đang dùng trình kết xuất phần mềm. Hãy bật tăng tốc phần cứng để xem các hiệu ứng này."
 
@@ -1567,7 +1591,7 @@ msgstr "Ghi đè sự kiện theo mùa"
 msgid "Seasonal events"
 msgstr "Sự kiện theo mùa"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:65
+#: src/features/settings/ui/sections/seasonal-settings.tsx:66
 msgid "Seasons & nature"
 msgstr "Mùa & thiên nhiên"
 
@@ -1617,11 +1641,11 @@ msgstr "Hiển thị cảnh báo lượng mưa lớn"
 msgid "Show low visibility alerts"
 msgstr "Hiển thị cảnh báo tầm nhìn thấp"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:128
+#: src/features/settings/ui/sections/seasonal-settings.tsx:130
 msgid "Show seasonal events"
 msgstr "Hiển thị sự kiện theo mùa"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:144
+#: src/features/settings/ui/sections/seasonal-settings.tsx:146
 msgid "Show seasonal tile glow"
 msgstr "Hiển thị ánh sáng ô theo mùa"
 
@@ -1629,8 +1653,8 @@ msgstr "Hiển thị ánh sáng ô theo mùa"
 msgid "Show strong wind alerts"
 msgstr "Hiển thị cảnh báo gió mạnh"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:180
-#: src/features/weather/ui/tile.tsx:590
+#: src/features/settings/ui/sections/seasonal-settings.tsx:182
+#: src/features/weather/ui/tile.tsx:592
 msgid "Show this event"
 msgstr "Hiển thị sự kiện này"
 
@@ -1687,8 +1711,8 @@ msgstr "Không thể tải một số sự kiện lịch. Vui lòng thử lại 
 msgid "Spoof upcoming calendar events"
 msgstr "Mô phỏng sự kiện lịch sắp tới"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:47
-#: src/features/weather/ui/tile.tsx:201
+#: src/features/settings/ui/sections/seasonal-settings.tsx:48
+#: src/features/weather/ui/tile.tsx:203
 msgid "Spring Equinox"
 msgstr "Xuân phân"
 
@@ -1724,8 +1748,8 @@ msgstr "Gửi"
 msgid "Suggested viewing window"
 msgstr "Khoảng thời gian quan sát gợi ý"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:48
-#: src/features/weather/ui/tile.tsx:202
+#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/weather/ui/tile.tsx:204
 msgid "Summer Solstice"
 msgstr "Hạ chí"
 
@@ -1821,7 +1845,7 @@ msgid "The exact shade of red depends on what's in Earth's atmosphere at the tim
 msgstr "Sắc đỏ chính xác phụ thuộc vào những gì có trong khí quyển Trái Đất vào thời điểm đó. Sau những vụ phun trào núi lửa lớn, Mặt Trăng có thể chuyển sang màu đỏ đặc biệt tối, gần như nâu đỏ."
 
 #. placeholder {0}: descriptionMap[description as keyof typeof descriptionMap] ?? ( <Trans>unknown conditions</Trans> )
-#: src/features/weather/ui/tile.tsx:517
+#: src/features/weather/ui/tile.tsx:519
 msgid "The expected type of weather is {0}."
 msgstr "Loại thời tiết dự kiến là {0}."
 
@@ -1890,27 +1914,27 @@ msgid "The math is oddly encouraging — the trees planted on Earth Day since 19
 msgstr "Con số đó thật đáng khích lệ một cách kỳ lạ — những cây được trồng trong Ngày Trái Đất từ năm 1970 đến nay đã lên tới hàng tỷ."
 
 #. placeholder {0}: Math.round(max)
-#: src/features/weather/ui/tile.tsx:479
+#: src/features/weather/ui/tile.tsx:481
 msgid "The maximum temperature will be {0} degrees celsius."
 msgstr "Nhiệt độ tối đa sẽ là {0} độ C."
 
 #. placeholder {0}: Math.round((max * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:485
+#: src/features/weather/ui/tile.tsx:487
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "Nhiệt độ tối đa sẽ là {0} độ F."
 
 #. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:543
+#: src/features/weather/ui/tile.tsx:545
 msgid "The maximum UV index will be {0}."
 msgstr "Chỉ số UV tối đa sẽ là {0}."
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:556
+#: src/features/weather/ui/tile.tsx:558
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "Tốc độ gió tối đa sẽ là {0} km một giờ."
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:562
+#: src/features/weather/ui/tile.tsx:564
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "Tốc độ gió tối đa sẽ là {0} dặm một giờ."
 
@@ -1927,12 +1951,12 @@ msgid "The meteors enter the atmosphere at about 66 km/s, among the fastest of a
 msgstr "Các sao băng đi vào khí quyển với vận tốc khoảng 66 km/s, thuộc hàng nhanh nhất trong bất kỳ trận mưa sao băng thường niên nào, đó là lý do chúng thường để lại những vệt sáng kéo dài."
 
 #. placeholder {0}: Math.round(min)
-#: src/features/weather/ui/tile.tsx:498
+#: src/features/weather/ui/tile.tsx:500
 msgid "The minimum temperature will be {0} degrees celsius."
 msgstr "Nhiệt độ tối thiểu sẽ là {0} độ C."
 
 #. placeholder {0}: Math.round((min * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:504
+#: src/features/weather/ui/tile.tsx:506
 msgid "The minimum temperature will be {0} degrees fahrenheit."
 msgstr "Nhiệt độ tối thiểu sẽ là {0} độ F."
 
@@ -2073,7 +2097,7 @@ msgid "Their radiant lies in the constellation Perseus. The shower is best place
 msgstr "Tâm điểm của trận mưa sao băng này nằm trong chòm sao Anh Tiên (Perseus). Bắc bán cầu có điều kiện quan sát thuận lợi nhất; càng về phía nam, khả năng quan sát càng giảm."
 
 #. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:576
+#: src/features/weather/ui/tile.tsx:578
 msgid "There is a {0}% chance of precipitation."
 msgstr "Có {0}% khả năng có mưa."
 
@@ -2161,11 +2185,11 @@ msgstr "Ngày nay, nhiều người đi rất xa để đứng trong dải đư�
 msgid "Tomorrow • {dateLabel}"
 msgstr "Ngày mai • {dateLabel}"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/settings/ui/sections/seasonal-settings.tsx:50
 msgid "Total lunar eclipse"
 msgstr "Nguyệt thực toàn phần"
 
-#: src/features/weather/ui/tile.tsx:203
+#: src/features/weather/ui/tile.tsx:205
 msgid "Total Lunar Eclipse"
 msgstr "Nguyệt thực toàn phần"
 
@@ -2174,11 +2198,11 @@ msgstr "Nguyệt thực toàn phần"
 msgid "Total precipitation"
 msgstr "Tổng lượng mưa"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:50
+#: src/features/settings/ui/sections/seasonal-settings.tsx:51
 msgid "Total solar eclipse"
 msgstr "Nhật thực toàn phần"
 
-#: src/features/weather/ui/tile.tsx:204
+#: src/features/weather/ui/tile.tsx:206
 msgid "Total Solar Eclipse"
 msgstr "Nhật thực toàn phần"
 
@@ -2237,8 +2261,8 @@ msgstr "Không tốt"
 msgid "Unhealthy for sensitive groups"
 msgstr "Không tốt cho nhóm nhạy cảm"
 
-#: src/features/weather/ui/tile.tsx:513
-#: src/features/weather/ui/tile.tsx:520
+#: src/features/weather/ui/tile.tsx:515
+#: src/features/weather/ui/tile.tsx:522
 msgid "unknown conditions"
 msgstr "điều kiện không xác định"
 
@@ -2274,8 +2298,8 @@ msgstr "Thường đạt cực đại vào khoảng {peakLabel}."
 msgid "UV"
 msgstr "UV"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:51
-#: src/features/weather/ui/tile.tsx:205
+#: src/features/settings/ui/sections/seasonal-settings.tsx:52
+#: src/features/weather/ui/tile.tsx:207
 msgid "Valentine's Day"
 msgstr "Ngày Valentine"
 
@@ -2429,8 +2453,8 @@ msgstr "Gió"
 msgid "Wind is making it feel cooler than the measured temperature right now."
 msgstr "Gió đang khiến trời cảm thấy mát hơn nhiệt độ đo được hiện tại."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:52
-#: src/features/weather/ui/tile.tsx:206
+#: src/features/settings/ui/sections/seasonal-settings.tsx:53
+#: src/features/weather/ui/tile.tsx:208
 msgid "Winter Solstice"
 msgstr "Đông chí"
 

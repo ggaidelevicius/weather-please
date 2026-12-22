@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0}, <0/>-এর মধ্যে"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:549
+#: src/features/weather/ui/tile.tsx:551
 msgid "{0} km/h"
 msgstr "{0} কিমি/ঘণ্টা"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:551
+#: src/features/weather/ui/tile.tsx:553
 msgid "{0} mph"
 msgstr "{0} মাইল/ঘণ্টা"
 
@@ -297,7 +297,7 @@ msgstr "AQI 0 থেকে 500 স্কেলে পরিমাপ করা �
 msgid "As sunlight passes through Earth’s atmosphere, the shorter blue wavelengths scatter away while the longer red wavelengths bend toward the Moon."
 msgstr "সূর্যালোক পৃথিবীর বায়ুমণ্ডলের মধ্য দিয়ে যেতে গেলে ছোট নীল তরঙ্গদৈর্ঘ্যগুলো বিচ্ছুরিত হয়ে দূরে সরে যায়, আর দীর্ঘ লাল তরঙ্গদৈর্ঘ্যগুলো চাঁদের দিকে বেঁকে যায়।"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:81
+#: src/features/settings/ui/sections/seasonal-settings.tsx:82
 msgid "Astronomy"
 msgstr "জ্যোতির্বিজ্ঞান"
 
@@ -322,7 +322,7 @@ msgid "Automatic (seasonal)"
 msgstr "স্বয়ংক্রিয় (ঋতুভিত্তিক)"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:26
-#: src/features/weather/ui/tile.tsx:180
+#: src/features/weather/ui/tile.tsx:181
 msgid "Autumn Equinox"
 msgstr "শরৎ বিষুব"
 
@@ -331,8 +331,8 @@ msgid "Average wind"
 msgstr "গড় বায়ু"
 
 #: src/features/settings/ui/sections/general-settings.tsx:68
-#: src/features/settings/ui/sections/seasonal-settings.tsx:169
-#: src/features/weather/ui/tile.tsx:598
+#: src/features/settings/ui/sections/seasonal-settings.tsx:171
+#: src/features/weather/ui/tile.tsx:600
 msgid "Background"
 msgstr "পটভূমি"
 
@@ -347,6 +347,10 @@ msgstr "মাধ্যাকর্ষণ আলোর পথ বাঁকিয
 #: src/features/seasonal-events/definitions/geminids.tsx:74
 msgid "Because it behaves like both an asteroid and a comet, it is sometimes described as a “rock comet”."
 msgstr "এটি উল্কাপিণ্ড ও ধূমকেতু—দুইয়ের বৈশিষ্ট্যই দেখায় বলে একে কখনও কখনও “রক কমেট” বলা হয়।"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:27
+msgid "Bells, bonfires, and fireworks have long marked the turn of the year. In many traditions, the noise was meant to chase away bad luck before the new year began."
+msgstr "ঘণ্টা, অগ্নিকুণ্ড এবং আতশবাজি বহুদিন ধরে বছর বদলের চিহ্ন হয়ে আছে। অনেক ঐতিহ্যে নতুন বছর শুরুর আগে দুর্ভাগ্য তাড়াতেই এই শব্দ করা হতো।"
 
 #: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:220
 msgid "Below the horizon throughout this window."
@@ -402,7 +406,7 @@ msgid "Chinese records from 687 BC describe \"stars falling like rain\" — the 
 msgstr "খ্রিস্টপূর্ব ৬৮৭ সালের চীনা নথিতে \"বৃষ্টির মতো তারা ঝরা\" বর্ণিত হয়েছে — এটি লিরিডসের প্রাচীনতম পরিচিত বিবরণ এবং যেকোনো ধরনের উল্কাপাতের প্রাচীনতম নথিভুক্ত পর্যবেক্ষণগুলির একটি।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:27
-#: src/features/weather/ui/tile.tsx:181
+#: src/features/weather/ui/tile.tsx:182
 msgid "Christmas Day"
 msgstr "বড়দিন"
 
@@ -475,7 +479,7 @@ msgid "Day"
 msgstr "দিন"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:28
-#: src/features/weather/ui/tile.tsx:182
+#: src/features/weather/ui/tile.tsx:183
 msgid "Day of the Dead"
 msgstr "মৃতদের দিবস"
 
@@ -523,12 +527,12 @@ msgstr "সংযোগ বিচ্ছিন্ন করুন"
 msgid "Dismiss"
 msgstr "খারিজ করুন"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:124
+#: src/features/settings/ui/sections/seasonal-settings.tsx:126
 msgid "Display"
 msgstr "প্রদর্শন"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:29
-#: src/features/weather/ui/tile.tsx:183
+#: src/features/weather/ui/tile.tsx:184
 msgid "Diwali"
 msgstr "দিওয়ালি"
 
@@ -565,7 +569,7 @@ msgid "Each Orionid meteor is a tiny grain of dust shed by Halley's Comet — th
 msgstr "প্রতিটি ওরায়োনিড উল্কা হ্যালির ধূমকেতু থেকে ঝরে পড়া একটি ক্ষুদ্র ধুলোকণা — একই বস্তু যা মানুষ অন্তত খ্রিস্টপূর্ব ২৪০ সাল থেকে দেখে আসছে এবং নথিভুক্ত করছে।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:30
-#: src/features/weather/ui/tile.tsx:184
+#: src/features/weather/ui/tile.tsx:185
 msgid "Earth Day"
 msgstr "পৃথিবী দিবস"
 
@@ -574,7 +578,7 @@ msgid "Earth Day invites a pause to notice the planet that sustains us, and to c
 msgstr "পৃথিবী দিবস আমাদের থেমে এই গ্রহটিকে লক্ষ করার এবং আমরা কীভাবে এর যত্ন নেই তা ভাবার আহ্বান জানায়, যা আমাদের টিকিয়ে রাখে।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:31
-#: src/features/weather/ui/tile.tsx:185
+#: src/features/weather/ui/tile.tsx:186
 msgid "Easter"
 msgstr "ইস্টার"
 
@@ -587,7 +591,7 @@ msgid "Eclipse glasses are essential during all partial phases. Only during the 
 msgstr "সমস্ত আংশিক পর্যায়ে গ্রহণ চশমা অপরিহার্য। শুধুমাত্র পূর্ণ আচ্ছাদনের সংক্ষিপ্ত কয়েক সেকেন্ডেই খালি চোখে দেখা নিরাপদ।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:32
-#: src/features/weather/ui/tile.tsx:186
+#: src/features/weather/ui/tile.tsx:187
 msgid "Eid al-Adha"
 msgstr "ঈদুল আজহা"
 
@@ -596,7 +600,7 @@ msgid "Eid al-Adha is one of the most important festivals in Islam, closely link
 msgstr "ঈদুল আজহা ইসলামের অন্যতম গুরুত্বপূর্ণ উৎসব, যা হজের মৌসুমের সঙ্গে ঘনিষ্ঠভাবে যুক্ত।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:33
-#: src/features/weather/ui/tile.tsx:187
+#: src/features/weather/ui/tile.tsx:188
 msgid "Eid al-Fitr"
 msgstr "ঈদুল ফিতর"
 
@@ -612,7 +616,7 @@ msgstr "এগুলি সাধারণ সর্বোচ্চ সক্র
 msgid "Eta Aquariids meteor shower"
 msgstr "এটা অ্যাকুয়ারিডস উল্কাবৃষ্টি"
 
-#: src/features/weather/ui/tile.tsx:188
+#: src/features/weather/ui/tile.tsx:189
 msgid "Eta Aquariids Meteor Shower"
 msgstr "এটা অ্যাকুয়ারিডস উল্কাবৃষ্টি"
 
@@ -625,7 +629,7 @@ msgid "Event description"
 msgstr "ইভেন্টের বিবরণ"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:35
-#: src/features/weather/ui/tile.tsx:189
+#: src/features/weather/ui/tile.tsx:190
 msgid "Event Horizon Day"
 msgstr "ইভেন্ট হরাইজন দিবস"
 
@@ -774,7 +778,7 @@ msgstr "জেমিনিড উল্কাগুলো বেশিরভা�
 msgid "Geminids meteor shower"
 msgstr "জেমিনিডস উল্কাবৃষ্টি"
 
-#: src/features/weather/ui/tile.tsx:190
+#: src/features/weather/ui/tile.tsx:191
 msgid "Geminids Meteor Shower"
 msgstr "জেমিনিডস উল্কাবৃষ্টি"
 
@@ -823,6 +827,7 @@ msgstr "ভালো"
 #: src/features/seasonal-events/definitions/leonids.tsx:98
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:80
 #: src/features/seasonal-events/definitions/lyrids.tsx:80
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:41
 #: src/features/seasonal-events/definitions/new-years.tsx:48
 #: src/features/seasonal-events/definitions/orionids.tsx:81
 #: src/features/seasonal-events/definitions/perseids.tsx:98
@@ -849,7 +854,7 @@ msgid "Halley’s Comet itself returns roughly every seventy-six years, but the 
 msgstr "হ্যালির ধূমকেতু নিজে প্রায় ছিয়াত্তর বছর পরপর ফেরে ... কিন্তু তার রেখে যাওয়া ধুলোর ধারা প্রতি বছর পৃথিবীর পথে এসে পড়ে।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:37
-#: src/features/weather/ui/tile.tsx:191
+#: src/features/weather/ui/tile.tsx:192
 msgid "Halloween"
 msgstr "হ্যালোইন"
 
@@ -858,7 +863,7 @@ msgid "Halloween is a night shaped by costumes, stories, and a playful sense of 
 msgstr "হ্যালোউইন হলো পোশাক, গল্প, আর খেলাচ্ছলে অস্বস্তির এক রাত।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:38
-#: src/features/weather/ui/tile.tsx:192
+#: src/features/weather/ui/tile.tsx:193
 msgid "Hanukkah"
 msgstr "হনুক্কাহ"
 
@@ -917,6 +922,7 @@ msgstr "পারসিডসের ঐতিহাসিক নথি প্র
 #: src/features/seasonal-events/definitions/holi.tsx:40
 #: src/features/seasonal-events/definitions/leonids.tsx:65
 #: src/features/seasonal-events/definitions/lyrids.tsx:64
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:24
 #: src/features/seasonal-events/definitions/new-years.tsx:31
 #: src/features/seasonal-events/definitions/orionids.tsx:65
 #: src/features/seasonal-events/definitions/perseids.tsx:65
@@ -931,7 +937,7 @@ msgid "History and meaning"
 msgstr "ইতিহাস ও অর্থ"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:39
-#: src/features/weather/ui/tile.tsx:193
+#: src/features/weather/ui/tile.tsx:194
 msgid "Holi"
 msgstr "হোলি"
 
@@ -975,6 +981,10 @@ msgstr "অনেক ঐতিহ্যে বিষুব শুধু যা �
 #: src/features/seasonal-events/definitions/leonids.tsx:101
 msgid "In most years, the Leonids produce only 10–15 meteors per hour. But during the 1966 storm, observers reported rates of thousands per minute — so many that some people thought the world was ending."
 msgstr "বেশিরভাগ বছরে লিওনিডস প্রতি ঘণ্টায় মাত্র ১০–১৫টি উল্কা তৈরি করে। কিন্তু ১৯৬৬ সালের ঝড়ের সময় পর্যবেক্ষকরা প্রতি মিনিটে হাজার হাজার উল্কার হার জানিয়েছিলেন — এত বেশি যে কেউ কেউ ভেবেছিলেন পৃথিবীর শেষ হয়ে গেছে।"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:34
+msgid "In Spain, people eat twelve grapes at midnight, one for each chime of the clock. In Japan, temple bells ring 108 times."
+msgstr "স্পেনে মানুষ মধ্যরাতে ঘড়ির প্রতিটি ঘণ্টাধ্বনির সঙ্গে একটি করে মোট বারোটি আঙুর খায়। জাপানে মন্দিরের ঘণ্টা ১০৮ বার বাজে।"
 
 #: src/features/settings/ui/settings.tsx:56
 msgid "Integrations"
@@ -1090,7 +1100,7 @@ msgstr "কথিত কাহিনি ও প্রথা"
 msgid "Leonids meteor shower"
 msgstr "লিওনিডস উল্কাবৃষ্টি"
 
-#: src/features/weather/ui/tile.tsx:194
+#: src/features/weather/ui/tile.tsx:195
 msgid "Leonids Meteor Shower"
 msgstr "লিওনিডস উল্কাবৃষ্টি"
 
@@ -1168,7 +1178,7 @@ msgid "Lowest visibility"
 msgstr "সর্বনিম্ন দৃশ্যমানতা"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:41
-#: src/features/weather/ui/tile.tsx:195
+#: src/features/weather/ui/tile.tsx:196
 msgid "Lunar New Year"
 msgstr "চন্দ্র নববর্ষ"
 
@@ -1180,7 +1190,7 @@ msgstr "চন্দ্র নববর্ষ শুরু হয় চন্দ�
 msgid "Lyrids meteor shower"
 msgstr "লাইরিডস উল্কাবৃষ্টি"
 
-#: src/features/weather/ui/tile.tsx:196
+#: src/features/weather/ui/tile.tsx:197
 msgid "Lyrids Meteor Shower"
 msgstr "লাইরিডস উল্কাবৃষ্টি"
 
@@ -1221,6 +1231,10 @@ msgstr "এদিকে কোটি কোটি পাখি মাঝপথ�
 #: src/features/settings/ui/sections/general-settings.tsx:36
 msgid "Metric (km/h, mm)"
 msgstr "মেট্রিক (km/h, mm)"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:44
+msgid "Midnight reaches Kiribati’s Line Islands first. American Samoa waits another 25 hours."
+msgstr "মধ্যরাত প্রথমে পৌঁছায় কিরিবাতির লাইন দ্বীপপুঞ্জে। আমেরিকান সামোয়াকে আরও ২৫ ঘণ্টা অপেক্ষা করতে হয়।"
 
 #: src/features/weather/ui/details/detail-labels.tsx:14
 msgid "Moderate"
@@ -1271,13 +1285,22 @@ msgid "Never show this again"
 msgstr "এটি আবার দেখাবেন না"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:43
-#: src/features/weather/ui/tile.tsx:197
+#: src/features/weather/ui/tile.tsx:198
 msgid "New Year's Day"
 msgstr "নববর্ষ দিবস"
 
 #: src/features/seasonal-events/definitions/new-years.tsx:17
 msgid "New Year’s Day serves as the calendar’s reset, marked by the first sunrise of the year and a shared moment of looking forward."
 msgstr "নববর্ষ দিবস ক্যালেন্ডারের পুনরারম্ভ হিসেবে কাজ করে, বছরের প্রথম সূর্যোদয় এবং আগামীর দিকে একসঙ্গে তাকানোর মুহূর্ত দ্বারা চিহ্নিত।"
+
+#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/weather/ui/tile.tsx:199
+msgid "New Year's Eve"
+msgstr "নববর্ষের আগের রাত"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:17
+msgid "New Year’s Eve is the last evening of the calendar year, spent waiting for midnight with friends, family, or a good view of the sky."
+msgstr "নববর্ষের আগের রাত হলো ক্যালেন্ডার বছরের শেষ সন্ধ্যা, যখন মানুষ বন্ধু, পরিবার বা সুন্দর আকাশের দৃশ্যের সঙ্গে মধ্যরাতের অপেক্ষা করে।"
 
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:95
 msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precisely that sunlight floods its inner chamber for just seventeen minutes around the winter solstice each year."
@@ -1356,15 +1379,15 @@ msgstr "পরের দিন রঙিন গুঁড়ো বাতাস ভ�
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "বছরের দীর্ঘতম দিনে গোধূলি ঘণ্টার পর ঘণ্টা বিস্তৃত হয় এবং পূর্ণ অন্ধকার হয়তো আসেই না।"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/settings/ui/sections/seasonal-settings.tsx:45
 msgid "Orionids meteor shower"
 msgstr "ওরায়োনিডস উল্কাবৃষ্টি"
 
-#: src/features/weather/ui/tile.tsx:198
+#: src/features/weather/ui/tile.tsx:200
 msgid "Orionids Meteor Shower"
 msgstr "ওরায়োনিডস উল্কাবৃষ্টি"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:105
+#: src/features/settings/ui/sections/seasonal-settings.tsx:107
 msgid "Other holidays"
 msgstr "অন্যান্য উৎসব"
 
@@ -1410,6 +1433,7 @@ msgstr "ওভাররাইড"
 #: src/features/seasonal-events/definitions/leonids.tsx:49
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:31
 #: src/features/seasonal-events/definitions/lyrids.tsx:49
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:14
 #: src/features/seasonal-events/definitions/new-years.tsx:14
 #: src/features/seasonal-events/definitions/orionids.tsx:49
 #: src/features/seasonal-events/definitions/perseids.tsx:48
@@ -1460,11 +1484,11 @@ msgstr "পূর্বনির্ধারিত সময়ে স্থা�
 msgid "Perseid meteors enter the atmosphere at roughly 60 km/s — fast enough that the larger ones compress the air ahead of them into a bright, explosive fireball."
 msgstr "পারসিড উল্কাগুলো প্রায় ৬০ কিমি/সেকেন্ড গতিতে বায়ুমণ্ডলে প্রবেশ করে — এতটাই দ্রুত যে বড় উল্কাগুলো তাদের সামনের বাতাসকে একটি উজ্জ্বল, বিস্ফোরক আগুনের গোলায় সংকুচিত করে।"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:45
+#: src/features/settings/ui/sections/seasonal-settings.tsx:46
 msgid "Perseids meteor shower"
 msgstr "পারসিডস উল্কাবৃষ্টি"
 
-#: src/features/weather/ui/tile.tsx:199
+#: src/features/weather/ui/tile.tsx:201
 msgid "Perseids Meteor Shower"
 msgstr "পারসিডস উল্কাবৃষ্টি"
 
@@ -1499,11 +1523,11 @@ msgstr "বৃষ্টিপাতের সম্ভাবনা"
 msgid "Precipitation includes rain and snow."
 msgstr "বৃষ্টিপাতে বৃষ্টি ও তুষার উভয়ই অন্তর্ভুক্ত।"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:46
+#: src/features/settings/ui/sections/seasonal-settings.tsx:47
 msgid "Quadrantids meteor shower"
 msgstr "কোয়াড্রান্টিডস উল্কাবৃষ্টি"
 
-#: src/features/weather/ui/tile.tsx:200
+#: src/features/weather/ui/tile.tsx:202
 msgid "Quadrantids Meteor Shower"
 msgstr "কোয়াড্রান্টিডস উল্কাবৃষ্টি"
 
@@ -1524,7 +1548,7 @@ msgstr "পুনরায় সংযুক্ত করুন"
 msgid "Red envelopes, tangerines, and calligraphy couplets express wishes for abundance, happiness, and fresh beginnings."
 msgstr "লাল খাম, কমলা/ম্যান্ডারিন, এবং ক্যালিগ্রাফির কাপলেটগুলো প্রাচুর্য, সুখ, এবং নতুন শুরুর শুভেচ্ছা প্রকাশ করে।"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:95
+#: src/features/settings/ui/sections/seasonal-settings.tsx:96
 msgid "Religious & cultural"
 msgstr "ধর্মীয় ও সাংস্কৃতিক"
 
@@ -1555,7 +1579,7 @@ msgid "School"
 msgstr "স্কুল"
 
 #: src/features/settings/ui/sections/general-settings.tsx:105
-#: src/features/settings/ui/sections/seasonal-settings.tsx:134
+#: src/features/settings/ui/sections/seasonal-settings.tsx:136
 msgid "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
 msgstr "আপনার ব্রাউজারটি সফটওয়্যার রেন্ডারার ব্যবহার করছে বলে মনে হওয়ায় মৌসুমি প্রভাবগুলি নিষ্ক্রিয় করা হয়েছে। এই প্রভাবগুলি দেখতে হার্ডওয়্যার অ্যাক্সিলারেশন চালু করুন।"
 
@@ -1567,7 +1591,7 @@ msgstr "মৌসুমী ইভেন্ট ওভাররাইড"
 msgid "Seasonal events"
 msgstr "ঋতুভিত্তিক অনুষ্ঠান"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:65
+#: src/features/settings/ui/sections/seasonal-settings.tsx:66
 msgid "Seasons & nature"
 msgstr "ঋতু ও প্রকৃতি"
 
@@ -1617,11 +1641,11 @@ msgstr "উচ্চ বৃষ্টির সতর্কবাণী দেখ
 msgid "Show low visibility alerts"
 msgstr "নিম্ন দৃশ্যতা সতর্কবাণী দেখান"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:128
+#: src/features/settings/ui/sections/seasonal-settings.tsx:130
 msgid "Show seasonal events"
 msgstr "ঋতুকালীন অনুষ্ঠান দেখান"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:144
+#: src/features/settings/ui/sections/seasonal-settings.tsx:146
 msgid "Show seasonal tile glow"
 msgstr "ঋতুভিত্তিক টাইলের আভা দেখান"
 
@@ -1629,8 +1653,8 @@ msgstr "ঋতুভিত্তিক টাইলের আভা দেখা
 msgid "Show strong wind alerts"
 msgstr "শক্তিশালী বায়ু সতর্কবার্তা দেখান"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:180
-#: src/features/weather/ui/tile.tsx:590
+#: src/features/settings/ui/sections/seasonal-settings.tsx:182
+#: src/features/weather/ui/tile.tsx:592
 msgid "Show this event"
 msgstr "এই ইভেন্টটি দেখান"
 
@@ -1687,8 +1711,8 @@ msgstr "কিছু ক্যালেন্ডার ইভেন্ট লো
 msgid "Spoof upcoming calendar events"
 msgstr "আসন্ন ক্যালেন্ডার ইভেন্ট অনুকরণ করুন"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:47
-#: src/features/weather/ui/tile.tsx:201
+#: src/features/settings/ui/sections/seasonal-settings.tsx:48
+#: src/features/weather/ui/tile.tsx:203
 msgid "Spring Equinox"
 msgstr "বসন্ত বিষুব"
 
@@ -1724,8 +1748,8 @@ msgstr "জমা দিন"
 msgid "Suggested viewing window"
 msgstr "দেখার প্রস্তাবিত সময়"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:48
-#: src/features/weather/ui/tile.tsx:202
+#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/weather/ui/tile.tsx:204
 msgid "Summer Solstice"
 msgstr "গ্রীষ্ম অয়নান্ত"
 
@@ -1821,7 +1845,7 @@ msgid "The exact shade of red depends on what's in Earth's atmosphere at the tim
 msgstr "লালের ঠিক কোন ছায়া হবে তা নির্ভর করে সেই সময় পৃথিবীর বায়ুমণ্ডলে কী আছে তার উপর। বড় আগ্নেয়গিরির অগ্ন্যুৎপাতের পরে চাঁদ বিশেষভাবে গাঢ়, প্রায় বাদামী লাল রঙ ধারণ করতে পারে।"
 
 #. placeholder {0}: descriptionMap[description as keyof typeof descriptionMap] ?? ( <Trans>unknown conditions</Trans> )
-#: src/features/weather/ui/tile.tsx:517
+#: src/features/weather/ui/tile.tsx:519
 msgid "The expected type of weather is {0}."
 msgstr "প্রত্যাশিত আবহাওয়ার ধরণ হলো {0}।"
 
@@ -1890,27 +1914,27 @@ msgid "The math is oddly encouraging — the trees planted on Earth Day since 19
 msgstr "হিসাবটা অদ্ভুতভাবে উৎসাহজনক — ১৯৭০ সাল থেকে আর্থ ডেতে লাগানো গাছের সংখ্যা এখন কোটির ঘরে।"
 
 #. placeholder {0}: Math.round(max)
-#: src/features/weather/ui/tile.tsx:479
+#: src/features/weather/ui/tile.tsx:481
 msgid "The maximum temperature will be {0} degrees celsius."
 msgstr "সর্বাধিক তাপমাত্রা হবে {0} ডিগ্রি সেলসিয়াস।"
 
 #. placeholder {0}: Math.round((max * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:485
+#: src/features/weather/ui/tile.tsx:487
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "সর্বাধিক তাপমাত্রা হবে {0} ডিগ্রি ফারেনহাইট।"
 
 #. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:543
+#: src/features/weather/ui/tile.tsx:545
 msgid "The maximum UV index will be {0}."
 msgstr "সর্বাধিক ইউভি সূচক হবে {0}।"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:556
+#: src/features/weather/ui/tile.tsx:558
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "সর্বাধিক বায়ুর গতি হবে {0} কিলোমিটার প্রতি ঘণ্টা।"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:562
+#: src/features/weather/ui/tile.tsx:564
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "সর্বাধিক বায়ুর গতি হবে {0} মাইল প্রতি ঘণ্টা।"
 
@@ -1927,12 +1951,12 @@ msgid "The meteors enter the atmosphere at about 66 km/s, among the fastest of a
 msgstr "উল্কাগুলো প্রায় ৬৬ কিমি/সেকেন্ড গতিতে বায়ুমণ্ডলে প্রবেশ করে, যেকোনো বার্ষিক উল্কাবৃষ্টির দ্রুততমগুলির মধ্যে, তাই এগুলো প্রায়ই দীর্ঘস্থায়ী উজ্জ্বল রেখা রেখে যায়।"
 
 #. placeholder {0}: Math.round(min)
-#: src/features/weather/ui/tile.tsx:498
+#: src/features/weather/ui/tile.tsx:500
 msgid "The minimum temperature will be {0} degrees celsius."
 msgstr "ন্যূনতম তাপমাত্রা হবে {0} ডিগ্রি সেলসিয়াস।"
 
 #. placeholder {0}: Math.round((min * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:504
+#: src/features/weather/ui/tile.tsx:506
 msgid "The minimum temperature will be {0} degrees fahrenheit."
 msgstr "ন্যূনতম তাপমাত্রা হবে {0} ডিগ্রি ফারেনহাইট।"
 
@@ -2073,7 +2097,7 @@ msgid "Their radiant lies in the constellation Perseus. The shower is best place
 msgstr "এদের আপাত উৎসবিন্দু পার্সিয়াস নক্ষত্রমণ্ডলে অবস্থিত। এই উল্কাবৃষ্টি উত্তর গোলার্ধ থেকে সবচেয়ে ভালো দেখা যায়; আরও দক্ষিণে গেলে দৃশ্যমানতা কমে।"
 
 #. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:576
+#: src/features/weather/ui/tile.tsx:578
 msgid "There is a {0}% chance of precipitation."
 msgstr "বৃষ্টির সম্ভাবনা {0}%।"
 
@@ -2161,11 +2185,11 @@ msgstr "আজও অনেক মানুষ পূর্ণগ্রহণে
 msgid "Tomorrow • {dateLabel}"
 msgstr "আগামীকাল • {dateLabel}"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/settings/ui/sections/seasonal-settings.tsx:50
 msgid "Total lunar eclipse"
 msgstr "পূর্ণ চন্দ্রগ্রহণ"
 
-#: src/features/weather/ui/tile.tsx:203
+#: src/features/weather/ui/tile.tsx:205
 msgid "Total Lunar Eclipse"
 msgstr "পূর্ণ চন্দ্রগ্রহণ"
 
@@ -2174,11 +2198,11 @@ msgstr "পূর্ণ চন্দ্রগ্রহণ"
 msgid "Total precipitation"
 msgstr "মোট বৃষ্টিপাত"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:50
+#: src/features/settings/ui/sections/seasonal-settings.tsx:51
 msgid "Total solar eclipse"
 msgstr "পূর্ণ সূর্যগ্রহণ"
 
-#: src/features/weather/ui/tile.tsx:204
+#: src/features/weather/ui/tile.tsx:206
 msgid "Total Solar Eclipse"
 msgstr "পূর্ণ সূর্যগ্রহণ"
 
@@ -2237,8 +2261,8 @@ msgstr "অস্বাস্থ্যকর"
 msgid "Unhealthy for sensitive groups"
 msgstr "সংবেদনশীল গোষ্ঠীর জন্য অস্বাস্থ্যকর"
 
-#: src/features/weather/ui/tile.tsx:513
-#: src/features/weather/ui/tile.tsx:520
+#: src/features/weather/ui/tile.tsx:515
+#: src/features/weather/ui/tile.tsx:522
 msgid "unknown conditions"
 msgstr "অজানা অবস্থা"
 
@@ -2274,8 +2298,8 @@ msgstr "সাধারণত সর্বোচ্চ সক্রিয়ত�
 msgid "UV"
 msgstr "UV"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:51
-#: src/features/weather/ui/tile.tsx:205
+#: src/features/settings/ui/sections/seasonal-settings.tsx:52
+#: src/features/weather/ui/tile.tsx:207
 msgid "Valentine's Day"
 msgstr "ভ্যালেন্টাইনস ডে"
 
@@ -2429,8 +2453,8 @@ msgstr "বায়ু"
 msgid "Wind is making it feel cooler than the measured temperature right now."
 msgstr "বায়ু এখন পরিমাপ করা তাপমাত্রার চেয়ে বেশি ঠান্ডা অনুভব করাচ্ছে।"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:52
-#: src/features/weather/ui/tile.tsx:206
+#: src/features/settings/ui/sections/seasonal-settings.tsx:53
+#: src/features/weather/ui/tile.tsx:208
 msgid "Winter Solstice"
 msgstr "শীত অয়নান্ত"
 

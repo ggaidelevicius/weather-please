@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0}, <0/> के बीच"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:549
+#: src/features/weather/ui/tile.tsx:551
 msgid "{0} km/h"
 msgstr "{0} किमी/घंटा"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:551
+#: src/features/weather/ui/tile.tsx:553
 msgid "{0} mph"
 msgstr "{0} मील प्रति घंटा"
 
@@ -297,7 +297,7 @@ msgstr "AQI को 0 से 500 के पैमाने पर मापा �
 msgid "As sunlight passes through Earth’s atmosphere, the shorter blue wavelengths scatter away while the longer red wavelengths bend toward the Moon."
 msgstr "जब सूरज की रोशनी पृथ्वी के वायुमंडल से गुजरती है, तो छोटे नीले तरंगदैर्ध्य बिखर जाते हैं, जबकि लंबे लाल तरंगदैर्ध्य चंद्रमा की ओर मुड़ जाते हैं।"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:81
+#: src/features/settings/ui/sections/seasonal-settings.tsx:82
 msgid "Astronomy"
 msgstr "खगोल विज्ञान"
 
@@ -322,7 +322,7 @@ msgid "Automatic (seasonal)"
 msgstr "स्वचालित (मौसमी)"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:26
-#: src/features/weather/ui/tile.tsx:180
+#: src/features/weather/ui/tile.tsx:181
 msgid "Autumn Equinox"
 msgstr "शरद विषुव"
 
@@ -331,8 +331,8 @@ msgid "Average wind"
 msgstr "औसत हवा"
 
 #: src/features/settings/ui/sections/general-settings.tsx:68
-#: src/features/settings/ui/sections/seasonal-settings.tsx:169
-#: src/features/weather/ui/tile.tsx:598
+#: src/features/settings/ui/sections/seasonal-settings.tsx:171
+#: src/features/weather/ui/tile.tsx:600
 msgid "Background"
 msgstr "पृष्ठभूमि"
 
@@ -347,6 +347,10 @@ msgstr "क्योंकि गुरुत्वाकर्षण प्र�
 #: src/features/seasonal-events/definitions/geminids.tsx:74
 msgid "Because it behaves like both an asteroid and a comet, it is sometimes described as a “rock comet”."
 msgstr "क्योंकि यह क्षुद्रग्रह और धूमकेतु दोनों जैसा व्यवहार करता है, इसे कभी-कभी “रॉक कॉमेट” कहा जाता है।"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:27
+msgid "Bells, bonfires, and fireworks have long marked the turn of the year. In many traditions, the noise was meant to chase away bad luck before the new year began."
+msgstr "घंटियाँ, अलाव और आतिशबाज़ी लंबे समय से साल के बदलने का संकेत रहे हैं। कई परंपराओं में शोर का उद्देश्य नया साल शुरू होने से पहले दुर्भाग्य को भगाना था।"
 
 #: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:220
 msgid "Below the horizon throughout this window."
@@ -402,7 +406,7 @@ msgid "Chinese records from 687 BC describe \"stars falling like rain\" — the 
 msgstr "687 ईसा पूर्व के चीनी अभिलेखों में \"वर्षा की तरह गिरते तारों\" का वर्णन है — यह लायरिड्स का सबसे पुराना ज्ञात विवरण है, और किसी भी प्रकार की सबसे पुरानी दर्ज उल्का-प्रेक्षणों में से एक।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:27
-#: src/features/weather/ui/tile.tsx:181
+#: src/features/weather/ui/tile.tsx:182
 msgid "Christmas Day"
 msgstr "क्रिसमस दिवस"
 
@@ -475,7 +479,7 @@ msgid "Day"
 msgstr "दिन"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:28
-#: src/features/weather/ui/tile.tsx:182
+#: src/features/weather/ui/tile.tsx:183
 msgid "Day of the Dead"
 msgstr "मृतकों का दिन"
 
@@ -523,12 +527,12 @@ msgstr "डिस्कनेक्ट करें"
 msgid "Dismiss"
 msgstr "हटाएँ"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:124
+#: src/features/settings/ui/sections/seasonal-settings.tsx:126
 msgid "Display"
 msgstr "प्रदर्शन"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:29
-#: src/features/weather/ui/tile.tsx:183
+#: src/features/weather/ui/tile.tsx:184
 msgid "Diwali"
 msgstr "दीवाली"
 
@@ -565,7 +569,7 @@ msgid "Each Orionid meteor is a tiny grain of dust shed by Halley's Comet — th
 msgstr "प्रत्येक ओरियोनिड उल्का हैली के धूमकेतु द्वारा छोड़ा गया धूल का एक छोटा कण है — वही पिंड जिसे लोग कम से कम 240 ईसा पूर्व से देखते और दर्ज करते आ रहे हैं।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:30
-#: src/features/weather/ui/tile.tsx:184
+#: src/features/weather/ui/tile.tsx:185
 msgid "Earth Day"
 msgstr "पृथ्वी दिवस"
 
@@ -574,7 +578,7 @@ msgid "Earth Day invites a pause to notice the planet that sustains us, and to c
 msgstr "अर्थ डे हमें उस ग्रह को देखने के लिए ठहरने का निमंत्रण देता है जो हमें सहारा देता है, और यह सोचने का कि हम उसकी देखभाल कैसे करते हैं।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:31
-#: src/features/weather/ui/tile.tsx:185
+#: src/features/weather/ui/tile.tsx:186
 msgid "Easter"
 msgstr "ईस्टर"
 
@@ -587,7 +591,7 @@ msgid "Eclipse glasses are essential during all partial phases. Only during the 
 msgstr "सभी आंशिक चरणों के दौरान ग्रहण चश्मा ज़रूरी है। केवल पूर्ण आच्छादन के संक्षिप्त सेकंडों के दौरान ही नंगी आँखों से देखना सुरक्षित है।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:32
-#: src/features/weather/ui/tile.tsx:186
+#: src/features/weather/ui/tile.tsx:187
 msgid "Eid al-Adha"
 msgstr "ईद-उल-अज़हा"
 
@@ -596,7 +600,7 @@ msgid "Eid al-Adha is one of the most important festivals in Islam, closely link
 msgstr "ईद-उल-अज़हा इस्लाम के सबसे महत्वपूर्ण त्योहारों में से एक है, और हज यात्रा के मौसम से निकटता से जुड़ी है।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:33
-#: src/features/weather/ui/tile.tsx:187
+#: src/features/weather/ui/tile.tsx:188
 msgid "Eid al-Fitr"
 msgstr "ईद-उल-फ़ितर"
 
@@ -612,7 +616,7 @@ msgstr "ये सामान्य चरम के आसपास देख�
 msgid "Eta Aquariids meteor shower"
 msgstr "इटा अक्वैरिड्स उल्का वर्षा"
 
-#: src/features/weather/ui/tile.tsx:188
+#: src/features/weather/ui/tile.tsx:189
 msgid "Eta Aquariids Meteor Shower"
 msgstr "इटा अक्वैरिड्स उल्का वर्षा"
 
@@ -625,7 +629,7 @@ msgid "Event description"
 msgstr "इवेंट विवरण"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:35
-#: src/features/weather/ui/tile.tsx:189
+#: src/features/weather/ui/tile.tsx:190
 msgid "Event Horizon Day"
 msgstr "इवेंट हॉरिज़ॉन दिवस"
 
@@ -774,7 +778,7 @@ msgstr "जेमिनिड उल्काएँ अधिकांश वर
 msgid "Geminids meteor shower"
 msgstr "जेमिनिड्स उल्का वर्षा"
 
-#: src/features/weather/ui/tile.tsx:190
+#: src/features/weather/ui/tile.tsx:191
 msgid "Geminids Meteor Shower"
 msgstr "जेमिनिड्स उल्का वर्षा"
 
@@ -823,6 +827,7 @@ msgstr "अच्छा"
 #: src/features/seasonal-events/definitions/leonids.tsx:98
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:80
 #: src/features/seasonal-events/definitions/lyrids.tsx:80
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:41
 #: src/features/seasonal-events/definitions/new-years.tsx:48
 #: src/features/seasonal-events/definitions/orionids.tsx:81
 #: src/features/seasonal-events/definitions/perseids.tsx:98
@@ -849,7 +854,7 @@ msgid "Halley’s Comet itself returns roughly every seventy-six years, but the 
 msgstr "हैली का धूमकेतु खुद लगभग हर छिहत्तर साल में लौटता है, लेकिन उसके छोड़े धूल-कणों की धारा हर साल पृथ्वी की कक्षा को काटती है।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:37
-#: src/features/weather/ui/tile.tsx:191
+#: src/features/weather/ui/tile.tsx:192
 msgid "Halloween"
 msgstr "हैलोवीन"
 
@@ -858,7 +863,7 @@ msgid "Halloween is a night shaped by costumes, stories, and a playful sense of 
 msgstr "हैलोवीन वेशभूषाओं, कहानियों, और हल्की-सी बेचैनी के खेल-खिलवाड़ से गढ़ी हुई रात है।"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:38
-#: src/features/weather/ui/tile.tsx:192
+#: src/features/weather/ui/tile.tsx:193
 msgid "Hanukkah"
 msgstr "हनुक्का"
 
@@ -917,6 +922,7 @@ msgstr "पर्सीड्स के ऐतिहासिक अभिले
 #: src/features/seasonal-events/definitions/holi.tsx:40
 #: src/features/seasonal-events/definitions/leonids.tsx:65
 #: src/features/seasonal-events/definitions/lyrids.tsx:64
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:24
 #: src/features/seasonal-events/definitions/new-years.tsx:31
 #: src/features/seasonal-events/definitions/orionids.tsx:65
 #: src/features/seasonal-events/definitions/perseids.tsx:65
@@ -931,7 +937,7 @@ msgid "History and meaning"
 msgstr "इतिहास और अर्थ"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:39
-#: src/features/weather/ui/tile.tsx:193
+#: src/features/weather/ui/tile.tsx:194
 msgid "Holi"
 msgstr "होली"
 
@@ -975,6 +981,10 @@ msgstr "कई परंपराओं में, विषुव सिर्�
 #: src/features/seasonal-events/definitions/leonids.tsx:101
 msgid "In most years, the Leonids produce only 10–15 meteors per hour. But during the 1966 storm, observers reported rates of thousands per minute — so many that some people thought the world was ending."
 msgstr "अधिकांश वर्षों में, लियोनिड्स केवल 10–15 उल्काएँ प्रति घंटा उत्पन्न करती हैं। लेकिन 1966 के तूफ़ान के दौरान, पर्यवेक्षकों ने प्रति मिनट हज़ारों की दर की रिपोर्ट की — इतनी अधिक कि कुछ लोगों को लगा दुनिया खत्म हो रही है।"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:34
+msgid "In Spain, people eat twelve grapes at midnight, one for each chime of the clock. In Japan, temple bells ring 108 times."
+msgstr "स्पेन में लोग आधी रात को बारह अंगूर खाते हैं, घड़ी की हर घंटी पर एक। जापान में मंदिरों की घंटियाँ 108 बार बजती हैं।"
 
 #: src/features/settings/ui/settings.tsx:56
 msgid "Integrations"
@@ -1090,7 +1100,7 @@ msgstr "किंवदंतियाँ और रीतियाँ"
 msgid "Leonids meteor shower"
 msgstr "लियोनिड्स उल्का वर्षा"
 
-#: src/features/weather/ui/tile.tsx:194
+#: src/features/weather/ui/tile.tsx:195
 msgid "Leonids Meteor Shower"
 msgstr "लियोनिड्स उल्का वर्षा"
 
@@ -1168,7 +1178,7 @@ msgid "Lowest visibility"
 msgstr "न्यूनतम दृश्यता"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:41
-#: src/features/weather/ui/tile.tsx:195
+#: src/features/weather/ui/tile.tsx:196
 msgid "Lunar New Year"
 msgstr "चंद्र नववर्ष"
 
@@ -1180,7 +1190,7 @@ msgstr "चंद्र नववर्ष चंद्र कैलेंडर
 msgid "Lyrids meteor shower"
 msgstr "लाइरिड्स उल्का वर्षा"
 
-#: src/features/weather/ui/tile.tsx:196
+#: src/features/weather/ui/tile.tsx:197
 msgid "Lyrids Meteor Shower"
 msgstr "लाइरिड्स उल्का वर्षा"
 
@@ -1221,6 +1231,10 @@ msgstr "इस बीच, अरबों पक्षी प्रवास क
 #: src/features/settings/ui/sections/general-settings.tsx:36
 msgid "Metric (km/h, mm)"
 msgstr "मेट्रिक (km/h, mm)"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:44
+msgid "Midnight reaches Kiribati’s Line Islands first. American Samoa waits another 25 hours."
+msgstr "आधी रात सबसे पहले किरिबाती के लाइन द्वीपों पर पहुँचती है। अमेरिकी समोआ को 25 घंटे और इंतज़ार करना पड़ता है।"
 
 #: src/features/weather/ui/details/detail-labels.tsx:14
 msgid "Moderate"
@@ -1271,13 +1285,22 @@ msgid "Never show this again"
 msgstr "इसे फिर से न दिखाएं"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:43
-#: src/features/weather/ui/tile.tsx:197
+#: src/features/weather/ui/tile.tsx:198
 msgid "New Year's Day"
 msgstr "नववर्ष दिवस"
 
 #: src/features/seasonal-events/definitions/new-years.tsx:17
 msgid "New Year’s Day serves as the calendar’s reset, marked by the first sunrise of the year and a shared moment of looking forward."
 msgstr "नववर्ष दिवस कैलेंडर का रीसेट है — अक्सर वर्ष के पहले सूर्योदय के साथ और आगे देखने के साझा क्षण से चिह्नित।"
+
+#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/weather/ui/tile.tsx:199
+msgid "New Year's Eve"
+msgstr "नववर्ष की पूर्व संध्या"
+
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:17
+msgid "New Year’s Eve is the last evening of the calendar year, spent waiting for midnight with friends, family, or a good view of the sky."
+msgstr "नववर्ष की पूर्व संध्या कैलेंडर वर्ष की आख़िरी शाम है, जब लोग दोस्तों, परिवार या खुले आसमान के साथ आधी रात का इंतज़ार करते हैं।"
 
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:95
 msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precisely that sunlight floods its inner chamber for just seventeen minutes around the winter solstice each year."
@@ -1356,15 +1379,15 @@ msgstr "अगले दिन, रंग-बिरंगे पाउडर ह
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "सबसे लंबे दिन पर, संध्याकाल घंटों तक फैला रहता है और पूर्ण अंधेरा कभी नहीं आ सकता।"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/settings/ui/sections/seasonal-settings.tsx:45
 msgid "Orionids meteor shower"
 msgstr "ओरायनिड्स उल्का वर्षा"
 
-#: src/features/weather/ui/tile.tsx:198
+#: src/features/weather/ui/tile.tsx:200
 msgid "Orionids Meteor Shower"
 msgstr "ओरायनिड्स उल्का वर्षा"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:105
+#: src/features/settings/ui/sections/seasonal-settings.tsx:107
 msgid "Other holidays"
 msgstr "अन्य त्योहार"
 
@@ -1410,6 +1433,7 @@ msgstr "ओवरराइड"
 #: src/features/seasonal-events/definitions/leonids.tsx:49
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:31
 #: src/features/seasonal-events/definitions/lyrids.tsx:49
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:14
 #: src/features/seasonal-events/definitions/new-years.tsx:14
 #: src/features/seasonal-events/definitions/orionids.tsx:49
 #: src/features/seasonal-events/definitions/perseids.tsx:48
@@ -1460,11 +1484,11 @@ msgstr "स्थान को स्वचालित रूप से आव�
 msgid "Perseid meteors enter the atmosphere at roughly 60 km/s — fast enough that the larger ones compress the air ahead of them into a bright, explosive fireball."
 msgstr "पर्सिड उल्काएँ लगभग 60 km/s की गति से वायुमंडल में प्रवेश करती हैं — इतनी तेज़ कि बड़ी वाली अपने सामने की हवा को एक चमकीले, विस्फोटक आग के गोले में संकुचित कर देती हैं।"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:45
+#: src/features/settings/ui/sections/seasonal-settings.tsx:46
 msgid "Perseids meteor shower"
 msgstr "पर्सीड्स उल्का वर्षा"
 
-#: src/features/weather/ui/tile.tsx:199
+#: src/features/weather/ui/tile.tsx:201
 msgid "Perseids Meteor Shower"
 msgstr "पर्सीड्स उल्का वर्षा"
 
@@ -1499,11 +1523,11 @@ msgstr "वर्षा की संभावना"
 msgid "Precipitation includes rain and snow."
 msgstr "वर्षा में बारिश और बर्फ दोनों शामिल हैं।"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:46
+#: src/features/settings/ui/sections/seasonal-settings.tsx:47
 msgid "Quadrantids meteor shower"
 msgstr "क्वाड्रेंटिड्स उल्का वर्षा"
 
-#: src/features/weather/ui/tile.tsx:200
+#: src/features/weather/ui/tile.tsx:202
 msgid "Quadrantids Meteor Shower"
 msgstr "क्वाड्रेंटिड्स उल्का वर्षा"
 
@@ -1524,7 +1548,7 @@ msgstr "फिर से कनेक्ट करें"
 msgid "Red envelopes, tangerines, and calligraphy couplets express wishes for abundance, happiness, and fresh beginnings."
 msgstr "लाल लिफ़ाफ़े, कीनू, और सुलेख वाले दोहे प्रचुरता, खुशी, और नए आरंभों की कामनाएँ व्यक्त करते हैं।"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:95
+#: src/features/settings/ui/sections/seasonal-settings.tsx:96
 msgid "Religious & cultural"
 msgstr "धार्मिक और सांस्कृतिक"
 
@@ -1555,7 +1579,7 @@ msgid "School"
 msgstr "स्कूल"
 
 #: src/features/settings/ui/sections/general-settings.tsx:105
-#: src/features/settings/ui/sections/seasonal-settings.tsx:134
+#: src/features/settings/ui/sections/seasonal-settings.tsx:136
 msgid "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
 msgstr "आपका ब्राउज़र संभवतः सॉफ़्टवेयर रेंडरर का उपयोग कर रहा है, इसलिए मौसमी प्रभाव अक्षम हैं। इन प्रभावों को देखने के लिए हार्डवेयर एक्सेलेरेशन सक्षम करें।"
 
@@ -1567,7 +1591,7 @@ msgstr "मौसमी इवेंट ओवरराइड"
 msgid "Seasonal events"
 msgstr "मौसमी आयोजन"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:65
+#: src/features/settings/ui/sections/seasonal-settings.tsx:66
 msgid "Seasons & nature"
 msgstr "ऋतु और प्रकृति"
 
@@ -1617,11 +1641,11 @@ msgstr "उच्च वर्षा चेतावनियाँ दिखा
 msgid "Show low visibility alerts"
 msgstr "निम्न दृश्यता चेतावनियाँ दिखाएं"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:128
+#: src/features/settings/ui/sections/seasonal-settings.tsx:130
 msgid "Show seasonal events"
 msgstr "मौसमी कार्यक्रम दिखाएं"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:144
+#: src/features/settings/ui/sections/seasonal-settings.tsx:146
 msgid "Show seasonal tile glow"
 msgstr "मौसमी टाइल चमक दिखाएँ"
 
@@ -1629,8 +1653,8 @@ msgstr "मौसमी टाइल चमक दिखाएँ"
 msgid "Show strong wind alerts"
 msgstr "मजबूत हवा की चेतावनियाँ दिखाएं"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:180
-#: src/features/weather/ui/tile.tsx:590
+#: src/features/settings/ui/sections/seasonal-settings.tsx:182
+#: src/features/weather/ui/tile.tsx:592
 msgid "Show this event"
 msgstr "यह इवेंट दिखाएँ"
 
@@ -1687,8 +1711,8 @@ msgstr "कुछ कैलेंडर इवेंट लोड नहीं �
 msgid "Spoof upcoming calendar events"
 msgstr "आगामी कैलेंडर इवेंट का अनुकरण करें"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:47
-#: src/features/weather/ui/tile.tsx:201
+#: src/features/settings/ui/sections/seasonal-settings.tsx:48
+#: src/features/weather/ui/tile.tsx:203
 msgid "Spring Equinox"
 msgstr "वसंत विषुव"
 
@@ -1724,8 +1748,8 @@ msgstr "सबमिट करें"
 msgid "Suggested viewing window"
 msgstr "देखने के लिए सुझाया गया समय"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:48
-#: src/features/weather/ui/tile.tsx:202
+#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/weather/ui/tile.tsx:204
 msgid "Summer Solstice"
 msgstr "ग्रीष्म अयनांत"
 
@@ -1821,7 +1845,7 @@ msgid "The exact shade of red depends on what's in Earth's atmosphere at the tim
 msgstr "लाल का सटीक रंग उस समय पृथ्वी के वायुमंडल में क्या है उस पर निर्भर करता है। बड़े ज्वालामुखी विस्फोटों के बाद, चंद्रमा विशेष रूप से गहरे, लगभग भूरे-लाल रंग में बदल सकता है।"
 
 #. placeholder {0}: descriptionMap[description as keyof typeof descriptionMap] ?? ( <Trans>unknown conditions</Trans> )
-#: src/features/weather/ui/tile.tsx:517
+#: src/features/weather/ui/tile.tsx:519
 msgid "The expected type of weather is {0}."
 msgstr "अपेक्षित मौसम की प्रकार {0} है।"
 
@@ -1890,27 +1914,27 @@ msgid "The math is oddly encouraging — the trees planted on Earth Day since 19
 msgstr "गणना अजीब तरह से उत्साहजनक है — 1970 से पृथ्वी दिवस पर लगाए गए पेड़ अब अरबों में हैं।"
 
 #. placeholder {0}: Math.round(max)
-#: src/features/weather/ui/tile.tsx:479
+#: src/features/weather/ui/tile.tsx:481
 msgid "The maximum temperature will be {0} degrees celsius."
 msgstr "अधिकतम तापमान {0} डिग्री सेल्सियस होगा।"
 
 #. placeholder {0}: Math.round((max * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:485
+#: src/features/weather/ui/tile.tsx:487
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "अधिकतम तापमान {0} डिग्री फारेनहाइट होगा।"
 
 #. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:543
+#: src/features/weather/ui/tile.tsx:545
 msgid "The maximum UV index will be {0}."
 msgstr "अधिकतम यूवी सूचकांक {0} होगा।"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:556
+#: src/features/weather/ui/tile.tsx:558
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "अधिकतम वायु गति {0} किलोमीटर प्रति घंटा होगी।"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:562
+#: src/features/weather/ui/tile.tsx:564
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "अधिकतम वायु गति {0} मील प्रति घंटा होगी।"
 
@@ -1927,12 +1951,12 @@ msgid "The meteors enter the atmosphere at about 66 km/s, among the fastest of a
 msgstr "उल्काएँ लगभग 66 km/s की गति से वायुमंडल में प्रवेश करती हैं, किसी भी वार्षिक वर्षा में सबसे तेज़ में से एक, यही कारण है कि वे अक्सर लंबे समय तक चमकती पूँछें छोड़ती हैं।"
 
 #. placeholder {0}: Math.round(min)
-#: src/features/weather/ui/tile.tsx:498
+#: src/features/weather/ui/tile.tsx:500
 msgid "The minimum temperature will be {0} degrees celsius."
 msgstr "न्यूनतम तापमान {0} डिग्री सेल्सियस होगा।"
 
 #. placeholder {0}: Math.round((min * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:504
+#: src/features/weather/ui/tile.tsx:506
 msgid "The minimum temperature will be {0} degrees fahrenheit."
 msgstr "न्यूनतम तापमान {0} डिग्री फारेनहाइट होगा।"
 
@@ -2073,7 +2097,7 @@ msgid "Their radiant lies in the constellation Perseus. The shower is best place
 msgstr "इनका आभासी उद्गम बिंदु पर्सियस तारामंडल में है। यह उल्का-वर्षा उत्तरी गोलार्ध से सबसे अच्छी दिखाई देती है; दक्षिण की ओर बढ़ने पर इसकी दृश्यता घटती जाती है।"
 
 #. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:576
+#: src/features/weather/ui/tile.tsx:578
 msgid "There is a {0}% chance of precipitation."
 msgstr "वर्षा की {0}% संभावना है।"
 
@@ -2161,11 +2185,11 @@ msgstr "आज, बहुत से लोग पूर्णता के प�
 msgid "Tomorrow • {dateLabel}"
 msgstr "कल • {dateLabel}"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/settings/ui/sections/seasonal-settings.tsx:50
 msgid "Total lunar eclipse"
 msgstr "पूर्ण चंद्र ग्रहण"
 
-#: src/features/weather/ui/tile.tsx:203
+#: src/features/weather/ui/tile.tsx:205
 msgid "Total Lunar Eclipse"
 msgstr "पूर्ण चंद्र ग्रहण"
 
@@ -2174,11 +2198,11 @@ msgstr "पूर्ण चंद्र ग्रहण"
 msgid "Total precipitation"
 msgstr "कुल वर्षा"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:50
+#: src/features/settings/ui/sections/seasonal-settings.tsx:51
 msgid "Total solar eclipse"
 msgstr "पूर्ण सूर्य ग्रहण"
 
-#: src/features/weather/ui/tile.tsx:204
+#: src/features/weather/ui/tile.tsx:206
 msgid "Total Solar Eclipse"
 msgstr "पूर्ण सूर्य ग्रहण"
 
@@ -2237,8 +2261,8 @@ msgstr "अस्वस्थ"
 msgid "Unhealthy for sensitive groups"
 msgstr "संवेदनशील समूहों के लिए अस्वस्थ"
 
-#: src/features/weather/ui/tile.tsx:513
-#: src/features/weather/ui/tile.tsx:520
+#: src/features/weather/ui/tile.tsx:515
+#: src/features/weather/ui/tile.tsx:522
 msgid "unknown conditions"
 msgstr "अज्ञात स्थितियाँ"
 
@@ -2274,8 +2298,8 @@ msgstr "सामान्य चरम: {peakLabel} के आसपास।"
 msgid "UV"
 msgstr "UV"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:51
-#: src/features/weather/ui/tile.tsx:205
+#: src/features/settings/ui/sections/seasonal-settings.tsx:52
+#: src/features/weather/ui/tile.tsx:207
 msgid "Valentine's Day"
 msgstr "वेलेंटाइन दिवस"
 
@@ -2429,8 +2453,8 @@ msgstr "हवा"
 msgid "Wind is making it feel cooler than the measured temperature right now."
 msgstr "हवा अभी मापे गए तापमान से अधिक ठंडा महसूस करा रही है।"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:52
-#: src/features/weather/ui/tile.tsx:206
+#: src/features/settings/ui/sections/seasonal-settings.tsx:53
+#: src/features/weather/ui/tile.tsx:208
 msgid "Winter Solstice"
 msgstr "शीत अयनांत"
 

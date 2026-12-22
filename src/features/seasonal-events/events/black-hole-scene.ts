@@ -146,8 +146,6 @@ export function createBlackHoleScene({
 				BLOOM_THRESHOLD,
 			),
 		)
-		// The installed bloom pass omits its high-pass material from dispose().
-		own(bloomPass.materialHighPassFilter)
 		bloomPass.materialHighPassFilter.fragmentShader = BLOOM_HIGHLIGHT_SHADER
 		if (!hasHalfFloat) {
 			for (const target of [

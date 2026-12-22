@@ -16,6 +16,7 @@ import { leonidsEvent } from '../definitions/leonids'
 import { lunarNewYearEvent } from '../definitions/lunar-new-year'
 import { lyridsEvent } from '../definitions/lyrids'
 import { newYearsEvent } from '../definitions/new-years'
+import { newYearsEveEvent } from '../definitions/new-years-eve'
 import { orionidsEvent } from '../definitions/orionids'
 import { perseidsEvent } from '../definitions/perseids'
 import { quadrantidsEvent } from '../definitions/quadrantids'
@@ -30,12 +31,14 @@ import {
 	SEASONAL_EVENT_OVERRIDE_NONE,
 	type SeasonalEvent,
 	SeasonalEventId,
+	type SeasonalEventLocation,
 	type SeasonalEventOverride,
 	type SeasonalEventTileAccent,
 } from './types'
 
 const seasonalEvents: SeasonalEvent[] = [
 	newYearsEvent,
+	newYearsEveEvent,
 	valentinesEvent,
 	lunarNewYearEvent,
 	easterEvent,
@@ -133,9 +136,11 @@ export const getActiveSeasonalEvent = (params: {
 export const runSeasonalEvent = ({
 	eventId,
 	hemisphere = Hemisphere.Northern,
+	location,
 }: {
 	eventId: SeasonalEventId
 	hemisphere?: Hemisphere
+	location?: SeasonalEventLocation
 }): Promise<() => void> => {
 	const event = seasonalEventMap.get(eventId)
 
@@ -143,7 +148,7 @@ export const runSeasonalEvent = ({
 		return Promise.resolve(() => {})
 	}
 
-	return event.run({ hemisphere })
+	return event.run({ hemisphere, location })
 }
 
 export const getSeasonalTileAccent = (params: {
