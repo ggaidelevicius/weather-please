@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0} (<0/> 사이)"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:551
+#: src/features/weather/ui/tile.tsx:555
 msgid "{0} km/h"
 msgstr "{0} km/h"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:553
+#: src/features/weather/ui/tile.tsx:557
 msgid "{0} mph"
 msgstr "{0} mph"
 
@@ -148,11 +148,11 @@ msgstr "<0>위치 접근이 거부되었습니다.</0> 브라우저 설정에서
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>위치 접근이 거부되었습니다.</0> 주소 표시줄의 위치 아이콘을 클릭하고 \"항상 위치 접근 허용\"을 선택하세요. 그런 다음 아래 버튼을 클릭해 다시 시도하세요."
 
-#: src/pages/demo.tsx:464
+#: src/pages/demo.tsx:468
 msgid "✨ NEW: Connect your Google or Microsoft calendar"
 msgstr "✨ 새로운 기능: Google 또는 Microsoft 캘린더 연결"
 
-#: src/pages/demo.tsx:429
+#: src/pages/demo.tsx:433
 msgid "✨ NEW: Try scrolling down"
 msgstr "✨ 새 기능: 아래로 스크롤해 보세요"
 
@@ -332,7 +332,7 @@ msgstr "평균 풍속"
 
 #: src/features/settings/ui/sections/general-settings.tsx:68
 #: src/features/settings/ui/sections/seasonal-settings.tsx:171
-#: src/features/weather/ui/tile.tsx:600
+#: src/features/weather/ui/tile.tsx:604
 msgid "Background"
 msgstr "배경"
 
@@ -523,7 +523,7 @@ msgstr "직사광선으로 인해 현재 측정된 기온보다 더 덥게 느�
 msgid "Disconnect"
 msgstr "연결 해제"
 
-#: src/pages/demo.tsx:472
+#: src/pages/demo.tsx:476
 msgid "Dismiss"
 msgstr "닫기"
 
@@ -766,6 +766,10 @@ msgstr "금요일"
 msgid "From its earliest observances, Christian calendars aligned Easter with the spring season and the full moon following the equinox."
 msgstr "초기의 기념에서부터, 기독교 달력은 부활절을 봄의 계절과 춘분 뒤 첫 보름달에 맞췄습니다."
 
+#: src/features/settings/ui/sections/developer-settings.tsx:38
+msgid "From location"
+msgstr "위치에 따라"
+
 #: src/features/seasonal-events/definitions/spring-equinox.tsx:81
 msgid "From this point, each day gains a few minutes of light — a shift that's barely noticeable day to day, but adds up to hours within weeks."
 msgstr "이 시점부터 매일 몇 분씩 빛이 더해집니다 — 하루하루로는 거의 느끼지 못하지만, 몇 주 사이에 몇 시간이 쌓입니다."
@@ -898,6 +902,10 @@ msgstr "심한 눈보라"
 #: src/features/weather/ui/tile.tsx:112
 msgid "heavy snowfall"
 msgstr "많은 눈"
+
+#: src/features/settings/ui/sections/developer-settings.tsx:66
+msgid "Hemisphere"
+msgstr "반구"
 
 #: src/features/seasonal-events/definitions/lyrids.tsx:67
 msgid "Historical Chinese records describe displays of Lyrid meteors more than two thousand six hundred years ago."
@@ -1343,9 +1351,13 @@ msgstr "강수 없음"
 msgid "No useful local viewing window was found for this night."
 msgstr "이날 밤 이 지역에서 관측하기에 적합한 시간대를 찾지 못했습니다."
 
-#: src/features/settings/ui/sections/developer-settings.tsx:20
+#: src/features/settings/ui/sections/developer-settings.tsx:28
 msgid "None"
 msgstr "없음"
+
+#: src/features/settings/ui/sections/developer-settings.tsx:39
+msgid "Northern"
+msgstr "북반구"
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:59
 msgid "Not now"
@@ -1412,7 +1424,7 @@ msgstr "시간이 지나며 방문과 변장, 함께 나누는 간식의 공동�
 msgid "overcast"
 msgstr "흐림"
 
-#: src/features/settings/ui/sections/developer-settings.tsx:36
+#: src/features/settings/ui/sections/developer-settings.tsx:50
 msgid "Overrides"
 msgstr "재정의"
 
@@ -1556,8 +1568,8 @@ msgstr "종교 및 문화"
 msgid "Report a bug"
 msgstr "버그 신고하기"
 
-#: src/pages/demo.tsx:329
-#: src/pages/demo.tsx:343
+#: src/pages/demo.tsx:333
+#: src/pages/demo.tsx:347
 msgid "Retry"
 msgstr "다시 시도"
 
@@ -1583,7 +1595,7 @@ msgstr "학교"
 msgid "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
 msgstr "브라우저가 소프트웨어 렌더러를 사용하는 것으로 보여 계절 효과가 비활성화되었습니다. 이 효과를 보려면 하드웨어 가속을 활성화하세요."
 
-#: src/features/settings/ui/sections/developer-settings.tsx:39
+#: src/features/settings/ui/sections/developer-settings.tsx:53
 msgid "Seasonal event override"
 msgstr "계절 이벤트 재정의"
 
@@ -1654,7 +1666,7 @@ msgid "Show strong wind alerts"
 msgstr "강풍 경보 보이기"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:182
-#: src/features/weather/ui/tile.tsx:592
+#: src/features/weather/ui/tile.tsx:596
 msgid "Show this event"
 msgstr "이 이벤트 표시"
 
@@ -1707,7 +1719,11 @@ msgstr "어떤 것은 흰색으로, 다른 것은 노란색이나 청록색으�
 msgid "Some calendar events couldn't be loaded. Please try again in a moment."
 msgstr "일부 캘린더 일정을 불러올 수 없습니다. 잠시 후 다시 시도하세요."
 
-#: src/features/settings/ui/sections/developer-settings.tsx:52
+#: src/features/settings/ui/sections/developer-settings.tsx:40
+msgid "Southern"
+msgstr "남반구"
+
+#: src/features/settings/ui/sections/developer-settings.tsx:80
 msgid "Spoof upcoming calendar events"
 msgstr "예정된 캘린더 일정 모의 표시"
 
@@ -1845,7 +1861,7 @@ msgid "The exact shade of red depends on what's in Earth's atmosphere at the tim
 msgstr "정확한 빨간색 음영은 그 시점에 지구 대기에 무엇이 있느냐에 달려 있습니다. 대형 화산 폭발 후에는 달이 특히 짙고 거의 갈색빛 빨간색으로 변할 수 있습니다."
 
 #. placeholder {0}: descriptionMap[description as keyof typeof descriptionMap] ?? ( <Trans>unknown conditions</Trans> )
-#: src/features/weather/ui/tile.tsx:519
+#: src/features/weather/ui/tile.tsx:523
 msgid "The expected type of weather is {0}."
 msgstr "예상되는 날씨 유형은 {0}입니다."
 
@@ -1914,27 +1930,27 @@ msgid "The math is oddly encouraging — the trees planted on Earth Day since 19
 msgstr "수치는 뜻밖에 희망적입니다 — 1970년부터 지구의 날에 심어진 나무는 이제 수십억 그루에 달합니다."
 
 #. placeholder {0}: Math.round(max)
-#: src/features/weather/ui/tile.tsx:481
+#: src/features/weather/ui/tile.tsx:485
 msgid "The maximum temperature will be {0} degrees celsius."
 msgstr "최고 기온은 {0}도 섭씨가 될 것입니다."
 
 #. placeholder {0}: Math.round((max * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:487
+#: src/features/weather/ui/tile.tsx:491
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "최고 기온은 {0}도 화씨가 될 것입니다."
 
 #. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:545
+#: src/features/weather/ui/tile.tsx:549
 msgid "The maximum UV index will be {0}."
 msgstr "최대 UV 지수는 {0}이 될 것입니다."
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:558
+#: src/features/weather/ui/tile.tsx:562
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "최대 풍속은 {0}킬로미터/시간이 될 것입니다."
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:564
+#: src/features/weather/ui/tile.tsx:568
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "최대 풍속은 {0}마일/시간이 될 것입니다."
 
@@ -1951,12 +1967,12 @@ msgid "The meteors enter the atmosphere at about 66 km/s, among the fastest of a
 msgstr "유성들은 초속 약 66km로 대기권에 진입합니다 — 연간 유성우 중 가장 빠른 편에 속하며, 이 때문에 종종 오래 지속되는 빛나는 흔적을 남깁니다."
 
 #. placeholder {0}: Math.round(min)
-#: src/features/weather/ui/tile.tsx:500
+#: src/features/weather/ui/tile.tsx:504
 msgid "The minimum temperature will be {0} degrees celsius."
 msgstr "최저 기온은 {0}도 섭씨가 될 것입니다."
 
 #. placeholder {0}: Math.round((min * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:506
+#: src/features/weather/ui/tile.tsx:510
 msgid "The minimum temperature will be {0} degrees fahrenheit."
 msgstr "최저 기온은 {0}도 화씨가 될 것입니다."
 
@@ -2097,7 +2113,7 @@ msgid "Their radiant lies in the constellation Perseus. The shower is best place
 msgstr "복사점은 페르세우스자리에 있습니다. 이 유성우는 북반구에서 관측하기 가장 좋으며, 남쪽으로 갈수록 관측하기 어려워집니다."
 
 #. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:578
+#: src/features/weather/ui/tile.tsx:582
 msgid "There is a {0}% chance of precipitation."
 msgstr "강수 확률은 {0}%입니다."
 
@@ -2261,8 +2277,8 @@ msgstr "나쁨"
 msgid "Unhealthy for sensitive groups"
 msgstr "민감군에 나쁨"
 
-#: src/features/weather/ui/tile.tsx:515
-#: src/features/weather/ui/tile.tsx:522
+#: src/features/weather/ui/tile.tsx:519
+#: src/features/weather/ui/tile.tsx:526
 msgid "unknown conditions"
 msgstr "알 수 없는 상태"
 

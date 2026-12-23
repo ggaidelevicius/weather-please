@@ -1,4 +1,33 @@
-import { Hemisphere } from './types'
+import type { HemisphereOverride, SeasonalEventOverride } from './types'
+
+import { Hemisphere, HEMISPHERE_OVERRIDE_NONE, SeasonalEventId } from './types'
+
+const EVENTS_WITH_SOUTHERN_BACKGROUND: ReadonlySet<string> = new Set([
+	SeasonalEventId.ChristmasDay,
+	SeasonalEventId.WinterSolstice,
+])
+
+export const hasSouthernBackground = (
+	eventId: null | SeasonalEventOverride,
+): boolean => eventId !== null && EVENTS_WITH_SOUTHERN_BACKGROUND.has(eventId)
+
+/**
+ * The override only counts while an overridden event can use it. Otherwise it
+ * would keep changing the dates of the seasons after its setting is hidden.
+ */
+export const resolveHemisphere = ({
+	hemisphereOverride,
+	latitude,
+	seasonalEventOverride,
+}: {
+	hemisphereOverride: HemisphereOverride
+	latitude: string
+	seasonalEventOverride: SeasonalEventOverride
+}): Hemisphere =>
+	hemisphereOverride !== HEMISPHERE_OVERRIDE_NONE &&
+	hasSouthernBackground(seasonalEventOverride)
+		? hemisphereOverride
+		: getHemisphereFromLatitude(latitude)
 
 export function getHemisphereFromLatitude(
 	latitude: null | number | string | undefined,

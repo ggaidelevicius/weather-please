@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0} entre <0/>"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:551
+#: src/features/weather/ui/tile.tsx:555
 msgid "{0} km/h"
 msgstr "{0} km/h"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:553
+#: src/features/weather/ui/tile.tsx:557
 msgid "{0} mph"
 msgstr "{0} mph"
 
@@ -148,11 +148,11 @@ msgstr "<0>Acesso à localização negado.</0> Verifique as configurações do s
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>Acesso à localização negado.</0> Clique no ícone de localização na barra de endereços e selecione \"sempre permitir que este site acesse sua localização\". Depois, clique no botão abaixo para tentar novamente."
 
-#: src/pages/demo.tsx:464
+#: src/pages/demo.tsx:468
 msgid "✨ NEW: Connect your Google or Microsoft calendar"
 msgstr "✨ NOVO: Conecte seu calendário do Google ou Microsoft"
 
-#: src/pages/demo.tsx:429
+#: src/pages/demo.tsx:433
 msgid "✨ NEW: Try scrolling down"
 msgstr "✨ NOVO: Tente rolar para baixo"
 
@@ -332,7 +332,7 @@ msgstr "Vento médio"
 
 #: src/features/settings/ui/sections/general-settings.tsx:68
 #: src/features/settings/ui/sections/seasonal-settings.tsx:171
-#: src/features/weather/ui/tile.tsx:600
+#: src/features/weather/ui/tile.tsx:604
 msgid "Background"
 msgstr "Plano de fundo"
 
@@ -523,7 +523,7 @@ msgstr "A luz solar direta está fazendo com que pareça mais quente do que a te
 msgid "Disconnect"
 msgstr "Desconectar"
 
-#: src/pages/demo.tsx:472
+#: src/pages/demo.tsx:476
 msgid "Dismiss"
 msgstr "Dispensar"
 
@@ -766,6 +766,10 @@ msgstr "Sexta-feira"
 msgid "From its earliest observances, Christian calendars aligned Easter with the spring season and the full moon following the equinox."
 msgstr "Desde as primeiras celebrações, os calendários cristãos associaram a Páscoa à primavera e à lua cheia posterior ao equinócio."
 
+#: src/features/settings/ui/sections/developer-settings.tsx:38
+msgid "From location"
+msgstr "De acordo com a localização"
+
 #: src/features/seasonal-events/definitions/spring-equinox.tsx:81
 msgid "From this point, each day gains a few minutes of light — a shift that's barely noticeable day to day, but adds up to hours within weeks."
 msgstr "A partir desse momento, cada dia ganha alguns minutos de luz — uma mudança quase imperceptível de um dia para o outro, mas que soma horas em questão de semanas."
@@ -898,6 +902,10 @@ msgstr "pancadas de neve fortes"
 #: src/features/weather/ui/tile.tsx:112
 msgid "heavy snowfall"
 msgstr "queda de neve forte"
+
+#: src/features/settings/ui/sections/developer-settings.tsx:66
+msgid "Hemisphere"
+msgstr "Hemisfério"
 
 #: src/features/seasonal-events/definitions/lyrids.tsx:67
 msgid "Historical Chinese records describe displays of Lyrid meteors more than two thousand six hundred years ago."
@@ -1343,9 +1351,13 @@ msgstr "Não há previsão de precipitação"
 msgid "No useful local viewing window was found for this night."
 msgstr "Não foi encontrado um período favorável de observação neste local para esta noite."
 
-#: src/features/settings/ui/sections/developer-settings.tsx:20
+#: src/features/settings/ui/sections/developer-settings.tsx:28
 msgid "None"
 msgstr "Nenhum"
+
+#: src/features/settings/ui/sections/developer-settings.tsx:39
+msgid "Northern"
+msgstr "Norte"
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:59
 msgid "Not now"
@@ -1412,7 +1424,7 @@ msgstr "Com o tempo, evoluiu para uma tradição comunitária de visitas, fantas
 msgid "overcast"
 msgstr "nublado"
 
-#: src/features/settings/ui/sections/developer-settings.tsx:36
+#: src/features/settings/ui/sections/developer-settings.tsx:50
 msgid "Overrides"
 msgstr "Substituições"
 
@@ -1556,8 +1568,8 @@ msgstr "Religioso e cultural"
 msgid "Report a bug"
 msgstr "Relatar um erro"
 
-#: src/pages/demo.tsx:329
-#: src/pages/demo.tsx:343
+#: src/pages/demo.tsx:333
+#: src/pages/demo.tsx:347
 msgid "Retry"
 msgstr "Tentar novamente"
 
@@ -1583,7 +1595,7 @@ msgstr "Escola"
 msgid "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
 msgstr "Os efeitos sazonais estão desativados porque seu navegador parece estar usando um renderizador de software. Ative a aceleração de hardware para ver esses efeitos."
 
-#: src/features/settings/ui/sections/developer-settings.tsx:39
+#: src/features/settings/ui/sections/developer-settings.tsx:53
 msgid "Seasonal event override"
 msgstr "Substituição de evento sazonal"
 
@@ -1654,7 +1666,7 @@ msgid "Show strong wind alerts"
 msgstr "Mostrar alertas de vento forte"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:182
-#: src/features/weather/ui/tile.tsx:592
+#: src/features/weather/ui/tile.tsx:596
 msgid "Show this event"
 msgstr "Mostrar este evento"
 
@@ -1707,7 +1719,11 @@ msgstr "Alguns meteoros parecem brancos; outros, amarelos ou azul-esverdeados. A
 msgid "Some calendar events couldn't be loaded. Please try again in a moment."
 msgstr "Não foi possível carregar alguns eventos do calendário. Tente novamente em instantes."
 
-#: src/features/settings/ui/sections/developer-settings.tsx:52
+#: src/features/settings/ui/sections/developer-settings.tsx:40
+msgid "Southern"
+msgstr "Sul"
+
+#: src/features/settings/ui/sections/developer-settings.tsx:80
 msgid "Spoof upcoming calendar events"
 msgstr "Simular próximos eventos do calendário"
 
@@ -1845,7 +1861,7 @@ msgid "The exact shade of red depends on what's in Earth's atmosphere at the tim
 msgstr "O tom exato de vermelho depende do que há na atmosfera da Terra naquele momento. Após grandes erupções vulcânicas, a Lua pode adquirir um vermelho muito escuro, quase marrom."
 
 #. placeholder {0}: descriptionMap[description as keyof typeof descriptionMap] ?? ( <Trans>unknown conditions</Trans> )
-#: src/features/weather/ui/tile.tsx:519
+#: src/features/weather/ui/tile.tsx:523
 msgid "The expected type of weather is {0}."
 msgstr "A condição meteorológica prevista é {0}."
 
@@ -1914,27 +1930,27 @@ msgid "The math is oddly encouraging — the trees planted on Earth Day since 19
 msgstr "Os números são curiosamente animadores — as árvores plantadas desde o Dia da Terra de 1970 já somam bilhões."
 
 #. placeholder {0}: Math.round(max)
-#: src/features/weather/ui/tile.tsx:481
+#: src/features/weather/ui/tile.tsx:485
 msgid "The maximum temperature will be {0} degrees celsius."
 msgstr "A temperatura máxima será de {0} graus Celsius."
 
 #. placeholder {0}: Math.round((max * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:487
+#: src/features/weather/ui/tile.tsx:491
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "A temperatura máxima será de {0} graus Fahrenheit."
 
 #. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:545
+#: src/features/weather/ui/tile.tsx:549
 msgid "The maximum UV index will be {0}."
 msgstr "O índice máximo de UV será {0}."
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:558
+#: src/features/weather/ui/tile.tsx:562
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "A velocidade máxima do vento será de {0} quilômetros por hora."
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:564
+#: src/features/weather/ui/tile.tsx:568
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "A velocidade máxima do vento será de {0} milhas por hora."
 
@@ -1951,12 +1967,12 @@ msgid "The meteors enter the atmosphere at about 66 km/s, among the fastest of a
 msgstr "Os meteoros entram na atmosfera a cerca de 66 km/s, estando entre os mais rápidos de todas as chuvas anuais; por isso, costumam deixar rastros luminosos persistentes."
 
 #. placeholder {0}: Math.round(min)
-#: src/features/weather/ui/tile.tsx:500
+#: src/features/weather/ui/tile.tsx:504
 msgid "The minimum temperature will be {0} degrees celsius."
 msgstr "A temperatura mínima será de {0} graus Celsius."
 
 #. placeholder {0}: Math.round((min * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:506
+#: src/features/weather/ui/tile.tsx:510
 msgid "The minimum temperature will be {0} degrees fahrenheit."
 msgstr "A temperatura mínima será de {0} graus Fahrenheit."
 
@@ -2097,7 +2113,7 @@ msgid "Their radiant lies in the constellation Perseus. The shower is best place
 msgstr "Seu radiante fica na constelação de Perseu. A chuva é mais visível no hemisfério norte, com a visibilidade diminuindo à medida que se avança para o sul."
 
 #. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:578
+#: src/features/weather/ui/tile.tsx:582
 msgid "There is a {0}% chance of precipitation."
 msgstr "Há {0}% de chance de precipitação."
 
@@ -2261,8 +2277,8 @@ msgstr "Insalubre"
 msgid "Unhealthy for sensitive groups"
 msgstr "Insalubre para grupos sensíveis"
 
-#: src/features/weather/ui/tile.tsx:515
-#: src/features/weather/ui/tile.tsx:522
+#: src/features/weather/ui/tile.tsx:519
+#: src/features/weather/ui/tile.tsx:526
 msgid "unknown conditions"
 msgstr "condições desconhecidas"
 

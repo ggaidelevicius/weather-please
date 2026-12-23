@@ -14,7 +14,7 @@ import {
 	SEASONAL_EVENT_OVERRIDE_NONE,
 	SeasonalEventId,
 } from '../core/types'
-import { isLikelySoftwareRenderer } from '../core/utils'
+import { hasSouthernBackground, isLikelySoftwareRenderer } from '../core/utils'
 
 type SeasonalEventsModule = typeof import('../core/seasonal-events-module')
 
@@ -71,10 +71,7 @@ export const useSeasonalEvents = ({
 	const effectiveActiveEvent = canShowBackground
 		? ((shouldUseSeasonalBackground ? activeEvent : null) ?? fallbackBackground)
 		: null
-	const usesHemisphere =
-		effectiveActiveEvent === SeasonalEventId.ChristmasDay ||
-		effectiveActiveEvent === SeasonalEventId.WinterSolstice
-	const effectHemisphere = usesHemisphere
+	const effectHemisphere = hasSouthernBackground(effectiveActiveEvent)
 		? (hemisphere ?? Hemisphere.Northern)
 		: undefined
 	const usesLocation =

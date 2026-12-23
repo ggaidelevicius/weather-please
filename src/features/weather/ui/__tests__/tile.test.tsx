@@ -88,6 +88,27 @@ it('discards pending seasonal details while disabled and keeps the dialog closed
 	expect(screen.queryByRole('dialog')).toBeNull()
 })
 
+it.each([
+	[Hemisphere.Northern, '❄️'],
+	[Hemisphere.Southern, '🌧️'],
+])(
+	'marks the winter solstice with the weather of the %s hemisphere',
+	async (hemisphere, emoji) => {
+		seasonalModule.ready.resolve()
+		seasonalModule.getSeasonalEventForDate.mockReturnValue({
+			id: SeasonalEventId.WinterSolstice,
+			isActive: () => true,
+			run: async () => () => {},
+		})
+
+		render(<Tile {...createTileProps()} hemisphere={hemisphere} />)
+
+		expect(
+			await screen.findByRole('button', { name: 'Winter Solstice' }),
+		).toHaveTextContent(emoji)
+	},
+)
+
 it.each(['Pacific/Auckland', 'Pacific/Fiji', 'America/Los_Angeles'])(
 	'keeps Perth forecast dates when the visitor is in %s',
 	(visitorTimeZone) => {

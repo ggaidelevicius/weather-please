@@ -32,7 +32,8 @@ vi.mock('../../core/seasonal-events-module', async (importOriginal) => ({
 	runSeasonalEvent: effects.run,
 }))
 
-vi.mock('../../core/utils', () => ({
+vi.mock('../../core/utils', async (importOriginal) => ({
+	...(await importOriginal<typeof import('../../core/utils')>()),
 	isLikelySoftwareRenderer: effects.isSoftwareRenderer,
 }))
 

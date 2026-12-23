@@ -363,6 +363,29 @@ function drawJettyPosts({
 	}
 }
 
+/** `reach` is how far each fade extends, as a fraction of the height. */
+function fadeTopAndBottom({
+	layer: { canvas, context },
+	reach,
+}: {
+	layer: Layer
+	reach: number
+}) {
+	context.globalCompositeOperation = 'destination-in'
+	context.fillStyle = createVerticalGradient({
+		bottom: canvas.height,
+		context,
+		stops: [
+			[0, 'rgba(0,0,0,0)'],
+			[reach, '#000'],
+			[1 - reach, '#000'],
+			[1, 'rgba(0,0,0,0)'],
+		],
+		top: 0,
+	})
+	context.fillRect(0, 0, canvas.width, canvas.height)
+}
+
 function* paintMilkyWay({
 	context,
 	random,
@@ -395,31 +418,31 @@ function* paintMilkyWay({
 	})
 	yield
 
-	const band = createLayer({ height: breadth, width: length })
-	// Every other copy is mirrored, so the seams match.
+	// Every other copy is mirrored, so their edges match. They are joined at full
+	// size, before any stretching, because blended edges would show as lines.
+	const clouds = createLayer({ height: cloud.height, width: cloud.width * 4 })
 	for (let index = 0; index < 4; index += 1) {
 		const isMirrored = index % 2 === 1
-		band.context.save()
-		band.context.translate(((index + (index % 2)) * length) / 4, 0)
-		band.context.scale(isMirrored ? -1 : 1, 1)
-		band.context.drawImage(cloud, 0, 0, length / 4 + 1, breadth)
-		band.context.restore()
+		clouds.context.setTransform(
+			isMirrored ? -1 : 1,
+			0,
+			0,
+			1,
+			(index + (index % 2)) * cloud.width,
+			0,
+		)
+		clouds.context.drawImage(cloud, 0, 0)
 	}
+	const lane = createLayer(dustLane)
+	lane.context.drawImage(dustLane, 0, 0)
+	fadeTopAndBottom({ layer: lane, reach: 0.35 })
+
+	const band = createLayer({ height: breadth, width: length })
+	band.context.drawImage(clouds.canvas, 0, 0, length, breadth)
 	band.context.globalAlpha = 0.9
-	band.context.drawImage(dustLane, 0, 90 * unit, length, 150 * unit)
+	band.context.drawImage(lane.canvas, 0, 75 * unit, length, 180 * unit)
 	band.context.globalAlpha = 1
-	band.context.globalCompositeOperation = 'destination-in'
-	band.context.fillStyle = createVerticalGradient({
-		bottom: breadth,
-		context: band.context,
-		stops: [
-			[0, 'rgba(0,0,0,0)'],
-			[0.5, '#000'],
-			[1, 'rgba(0,0,0,0)'],
-		],
-		top: 0,
-	})
-	band.context.fillRect(0, 0, length, breadth)
+	fadeTopAndBottom({ layer: band, reach: 0.5 })
 	yield
 
 	context.save()

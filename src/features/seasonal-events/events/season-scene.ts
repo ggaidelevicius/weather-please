@@ -14,20 +14,25 @@ import {
 	smoothstep,
 	TAU,
 } from '../scene-kit/drawing'
+import { createGeese } from './season-geese'
 import { createSeasonGround, createSeasonLand } from './season-land'
+import {
+	createLantern,
+	createLanternTuft,
+	placeLantern,
+} from './season-lantern'
 import { createSeasonLayer } from './season-layer'
 import { createFallingLeaves } from './season-leaves'
 import { type Season, SEASON_LOOKS, type SeasonLook } from './season-looks'
-import { createPuddles, createRain, paintRainClouds } from './season-rain'
+import {
+	createRain,
+	createRainMist,
+	createRainShafts,
+	paintRainClouds,
+} from './season-rain'
 import { createSeasonTree, type SeasonTreePlacement } from './season-tree'
 
 export type { Season } from './season-looks'
-
-type Drawing = {
-	context: CanvasRenderingContext2D
-	stage: SceneStage
-	time: number
-}
 
 type DrawLayer = (params: {
 	context: CanvasRenderingContext2D
@@ -37,7 +42,6 @@ type DrawLayer = (params: {
 type LayerSetup = Generator<undefined, DrawLayer, undefined>
 
 const FIREFLY_COUNT = 26
-const GOOSE_COUNT = 13
 const TRAIL_STAR_COUNT = 9000
 const TRAIL_STARS_PER_SLICE = 300
 
@@ -59,19 +63,28 @@ export function* createSeasonScene({
 		x: treeX,
 		y: ground.getY(treeX) + 3,
 	}
-	const puddles = isRainy ? createPuddles(stage) : []
+	const lantern = look.hasLantern ? placeLantern({ ground, tree, unit }) : null
 
 	const sky = yield* createSky({ look, season, stage })
 	const stars = createStars({ count: 120, depth: 0.6, seed: 8 })
 	const drawStarTrail =
 		season === 'winter' ? yield* createStarTrail({ stage, treeX }) : null
+	const drawShafts = isRainy ? yield* createRainShafts(stage) : null
 	const drawSun = season === 'summer' ? createLowSun({ look, stage }) : null
-	const land = yield* createSeasonLand({ ground, look, puddles, stage, tree })
+	const drawGeese = season === 'autumn' ? createGeese(stage) : null
+	const land = yield* createSeasonLand({ ground, lantern, look, stage, tree })
 	const drawHaze =
 		season === 'autumn' || season === 'spring'
 			? yield* createGroundHaze(stage)
-			: null
-	const swayingTree = yield* createSeasonTree({ look, placement: tree, stage })
+			: isRainy
+				? createRainMist({ ground, stage })
+				: null
+	const swayingTree = yield* createSeasonTree({
+		lantern,
+		look,
+		placement: tree,
+		stage,
+	})
 	const fallingLeaves = look.leaves
 		? createFallingLeaves({
 				colors: look.leaves.colors,
@@ -82,27 +95,38 @@ export function* createSeasonScene({
 			})
 		: null
 	const drawFireflies = season === 'summer' ? createFireflies(stage) : null
-	const drawRain = isRainy ? yield* createRain({ puddles, stage, tree }) : null
-	const lanternX = tree.x - tree.size * 0.13
-	const drawLantern = look.hasLantern
-		? createLantern({ unit, x: lanternX, y: ground.getY(lanternX) + 1 })
-		: null
+	const drawLantern = lantern ? createLantern({ lantern, unit }) : null
+	const drawTuft =
+		lantern && look.grass
+			? createLanternTuft({
+					bladeColor: look.ground[0],
+					ground,
+					lantern,
+					pixelRatio: stage.pixelRatio,
+					tree,
+					unit,
+				})
+			: null
+	const drawRain =
+		isRainy && lantern ? createRain({ ground, lantern, stage }) : null
 
 	return {
 		draw: ({ context, time }) => {
 			context.drawImage(sky, 0, 0, width, height)
 			drawStars({ alpha: look.starAlpha, context, stage, stars, time })
 			drawStarTrail?.({ context, time })
+			drawShafts?.({ context, time })
 			drawSun?.({ context, time })
 			context.globalAlpha = 1
-			if (season === 'autumn') drawGeese({ context, stage, time })
+			drawGeese?.({ context, time })
 			context.drawImage(land, 0, 0, width, height)
 			drawHaze?.({ context, time })
 			swayingTree.draw({ context, time })
 			fallingLeaves?.draw(context)
 			drawFireflies?.({ context, time })
-			drawRain?.({ context, time })
 			drawLantern?.({ context, time })
+			drawTuft?.(context)
+			drawRain?.({ context, time })
 			context.globalAlpha = 1
 		},
 		step: ({ delta }) => fallingLeaves?.step(delta),
@@ -151,46 +175,6 @@ function* createGroundHaze(stage: SceneStage): LayerSetup {
 			)
 		}
 		context.globalAlpha = 1
-	}
-}
-
-/** One lantern, left out until the light comes back. */
-function createLantern({
-	unit,
-	x,
-	y,
-}: {
-	unit: number
-	x: number
-	y: number
-}): DrawLayer {
-	const glow = createGlow('#ffb765', 0.9)
-	return ({ context, time }) => {
-		const flicker = 0.92 + 0.08 * Math.sin(time * 7) * Math.sin(time * 3.1)
-		context.globalCompositeOperation = 'lighter'
-		drawGlow(context, glow, {
-			alpha: 0.42 * flicker,
-			radius: 120 * unit,
-			x,
-			y: y - 6,
-		})
-		drawGlow(context, glow, {
-			alpha: 0.7 * flicker,
-			radius: 34 * unit,
-			x,
-			y: y - 6,
-		})
-		context.globalCompositeOperation = 'source-over'
-		context.globalAlpha = 1
-		context.fillStyle = '#0b0d14'
-		context.fillRect(x - 4.5 * unit, y - 13 * unit, 9 * unit, 13 * unit)
-		context.fillStyle = '#ffe0a4'
-		context.fillRect(x - 3 * unit, y - 11 * unit, 6 * unit, 9 * unit)
-		context.strokeStyle = '#0b0d14'
-		context.lineWidth = 1
-		context.beginPath()
-		context.arc(x, y - 14 * unit, 3.4 * unit, Math.PI, 0)
-		context.stroke()
 	}
 }
 
@@ -318,40 +302,5 @@ function* createStarTrail({
 			top: height * 0.55,
 		})
 		context.fillRect(0, height * 0.55, width, height * 0.45)
-	}
-}
-
-/** A skein of geese crossing in a loose V, each beating just after the last. */
-function drawGeese({ context, stage, time }: Drawing) {
-	const { height, isCompact, unit, width } = stage
-	const progress = ((time + 6) * 0.018) % 1.5
-	const leaderX = lerp(width + 40, -260, progress / 1.2)
-	const leaderY = height * (isCompact ? 0.07 : 0.2) + progress * 24
-	context.strokeStyle = 'rgba(13,11,14,.9)'
-	context.lineCap = 'round'
-	for (let index = 0; index < GOOSE_COUNT; index += 1) {
-		const side = index % 2 ? 1 : -1
-		const rank = Math.ceil(index / 2)
-		const x = leaderX + rank * 19 * unit + Math.sin(time * 0.5 + index) * 2
-		const y = leaderY + side * rank * 8 * unit + (side < 0 ? rank * 1.5 : 0)
-		const flap = Math.sin(time * 5.2 - rank * 0.7 + (side > 0 ? 0.3 : 0))
-		// Wings.
-		context.lineWidth = 1.5 * unit
-		context.beginPath()
-		context.moveTo(x - unit, y - 6 * flap * unit)
-		context.quadraticCurveTo(x + 1, y - 2 * flap * unit, x, y)
-		context.quadraticCurveTo(
-			x + 5 * unit,
-			y - 3.4 * flap * unit,
-			x + 7 * unit,
-			y - 7.5 * flap * unit,
-		)
-		context.stroke()
-		// Body and neck.
-		context.lineWidth = 2 * unit
-		context.beginPath()
-		context.moveTo(x - 7 * unit, y - 0.5)
-		context.lineTo(x + 4 * unit, y + 0.5)
-		context.stroke()
 	}
 }

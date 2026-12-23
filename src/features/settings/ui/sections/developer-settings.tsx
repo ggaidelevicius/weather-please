@@ -1,10 +1,18 @@
 import { Trans } from '@lingui/react/macro'
 
-import type { SeasonalEventOverride } from '../../../seasonal-events/core/types'
+import type {
+	HemisphereOverride,
+	SeasonalEventOverride,
+} from '../../../seasonal-events/core/types'
 import type { SettingsContentProps } from '../settings-types'
 
 import { Select, Switch } from '../../../../shared/ui/input'
-import { SEASONAL_EVENT_OVERRIDE_NONE } from '../../../seasonal-events/core/types'
+import {
+	Hemisphere,
+	HEMISPHERE_OVERRIDE_NONE,
+	SEASONAL_EVENT_OVERRIDE_NONE,
+} from '../../../seasonal-events/core/types'
+import { hasSouthernBackground } from '../../../seasonal-events/core/utils'
 import {
 	SEASONAL_EVENT_OPTION_LABELS,
 	SEASONAL_EVENT_OPTIONS,
@@ -24,6 +32,12 @@ export const getSeasonalEventOverrideOptions = () => [
 		label: SEASONAL_EVENT_OPTION_LABELS[eventId],
 		value: eventId,
 	})),
+]
+
+const HEMISPHERE_OVERRIDE_OPTIONS = [
+	{ label: <Trans>From location</Trans>, value: HEMISPHERE_OVERRIDE_NONE },
+	{ label: <Trans>Northern</Trans>, value: Hemisphere.Northern },
+	{ label: <Trans>Southern</Trans>, value: Hemisphere.Southern },
 ]
 
 export const DeveloperSettingsSection = ({
@@ -47,6 +61,20 @@ export const DeveloperSettingsSection = ({
 				options={getSeasonalEventOverrideOptions()}
 				value={input.seasonalEventOverride}
 			/>
+			{hasSouthernBackground(input.seasonalEventOverride) ? (
+				<Select
+					label={<Trans>Hemisphere</Trans>}
+					layout={SETTINGS_FIELD_LAYOUT}
+					onChange={(e) => {
+						handleChange(
+							'hemisphereOverride',
+							e.target.value as HemisphereOverride,
+						)
+					}}
+					options={HEMISPHERE_OVERRIDE_OPTIONS}
+					value={input.hemisphereOverride}
+				/>
+			) : null}
 			<Switch
 				checked={input.spoofCalendarEvents}
 				label={<Trans>Spoof upcoming calendar events</Trans>}

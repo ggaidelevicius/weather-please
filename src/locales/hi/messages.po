@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0}, <0/> के बीच"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:551
+#: src/features/weather/ui/tile.tsx:555
 msgid "{0} km/h"
 msgstr "{0} किमी/घंटा"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:553
+#: src/features/weather/ui/tile.tsx:557
 msgid "{0} mph"
 msgstr "{0} मील प्रति घंटा"
 
@@ -148,11 +148,11 @@ msgstr "<0>लोकेशन एक्सेस अस्वीकृत.</0> �
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>लोकेशन एक्सेस अस्वीकृत.</0> एड्रेस बार में लोकेशन आइकन पर क्लिक करें और \"हमेशा आपकी लोकेशन तक पहुंच की अनुमति दें\" चुनें. फिर नीचे दिए गए बटन पर क्लिक करके दोबारा कोशिश करें."
 
-#: src/pages/demo.tsx:464
+#: src/pages/demo.tsx:468
 msgid "✨ NEW: Connect your Google or Microsoft calendar"
 msgstr "✨ नया: अपना Google या Microsoft कैलेंडर कनेक्ट करें"
 
-#: src/pages/demo.tsx:429
+#: src/pages/demo.tsx:433
 msgid "✨ NEW: Try scrolling down"
 msgstr "✨ नया: नीचे स्क्रॉल करें"
 
@@ -332,7 +332,7 @@ msgstr "औसत हवा"
 
 #: src/features/settings/ui/sections/general-settings.tsx:68
 #: src/features/settings/ui/sections/seasonal-settings.tsx:171
-#: src/features/weather/ui/tile.tsx:600
+#: src/features/weather/ui/tile.tsx:604
 msgid "Background"
 msgstr "पृष्ठभूमि"
 
@@ -523,7 +523,7 @@ msgstr "सीधी धूप अभी मापे गए तापमान 
 msgid "Disconnect"
 msgstr "डिस्कनेक्ट करें"
 
-#: src/pages/demo.tsx:472
+#: src/pages/demo.tsx:476
 msgid "Dismiss"
 msgstr "हटाएँ"
 
@@ -766,6 +766,10 @@ msgstr "शुक्रवार"
 msgid "From its earliest observances, Christian calendars aligned Easter with the spring season and the full moon following the equinox."
 msgstr "अपनी शुरुआती मान्यताओं से ही, ईसाई कैलेंडरों ने ईस्टर को वसंत ऋतु और विषुव के बाद आने वाली पूर्णिमा के साथ संरेखित किया।"
 
+#: src/features/settings/ui/sections/developer-settings.tsx:38
+msgid "From location"
+msgstr "स्थान के अनुसार"
+
 #: src/features/seasonal-events/definitions/spring-equinox.tsx:81
 msgid "From this point, each day gains a few minutes of light — a shift that's barely noticeable day to day, but adds up to hours within weeks."
 msgstr "इस बिंदु से, हर दिन कुछ मिनट अधिक रोशनी मिलती है — एक बदलाव जो दिन-प्रतिदिन मुश्किल से दिखता है, लेकिन हफ्तों में घंटों में जमा हो जाता है।"
@@ -898,6 +902,10 @@ msgstr "भारी हिमवर्षा"
 #: src/features/weather/ui/tile.tsx:112
 msgid "heavy snowfall"
 msgstr "भारी हिमपात"
+
+#: src/features/settings/ui/sections/developer-settings.tsx:66
+msgid "Hemisphere"
+msgstr "गोलार्ध"
 
 #: src/features/seasonal-events/definitions/lyrids.tsx:67
 msgid "Historical Chinese records describe displays of Lyrid meteors more than two thousand six hundred years ago."
@@ -1343,9 +1351,13 @@ msgstr "कोई वर्षा अपेक्षित नहीं"
 msgid "No useful local viewing window was found for this night."
 msgstr "इस रात आपके स्थान से देखने के लिए कोई उपयुक्त समय नहीं मिला।"
 
-#: src/features/settings/ui/sections/developer-settings.tsx:20
+#: src/features/settings/ui/sections/developer-settings.tsx:28
 msgid "None"
 msgstr "कोई नहीं"
+
+#: src/features/settings/ui/sections/developer-settings.tsx:39
+msgid "Northern"
+msgstr "उत्तरी"
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:59
 msgid "Not now"
@@ -1412,7 +1424,7 @@ msgstr "समय के साथ यह समुदाय की एक प�
 msgid "overcast"
 msgstr "धूमिल"
 
-#: src/features/settings/ui/sections/developer-settings.tsx:36
+#: src/features/settings/ui/sections/developer-settings.tsx:50
 msgid "Overrides"
 msgstr "ओवरराइड"
 
@@ -1556,8 +1568,8 @@ msgstr "धार्मिक और सांस्कृतिक"
 msgid "Report a bug"
 msgstr "बग की रिपोर्ट करें"
 
-#: src/pages/demo.tsx:329
-#: src/pages/demo.tsx:343
+#: src/pages/demo.tsx:333
+#: src/pages/demo.tsx:347
 msgid "Retry"
 msgstr "पुनः प्रयास करें"
 
@@ -1583,7 +1595,7 @@ msgstr "स्कूल"
 msgid "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
 msgstr "आपका ब्राउज़र संभवतः सॉफ़्टवेयर रेंडरर का उपयोग कर रहा है, इसलिए मौसमी प्रभाव अक्षम हैं। इन प्रभावों को देखने के लिए हार्डवेयर एक्सेलेरेशन सक्षम करें।"
 
-#: src/features/settings/ui/sections/developer-settings.tsx:39
+#: src/features/settings/ui/sections/developer-settings.tsx:53
 msgid "Seasonal event override"
 msgstr "मौसमी इवेंट ओवरराइड"
 
@@ -1654,7 +1666,7 @@ msgid "Show strong wind alerts"
 msgstr "मजबूत हवा की चेतावनियाँ दिखाएं"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:182
-#: src/features/weather/ui/tile.tsx:592
+#: src/features/weather/ui/tile.tsx:596
 msgid "Show this event"
 msgstr "यह इवेंट दिखाएँ"
 
@@ -1707,7 +1719,11 @@ msgstr "कुछ सफ़ेद दिखती हैं, अन्य पी
 msgid "Some calendar events couldn't be loaded. Please try again in a moment."
 msgstr "कुछ कैलेंडर इवेंट लोड नहीं हो सके। थोड़ी देर में फिर कोशिश करें।"
 
-#: src/features/settings/ui/sections/developer-settings.tsx:52
+#: src/features/settings/ui/sections/developer-settings.tsx:40
+msgid "Southern"
+msgstr "दक्षिणी"
+
+#: src/features/settings/ui/sections/developer-settings.tsx:80
 msgid "Spoof upcoming calendar events"
 msgstr "आगामी कैलेंडर इवेंट का अनुकरण करें"
 
@@ -1845,7 +1861,7 @@ msgid "The exact shade of red depends on what's in Earth's atmosphere at the tim
 msgstr "लाल का सटीक रंग उस समय पृथ्वी के वायुमंडल में क्या है उस पर निर्भर करता है। बड़े ज्वालामुखी विस्फोटों के बाद, चंद्रमा विशेष रूप से गहरे, लगभग भूरे-लाल रंग में बदल सकता है।"
 
 #. placeholder {0}: descriptionMap[description as keyof typeof descriptionMap] ?? ( <Trans>unknown conditions</Trans> )
-#: src/features/weather/ui/tile.tsx:519
+#: src/features/weather/ui/tile.tsx:523
 msgid "The expected type of weather is {0}."
 msgstr "अपेक्षित मौसम की प्रकार {0} है।"
 
@@ -1914,27 +1930,27 @@ msgid "The math is oddly encouraging — the trees planted on Earth Day since 19
 msgstr "गणना अजीब तरह से उत्साहजनक है — 1970 से पृथ्वी दिवस पर लगाए गए पेड़ अब अरबों में हैं।"
 
 #. placeholder {0}: Math.round(max)
-#: src/features/weather/ui/tile.tsx:481
+#: src/features/weather/ui/tile.tsx:485
 msgid "The maximum temperature will be {0} degrees celsius."
 msgstr "अधिकतम तापमान {0} डिग्री सेल्सियस होगा।"
 
 #. placeholder {0}: Math.round((max * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:487
+#: src/features/weather/ui/tile.tsx:491
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "अधिकतम तापमान {0} डिग्री फारेनहाइट होगा।"
 
 #. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:545
+#: src/features/weather/ui/tile.tsx:549
 msgid "The maximum UV index will be {0}."
 msgstr "अधिकतम यूवी सूचकांक {0} होगा।"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:558
+#: src/features/weather/ui/tile.tsx:562
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "अधिकतम वायु गति {0} किलोमीटर प्रति घंटा होगी।"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:564
+#: src/features/weather/ui/tile.tsx:568
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "अधिकतम वायु गति {0} मील प्रति घंटा होगी।"
 
@@ -1951,12 +1967,12 @@ msgid "The meteors enter the atmosphere at about 66 km/s, among the fastest of a
 msgstr "उल्काएँ लगभग 66 km/s की गति से वायुमंडल में प्रवेश करती हैं, किसी भी वार्षिक वर्षा में सबसे तेज़ में से एक, यही कारण है कि वे अक्सर लंबे समय तक चमकती पूँछें छोड़ती हैं।"
 
 #. placeholder {0}: Math.round(min)
-#: src/features/weather/ui/tile.tsx:500
+#: src/features/weather/ui/tile.tsx:504
 msgid "The minimum temperature will be {0} degrees celsius."
 msgstr "न्यूनतम तापमान {0} डिग्री सेल्सियस होगा।"
 
 #. placeholder {0}: Math.round((min * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:506
+#: src/features/weather/ui/tile.tsx:510
 msgid "The minimum temperature will be {0} degrees fahrenheit."
 msgstr "न्यूनतम तापमान {0} डिग्री फारेनहाइट होगा।"
 
@@ -2097,7 +2113,7 @@ msgid "Their radiant lies in the constellation Perseus. The shower is best place
 msgstr "इनका आभासी उद्गम बिंदु पर्सियस तारामंडल में है। यह उल्का-वर्षा उत्तरी गोलार्ध से सबसे अच्छी दिखाई देती है; दक्षिण की ओर बढ़ने पर इसकी दृश्यता घटती जाती है।"
 
 #. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:578
+#: src/features/weather/ui/tile.tsx:582
 msgid "There is a {0}% chance of precipitation."
 msgstr "वर्षा की {0}% संभावना है।"
 
@@ -2261,8 +2277,8 @@ msgstr "अस्वस्थ"
 msgid "Unhealthy for sensitive groups"
 msgstr "संवेदनशील समूहों के लिए अस्वस्थ"
 
-#: src/features/weather/ui/tile.tsx:515
-#: src/features/weather/ui/tile.tsx:522
+#: src/features/weather/ui/tile.tsx:519
+#: src/features/weather/ui/tile.tsx:526
 msgid "unknown conditions"
 msgstr "अज्ञात स्थितियाँ"
 

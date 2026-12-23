@@ -1,6 +1,5 @@
 import type { SceneStage } from '../scene-kit/scene'
 import type { SeasonLook } from './season-looks'
-import type { Puddle } from './season-rain'
 import type { SeasonTreePlacement } from './season-tree'
 
 import { drawBush } from '../scene-kit/bush'
@@ -16,10 +15,10 @@ import {
 	toHex,
 	toRgb,
 } from '../scene-kit/drawing'
+import { paintLanternGrass, type SeasonLantern } from './season-lantern'
 import { createSeasonLayer } from './season-layer'
 import { paintFallenLeaves } from './season-leaves'
 import { paintSeasonMeadow } from './season-meadow'
-import { paintPuddle } from './season-rain'
 
 export type SeasonGround = {
 	getY: (x: number) => number
@@ -62,14 +61,14 @@ export function createSeasonGround({
 /** Everything below the sky that stays still, apart from the tree. */
 export function* createSeasonLand({
 	ground,
+	lantern,
 	look,
-	puddles,
 	stage,
 	tree,
 }: {
 	ground: SeasonGround
+	lantern: null | SeasonLantern
 	look: SeasonLook
-	puddles: readonly Puddle[]
 	stage: SceneStage
 	tree: SeasonTreePlacement
 }): Generator<undefined, HTMLCanvasElement, undefined> {
@@ -125,13 +124,89 @@ export function* createSeasonLand({
 			unit: stage.unit,
 		})
 	}
-	for (const puddle of puddles) {
-		paintPuddle({ context, puddle, random, unit: stage.unit })
-		yield
-	}
 	paintTreeShadow({ context, tree })
+	if (lantern && look.grass) {
+		yield* paintLanternGrass({ context, ground, lantern, unit: stage.unit })
+	}
 	yield
 	return canvas
+}
+
+/** A distant gum: bare, forking limbs with leaves gathered at their ends. */
+function drawGum({
+	barkColor,
+	colors,
+	context,
+	height,
+	leafSize,
+	light,
+	random,
+	x,
+	y,
+}: {
+	barkColor: string
+	colors: WoodColors
+	context: CanvasRenderingContext2D
+	height: number
+	leafSize: number
+	light: SeasonLook['light']
+	random: () => number
+	x: number
+	/** Where it meets the ground. */
+	y: number
+}) {
+	const lean = (random() - 0.5) * 0.2
+	const forkX = x + lean * height * 0.5
+	const forkY = y - height * (0.24 + random() * 0.18)
+	context.strokeStyle = barkColor
+	context.lineCap = 'round'
+	context.lineWidth = Math.max(0.6, height * 0.034)
+	context.beginPath()
+	context.moveTo(x, y)
+	context.quadraticCurveTo(x - lean * height * 0.1, forkY + 2, forkX, forkY)
+	context.stroke()
+
+	// Leaves gather at every height, so the crown is tall, open, and uneven.
+	const clumpCount = 8 + Math.floor(random() * 4)
+	const clumps = Array.from({ length: clumpCount }, (_, index) => {
+		const rise = (index + random()) / clumpCount
+		const side = index % 2 === 0 ? 1 : -1
+		const spread = 0.1 + 0.2 * Math.sin(Math.PI * (0.2 + rise * 0.72))
+		return {
+			rise: height * (0.04 + rise * 0.56),
+			size: height * (0.09 + random() * 0.06),
+			sway: height * (side * spread * (0.45 + random() * 0.75) + lean * rise),
+		}
+	})
+	context.lineWidth = Math.max(0.45, height * 0.017)
+	for (const { rise, sway } of clumps) {
+		context.beginPath()
+		context.moveTo(forkX, forkY)
+		context.quadraticCurveTo(
+			forkX + sway * 0.25,
+			forkY - rise * 0.65,
+			forkX + sway,
+			forkY - rise,
+		)
+		context.stroke()
+	}
+	for (const { rise, size, sway } of clumps) {
+		drawBush({
+			context,
+			dark: colors.dark,
+			density: 1.6,
+			hasTrunk: false,
+			height: size * 1.6,
+			leafSize,
+			light,
+			lit: colors.lit,
+			mid: colors.mid,
+			random,
+			width: size * 2.9,
+			x: forkX + sway,
+			y: forkY - rise + size * 0.85,
+		})
+	}
 }
 
 function drawSpruce({
@@ -147,7 +222,7 @@ function drawSpruce({
 	context: CanvasRenderingContext2D
 	height: number
 	random: () => number
-	snowColor?: string
+	snowColor: string
 	x: number
 	/** Where it meets the ground. */
 	y: number
@@ -167,7 +242,7 @@ function drawSpruce({
 			height * (0.015 + 0.2 * progress ** 0.9) * (0.7 + random() * 0.5)
 		for (const side of [-1, 1]) {
 			const reach = tierWidth * (0.7 + random() * 0.5)
-			context.fillStyle = snowColor && random() < 0.4 ? snowColor : color
+			context.fillStyle = random() < 0.4 ? snowColor : color
 			context.beginPath()
 			context.moveTo(x, tierY - height * 0.025)
 			context.quadraticCurveTo(
@@ -238,7 +313,7 @@ function* paintHills({
 		context,
 		stops: [
 			[0, toCss(mist, 0)],
-			[0.8, toCss(mist, 0.2)],
+			[0.8, toCss(mist, look.mist)],
 			[1, toCss(mist, 0)],
 		],
 		top: height * (level - 0.12),
@@ -365,16 +440,29 @@ function* paintWoods({
 		yield
 		const size = (6 + random() * 8 + thickness * 7) * scale * unit
 		const y = getY(x) + 2
-		const isSnowy = look.woods === 'snowy'
-		if (isSnowy || (look.woods === 'mixed' && random() > 0.3)) {
-			const height = size * (isSnowy ? 1.2 + random() : 1.1 + random() * 0.9)
+		if (look.woods === 'gums' && random() > 0.45) {
+			drawGum({
+				barkColor: mixHex(colors.mid, colors.lit, 0.6),
+				colors,
+				context,
+				height: size * (1.5 + random() ** 1.5 * 1.3),
+				leafSize: 0.75 * scale ** 0.5 * unit ** 0.5,
+				light: look.light,
+				random,
+				x,
+				y,
+			})
+			continue
+		}
+		if (look.woods === 'snowy') {
+			const height = size * (1.2 + random())
 			const color = random() > 0.5 ? colors.dark : colors.mid
 			drawSpruce({
 				color,
 				context,
 				height,
 				random,
-				snowColor: isSnowy ? colors.lit : undefined,
+				snowColor: colors.lit,
 				x,
 				y,
 			})

@@ -208,8 +208,17 @@ const SEASONAL_LABEL_BY_EVENT: Record<SeasonalEventId, ReactElement> = {
 	[SeasonalEventId.WinterSolstice]: <Trans>Winter Solstice</Trans>,
 }
 
-const getSeasonalEmoji = (eventId: SeasonalEventId) =>
-	SEASONAL_EMOJI_BY_EVENT[eventId]
+const getSeasonalEmoji = ({
+	eventId,
+	hemisphere,
+}: {
+	eventId: SeasonalEventId
+	hemisphere: Hemisphere
+}) =>
+	eventId === SeasonalEventId.WinterSolstice &&
+	hemisphere === Hemisphere.Southern
+		? '🌧️'
+		: SEASONAL_EMOJI_BY_EVENT[eventId]
 
 const renderSeasonalLabel = (eventId: SeasonalEventId) =>
 	SEASONAL_LABEL_BY_EVENT[eventId]
@@ -451,7 +460,7 @@ export const Tile = ({
 								type="button"
 							>
 								<span aria-hidden="true">
-									{getSeasonalEmoji(seasonalBadgeId)}
+									{getSeasonalEmoji({ eventId: seasonalBadgeId, hemisphere })}
 								</span>
 								<span className="sr-only">
 									{renderSeasonalLabel(seasonalBadgeId)}

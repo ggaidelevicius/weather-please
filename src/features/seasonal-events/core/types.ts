@@ -38,6 +38,10 @@ export const SEASONAL_EVENT_OVERRIDE_NONE = 'none' as const
 
 export const SEASONAL_BACKGROUND_AUTOMATIC = 'automatic' as const
 
+export const HEMISPHERE_OVERRIDE_NONE = 'none' as const
+
+export type HemisphereOverride = Hemisphere | typeof HEMISPHERE_OVERRIDE_NONE
+
 export type SeasonalBackground =
 	| SeasonalEventId
 	| typeof SEASONAL_BACKGROUND_AUTOMATIC

@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0} tarp <0/>"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:551
+#: src/features/weather/ui/tile.tsx:555
 msgid "{0} km/h"
 msgstr "{0} km/val"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:553
+#: src/features/weather/ui/tile.tsx:557
 msgid "{0} mph"
 msgstr "{0} mpv"
 
@@ -148,11 +148,11 @@ msgstr "<0>Prieiga prie vietos uždrausta.</0> Patikrinkite naršyklės nustatym
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>Prieiga prie vietos uždrausta.</0> Spustelėkite vietos piktogramą adreso juostoje ir pasirinkite \"visada leisti pasiekti jūsų vietą\". Tada spustelėkite mygtuką žemiau ir bandykite dar kartą."
 
-#: src/pages/demo.tsx:464
+#: src/pages/demo.tsx:468
 msgid "✨ NEW: Connect your Google or Microsoft calendar"
 msgstr "✨ NAUJA: prijunkite „Google“ arba „Microsoft“ kalendorių"
 
-#: src/pages/demo.tsx:429
+#: src/pages/demo.tsx:433
 msgid "✨ NEW: Try scrolling down"
 msgstr "✨ NAUJA: Pabandykite slinkti žemyn"
 
@@ -332,7 +332,7 @@ msgstr "Vidutinis vėjas"
 
 #: src/features/settings/ui/sections/general-settings.tsx:68
 #: src/features/settings/ui/sections/seasonal-settings.tsx:171
-#: src/features/weather/ui/tile.tsx:600
+#: src/features/weather/ui/tile.tsx:604
 msgid "Background"
 msgstr "Fonas"
 
@@ -523,7 +523,7 @@ msgstr "Tiesioginė saulės šviesa dabar verčia jaustis šilčiau, nei rodo i�
 msgid "Disconnect"
 msgstr "Atjungti"
 
-#: src/pages/demo.tsx:472
+#: src/pages/demo.tsx:476
 msgid "Dismiss"
 msgstr "Atmesti"
 
@@ -766,6 +766,10 @@ msgstr "Penktadienis"
 msgid "From its earliest observances, Christian calendars aligned Easter with the spring season and the full moon following the equinox."
 msgstr "Nuo pat ankstyviausių minėjimų krikščioniški kalendoriai derino Velykas su pavasariu ir pilnatimi po lygiadienio."
 
+#: src/features/settings/ui/sections/developer-settings.tsx:38
+msgid "From location"
+msgstr "Pagal vietą"
+
 #: src/features/seasonal-events/definitions/spring-equinox.tsx:81
 msgid "From this point, each day gains a few minutes of light — a shift that's barely noticeable day to day, but adds up to hours within weeks."
 msgstr "Nuo šio momento kiekvieną dieną daugėja kelios minutės šviesos – pokytis, beveik nepastebimas diena iš dienos, tačiau per savaites susikaupia į valandas."
@@ -898,6 +902,10 @@ msgstr "stiprus sniego lietus"
 #: src/features/weather/ui/tile.tsx:112
 msgid "heavy snowfall"
 msgstr "stiprus sniegas"
+
+#: src/features/settings/ui/sections/developer-settings.tsx:66
+msgid "Hemisphere"
+msgstr "Pusrutulis"
 
 #: src/features/seasonal-events/definitions/lyrids.tsx:67
 msgid "Historical Chinese records describe displays of Lyrid meteors more than two thousand six hundred years ago."
@@ -1343,9 +1351,13 @@ msgstr "Kritulių nesitikima"
 msgid "No useful local viewing window was found for this night."
 msgstr "Šią naktį šioje vietovėje tinkamo laiko stebėti meteorus nerasta."
 
-#: src/features/settings/ui/sections/developer-settings.tsx:20
+#: src/features/settings/ui/sections/developer-settings.tsx:28
 msgid "None"
 msgstr "Nėra"
+
+#: src/features/settings/ui/sections/developer-settings.tsx:39
+msgid "Northern"
+msgstr "Šiaurės"
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:59
 msgid "Not now"
@@ -1412,7 +1424,7 @@ msgstr "Laikui bėgant tai virto bendruomenine tradicija lankytis vieniems pas k
 msgid "overcast"
 msgstr "apsiniaukę"
 
-#: src/features/settings/ui/sections/developer-settings.tsx:36
+#: src/features/settings/ui/sections/developer-settings.tsx:50
 msgid "Overrides"
 msgstr "Perrašymai"
 
@@ -1556,8 +1568,8 @@ msgstr "Religiniai ir kultūriniai"
 msgid "Report a bug"
 msgstr "Pranešti apie klaidą"
 
-#: src/pages/demo.tsx:329
-#: src/pages/demo.tsx:343
+#: src/pages/demo.tsx:333
+#: src/pages/demo.tsx:347
 msgid "Retry"
 msgstr "Bandyti dar kartą"
 
@@ -1583,7 +1595,7 @@ msgstr "Mokykla"
 msgid "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
 msgstr "Sezoniniai efektai išjungti, nes jūsų naršyklė, panašu, naudoja programinį vaizdavimo variklį. Įjunkite aparatinį spartinimą, kad matytumėte šiuos efektus."
 
-#: src/features/settings/ui/sections/developer-settings.tsx:39
+#: src/features/settings/ui/sections/developer-settings.tsx:53
 msgid "Seasonal event override"
 msgstr "Sezoninio įvykio perrašymas"
 
@@ -1654,7 +1666,7 @@ msgid "Show strong wind alerts"
 msgstr "Rodyti stipraus vėjo įspėjimus"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:182
-#: src/features/weather/ui/tile.tsx:592
+#: src/features/weather/ui/tile.tsx:596
 msgid "Show this event"
 msgstr "Rodyti šį renginį"
 
@@ -1707,7 +1719,11 @@ msgstr "Kai kurie atrodo balti, kiti – geltoni ar mėlsvai žali. Spalva prikl
 msgid "Some calendar events couldn't be loaded. Please try again in a moment."
 msgstr "Kai kurių kalendoriaus įvykių įkelti nepavyko. Netrukus bandykite dar kartą."
 
-#: src/features/settings/ui/sections/developer-settings.tsx:52
+#: src/features/settings/ui/sections/developer-settings.tsx:40
+msgid "Southern"
+msgstr "Pietų"
+
+#: src/features/settings/ui/sections/developer-settings.tsx:80
 msgid "Spoof upcoming calendar events"
 msgstr "Imituoti būsimus kalendoriaus įvykius"
 
@@ -1845,7 +1861,7 @@ msgid "The exact shade of red depends on what's in Earth's atmosphere at the tim
 msgstr "Tikslus raudonos spalvos atspalvis priklauso nuo to, kas tuo metu yra Žemės atmosferoje. Po didelių ugnikalnių išsiveržimų Mėnulis gali tapti ypač tamsiai, beveik rudai raudonas."
 
 #. placeholder {0}: descriptionMap[description as keyof typeof descriptionMap] ?? ( <Trans>unknown conditions</Trans> )
-#: src/features/weather/ui/tile.tsx:519
+#: src/features/weather/ui/tile.tsx:523
 msgid "The expected type of weather is {0}."
 msgstr "Numatomas orų tipas yra"
 
@@ -1914,27 +1930,27 @@ msgid "The math is oddly encouraging — the trees planted on Earth Day since 19
 msgstr "Skaičiai keistai drąsina – nuo 1970 m. per Žemės dieną pasodinti medžiai dabar skaičiuojami milijardais."
 
 #. placeholder {0}: Math.round(max)
-#: src/features/weather/ui/tile.tsx:481
+#: src/features/weather/ui/tile.tsx:485
 msgid "The maximum temperature will be {0} degrees celsius."
 msgstr "Aukščiausia temperatūra bus {0} laipsniai Celsijaus."
 
 #. placeholder {0}: Math.round((max * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:487
+#: src/features/weather/ui/tile.tsx:491
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "Aukščiausia temperatūra bus {0} laipsniai pagal Farenheitą."
 
 #. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:545
+#: src/features/weather/ui/tile.tsx:549
 msgid "The maximum UV index will be {0}."
 msgstr "Didžiausias UV indeksas bus {0}."
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:558
+#: src/features/weather/ui/tile.tsx:562
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "Didžiausias vėjo greitis bus {0} kilometrai per valandą."
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:564
+#: src/features/weather/ui/tile.tsx:568
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "Didžiausias vėjo greitis bus {0} mylios per valandą"
 
@@ -1951,12 +1967,12 @@ msgid "The meteors enter the atmosphere at about 66 km/s, among the fastest of a
 msgstr "Meteorai į atmosferą įsiveržia maždaug 66 km/s greičiu – tai viena greičiausių iš visų metinių liūčių, todėl jie dažnai palieka ilgai trunkančius švytinčius pėdsakus."
 
 #. placeholder {0}: Math.round(min)
-#: src/features/weather/ui/tile.tsx:500
+#: src/features/weather/ui/tile.tsx:504
 msgid "The minimum temperature will be {0} degrees celsius."
 msgstr "Minimali temperatūra bus {0} laipsniai Celsijaus."
 
 #. placeholder {0}: Math.round((min * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:506
+#: src/features/weather/ui/tile.tsx:510
 msgid "The minimum temperature will be {0} degrees fahrenheit."
 msgstr "Minimali temperatūra bus {0} laipsniai pagal Farenheitą."
 
@@ -2097,7 +2113,7 @@ msgid "Their radiant lies in the constellation Perseus. The shower is best place
 msgstr "Jų radiantas yra Persėjo žvaigždyne. Šį srautą palankiausia stebėti šiaurės pusrutulyje, o kuo toliau į pietus, tuo matomumas prastesnis."
 
 #. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:578
+#: src/features/weather/ui/tile.tsx:582
 msgid "There is a {0}% chance of precipitation."
 msgstr "Yra {0}% kritulių tikimybė."
 
@@ -2261,8 +2277,8 @@ msgstr "Kenksminga"
 msgid "Unhealthy for sensitive groups"
 msgstr "Kenksminga jautrioms grupėms"
 
-#: src/features/weather/ui/tile.tsx:515
-#: src/features/weather/ui/tile.tsx:522
+#: src/features/weather/ui/tile.tsx:519
+#: src/features/weather/ui/tile.tsx:526
 msgid "unknown conditions"
 msgstr "nežinomos sąlygos"
 

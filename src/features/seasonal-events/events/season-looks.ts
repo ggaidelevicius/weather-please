@@ -32,11 +32,13 @@ export type SeasonLook = {
 	}
 	/** Points towards the light. */
 	light: readonly [x: number, y: number]
+	/** How thickly mist lies between the hills, from 0 to 1. */
+	mist: number
 	sky: readonly [ColorStop, ColorStop, ColorStop, ColorStop]
 	starAlpha: number
 	/** Position is a fraction of the stage. */
 	sun: { alpha: number; color: string; x: number; y: number }
-	woods: 'broadleaf' | 'mixed' | 'snowy'
+	woods: 'broadleaf' | 'gums' | 'snowy'
 }
 
 export const SEASON_LOOKS: Record<Season, SeasonLook> = {
@@ -60,6 +62,7 @@ export const SEASON_LOOKS: Record<Season, SeasonLook> = {
 			count: 14_000,
 		},
 		light: [-0.6, -0.65],
+		mist: 0.2,
 		sky: [
 			[0, '#19181f'],
 			[0.42, '#322a35'],
@@ -71,26 +74,27 @@ export const SEASON_LOOKS: Record<Season, SeasonLook> = {
 		woods: 'broadleaf',
 	},
 	'rainy-winter': {
-		bark: '#0e1113',
-		barkRim: '#7d8d92',
+		bark: '#0b0e14',
+		barkRim: '#7f93a6',
 		fallenLeaves: null,
 		fallingLeafCount: 0,
-		farHills: ['#46545a', '#2a353a'],
-		grass: { blade: '#46564a', height: 0.9, seedHeadChance: 0, warmth: 0.05 },
-		ground: ['#2b352f', '#0e1312'],
+		farHills: ['#435565', '#2a3947'],
+		grass: { blade: '#4d6068', height: 0.95, seedHeadChance: 0, warmth: 0.18 },
+		ground: ['#25323a', '#0a0e14'],
 		hasLantern: true,
 		hasSnow: false,
 		leaves: null,
-		light: [-0.6, -0.8],
+		light: [-0.7, -0.7],
+		mist: 0.5,
 		sky: [
-			[0, '#12171c'],
-			[0.42, '#1f282e'],
-			[0.68, '#37444a'],
-			[0.86, '#66716f'],
+			[0, '#0d121c'],
+			[0.42, '#1a2533'],
+			[0.68, '#34485a'],
+			[0.86, '#7b8790'],
 		],
 		starAlpha: 0,
-		sun: { alpha: 0.16, color: '#b9b39a', x: 0.16, y: 0.9 },
-		woods: 'mixed',
+		sun: { alpha: 0.2, color: '#e0a57c', x: 0.24, y: 0.9 },
+		woods: 'gums',
 	},
 	spring: {
 		bark: '#1c161f',
@@ -107,6 +111,7 @@ export const SEASON_LOOKS: Record<Season, SeasonLook> = {
 			count: 17_000,
 		},
 		light: [-0.8, -0.5],
+		mist: 0.2,
 		sky: [
 			[0, '#141927'],
 			[0.42, '#272c47'],
@@ -137,6 +142,7 @@ export const SEASON_LOOKS: Record<Season, SeasonLook> = {
 			count: 21_000,
 		},
 		light: [-0.95, -0.15],
+		mist: 0.2,
 		sky: [
 			[0, '#141d33'],
 			[0.42, '#26385a'],
@@ -159,6 +165,7 @@ export const SEASON_LOOKS: Record<Season, SeasonLook> = {
 		hasSnow: true,
 		leaves: null,
 		light: [-0.3, -0.95],
+		mist: 0.2,
 		sky: [
 			[0, '#090d19'],
 			[0.42, '#0f1a30'],

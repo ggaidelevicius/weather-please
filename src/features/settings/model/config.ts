@@ -5,6 +5,8 @@ import type { LocaleKey } from '../../../shared/lib/i18n'
 import { locales } from '../../../shared/lib/i18n'
 import { getCurrentTimestamp } from '../../../shared/lib/time'
 import {
+	Hemisphere,
+	HEMISPHERE_OVERRIDE_NONE,
 	SEASONAL_BACKGROUND_AUTOMATIC,
 	SEASONAL_EVENT_OVERRIDE_NONE,
 	SeasonalEventId,
@@ -25,6 +27,10 @@ const LONGITUDE_PATTERN = /^[-+]?(180(\.0+)?|(1[0-7]\d|[1-9]?\d)(\.\d+)?)$/
 
 export const configSchema = z.object({
 	daysToRetrieve: z.string().regex(/^[1-9]$/),
+	hemisphereOverride: z.union([
+		z.literal(HEMISPHERE_OVERRIDE_NONE),
+		z.enum(Hemisphere),
+	]),
 	identifier: z.enum(TileIdentifier),
 	installed: z.number().nonnegative(),
 	lang: z.enum(Object.keys(locales) as [LocaleKey, ...LocaleKey[]]),
@@ -52,6 +58,7 @@ export type Config = z.infer<typeof configSchema>
 export type PersistedConfig = z.infer<typeof persistedConfigSchema>
 
 export const createDefaultConfig = (): Config => ({
+	hemisphereOverride: HEMISPHERE_OVERRIDE_NONE,
 	lang: 'en',
 	lat: '',
 	lon: '',

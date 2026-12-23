@@ -32,8 +32,8 @@ import {
 } from '../features/seasonal-events/core/enabled-events'
 import { SeasonalEventId } from '../features/seasonal-events/core/types'
 import {
-	getHemisphereFromLatitude,
 	isLikelySoftwareRenderer,
+	resolveHemisphere,
 } from '../features/seasonal-events/core/utils'
 import { useSeasonalEvents } from '../features/seasonal-events/hooks/use-seasonal-events'
 import { useConfig } from '../features/settings/hooks/use-config'
@@ -113,7 +113,11 @@ const WeatherDashboard = () => {
 		config.useAirQualityUvOverride,
 	)
 	const isOnboarded = Boolean(config.lat && config.lon)
-	const hemisphere = getHemisphereFromLatitude(config.lat)
+	const hemisphere = resolveHemisphere({
+		hemisphereOverride: config.hemisphereOverride,
+		latitude: config.lat,
+		seasonalEventOverride: config.seasonalEventOverride,
+	})
 	const observingLocation = hasValidCoordinates(config)
 		? { latitude: Number(config.lat), longitude: Number(config.lon) }
 		: undefined

@@ -20,6 +20,8 @@ import { AsyncStatus } from '../../../../shared/hooks/async-status'
 import { CalendarAccountCategory } from '../../../integrations/model/account-category'
 import { CalendarProvider } from '../../../integrations/model/calendar-provider'
 import {
+	Hemisphere,
+	HEMISPHERE_OVERRIDE_NONE,
 	SEASONAL_BACKGROUND_AUTOMATIC,
 	SEASONAL_EVENT_OVERRIDE_NONE,
 	SeasonalEventId,
@@ -120,6 +122,33 @@ describe('Settings modal navigation', () => {
 		expect(handleChange).toHaveBeenCalledWith(
 			'seasonalEventOverride',
 			SeasonalEventId.ChristmasDay,
+		)
+	})
+
+	it('offers a hemisphere only for events that look different in each', () => {
+		vi.stubEnv('NODE_ENV', 'development')
+		const handleChange = vi.fn()
+		const openDeveloperSettings = (seasonalEventOverride: SeasonalEventId) => {
+			renderSettings({
+				handleChange,
+				input: { ...createConfig(), seasonalEventOverride },
+			})
+			fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+			fireEvent.click(screen.getByRole('button', { name: 'Developer' }))
+		}
+
+		openDeveloperSettings(SeasonalEventId.SummerSolstice)
+		expect(screen.queryByLabelText('Hemisphere')).not.toBeInTheDocument()
+
+		cleanup()
+		openDeveloperSettings(SeasonalEventId.WinterSolstice)
+		fireEvent.change(screen.getByLabelText('Hemisphere'), {
+			target: { value: Hemisphere.Southern },
+		})
+
+		expect(handleChange).toHaveBeenCalledWith(
+			'hemisphereOverride',
+			Hemisphere.Southern,
 		)
 	})
 
@@ -524,6 +553,7 @@ const createCalendarConnection = (
 const createConfig = (): Config => ({
 	...BOOLEAN_CONFIG_DEFAULTS,
 	daysToRetrieve: '3',
+	hemisphereOverride: HEMISPHERE_OVERRIDE_NONE,
 	identifier: TileIdentifier.Day,
 	installed: 0,
 	lang: 'en' as const,

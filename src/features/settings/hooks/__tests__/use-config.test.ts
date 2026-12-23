@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Config } from '../../model/config'
 
 import {
+	HEMISPHERE_OVERRIDE_NONE,
 	SEASONAL_BACKGROUND_AUTOMATIC,
 	SEASONAL_EVENT_OVERRIDE_NONE,
 	SeasonalEventId,
@@ -69,6 +70,7 @@ const mockValidConfig: Config = {
 	...BOOLEAN_CONFIG_DEFAULTS,
 	daysToRetrieve: '3',
 	displayedReviewPrompt: false,
+	hemisphereOverride: HEMISPHERE_OVERRIDE_NONE,
 	identifier: TileIdentifier.Day,
 	installed: 1640995200000,
 	lang: 'en',
@@ -138,6 +140,7 @@ describe('useConfig - Core Functionality', () => {
 			...BOOLEAN_CONFIG_DEFAULTS,
 			daysToRetrieve: '3',
 			displayedReviewPrompt: false,
+			hemisphereOverride: HEMISPHERE_OVERRIDE_NONE,
 			identifier: TileIdentifier.Day,
 			installed: expect.any(Number),
 			lang: 'en',

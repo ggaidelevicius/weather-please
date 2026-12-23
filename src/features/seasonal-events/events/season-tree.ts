@@ -11,6 +11,11 @@ import {
 	toCss,
 	toRgb,
 } from '../scene-kit/drawing'
+import {
+	FLAME_LEVEL,
+	LANTERN_LIGHT,
+	type SeasonLantern,
+} from './season-lantern'
 import { createSeasonLayer } from './season-layer'
 
 export type SeasonTree = {
@@ -62,10 +67,12 @@ const STROKES_PER_SLICE = 400
 const LEAVES_PER_SLICE = 400
 
 export function* createSeasonTree({
+	lantern,
 	look,
 	placement,
 	stage,
 }: {
+	lantern: null | SeasonLantern
 	look: SeasonLook
 	placement: SeasonTreePlacement
 	stage: SceneStage
@@ -80,6 +87,18 @@ export function* createSeasonTree({
 	const wood = createSeasonLayer({ ...box, pixelRatio: stage.pixelRatio })
 	paintRoots({ bark: look.bark, context: wood.context, root, size })
 	yield* paintLimbs({ context: wood.context, look, segments, stage })
+	if (lantern) {
+		yield* paintLanternLight({
+			context: wood.context,
+			flame: {
+				x: root.x + lantern.x - placement.x,
+				y: root.y + lantern.y - lantern.height * FLAME_LEVEL - placement.y,
+			},
+			segments,
+			size,
+			stage,
+		})
+	}
 
 	const foliage: HTMLCanvasElement[] = []
 	if (look.leaves) {
@@ -355,6 +374,60 @@ function* paintBark({
 				x + alongX * reach + acrossX * (random() - 0.5) * 1.2,
 				y + alongY * reach + acrossY * (random() - 0.5) * 1.2,
 			)
+			context.stroke()
+		}
+	}
+}
+
+/** Bark on the side of the lantern, lit from below. */
+function* paintLanternLight({
+	context,
+	flame,
+	segments,
+	size,
+	stage,
+}: {
+	context: CanvasRenderingContext2D
+	flame: Point
+	segments: readonly LimbSegment[]
+	size: number
+	stage: SceneStage
+}): Generator<undefined, void, undefined> {
+	const random = createRandom(71)
+	const reach = size * 0.42
+	let strokeCount = 0
+	for (const segment of segments) {
+		const { endWidth, endX, endY, startWidth, startX, startY } = segment
+		if (startWidth < 1.6) continue
+		const towardsX = flame.x - (startX + endX) / 2
+		const towardsY = flame.y - (startY + endY) / 2
+		const distance = Math.hypot(towardsX, towardsY)
+		if (distance > reach) continue
+		const length = getLength(segment) || 1
+		const alongX = (endX - startX) / length
+		const alongY = (endY - startY) / length
+		const facing = (-alongY * towardsX + alongX * towardsY) / distance
+		const nearness = (1 - distance / reach) ** 1.3
+		const strokes = startWidth * length * 0.42
+		for (let index = 0; index < strokes; index += 1) {
+			strokeCount += 1
+			if (strokeCount % STROKES_PER_SLICE === 0) yield
+			const progress = random()
+			const offset = (random() * 2 - 1) * 0.92
+			const brightness =
+				clamp(offset * facing * 1.1 + (random() - 0.6) * 0.3) * nearness
+			if (brightness < 0.03) continue
+			const halfWidth = lerp(startWidth, endWidth, progress) / 2
+			const x =
+				startX + alongX * length * progress - alongY * offset * halfWidth
+			const y =
+				startY + alongY * length * progress + alongX * offset * halfWidth
+			const strokeLength = (1.5 + random() * 4) * stage.unit ** 0.5
+			context.strokeStyle = toCss(LANTERN_LIGHT, brightness * 0.85)
+			context.lineWidth = 0.45 + random() * 0.5
+			context.beginPath()
+			context.moveTo(x, y)
+			context.lineTo(x + alongX * strokeLength, y + alongY * strokeLength)
 			context.stroke()
 		}
 	}
