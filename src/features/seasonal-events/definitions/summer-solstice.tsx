@@ -99,11 +99,14 @@ export const summerSolsticeEvent: SeasonalEvent = {
 	id: SeasonalEventId.SummerSolstice,
 	isActive: isSummerSolstice,
 	run: () =>
-		import('../events/summer-solstice').then((module) =>
-			module.launchSummerSolstice(),
+		import('../events/season').then((module) =>
+			module.launchSeasonScene({
+				eventId: SeasonalEventId.SummerSolstice,
+				season: 'summer',
+			}),
 		),
 	tileAccent: {
-		colors: ['#fef3c7', '#fde68a', '#fdba74', '#f59e0b', '#fef3c7'],
+		colors: ['#ffb867', '#d3b465', '#3a5a4a', '#6d6576', '#ffb867'],
 	},
 }
 

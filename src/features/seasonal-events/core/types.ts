@@ -47,6 +47,8 @@ export type SeasonalEvent = {
 	id: SeasonalEventId
 	isActive: (context: SeasonalEventContext) => boolean
 	run: (context: SeasonalEventRunContext) => Promise<() => void>
+	/** Replaces `tileAccent` where the southern background looks different. */
+	southernTileAccent?: SeasonalEventTileAccent
 	tileAccent?: SeasonalEventTileAccent
 }
 

@@ -109,11 +109,14 @@ export const autumnEquinoxEvent: SeasonalEvent = {
 	id: SeasonalEventId.AutumnEquinox,
 	isActive: isAutumnEquinox,
 	run: () =>
-		import('../events/autumn-equinox').then((module) =>
-			module.launchAutumnEquinoxLeaves(),
+		import('../events/season').then((module) =>
+			module.launchSeasonScene({
+				eventId: SeasonalEventId.AutumnEquinox,
+				season: 'autumn',
+			}),
 		),
 	tileAccent: {
-		colors: ['#fed7aa', '#f97316', '#fb7185', '#facc15', '#fed7aa'],
+		colors: ['#ffcb74', '#e58732', '#a4461d', '#704a45', '#ffcb74'],
 	},
 }
 

@@ -1,7 +1,110 @@
+export const ECLIPSED_MOON_RADIUS = 240
+
+const MOON_ROWS_PER_STEP = 24
+
 type Sprite = {
 	canvas: HTMLCanvasElement
 	height: number
 	width: number
+}
+
+/** Draws the moon a few rows at a time, for callers that cannot block. */
+export function* createEclipsedMoon(
+	pixelRatio: number,
+): Generator<undefined, { moon: Sprite; shade: Sprite }, undefined> {
+	const { context, sprite: moon } = createCanvas({
+		height: 640,
+		pixelRatio,
+		width: 640,
+	})
+	const { context: shadeContext, sprite: shade } = createCanvas({
+		height: 640,
+		pixelRatio,
+		width: 640,
+	})
+	const size = moon.canvas.width
+	const pixels = context.createImageData(size, size)
+	const shadePixels = shadeContext.createImageData(size, size)
+	const noise = createNoiseTable()
+	const craters = createCraterField(noise)
+	const inverseScale = 640 / size
+	const maria = [
+		[-0.32, -0.32, 0.3, 0.27],
+		[0.13, -0.27, 0.22, 0.22],
+		[0.32, -0.05, 0.23, 0.19],
+		[0.47, 0.19, 0.16, 0.22],
+		[-0.22, 0.29, 0.24, 0.18],
+		[-0.47, 0.32, 0.14, 0.16],
+		[-0.6, -0.035, 0.24, 0.4],
+	]
+
+	for (let y = 0; y < size; y += 1) {
+		if (y % MOON_ROWS_PER_STEP === 0) yield
+		const ny = ((y + 0.5) * inverseScale - 320) / 240
+		for (let x = 0; x < size; x += 1) {
+			const nx = ((x + 0.5) * inverseScale - 320) / 240
+			const squaredRadius = nx * nx + ny * ny
+			if (squaredRadius > 1.006) continue
+			const coverage = Math.min(
+				1,
+				Math.max(0, (1 - Math.sqrt(squaredRadius)) * 240 * pixelRatio + 0.5),
+			)
+			if (coverage === 0) continue
+			const nz = Math.sqrt(Math.max(0, 1 - squaredRadius))
+			const u = Math.atan2(nx, nz) / (Math.PI / 2)
+			const v = Math.asin(Math.max(-1, Math.min(1, ny))) / (Math.PI / 2)
+			const broad = sampleNoise(u * 7 + 19, v * 7 + 53, noise)
+			const terrain = sampleNoise(u * 19 + 79, v * 19 + 11, noise)
+			const mottling = sampleNoise(u * 53 + 107, v * 53 + 97, noise)
+			const grain = sampleNoise(u * 149 + 163, v * 149 + 37, noise)
+			const dust = sampleNoise(u * 397 + 41, v * 397 + 211, noise)
+			const warpedU = u + (terrain - 0.5) * 0.13 + (mottling - 0.5) * 0.025
+			const warpedV =
+				v + (sampleNoise(u * 13 + 137, v * 13 + 71, noise) - 0.5) * 0.11
+			let sea = 0
+			for (const [centerX, centerY, radiusX, radiusY] of maria) {
+				const dx = (warpedU - centerX) / radiusX
+				const dy = (warpedV - centerY) / radiusY
+				sea = Math.max(
+					sea,
+					1 - smoothstep(0.55, 1.13, dx * dx + dy * dy + (broad - 0.5) * 0.3),
+				)
+			}
+			const relief = sampleCraterField(u, v, craters)
+			const regolith =
+				0.91 +
+				(broad - 0.5) * 0.13 +
+				(terrain - 0.5) * 0.13 +
+				(mottling - 0.5) * 0.15 +
+				(grain - 0.5) * 0.09 +
+				(dust - 0.5) * 0.047
+			const albedo =
+				regolith * (1 - sea * (0.29 + broad * 0.1)) + relief * (1 - sea * 0.48)
+			const umbra = smoothstep(-0.62, 0.91, nx * 0.58 + ny * 0.79)
+			const illumination = Math.max(
+				0.42,
+				0.68 + nz * 0.32 - nx * 0.07 - ny * 0.04,
+			)
+			const copper = smoothstep(0, 0.59, umbra)
+			const wine = smoothstep(0.38, 1, umbra)
+			const red = (218 - copper * 48) * (1 - wine) + 65 * wine
+			const green = (159 - copper * 77) * (1 - wine) + 24 * wine
+			const blue = (105 - copper * 49) * (1 - wine) + 33 * wine
+			const textureLight = albedo * illumination
+			const index = (y * size + x) * 4
+			pixels.data[index] = Math.round(red * textureLight)
+			pixels.data[index + 1] = Math.round(green * textureLight)
+			pixels.data[index + 2] = Math.round(blue * textureLight)
+			pixels.data[index + 3] = Math.round(coverage * 255)
+			shadePixels.data[index] = 31
+			shadePixels.data[index + 1] = 8
+			shadePixels.data[index + 2] = 25
+			shadePixels.data[index + 3] = Math.round(coverage * umbra * 0.145 * 255)
+		}
+	}
+	context.putImageData(pixels, 0, 0)
+	shadeContext.putImageData(shadePixels, 0, 0)
+	return { moon, shade }
 }
 
 export function createTotalLunarEclipseArtwork({ dpr }: { dpr: number }): {
@@ -15,14 +118,17 @@ export function createTotalLunarEclipseArtwork({ dpr }: { dpr: number }): {
 	star: Sprite
 } {
 	const pixelRatio = Number.isFinite(dpr) ? Math.min(2, Math.max(1, dpr)) : 1
-	const { moon, shade } = createMoon(Math.min(1.5, pixelRatio))
+	const moonSetup = createEclipsedMoon(Math.min(1.5, pixelRatio))
+	let moonResult = moonSetup.next()
+	while (!moonResult.done) moonResult = moonSetup.next()
+	const { moon, shade } = moonResult.value
 	return {
 		glint: createGlint(pixelRatio),
 		glow: createGlow(pixelRatio),
 		haze: createHaze(pixelRatio),
 		moon,
 		nebula: createNebula(),
-		radius: 240,
+		radius: ECLIPSED_MOON_RADIUS,
 		shade,
 		star: createStar(pixelRatio),
 	}
@@ -166,101 +272,6 @@ function createHaze(pixelRatio: number): Sprite {
 	context.fillStyle = plum
 	context.fillRect(0, 0, 512, 512)
 	return sprite
-}
-
-function createMoon(pixelRatio: number) {
-	const { context, sprite: moon } = createCanvas({
-		height: 640,
-		pixelRatio,
-		width: 640,
-	})
-	const { context: shadeContext, sprite: shade } = createCanvas({
-		height: 640,
-		pixelRatio,
-		width: 640,
-	})
-	const size = moon.canvas.width
-	const pixels = context.createImageData(size, size)
-	const shadePixels = shadeContext.createImageData(size, size)
-	const noise = createNoiseTable()
-	const craters = createCraterField(noise)
-	const inverseScale = 640 / size
-	const maria = [
-		[-0.32, -0.32, 0.3, 0.27],
-		[0.13, -0.27, 0.22, 0.22],
-		[0.32, -0.05, 0.23, 0.19],
-		[0.47, 0.19, 0.16, 0.22],
-		[-0.22, 0.29, 0.24, 0.18],
-		[-0.47, 0.32, 0.14, 0.16],
-		[-0.6, -0.035, 0.24, 0.4],
-	]
-
-	for (let y = 0; y < size; y += 1) {
-		const ny = ((y + 0.5) * inverseScale - 320) / 240
-		for (let x = 0; x < size; x += 1) {
-			const nx = ((x + 0.5) * inverseScale - 320) / 240
-			const squaredRadius = nx * nx + ny * ny
-			if (squaredRadius > 1.006) continue
-			const coverage = Math.min(
-				1,
-				Math.max(0, (1 - Math.sqrt(squaredRadius)) * 240 * pixelRatio + 0.5),
-			)
-			if (coverage === 0) continue
-			const nz = Math.sqrt(Math.max(0, 1 - squaredRadius))
-			const u = Math.atan2(nx, nz) / (Math.PI / 2)
-			const v = Math.asin(Math.max(-1, Math.min(1, ny))) / (Math.PI / 2)
-			const broad = sampleNoise(u * 7 + 19, v * 7 + 53, noise)
-			const terrain = sampleNoise(u * 19 + 79, v * 19 + 11, noise)
-			const mottling = sampleNoise(u * 53 + 107, v * 53 + 97, noise)
-			const grain = sampleNoise(u * 149 + 163, v * 149 + 37, noise)
-			const dust = sampleNoise(u * 397 + 41, v * 397 + 211, noise)
-			const warpedU = u + (terrain - 0.5) * 0.13 + (mottling - 0.5) * 0.025
-			const warpedV =
-				v + (sampleNoise(u * 13 + 137, v * 13 + 71, noise) - 0.5) * 0.11
-			let sea = 0
-			for (const [centerX, centerY, radiusX, radiusY] of maria) {
-				const dx = (warpedU - centerX) / radiusX
-				const dy = (warpedV - centerY) / radiusY
-				sea = Math.max(
-					sea,
-					1 - smoothstep(0.55, 1.13, dx * dx + dy * dy + (broad - 0.5) * 0.3),
-				)
-			}
-			const relief = sampleCraterField(u, v, craters)
-			const regolith =
-				0.91 +
-				(broad - 0.5) * 0.13 +
-				(terrain - 0.5) * 0.13 +
-				(mottling - 0.5) * 0.15 +
-				(grain - 0.5) * 0.09 +
-				(dust - 0.5) * 0.047
-			const albedo =
-				regolith * (1 - sea * (0.29 + broad * 0.1)) + relief * (1 - sea * 0.48)
-			const umbra = smoothstep(-0.62, 0.91, nx * 0.58 + ny * 0.79)
-			const illumination = Math.max(
-				0.42,
-				0.68 + nz * 0.32 - nx * 0.07 - ny * 0.04,
-			)
-			const copper = smoothstep(0, 0.59, umbra)
-			const wine = smoothstep(0.38, 1, umbra)
-			const red = (218 - copper * 48) * (1 - wine) + 65 * wine
-			const green = (159 - copper * 77) * (1 - wine) + 24 * wine
-			const blue = (105 - copper * 49) * (1 - wine) + 33 * wine
-			const textureLight = albedo * illumination
-			const index = (y * size + x) * 4
-			pixels.data[index] = Math.round(red * textureLight)
-			pixels.data[index + 1] = Math.round(green * textureLight)
-			pixels.data[index + 2] = Math.round(blue * textureLight)
-			pixels.data[index + 3] = Math.round(coverage * 255)
-			shadePixels.data[index] = 31
-			shadePixels.data[index + 1] = 8
-			shadePixels.data[index + 2] = 25
-			shadePixels.data[index + 3] = Math.round(coverage * umbra * 0.145 * 255)
-		}
-	}
-	context.putImageData(pixels, 0, 0)
-	shadeContext.putImageData(shadePixels, 0, 0)
-	return { moon, shade }
 }
 
 function createNebula(): Sprite {

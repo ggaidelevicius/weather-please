@@ -100,9 +100,9 @@ export const diwaliEvent: SeasonalEvent = {
 	id: SeasonalEventId.Diwali,
 	isActive: isDiwali,
 	run: () =>
-		import('../events/diwali').then((module) => module.launchDiwaliLights()),
+		import('../events/diwali').then((module) => module.launchDiwaliScene()),
 	tileAccent: {
-		colors: ['#fde68a', '#f59e0b', '#fb7185', '#f97316', '#fde68a'],
+		colors: ['#ffd08a', '#c46a3c', '#5c3036', '#ff8f7a', '#ffd08a'],
 	},
 }
 

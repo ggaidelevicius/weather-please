@@ -119,9 +119,11 @@ export const leonidsEvent: SeasonalEvent = {
 	id: SeasonalEventId.Leonids,
 	isActive: isLeonidsPeak,
 	run: () =>
-		import('../events/leonids').then((module) => module.launchLeonidsShower()),
+		import('../events/meteor-shower').then((module) =>
+			module.launchMeteorShowerScene({ eventId: SeasonalEventId.Leonids }),
+		),
 	tileAccent: {
-		colors: ['#fcd34d', '#fbbf24', '#f97316', '#94a3b8', '#fcd34d'],
+		colors: ['#cfe0ff', '#6f8fd0', '#1b2a3c', '#fff0c4', '#cfe0ff'],
 	},
 }
 

@@ -98,7 +98,11 @@ describe('seasonal calendar midnight', () => {
 describe('seasonal event locations', () => {
 	const sydney = { latitude: -33.87, longitude: 151.21 }
 
-	it.each([SeasonalEventId.NewYearsDay, SeasonalEventId.NewYearsEve])(
+	it.each([
+		SeasonalEventId.EarthDay,
+		SeasonalEventId.NewYearsDay,
+		SeasonalEventId.NewYearsEve,
+	])(
 		'restarts %s only when the coordinates change',
 		async (seasonalEventOverride) => {
 			const { rerender } = renderHook(
@@ -199,6 +203,24 @@ describe('seasonal event hemisphere changes', () => {
 			expect(cleanupNorthAgain).toHaveBeenCalledOnce()
 		},
 	)
+
+	it('restarts the winter solstice, whose weather depends on the hemisphere', async () => {
+		const { rerender } = renderHook(
+			({ hemisphere }) =>
+				useSeasonalEvents({
+					hemisphere,
+					isEnabled: true,
+					seasonalEventOverride: SeasonalEventId.WinterSolstice,
+				}),
+			{ initialProps: { hemisphere: Hemisphere.Northern } },
+		)
+		await waitFor(() => expect(effects.run).toHaveBeenCalledOnce())
+		await act(async () => rerender({ hemisphere: Hemisphere.Southern }))
+		expect(effects.run).toHaveBeenLastCalledWith({
+			eventId: SeasonalEventId.WinterSolstice,
+			hemisphere: Hemisphere.Southern,
+		})
+	})
 
 	it('uses the northern Christmas scene when hemisphere is unavailable', async () => {
 		const cleanup = vi.fn()

@@ -89,7 +89,16 @@ separate components under `features/settings/ui/sections`.
 
 Seasonal definitions contain dates, descriptions, and tile accents. They import
 animation implementations dynamically only when an event runs. Date selection
-does not load Three.js or every animation implementation.
+does not load every animation implementation.
+
+Most backgrounds are scenes: generators in `seasonal-events/events` that paint
+their parts with the helpers in `seasonal-events/scene-kit` and return a `draw`
+function. `launchScene` owns everything they share, which is the canvas, the
+clock, pausing, resizing, reduced motion, film grain, and lowering the
+resolution on slow devices. Scenes `yield` between heavy pieces so that a new
+tab stays responsive, and create WebGL resources after the last `yield`. Their
+randomness is seeded, so resizing keeps the same picture. The four seasons share
+one scene, as do the meteor showers.
 
 New Year's Eve and New Year's Day share one scene, driven by the clock and the
 saved location's sunrise and sunset. Its landscape is seeded, so the new canvas

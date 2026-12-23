@@ -117,11 +117,11 @@ export const geminidsEvent: SeasonalEvent = {
 	id: SeasonalEventId.Geminids,
 	isActive: isGeminidsPeak,
 	run: () =>
-		import('../events/geminids').then((module) =>
-			module.launchGeminidsShower(),
+		import('../events/meteor-shower').then((module) =>
+			module.launchMeteorShowerScene({ eventId: SeasonalEventId.Geminids }),
 		),
 	tileAccent: {
-		colors: ['#e2e8f0', '#93c5fd', '#818cf8', '#cbd5f5', '#e2e8f0'],
+		colors: ['#cfe0ff', '#6f8fd0', '#1b2a3c', '#fff0c4', '#cfe0ff'],
 	},
 }
 

@@ -101,11 +101,11 @@ export const etaAquariidsEvent: SeasonalEvent = {
 	id: SeasonalEventId.EtaAquariids,
 	isActive: isEtaAquariidsPeak,
 	run: () =>
-		import('../events/eta-aquariids').then((module) =>
-			module.launchEtaAquariidsShower(),
+		import('../events/meteor-shower').then((module) =>
+			module.launchMeteorShowerScene({ eventId: SeasonalEventId.EtaAquariids }),
 		),
 	tileAccent: {
-		colors: ['#bae6fd', '#7dd3fc', '#60a5fa', '#3b82f6', '#bae6fd'],
+		colors: ['#cfe0ff', '#6f8fd0', '#1b2a3c', '#fff0c4', '#cfe0ff'],
 	},
 }
 

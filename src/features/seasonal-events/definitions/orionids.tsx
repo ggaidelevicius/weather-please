@@ -102,11 +102,11 @@ export const orionidsEvent: SeasonalEvent = {
 	id: SeasonalEventId.Orionids,
 	isActive: isOrionidsPeak,
 	run: () =>
-		import('../events/orionids').then((module) =>
-			module.launchOrionidsShower(),
+		import('../events/meteor-shower').then((module) =>
+			module.launchMeteorShowerScene({ eventId: SeasonalEventId.Orionids }),
 		),
 	tileAccent: {
-		colors: ['#fed7aa', '#fdba74', '#fb923c', '#94a3b8', '#fed7aa'],
+		colors: ['#cfe0ff', '#6f8fd0', '#1b2a3c', '#fff0c4', '#cfe0ff'],
 	},
 }
 

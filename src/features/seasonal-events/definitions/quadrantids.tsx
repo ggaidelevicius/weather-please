@@ -117,11 +117,11 @@ export const quadrantidsEvent: SeasonalEvent = {
 	id: SeasonalEventId.Quadrantids,
 	isActive: isQuadrantidsPeak,
 	run: () =>
-		import('../events/quadrantids').then((module) =>
-			module.launchQuadrantidsShower(),
+		import('../events/meteor-shower').then((module) =>
+			module.launchMeteorShowerScene({ eventId: SeasonalEventId.Quadrantids }),
 		),
 	tileAccent: {
-		colors: ['#e0f2fe', '#93c5fd', '#60a5fa', '#818cf8', '#e0f2fe'],
+		colors: ['#cfe0ff', '#6f8fd0', '#1b2a3c', '#fff0c4', '#cfe0ff'],
 	},
 }
 

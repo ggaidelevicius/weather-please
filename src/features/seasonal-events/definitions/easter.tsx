@@ -60,9 +60,10 @@ export const easterEvent: SeasonalEvent = {
 	details: EventDetails,
 	id: SeasonalEventId.Easter,
 	isActive: isEaster,
-	run: () => import('../events/easter').then((module) => module.launchEaster()),
+	run: () =>
+		import('../events/easter').then((module) => module.launchEasterScene()),
 	tileAccent: {
-		colors: ['#fce7f3', '#fbcfe8', '#a5b4fc', '#93c5fd', '#fce7f3'],
+		colors: ['#dcc079', '#d9a7a0', '#8fb0b8', '#a9a0c6', '#dcc079'],
 	},
 }
 

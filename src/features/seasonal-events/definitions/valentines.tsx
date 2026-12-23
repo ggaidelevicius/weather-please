@@ -83,10 +83,10 @@ export const valentinesEvent: SeasonalEvent = {
 	isActive: isValentinesDay,
 	run: () =>
 		import('../events/valentines').then((module) =>
-			module.launchValentinesHearts(),
+			module.launchValentinesScene(),
 		),
 	tileAccent: {
-		colors: ['#fbcfe8', '#f9a8d4', '#f472b6', '#fb7185', '#fbcfe8'],
+		colors: ['#ffb7a0', '#e87a9c', '#46294a', '#ffd08a', '#ffb7a0'],
 	},
 }
 

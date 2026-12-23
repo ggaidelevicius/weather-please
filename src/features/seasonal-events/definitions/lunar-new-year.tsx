@@ -101,10 +101,10 @@ export const lunarNewYearEvent: SeasonalEvent = {
 	isActive: isLunarNewYear,
 	run: () =>
 		import('../events/lunar-new-year').then((module) =>
-			module.launchLunarNewYear(),
+			module.launchLunarNewYearScene(),
 		),
 	tileAccent: {
-		colors: ['#f5e3c1', '#e6b26a', '#c9854a', '#8f5a3a', '#f5e3c1'],
+		colors: ['#ffb057', '#e2361f', '#87141a', '#ffd98a', '#ffb057'],
 	},
 }
 

@@ -119,11 +119,11 @@ export const perseidsEvent: SeasonalEvent = {
 	id: SeasonalEventId.Perseids,
 	isActive: isPerseidsPeak,
 	run: () =>
-		import('../events/perseids').then((module) =>
-			module.launchPerseidsShower(),
+		import('../events/meteor-shower').then((module) =>
+			module.launchMeteorShowerScene({ eventId: SeasonalEventId.Perseids }),
 		),
 	tileAccent: {
-		colors: ['#e0f2fe', '#7dd3fc', '#60a5fa', '#a78bfa', '#e0f2fe'],
+		colors: ['#cfe0ff', '#6f8fd0', '#1b2a3c', '#fff0c4', '#cfe0ff'],
 	},
 }
 

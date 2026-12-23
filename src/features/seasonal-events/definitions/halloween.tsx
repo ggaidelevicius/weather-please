@@ -84,10 +84,10 @@ export const halloweenEvent: SeasonalEvent = {
 	isActive: isHalloween,
 	run: () =>
 		import('../events/halloween').then((module) =>
-			module.launchHalloweenSpirits(),
+			module.launchHalloweenScene(),
 		),
 	tileAccent: {
-		colors: ['#f8fafc', '#e2e8f0', '#94a3b8', '#cbd5f5', '#f8fafc'],
+		colors: ['#ffa24a', '#ffd45c', '#4a5b64', '#11171d', '#ffa24a'],
 	},
 }
 

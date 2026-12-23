@@ -158,5 +158,7 @@ export const getSeasonalTileAccent = (params: {
 	seasonalEventOverride?: SeasonalEventOverride
 }): null | SeasonalEventTileAccent => {
 	const event = getSeasonalEventForDate(params)
-	return event?.tileAccent ?? null
+	const southernAccent =
+		params.hemisphere === Hemisphere.Southern ? event?.southernTileAccent : null
+	return southernAccent ?? event?.tileAccent ?? null
 }

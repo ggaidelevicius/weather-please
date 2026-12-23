@@ -99,11 +99,14 @@ export const springEquinoxEvent: SeasonalEvent = {
 	id: SeasonalEventId.SpringEquinox,
 	isActive: isSpringEquinox,
 	run: () =>
-		import('../events/spring-equinox').then((module) =>
-			module.launchSpringEquinoxGrowth(),
+		import('../events/season').then((module) =>
+			module.launchSeasonScene({
+				eventId: SeasonalEventId.SpringEquinox,
+				season: 'spring',
+			}),
 		),
 	tileAccent: {
-		colors: ['#f7c9df', '#f3a6c8', '#b7e4c7', '#95d5b2', '#f7c9df'],
+		colors: ['#f3bfcb', '#c4858c', '#5e4a6b', '#ffe9e6', '#f3bfcb'],
 	},
 }
 

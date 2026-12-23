@@ -92,9 +92,9 @@ export const holiEvent: SeasonalEvent = {
 	id: SeasonalEventId.Holi,
 	isActive: isHoli,
 	run: () =>
-		import('../events/holi').then((module) => module.launchHoliColors()),
+		import('../events/holi').then((module) => module.launchHoliScene()),
 	tileAccent: {
-		colors: ['#fbcfe8', '#bfdbfe', '#fde68a', '#bbf7d0', '#fbcfe8'],
+		colors: ['#e3216f', '#f4a814', '#1fa37a', '#2f6fe4', '#e3216f'],
 	},
 }
 

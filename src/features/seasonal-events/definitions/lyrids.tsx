@@ -100,9 +100,11 @@ export const lyridsEvent: SeasonalEvent = {
 	id: SeasonalEventId.Lyrids,
 	isActive: isLyridsPeak,
 	run: () =>
-		import('../events/lyrids').then((module) => module.launchLyridsShower()),
+		import('../events/meteor-shower').then((module) =>
+			module.launchMeteorShowerScene({ eventId: SeasonalEventId.Lyrids }),
+		),
 	tileAccent: {
-		colors: ['#e2e8f0', '#fcd34d', '#93c5fd', '#60a5fa', '#e2e8f0'],
+		colors: ['#cfe0ff', '#6f8fd0', '#1b2a3c', '#fff0c4', '#cfe0ff'],
 	},
 }
 

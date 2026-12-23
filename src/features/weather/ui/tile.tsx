@@ -375,7 +375,11 @@ export const Tile = ({
 
 	const seasonalAccent =
 		showSeasonalTileGlow && seasonalEvent
-			? (seasonalEvent.tileAccent ?? null)
+			? ((hemisphere === Hemisphere.Southern
+					? seasonalEvent.southernTileAccent
+					: null) ??
+				seasonalEvent.tileAccent ??
+				null)
 			: null
 	const seasonalBadgeId = seasonalEvent ? seasonalEvent.id : null
 	const isCurrentSeasonalEventEnabled = seasonalBadgeId

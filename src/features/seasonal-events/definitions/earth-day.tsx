@@ -97,10 +97,12 @@ export const earthDayEvent: SeasonalEvent = {
 	details: EventDetails,
 	id: SeasonalEventId.EarthDay,
 	isActive: isEarthDay,
-	run: () =>
-		import('../events/earth-day').then((module) => module.launchEarthDay()),
+	run: ({ location }) =>
+		import('../events/earth-day').then((module) =>
+			module.launchEarthDayScene({ location }),
+		),
 	tileAccent: {
-		colors: ['#bbf7d0', '#5eead4', '#60a5fa', '#34d399', '#bbf7d0'],
+		colors: ['#8fc3ff', '#2f6fe4', '#1f3a30', '#ffb765', '#8fc3ff'],
 	},
 }
 

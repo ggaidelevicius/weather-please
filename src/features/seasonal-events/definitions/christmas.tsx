@@ -91,8 +91,11 @@ export const christmasEvent: SeasonalEvent = {
 		import('../events/christmas').then((module) =>
 			module.launchChristmasScene({ hemisphere }),
 		),
+	southernTileAccent: {
+		colors: ['#ffd27a', '#e08a58', '#4b3553', '#6fd0b4', '#ffd27a'],
+	},
 	tileAccent: {
-		colors: ['#fef3c7', '#fca5a5', '#86efac', '#fde68a', '#fef3c7'],
+		colors: ['#ffcf83', '#52688c', '#182540', '#dce8f8', '#ffcf83'],
 	},
 }
 

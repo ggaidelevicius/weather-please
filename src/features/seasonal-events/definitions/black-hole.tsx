@@ -93,10 +93,10 @@ export const blackHoleEvent: SeasonalEvent = {
 	isActive: isEventHorizonDay,
 	run: () =>
 		import('../events/black-hole').then((module) =>
-			module.launchBlackHoleEvent(),
+			module.launchBlackHoleScene(),
 		),
 	tileAccent: {
-		colors: ['#020617', '#1e293b', '#f97316', '#f8fafc', '#020617'],
+		colors: ['#fff1d6', '#d9a566', '#6b4023', '#15100d', '#fff1d6'],
 	},
 }
 

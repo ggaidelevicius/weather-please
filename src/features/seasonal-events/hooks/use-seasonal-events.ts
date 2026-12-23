@@ -71,15 +71,18 @@ export const useSeasonalEvents = ({
 	const effectiveActiveEvent = canShowBackground
 		? ((shouldUseSeasonalBackground ? activeEvent : null) ?? fallbackBackground)
 		: null
-	const effectHemisphere =
-		effectiveActiveEvent === SeasonalEventId.ChristmasDay
-			? (hemisphere ?? Hemisphere.Northern)
-			: undefined
-	const usesSunTimes =
+	const usesHemisphere =
+		effectiveActiveEvent === SeasonalEventId.ChristmasDay ||
+		effectiveActiveEvent === SeasonalEventId.WinterSolstice
+	const effectHemisphere = usesHemisphere
+		? (hemisphere ?? Hemisphere.Northern)
+		: undefined
+	const usesLocation =
+		effectiveActiveEvent === SeasonalEventId.EarthDay ||
 		effectiveActiveEvent === SeasonalEventId.NewYearsDay ||
 		effectiveActiveEvent === SeasonalEventId.NewYearsEve
-	const effectLatitude = usesSunTimes ? location?.latitude : undefined
-	const effectLongitude = usesSunTimes ? location?.longitude : undefined
+	const effectLatitude = usesLocation ? location?.latitude : undefined
+	const effectLongitude = usesLocation ? location?.longitude : undefined
 
 	useEffect(() => {
 		if (!shouldResolveActiveEvent) {

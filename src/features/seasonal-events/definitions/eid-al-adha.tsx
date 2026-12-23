@@ -77,10 +77,10 @@ export const eidAlAdhaEvent: SeasonalEvent = {
 	isActive: isEidAlAdha,
 	run: () =>
 		import('../events/eid-al-adha').then((module) =>
-			module.launchEidAlAdhaGlow(),
+			module.launchEidAlAdhaScene(),
 		),
 	tileAccent: {
-		colors: ['#fef3c7', '#fbbf24', '#f59e0b', '#34d399', '#fef3c7'],
+		colors: ['#dfe8f2', '#7f97ad', '#24384a', '#ffc67c', '#dfe8f2'],
 	},
 }
 

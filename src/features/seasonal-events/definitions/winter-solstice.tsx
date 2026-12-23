@@ -105,12 +105,18 @@ export const winterSolsticeEvent: SeasonalEvent = {
 	details: EventDetails,
 	id: SeasonalEventId.WinterSolstice,
 	isActive: isWinterSolstice,
-	run: () =>
-		import('../events/winter-solstice').then((module) =>
-			module.launchWinterSolstice(),
+	run: ({ hemisphere }) =>
+		import('../events/season').then((module) =>
+			module.launchSeasonScene({
+				eventId: SeasonalEventId.WinterSolstice,
+				season: hemisphere === Hemisphere.Southern ? 'rainy-winter' : 'winter',
+			}),
 		),
+	southernTileAccent: {
+		colors: ['#9aa9ab', '#5a6a6d', '#26323a', '#ffb765', '#9aa9ab'],
+	},
 	tileAccent: {
-		colors: ['#e2e8f0', '#c7d2fe', '#bae6fd', '#e0f2fe', '#e2e8f0'],
+		colors: ['#b9cbe2', '#4d6784', '#1d3150', '#ffb765', '#b9cbe2'],
 	},
 }
 

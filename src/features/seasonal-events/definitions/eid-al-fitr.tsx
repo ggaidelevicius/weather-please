@@ -85,10 +85,10 @@ export const eidAlFitrEvent: SeasonalEvent = {
 	isActive: isEidAlFitr,
 	run: () =>
 		import('../events/eid-al-fitr').then((module) =>
-			module.launchEidAlFitrGlow(),
+			module.launchEidAlFitrScene(),
 		),
 	tileAccent: {
-		colors: ['#fef3c7', '#facc15', '#38bdf8', '#a78bfa', '#fef3c7'],
+		colors: ['#fff0d0', '#d89c79', '#6d5060', '#2c3450', '#fff0d0'],
 	},
 }
 
