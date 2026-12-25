@@ -6,5 +6,5 @@ export const launchEidAlAdhaScene = () =>
 	launchScene({
 		createScene: createEidAlAdhaScene,
 		eventId: SeasonalEventId.EidAlAdha,
-		stillTime: 12,
+		stillTime: 9,
 	})

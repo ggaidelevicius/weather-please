@@ -13,5 +13,5 @@ export const launchSeasonScene = ({
 	launchScene({
 		createScene: ({ stage }) => createSeasonScene({ season, stage }),
 		eventId,
-		stillTime: 6,
+		stillTime: 9,
 	})

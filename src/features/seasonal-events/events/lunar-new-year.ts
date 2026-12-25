@@ -6,5 +6,5 @@ export const launchLunarNewYearScene = () =>
 	launchScene({
 		createScene: createLunarNewYearScene,
 		eventId: SeasonalEventId.LunarNewYear,
-		stillTime: 11,
+		stillTime: 9,
 	})

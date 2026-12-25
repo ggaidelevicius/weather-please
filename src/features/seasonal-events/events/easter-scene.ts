@@ -1,552 +1,254 @@
 import type { SceneSetup, SceneStage } from '../scene-kit/scene'
 
-import { drawBush } from '../scene-kit/bush'
 import {
+	bakeLayer,
 	clamp,
 	createGlow,
-	createHaze,
-	createLayer,
+	createMist,
 	createRandom,
+	createStageLayer,
 	createVerticalGradient,
 	drawGlow,
-	fillCircle,
-	fillRidge,
-	getHillNoise,
+	fillBackdrop,
+	getDrift,
 	lerp,
 	mixColors,
 	TAU,
 	toCss,
 	toRgb,
 } from '../scene-kit/drawing'
-import { bakeEasterEgg, EGG_FRAME } from './easter-eggs'
+import { bakeEasterEgg, EGG_FRAME } from './easter-egg'
 
-type DewDrop = {
-	phase: number
-	radius: number
-	sunlight: number
-	x: number
-	y: number
-}
-
-type Egg = {
-	angle: number
-	image: HTMLCanvasElement
-	radius: number
-	/** The row of grass that the egg lies behind. */
-	row: number
-	x: number
-	y: number
-}
+type Dewdrop = { phase: number; x: number; y: number }
 
 type GrassRow = {
-	canvas: HTMLCanvasElement
-	dewDrops: DewDrop[]
-	eggs: Egg[]
-	ground: number
+	color: string
+	/** Where it grows from, as a fraction of the stage height. */
+	groundY: number
+	hasDew: boolean
+	height: number
+	/** The color of light on the edge of each blade. */
+	light: string
 }
 
-type Hedgerow = {
-	/** Trees for every unit of width. */
-	density: number
-	/** Fraction of the stage height. */
-	ground: number
-	size: number
-	tones: { dark: string; lit: string; mid: string }
-}
+const BLADES_PER_SLICE = 80
+const LIGHT_X = 0.8
+const EGG_TILT = 0.24
+/** The egg sits behind the nearest grass. */
+const EGG_ROW = 2
 
-type Painting<Result> = Generator<undefined, Result, undefined>
+const GRASS_ROWS: readonly GrassRow[] = [
+	{
+		color: '#1b2322',
+		groundY: 0.96,
+		hasDew: false,
+		height: 78,
+		light: '#4d4a45',
+	},
+	{ color: '#121a19', groundY: 1, hasDew: true, height: 104, light: '#6d5a4b' },
+	{
+		color: '#0a0f10',
+		groundY: 1.035,
+		hasDew: true,
+		height: 130,
+		light: '#49433c',
+	},
+]
 
-/** Seeds of the arrangements that hide the eggs well. */
-export const EASTER_HIDING_PLACES = [4, 19, 52] as const
-
-const SUN_X = 0.24
-
-const GRASS_ROW_COUNT = 4
-/** Blades for every unit of width, from the back row to the front. */
-const BLADE_DENSITIES = [1.35, 0.95, 0.6, 0.34]
-const BLADES_PER_SLICE = 60
-
-const GRASS_FAR = toRgb('#22382e')
-const GRASS_NEAR = toRgb('#0e1a18')
-const GRASS_SUNLIT = toRgb('#b59a62')
-const GRASS_TIP = toRgb('#ffdca0')
-const GRASS_RIB = toRgb('#ffe2ae')
-const DAISY_SHADED = toRgb('#8e93a8')
-const DAISY_SUNLIT = toRgb('#fff0dc')
-
-const EGG_POSITIONS = [0.13, 0.35, 0.58, 0.74, 0.9]
-const COMPACT_EGG_POSITIONS = [0.2, 0.55, 0.84]
-/** Neighboring eggs alternate between two rows of grass. */
-const EGG_ROWS = [1, 2, 1, 2, 1]
-
-/** Easter: early, before anyone else is up. */
+/** The bottom of a garden before sunrise, with one egg left in the grass. */
 export function* createEasterScene({
-	hidingPlace,
 	stage,
 }: {
-	hidingPlace: (typeof EASTER_HIDING_PLACES)[number]
 	stage: SceneStage
 }): SceneSetup {
 	const { height, isCompact, unit, width } = stage
-	const horizon = isCompact ? 0.93 : 0.8
-	const dewGlow = createGlow('#fff2d6', 1.8)
+	const random = createRandom(40)
+	const sky = bakeSky(stage)
 	yield
-	const haze = createHaze()
-	yield
-	const backdrop = yield* paintBackdrop({ horizon, stage })
-	const eggs = yield* hideEggs({ hidingPlace, horizon, stage })
-	const rows: GrassRow[] = []
-	for (let row = 0; row < GRASS_ROW_COUNT; row += 1) {
-		rows.push(yield* growGrassRow({ eggs, horizon, row, stage }))
+	const dewdrops: Dewdrop[] = []
+	const rows: HTMLCanvasElement[] = []
+	for (const [index, row] of GRASS_ROWS.entries()) {
+		const grass = yield* growGrass({ index, random, row, stage })
+		dewdrops.push(...grass.dewdrops)
+		rows.push(grass.canvas)
+	}
+	const eggRadius = (isCompact ? 25 : 27) * unit
+	const eggX = width * (isCompact ? 0.78 : 0.835)
+	const eggY = height * (isCompact ? 0.972 : 0.945)
+	const egg = bakeEasterEgg({ radius: eggRadius, stage })
+	const dew = createGlow('#f2cdb0', 1.6)
+	const haze = createMist({ color: '#8a6266', seed: 6 })
+
+	const drawEgg = (context: CanvasRenderingContext2D) => {
+		context.save()
+		context.translate(eggX, eggY)
+		context.rotate(EGG_TILT)
+		context.drawImage(
+			egg,
+			-eggRadius * EGG_FRAME.centerX,
+			-eggRadius * EGG_FRAME.centerY,
+			eggRadius * EGG_FRAME.width,
+			eggRadius * EGG_FRAME.height,
+		)
+		context.restore()
 	}
 
 	return {
 		draw: ({ context, time }) => {
-			context.drawImage(backdrop, 0, 0, width, height)
-			context.globalAlpha = 0.16
+			context.drawImage(sky, 0, 0, width, height)
+			context.globalAlpha = 0.13
 			for (let index = 0; index < 3; index += 1) {
+				const drift = getDrift(time * 0.04, index * 2) * 60 - 330
 				context.drawImage(
 					haze,
-					width * (((index * 0.4 + time * 0.004) % 1.5) - 0.45),
-					height * (isCompact ? 0.88 : 0.72),
-					width * 0.6,
-					90 * unit,
+					width * (0.2 + index * 0.3) + drift * unit,
+					height * 0.8,
+					660 * unit,
+					130 * unit,
 				)
 			}
 			context.globalAlpha = 1
-
 			for (const [index, row] of rows.entries()) {
-				for (const egg of row.eggs) drawEgg(context, egg)
-
-				const sway =
-					(Math.sin(time * 0.8 + index * 0.7) +
-						0.4 * Math.sin(time * 1.9 + index)) *
-					0.012 *
-					(1 + index * 0.4)
+				if (index === EGG_ROW) drawEgg(context)
+				// Lean the whole row from the ground up. Nearer grass moves further.
+				const lean = getDrift(time * 0.36, index * 0.7) * (0.02 + index * 0.008)
 				context.save()
-				// Lean the whole row from its roots.
-				context.transform(1, 0, -sway, 1, sway * row.ground, 0)
-				context.drawImage(row.canvas, 0, 0, width, height)
-				context.globalCompositeOperation = 'lighter'
-				for (const drop of row.dewDrops) {
-					const sparkle = clamp(
-						0.35 +
-							drop.sunlight * 0.5 +
-							0.5 * Math.sin(time * 1.1 + drop.phase) ** 9,
-					)
-					drawGlow(context, dewGlow, {
-						alpha: sparkle * 0.75,
-						radius: drop.radius * 3.4,
-						x: drop.x,
-						y: drop.y,
-					})
-				}
+				context.translate(0, height)
+				context.transform(1, 0, lean, 1, 0, 0)
+				context.drawImage(row, 0, -height, width, height)
 				context.restore()
+			}
+			context.globalCompositeOperation = 'lighter'
+			for (const { phase, x, y } of dewdrops) {
+				drawGlow(context, dew, {
+					alpha: 0.62 * clamp(Math.sin(time * 0.33 + phase)) ** 3,
+					radius: 2.5 * unit,
+					x,
+					y,
+				})
 			}
 		},
 	}
 }
 
-function createStageLayer(stage: SceneStage) {
-	const layer = createLayer({
-		height: stage.height * stage.pixelRatio,
-		width: stage.width * stage.pixelRatio,
+const bakeSky = (stage: SceneStage) =>
+	bakeLayer({
+		paint: (context) => {
+			fillBackdrop({
+				context,
+				stage,
+				stops: [
+					[0, '#0d1018'],
+					[0.45, '#141722'],
+					[0.78, '#221f2e'],
+					[1, '#43303a'],
+				],
+			})
+			context.globalCompositeOperation = 'lighter'
+			drawGlow(context, createGlow('#b0705a', 0.8), {
+				alpha: 0.24,
+				radius: stage.width * 0.34,
+				x: stage.width * LIGHT_X,
+				y: stage.height * 1.03,
+			})
+		},
+		stage,
 	})
-	layer.context.scale(stage.pixelRatio, stage.pixelRatio)
-	return layer
-}
 
-function drawEgg(
-	context: CanvasRenderingContext2D,
-	{ angle, image, radius, x, y }: Egg,
-) {
-	context.save()
-	context.translate(x, y)
-	context.rotate(angle)
-	context.drawImage(
-		image,
-		-radius * EGG_FRAME.centerX,
-		-radius * EGG_FRAME.centerY,
-		radius * EGG_FRAME.width,
-		radius * EGG_FRAME.height,
-	)
-	context.restore()
-}
-
-function getRowGround({
-	horizon,
+function* growGrass({
+	index: rowIndex,
+	random,
 	row,
 	stage,
 }: {
-	horizon: number
-	row: number
+	index: number
+	random: () => number
+	row: GrassRow
 	stage: SceneStage
-}): number {
-	return stage.height * lerp(horizon + 0.035, 1.03, row / 3)
-}
-
-function* growGrassRow({
-	eggs,
-	horizon,
-	row,
-	stage,
-}: {
-	eggs: readonly Egg[]
-	horizon: number
-	row: number
-	stage: SceneStage
-}): Painting<GrassRow> {
-	const { height, unit, width } = stage
+}): Generator<
+	undefined,
+	{ canvas: HTMLCanvasElement; dewdrops: Dewdrop[] },
+	undefined
+> {
+	const { height, isCompact, unit, width } = stage
 	const { canvas, context } = createStageLayer(stage)
-	const random = createRandom(100 + row)
-	const ground = getRowGround({ horizon, row, stage })
-	const eggsBehind = eggs.filter((egg) => egg.row < row)
-	const dewDrops: DewDrop[] = []
-
-	context.fillStyle = createVerticalGradient({
-		bottom: ground + 34 * unit,
-		context,
-		stops: [
-			[0, 'rgba(11,20,18,0)'],
-			[1, '#0b1412'],
-		],
-		top: ground - 4 * unit,
-	})
-	context.fillRect(0, ground - 4 * unit, width, height)
-
-	const bladeCount = Math.round((width / unit) * BLADE_DENSITIES[row])
-	for (let index = 0; index < bladeCount; index += 1) {
-		if (index % BLADES_PER_SLICE === 0) yield
-		const x = random() * (width + 60) - 30
-		let bladeHeight = (30 + random() * 34 + row * 17) * unit
-		const lean =
-			((random() - 0.42) * 46 + (random() > 0.86 ? (random() - 0.5) * 70 : 0)) *
-			unit
-		// Leave most of each egg showing.
-		const hiddenEgg = eggsBehind.find(
-			(egg) => Math.abs(x + lean * 0.4 - egg.x) < egg.radius * 1.25,
-		)
-		if (hiddenEgg) {
-			const tallest =
-				ground -
-				hiddenEgg.y -
-				hiddenEgg.radius * (0.1 + random() * 0.5) +
-				(random() > 0.93 ? 40 * unit : 0)
-			bladeHeight = Math.min(bladeHeight, Math.max(10 * unit, tallest))
-		}
-		const halfWidth = (0.6 + row * 0.62 + random() * 0.75) * unit
-		const sunlight = Math.exp(-(((x - width * SUN_X) / (width * 0.34)) ** 2))
-		const color = mixColors(
-			mixColors(GRASS_FAR, GRASS_NEAR, row / 4),
-			GRASS_SUNLIT,
-			clamp(sunlight * (0.5 - row * 0.08) * (0.15 + random() * 0.95)),
-		)
+	const dewdrops: Dewdrop[] = []
+	const color = toRgb(row.color)
+	const lightColor = toRgb(row.light)
+	const groundY = height * row.groundY + 6 * unit
+	const spacing = unit * (isCompact ? 1.3 : 1)
+	let bladeCount = 0
+	let x = -30
+	while (x < width + 30) {
+		bladeCount += 1
+		if (bladeCount % BLADES_PER_SLICE === 0) yield
+		const clump =
+			0.55 +
+			0.32 * Math.sin((x * 0.011) / unit + rowIndex * 2) +
+			0.2 * Math.sin((x * 0.034) / unit + rowIndex)
+		const bladeHeight =
+			row.height * unit * clamp(clump, 0.22, 1.1) * (0.5 + random() * 0.62)
+		const lean = (random() - 0.46) * bladeHeight * 0.72
+		const halfWidth = (1.3 + random() * 1.7 + rowIndex * 0.5) * unit
+		const distance = Math.abs(x - width * LIGHT_X) / (width * 0.46)
+		const brightness = clamp(1 - distance) * (0.35 + random() * 0.6)
 		const tipX = x + lean
-		const tipY = ground - bladeHeight
+		const tipY = groundY - bladeHeight
 
-		context.fillStyle = createVerticalGradient({
-			bottom: ground + 30,
-			context,
-			stops: [
-				[0, toCss(mixColors(color, GRASS_TIP, sunlight * 0.36))],
-				[0.5, toCss(color)],
-				[1, '#0a1211'],
-			],
-			top: tipY,
-		})
+		context.fillStyle = toCss(mixColors(color, [6, 8, 10], random() * 0.45))
 		context.beginPath()
-		context.moveTo(x - halfWidth, ground + 44 * unit)
+		context.moveTo(x - halfWidth, groundY)
 		context.quadraticCurveTo(
-			x - halfWidth * 0.4,
-			ground - bladeHeight * 0.55,
+			x - halfWidth * 0.6 + lean * 0.12,
+			groundY - bladeHeight * 0.6,
 			tipX,
 			tipY,
 		)
 		context.quadraticCurveTo(
-			x + halfWidth * 1.2,
-			ground - bladeHeight * 0.5,
+			x + halfWidth * 0.7 + lean * 0.2,
+			groundY - bladeHeight * 0.55,
 			x + halfWidth,
-			ground + 44 * unit,
+			groundY,
 		)
 		context.fill()
 
-		if (random() > 0.55) {
-			// A midrib catches the light on some blades.
-			context.strokeStyle = toCss(
-				mixColors(color, GRASS_RIB, 0.1 + sunlight * 0.3),
-				0.5,
-			)
-			context.lineWidth = 0.6
-			context.beginPath()
-			context.moveTo(x, ground + 6)
-			context.quadraticCurveTo(
-				x + halfWidth * 0.3,
-				ground - bladeHeight * 0.52,
-				tipX,
-				tipY,
-			)
-			context.stroke()
-		}
-		if (row < 3 && random() > 0.985) {
-			paintDaisy({
-				context,
-				random,
-				size: (1.5 + row * 0.7) * unit,
-				sunlight,
-				x: tipX,
-				y: tipY,
-			})
-		}
-		if (row > 0 && random() > 0.978) {
-			const along = 0.55 + random() * 0.4
-			const radius = (0.9 + random() * 1.5) * unit * (0.7 + row * 0.18)
-			dewDrops.push({
-				phase: random() * TAU,
-				radius,
-				sunlight,
-				x: lerp(x, tipX, along * along),
-				y: lerp(ground, tipY, along),
-			})
-		}
-	}
-
-	return {
-		canvas,
-		dewDrops,
-		eggs: eggs.filter((egg) => egg.row === row),
-		ground,
-	}
-}
-
-function* hideEggs({
-	hidingPlace,
-	horizon,
-	stage,
-}: {
-	hidingPlace: number
-	horizon: number
-	stage: SceneStage
-}): Painting<Egg[]> {
-	const { isCompact, unit, width } = stage
-	const random = createRandom(hidingPlace)
-	const eggs: Egg[] = []
-	const positions = isCompact ? COMPACT_EGG_POSITIONS : EGG_POSITIONS
-	for (const [index, position] of positions.entries()) {
-		// The order of these random numbers decides the arrangement.
-		const row = EGG_ROWS[(index + Math.floor(random() * 2)) % EGG_ROWS.length]
-		const radius = (row === 2 ? 36 : 26) * unit
-		const x = (position + (random() - 0.5) * 0.11) * width
-		const y =
-			getRowGround({ horizon, row, stage }) - radius * (0.75 + random() * 0.5)
-		const angle = (random() - 0.5) * 1.5
-		const paletteIndex = index + Math.floor(random() * 5)
-		const image = bakeEasterEgg({ paletteIndex, radius, random, stage })
-		eggs.push({ angle, image, radius, row, x, y })
-		yield
-	}
-	return eggs
-}
-
-function* paintBackdrop({
-	horizon,
-	stage,
-}: {
-	horizon: number
-	stage: SceneStage
-}): Painting<HTMLCanvasElement> {
-	const { height, unit, width } = stage
-	const { canvas, context } = createStageLayer(stage)
-	const random = createRandom(8)
-
-	context.fillStyle = createVerticalGradient({
-		bottom: height,
-		context,
-		stops: [
-			[0, '#131a2a'],
-			[0.4, '#25304a'],
-			[0.62, '#5a5570'],
-			[0.77, '#b98476'],
-			[0.84, '#6a6456'],
-			[1, '#141c1a'],
-		],
-		top: 0,
-	})
-	context.fillRect(0, 0, width, height)
-
-	const sunGlow = createGlow('#ffc48a', 0.7)
-	const sun = { x: width * SUN_X, y: height * 0.77 }
-	context.globalCompositeOperation = 'lighter'
-	drawGlow(context, sunGlow, { ...sun, alpha: 0.42, radius: height * 0.6 })
-	drawGlow(context, sunGlow, { ...sun, alpha: 0.16, radius: 70 * unit })
-	context.globalCompositeOperation = 'source-over'
-	context.globalAlpha = 1
-	yield
-
-	// Two hedgerows and a line of trees, each paler than the one in front.
-	yield* paintHedgerow({
-		context,
-		hedgerow: {
-			density: 0.07,
-			ground: horizon - 0.034,
-			size: 0.8,
-			tones: { dark: '#7d6670', lit: '#c0948a', mid: '#8a7074' },
-		},
-		random,
-		stage,
-	})
-	context.fillStyle = createVerticalGradient({
-		bottom: height * (horizon - 0.02),
-		context,
-		stops: [
-			[0, 'rgba(214,158,134,0)'],
-			[1, 'rgba(214,158,134,.3)'],
-		],
-		top: height * (horizon - 0.1),
-	})
-	context.fillRect(0, height * (horizon - 0.1), width, height * 0.08)
-	yield* paintHedgerow({
-		context,
-		hedgerow: {
-			density: 0.05,
-			ground: horizon - 0.012,
-			size: 1.25,
-			tones: { dark: '#4a4c56', lit: '#b08870', mid: '#5a5a60' },
-		},
-		random,
-		stage,
-	})
-	context.fillStyle = createVerticalGradient({
-		bottom: height * (horizon + 0.01),
-		context,
-		stops: [
-			[0, 'rgba(190,150,130,0)'],
-			[1, 'rgba(190,150,130,.26)'],
-		],
-		top: height * (horizon - 0.06),
-	})
-	context.fillRect(0, height * (horizon - 0.06), width, height * 0.07)
-
-	paintField({ context, horizon, random, stage })
-	yield
-	return canvas
-}
-
-function paintDaisy({
-	context,
-	random,
-	size,
-	sunlight,
-	x,
-	y,
-}: {
-	context: CanvasRenderingContext2D
-	random: () => number
-	size: number
-	sunlight: number
-	x: number
-	y: number
-}) {
-	// Still closed up against the cold.
-	for (let petal = 0; petal < 11; petal += 1) {
-		const angle = (petal / 11) * TAU
-		context.fillStyle = toCss(
-			mixColors(
-				DAISY_SHADED,
-				DAISY_SUNLIT,
-				clamp(sunlight * 0.7 + random() * 0.4),
-			),
-		)
+		context.strokeStyle = toCss(lightColor, brightness * 0.7)
+		context.lineWidth = 0.7 * unit
 		context.beginPath()
-		context.ellipse(
-			x + Math.cos(angle) * size * 0.9,
-			y + Math.sin(angle) * size * 0.5,
-			size * 0.62,
-			size * 0.26,
-			angle,
-			0,
-			TAU,
+		context.moveTo(
+			x + halfWidth * 0.5 + lean * 0.08,
+			groundY - bladeHeight * 0.3,
 		)
-		context.fill()
-	}
-	context.fillStyle = '#c99a4a'
-	fillCircle(context, x, y, size * 0.42)
-}
+		context.quadraticCurveTo(
+			x + halfWidth * 0.55 + lean * 0.22,
+			groundY - bladeHeight * 0.6,
+			tipX,
+			tipY,
+		)
+		context.stroke()
 
-function paintField({
-	context,
-	horizon,
-	random,
-	stage,
-}: {
-	context: CanvasRenderingContext2D
-	horizon: number
-	random: () => number
-	stage: SceneStage
-}) {
-	const { height, unit, width } = stage
+		if (row.hasDew && brightness > 0.45 && random() < 0.13) {
+			dewdrops.push({
+				phase: random() * TAU,
+				x: lerp(x + lean * 0.25, tipX, 0.8),
+				y: lerp(groundY - bladeHeight * 0.6, tipY, 0.72),
+			})
+		}
+		x += (2.6 + random() * 4.6) * spacing
+	}
+
+	// Close the ground behind the blades, so nothing shows between their roots.
+	const top = height * row.groundY - 26 * unit
+	context.globalCompositeOperation = 'destination-over'
 	context.fillStyle = createVerticalGradient({
-		bottom: height,
+		bottom: top + 30 * unit,
 		context,
 		stops: [
-			[0, 'rgba(52,64,58,0)'],
-			[0.25, 'rgba(38,52,46,.9)'],
-			[1, '#0d1413'],
+			[0, toCss(color, 0)],
+			[1, row.color],
 		],
-		top: height * (horizon - 0.03),
+		top,
 	})
-	context.fillRect(0, height * (horizon - 0.03), width, height)
-
-	// Dew far across the field, out of focus.
-	for (let index = 0; index < 90; index += 1) {
-		const radius = (3 + random() * 11) * unit
-		context.globalAlpha = 0.05 + random() * 0.12
-		context.fillStyle = random() > 0.5 ? '#ffe0b0' : '#c9e0c0'
-		fillCircle(
-			context,
-			random() * width,
-			height * (horizon - 0.01 + random() * 0.1),
-			radius,
-		)
-	}
-	context.globalAlpha = 1
-}
-
-function* paintHedgerow({
-	context,
-	hedgerow: { density, ground, size, tones },
-	random,
-	stage,
-}: {
-	context: CanvasRenderingContext2D
-	hedgerow: Hedgerow
-	random: () => number
-	stage: SceneStage
-}): Painting<void> {
-	const { height, unit, width } = stage
-	const getGround = (x: number) =>
-		height * ground - getHillNoise(x, 0.8, size * 7) * 9 * unit
-	fillRidge({ context, fill: tones.dark, getY: getGround, stage })
-
-	const bushCount = Math.round((width / unit) * density)
-	for (let index = 0; index < bushCount; index += 1) {
-		const x = ((index + random()) / bushCount) * width * 1.04 - width * 0.02
-		// Gaps and taller stretches, so the hedge never looks clipped.
-		const fullness = 0.45 + 0.55 * clamp(getHillNoise(x, 1.7, size * 5) + 0.4)
-		const bushHeight = (13 + random() * 30) * size * fullness * unit
-		const bushWidth = bushHeight * (1.05 + random() * 0.6)
-		drawBush({
-			...tones,
-			context,
-			density: 2.6,
-			hasTrunk: bushHeight > 26 * unit,
-			height: bushHeight,
-			leafSize: (0.8 + size * 0.2) * unit ** 0.5,
-			light: [x < width * SUN_X ? 0.7 : -0.8, -0.35],
-			random,
-			width: bushWidth,
-			x,
-			y: getGround(x) + 3,
-		})
-		yield
-	}
+	context.fillRect(0, top, width, height)
+	return { canvas, dewdrops }
 }

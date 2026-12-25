@@ -42,38 +42,6 @@ export function bakeLayer({
 	return canvas
 }
 
-/** Paints a layer, then a thin edge of light along everything facing `offset`. */
-export function bakeRimLitLayer({
-	color,
-	context,
-	offsetX,
-	offsetY,
-	paint,
-	stage,
-}: {
-	color: string
-	context: CanvasRenderingContext2D
-	offsetX: number
-	offsetY: number
-	paint: (context: CanvasRenderingContext2D) => void
-	stage: SceneStage
-}): void {
-	const shape = bakeLayer({ paint, stage })
-	const edge = createLayer({ height: shape.height, width: shape.width })
-	edge.context.drawImage(shape, 0, 0)
-	edge.context.globalCompositeOperation = 'source-in'
-	edge.context.fillStyle = color
-	edge.context.fillRect(0, 0, shape.width, shape.height)
-	edge.context.globalCompositeOperation = 'destination-out'
-	edge.context.drawImage(
-		shape,
-		offsetX * stage.pixelRatio,
-		offsetY * stage.pixelRatio,
-	)
-	context.drawImage(shape, 0, 0, stage.width, stage.height)
-	context.drawImage(edge.canvas, 0, 0, stage.width, stage.height)
-}
-
 export function clamp(value: number, min = 0, max = 1): number {
 	return Math.min(max, Math.max(min, value))
 }
@@ -175,9 +143,6 @@ export function createGrainPattern(
 	return context.createPattern(layer.canvas, 'repeat')
 }
 
-export const createHaze = () =>
-	createCloudTexture({ cells: 3, cut: 0.38, gain: 1.4, seed: 5, size: 256 })
-
 export function createLayer({
 	height,
 	width,
@@ -193,6 +158,17 @@ export function createLayer({
 	return { canvas, context }
 }
 
+/** A faint, uneven patch of cloud, to be stretched and drawn a few times. */
+export const createMist = ({
+	color,
+	cut = 0.36,
+	seed,
+}: {
+	color: string
+	cut?: number
+	seed: number
+}) => createCloudTexture({ cells: 3, color, cut, gain: 1.4, seed, size: 256 })
+
 export function createRandom(seed: number): () => number {
 	let state = seed
 	return () => {
@@ -201,6 +177,20 @@ export function createRandom(seed: number): () => number {
 		value = (value + Math.imul(value ^ (value >>> 7), 61 | value)) ^ value
 		return ((value ^ (value >>> 14)) >>> 0) / 4294967296
 	}
+}
+
+/** A layer in stage units that can be painted in pieces, between yields. */
+export function createStageLayer({
+	height,
+	pixelRatio,
+	width,
+}: Pick<SceneStage, 'height' | 'pixelRatio' | 'width'>): Layer {
+	const layer = createLayer({
+		height: height * pixelRatio,
+		width: width * pixelRatio,
+	})
+	layer.context.scale(pixelRatio, pixelRatio)
+	return layer
 }
 
 /** Positions are fractions of the stage. `depth` is how far down stars reach. */
@@ -284,6 +274,25 @@ export function drawStars({
 	context.globalAlpha = 1
 }
 
+/** Fills the whole stage with one gradient, from top to bottom. */
+export function fillBackdrop({
+	context,
+	stage: { height, width },
+	stops,
+}: {
+	context: CanvasRenderingContext2D
+	stage: SceneStage
+	stops: readonly ColorStop[]
+}): void {
+	context.fillStyle = createVerticalGradient({
+		bottom: height,
+		context,
+		stops,
+		top: 0,
+	})
+	context.fillRect(0, 0, width, height)
+}
+
 export function fillCircle(
 	context: CanvasRenderingContext2D,
 	x: number,
@@ -320,6 +329,11 @@ export function fillRidge({
 		context.fillStyle = fill
 		context.fill()
 	}
+}
+
+/** A slow wave between -1 and 1 that never quite repeats itself. */
+export function getDrift(time: number, seed = 0): number {
+	return Math.sin(time + seed) * 0.6 + Math.sin(time * 1.73 + seed * 2.1) * 0.4
 }
 
 /** Rolling, hand-drawn-looking noise between about -1 and 1, for hills. */
@@ -359,6 +373,21 @@ export function smoothstep(value: number): number {
 	return progress * progress * (3 - 2 * progress)
 }
 
+/** Blurs by shrinking and stretching, which is quick in every browser. */
+export function softenCanvas(
+	source: HTMLCanvasElement,
+	factor: 2 | 4 | 8 | 16,
+): HTMLCanvasElement {
+	let softened = source
+	for (let shrunk = 2; shrunk <= factor; shrunk *= 2) {
+		softened = resizeCanvas(softened, 0.5)
+	}
+	while (softened.width < source.width / 2) {
+		softened = resizeCanvas(softened, 2)
+	}
+	return softened
+}
+
 export function toCss(color: Color, alpha = 1): string {
 	return `rgba(${Math.round(color[0])},${Math.round(color[1])},${Math.round(color[2])},${alpha})`
 }
@@ -380,4 +409,17 @@ export function toRgb(color: string): Color {
 		Number.parseInt(color.slice(3, 5), 16),
 		Number.parseInt(color.slice(5, 7), 16),
 	]
+}
+
+function resizeCanvas(
+	source: HTMLCanvasElement,
+	scale: number,
+): HTMLCanvasElement {
+	const { canvas, context } = createLayer({
+		height: source.height * scale,
+		width: source.width * scale,
+	})
+	context.imageSmoothingQuality = 'high'
+	context.drawImage(source, 0, 0, canvas.width, canvas.height)
+	return canvas
 }

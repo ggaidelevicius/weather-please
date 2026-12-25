@@ -3,8 +3,6 @@ import type { SceneStage } from '../scene-kit/scene'
 import { SeasonalEventId } from '../core/types'
 
 export type Constellation = {
-	/** Each line joins stars by their index. */
-	lines: readonly (readonly number[])[]
 	/** The point that the meteors seem to come from. */
 	radiant: { x: number; y: number }
 	stars: ConstellationStar[]
@@ -23,7 +21,6 @@ export type MeteorShower = {
 	degreeSize: number
 	/** Stretches every meteor, for showers that graze the atmosphere. */
 	lengthScale?: number
-	lines: readonly (readonly number[])[]
 	radiant: SkyPosition
 	/** Meteors per hour at the peak, under a perfect sky. */
 	rate: number
@@ -63,11 +60,6 @@ export const METEOR_SHOWERS: Readonly<Record<MeteorShowerId, MeteorShower>> = {
 		color: '#cfe9ff',
 		degreeSize: 8,
 		lengthScale: 1.7,
-		lines: [
-			[0, 1, 2, 3, 4, 5],
-			[4, 6],
-			[2, 7, 8, 9],
-		],
 		radiant: [22.53, -1],
 		rate: 50,
 		speed: 66,
@@ -87,13 +79,6 @@ export const METEOR_SHOWERS: Readonly<Record<MeteorShowerId, MeteorShower>> = {
 	[SeasonalEventId.Geminids]: {
 		color: '#fff0c4',
 		degreeSize: 8.8,
-		lines: [
-			[0, 8, 2, 3, 4],
-			[8, 10],
-			[1, 6, 7, 5],
-			[5, 9],
-			[0, 1],
-		],
 		radiant: [7.47, 33],
 		rate: 150,
 		speed: 35,
@@ -114,11 +99,6 @@ export const METEOR_SHOWERS: Readonly<Record<MeteorShowerId, MeteorShower>> = {
 	[SeasonalEventId.Leonids]: {
 		color: '#c4f0e6',
 		degreeSize: 7.6,
-		lines: [
-			[0, 1, 2, 3, 4, 5],
-			[2, 6, 8, 7, 0],
-			[6, 7],
-		],
 		radiant: [10.13, 22],
 		rate: 15,
 		speed: 71,
@@ -138,10 +118,6 @@ export const METEOR_SHOWERS: Readonly<Record<MeteorShowerId, MeteorShower>> = {
 	[SeasonalEventId.Lyrids]: {
 		color: '#d5e2ff',
 		degreeSize: 13,
-		lines: [
-			[0, 1, 2, 0],
-			[2, 3, 4, 5, 2],
-		],
 		radiant: [18.07, 34],
 		rate: 18,
 		speed: 49,
@@ -157,11 +133,6 @@ export const METEOR_SHOWERS: Readonly<Record<MeteorShowerId, MeteorShower>> = {
 	[SeasonalEventId.Orionids]: {
 		color: '#d3e4ff',
 		degreeSize: 7.4,
-		lines: [
-			[7, 0, 5, 6, 1, 3, 2, 7],
-			[3, 4, 5],
-			[2, 0, 8, 9, 10],
-		],
 		radiant: [6.33, 16],
 		rate: 20,
 		speed: 66,
@@ -183,10 +154,6 @@ export const METEOR_SHOWERS: Readonly<Record<MeteorShowerId, MeteorShower>> = {
 	[SeasonalEventId.Perseids]: {
 		color: '#cfe0ff',
 		degreeSize: 8.6,
-		lines: [
-			[6, 5, 0, 4, 3, 7, 2],
-			[0, 9, 1, 8],
-		],
 		radiant: [3.2, 58],
 		rate: 100,
 		speed: 59,
@@ -207,11 +174,6 @@ export const METEOR_SHOWERS: Readonly<Record<MeteorShowerId, MeteorShower>> = {
 	[SeasonalEventId.Quadrantids]: {
 		color: '#bcd4ff',
 		degreeSize: 8.2,
-		lines: [
-			[0, 1, 2, 3, 4, 5, 0],
-			[0, 6],
-			[0, 7],
-		],
 		radiant: [15.33, 49],
 		rate: 110,
 		speed: 41,
@@ -260,7 +222,6 @@ export function placeConstellation({
 	const limit = height * (isCompact ? 0.13 : 0.36)
 	const shift = lowest > limit ? Math.max(limit - lowest, 20 - highest) : 0
 	return {
-		lines: shower.lines,
 		radiant: { x: radiantX, y: radiantY + shift },
 		stars: stars.map((star) => ({ ...star, y: star.y + shift })),
 	}

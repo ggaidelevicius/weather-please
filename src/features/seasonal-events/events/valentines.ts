@@ -6,5 +6,5 @@ export const launchValentinesScene = () =>
 	launchScene({
 		createScene: createValentinesScene,
 		eventId: SeasonalEventId.ValentinesDay,
-		stillTime: 12,
+		stillTime: 24,
 	})

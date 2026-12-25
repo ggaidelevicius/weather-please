@@ -1,170 +1,136 @@
 import type { SceneSetup, SceneStage } from '../scene-kit/scene'
 
 import {
+	bakeLayer,
+	clamp,
 	createGlow,
-	createRandom,
 	drawGlow,
-	smoothstep,
-	TAU,
+	fillBackdrop,
+	getDrift,
 } from '../scene-kit/drawing'
-import { createWater } from '../scene-kit/water'
-import { createFarBank, type TownLight } from './lunar-new-year-far-bank'
-import {
-	createLanternSprite,
-	createLanternStrings,
-	drawLanternString,
-} from './lunar-new-year-lanterns'
+import { bakeLantern, LANTERN_FRAME } from './lunar-new-year-lantern'
 
-type ConfettiPiece = {
-	phase: number
-	size: number
-	/** Where it starts, as fractions of the stage. */
-	x: number
-	y: number
-}
+/** Offsets are fractions of the lit area around the lantern. */
+type Mote = { offsetX: number; offsetY: number; phase: number }
 
-const SEED = 33
-const CONFETTI_COUNT = 22
-const WATER_ROUGHNESS = 0.9
-const WATER_TINT = [0.04, 0.03, 0.06, 0.12] as const
+const MOTE_COUNT = 26
+const HOOK_Y = -120
 
-/** Red lanterns light one by one above a canal, across from an old town. */
+/** One paper lantern in a dark room, swaying slightly. */
 export function* createLunarNewYearScene({
 	stage,
 }: {
 	stage: SceneStage
 }): SceneSetup {
-	const { height, isCompact, width } = stage
-	const shore = height * (isCompact ? 0.955 : 0.832)
-	const random = createRandom(SEED)
-	const redGlow = createGlow('#ff5a35', 0.8)
-	const amberGlow = createGlow('#ffb057', 0.9)
-	const lantern = createLanternSprite()
+	const { height, isCompact, unit, width } = stage
+	const scale = (isCompact ? 0.62 : 1.02) * unit
+	const x = width * (isCompact ? 0.86 : 0.88)
+	const y = isCompact ? 46 : 176 * unit
+	const room = bakeRoom({ stage, x, y })
 	yield
-
-	const { canvas: farBank, lights } = yield* createFarBank({
-		random,
-		shore,
-		stage,
-	})
+	const lantern = bakeLantern({ scale, stage })
 	yield
-
-	const strings = createLanternStrings({ random, stage })
-	const confetti = createConfetti(random)
-	const water = createWater({ stage })
+	const redGlow = createGlow('#b8321d', 0.9)
+	const amberGlow = createGlow('#e0924c', 1)
+	const moteGlow = createGlow('#e0a066', 1.4)
+	const motes = createMotes()
 
 	return {
-		dispose: () => water.dispose(),
 		draw: ({ context, time }) => {
-			context.drawImage(farBank, 0, 0, width, height)
-			drawTownLights({ amberGlow, context, lights, redGlow, time })
-			water.draw({
-				context,
-				horizon: shore + 1,
-				roughness: WATER_ROUGHNESS,
-				time,
-				tint: WATER_TINT,
+			context.drawImage(room, 0, 0, width, height)
+			const flicker = 0.93 + 0.07 * getDrift(time * 0.8, 2)
+
+			context.save()
+			context.translate(x, HOOK_Y * unit)
+			context.rotate(getDrift(time * 0.33) * 0.016)
+			context.translate(0, y - HOOK_Y * unit)
+			context.strokeStyle = '#080507'
+			context.lineWidth = 1.5 * scale
+			context.beginPath()
+			context.moveTo(0, LANTERN_FRAME.ringY * scale)
+			context.lineTo(0, -y - 200 * unit)
+			context.stroke()
+			context.globalCompositeOperation = 'lighter'
+			drawGlow(context, redGlow, {
+				alpha: 0.26 * flicker,
+				radius: 230 * scale,
+				x: 0,
+				y: 8 * scale,
 			})
-			for (const string of strings) {
-				drawLanternString({
-					amberGlow,
-					context,
-					lantern,
-					redGlow,
-					stage,
-					string,
-					time,
+			context.globalCompositeOperation = 'source-over'
+			context.globalAlpha = 1
+			context.drawImage(
+				lantern,
+				-LANTERN_FRAME.left * scale,
+				-LANTERN_FRAME.top * scale,
+				LANTERN_FRAME.width * scale,
+				LANTERN_FRAME.height * scale,
+			)
+			context.globalCompositeOperation = 'lighter'
+			drawGlow(context, amberGlow, {
+				alpha: 0.2 * flicker,
+				radius: 74 * scale,
+				x: 0,
+				y: 16 * scale,
+			})
+			context.restore()
+
+			context.globalCompositeOperation = 'lighter'
+			for (const { offsetX, offsetY, phase } of motes) {
+				const driftX = getDrift(time * 0.06, phase) * 60
+				const driftY = getDrift(time * 0.07, phase + 4) * 50
+				drawGlow(context, moteGlow, {
+					alpha: 0.2 * clamp(0.5 + 0.5 * Math.sin(time * 0.3 + phase)),
+					radius: 1.8 * unit,
+					x: x + (offsetX * 520 + driftX) * unit,
+					y: y + (60 + offsetY * 420 + driftY) * unit,
 				})
 			}
-			drawConfetti({ confetti, context, height, time, width })
 		},
 	}
 }
 
-function createConfetti(random: () => number): ConfettiPiece[] {
-	return Array.from({ length: CONFETTI_COUNT }, () => {
-		const x = random()
-		const y = random()
-		const size = 0.5 + random()
-		const phase = random() * TAU
-		return { phase, size, x, y }
+const bakeRoom = ({
+	stage,
+	x,
+	y,
+}: {
+	stage: SceneStage
+	x: number
+	y: number
+}) =>
+	bakeLayer({
+		paint: (context) => {
+			fillBackdrop({
+				context,
+				stage,
+				stops: [
+					[0, '#120b10'],
+					[0.5, '#150e14'],
+					[1, '#1c1016'],
+				],
+			})
+			context.globalCompositeOperation = 'lighter'
+			drawGlow(context, createGlow('#8c2318', 0.8), {
+				alpha: 0.42,
+				radius: 470 * stage.unit,
+				x,
+				y,
+			})
+			drawGlow(context, createGlow('#8c2318', 0.7), {
+				alpha: 0.13,
+				radius: stage.width * 0.8,
+				x,
+				y,
+			})
+		},
+		stage,
 	})
-}
 
-function drawConfetti({
-	confetti,
-	context,
-	height,
-	time,
-	width,
-}: {
-	confetti: readonly ConfettiPiece[]
-	context: CanvasRenderingContext2D
-	height: number
-	time: number
-	width: number
-}) {
-	context.globalAlpha = 0.8
-	for (const { phase, size, x, y } of confetti) {
-		const fall = (y + time * 0.012 * size) % 1
-		const drift = x + Math.sin(time * 0.3 + phase) * 0.012
-		context.fillStyle = phase > 3 ? '#b8332a' : '#7c1f24'
-		context.save()
-		context.translate(
-			(((drift % 1) + 1) % 1) * width,
-			fall * (height + 20) - 10,
-		)
-		context.rotate(time * 0.5 * size + phase)
-		// Each piece looks thinner as it turns edge-on.
-		context.fillRect(
-			-1.8 * size,
-			-1,
-			3.6 * size,
-			1.9 * Math.abs(Math.sin(time * size + phase)) + 0.4,
-		)
-		context.restore()
-	}
-	context.globalAlpha = 1
-}
-
-function drawTownLights({
-	amberGlow,
-	context,
-	lights,
-	redGlow,
-	time,
-}: {
-	amberGlow: HTMLCanvasElement
-	context: CanvasRenderingContext2D
-	lights: readonly TownLight[]
-	redGlow: HTMLCanvasElement
-	time: number
-}) {
-	const brightness = smoothstep((time - 0.2) / 2)
-	context.globalCompositeOperation = 'lighter'
-	for (const { kind, radius, x, y } of lights) {
-		if (kind === 'window') {
-			drawGlow(context, amberGlow, { alpha: 0.16 * brightness, radius, x, y })
-			continue
-		}
-		drawGlow(context, redGlow, {
-			alpha: 0.3 * brightness,
-			radius: radius * 3.2,
-			x,
-			y,
-		})
-		context.globalAlpha = brightness * 0.85
-		context.fillStyle = '#e8602c'
-		context.beginPath()
-		context.ellipse(x, y, radius * 0.44, radius * 0.38, 0, 0, TAU)
-		context.fill()
-		drawGlow(context, amberGlow, {
-			alpha: 0.5 * brightness,
-			radius: radius * 0.55,
-			x,
-			y,
-		})
-	}
-	context.globalCompositeOperation = 'source-over'
-	context.globalAlpha = 1
-}
+/** Dust in the light, spread out evenly by two irrational steps. */
+const createMotes = (): Mote[] =>
+	Array.from({ length: MOTE_COUNT }, (_, index) => ({
+		offsetX: ((index * 0.618) % 1) - 0.5,
+		offsetY: ((index * 0.377) % 1) - 0.5,
+		phase: index * 2.3,
+	}))

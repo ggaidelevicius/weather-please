@@ -106,7 +106,7 @@ export const summerSolsticeEvent: SeasonalEvent = {
 			}),
 		),
 	tileAccent: {
-		colors: ['#ffb867', '#d3b465', '#3a5a4a', '#6d6576', '#ffb867'],
+		colors: ['#e0a860', '#b56f45', '#33473f', '#3c4a63', '#e0a860'],
 	},
 }
 

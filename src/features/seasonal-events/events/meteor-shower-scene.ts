@@ -1,33 +1,30 @@
 import type { SceneSetup, SceneStage } from '../scene-kit/scene'
 
 import {
+	bakeLayer,
 	createGlow,
+	createMist,
+	createRandom,
+	createStars,
 	drawGlow,
+	drawStars,
+	fillBackdrop,
 	fillCircle,
-	smoothstep,
 } from '../scene-kit/drawing'
-import { createWater } from '../scene-kit/water'
 import {
-	type Constellation,
+	type ConstellationStar,
 	METEOR_SHOWERS,
 	type MeteorShowerId,
 	placeConstellation,
 } from './meteor-shower-constellations'
-import {
-	paintForest,
-	paintJetty,
-	paintSky,
-	placeJetty,
-} from './meteor-shower-landscape'
 import { createMeteors } from './meteor-shower-meteors'
 
 export type { MeteorShowerId }
 
-const WATER_TINT = [0.03, 0.05, 0.08, 0.14] as const
+const DUST_COUNT = 1100
+const BAND_PATCHES = 30
 
-const REFLECTION_ROW = 2
-
-/** A meteor shower over a lake, watched by three people on a jetty. */
+/** The night sky by itself. Now and then, something crosses it. */
 export function* createMeteorShowerScene({
 	shower: showerId,
 	stage,
@@ -35,133 +32,100 @@ export function* createMeteorShowerScene({
 	shower: MeteorShowerId
 	stage: SceneStage
 }): SceneSetup {
-	const { height, isCompact, width } = stage
+	const { height, width } = stage
 	const shower = METEOR_SHOWERS[showerId]
-	const constellation = placeConstellation({ shower, stage })
-	const shoreY = height * (isCompact ? 0.945 : 0.815)
-	const jetty = placeJetty(stage)
-	const starGlow = createGlow(shower.color, 1.6)
-	const sheen = createGlow('#5d7ea6', 0.7)
-	const meteors = createMeteors({
-		radiant: constellation.radiant,
-		shoreY,
+	const { radiant, stars: constellation } = placeConstellation({
 		shower,
 		stage,
 	})
+	const sky = bakeSky(stage)
 	yield
-	const sky = yield* paintSky(stage)
-	yield
-	const forest = yield* paintForest({ shoreY, stage })
-	yield
-	const jettyLayer = yield* paintJetty({ jetty, stage })
-	yield
-	const water = createWater({ stage })
+	const stars = createStars({ count: 130, depth: 1, seed: 8 })
+	const starGlow = createGlow(shower.color, 1.5)
+	const meteors = createMeteors({ radiant, shower, stage })
 
 	return {
-		dispose: water.dispose,
 		draw: ({ context, time }) => {
 			context.drawImage(sky, 0, 0, width, height)
-			drawConstellation({ constellation, context, glow: starGlow, time })
-			meteors.draw(context)
-			context.globalCompositeOperation = 'source-over'
-			context.globalAlpha = 1
-			context.drawImage(forest, 0, 0, width, height)
-			water.draw({
-				context,
-				horizon: shoreY,
-				roughness: 0.42,
-				time,
-				tint: WATER_TINT,
-			})
+			drawStars({ alpha: 0.6, context, stage, stars, time: time * 0.55 })
 			context.globalCompositeOperation = 'lighter'
-			context.globalAlpha = 0.36
-			context.drawImage(
-				sheen,
-				-width * 0.12,
-				height * 0.76,
-				width * 0.62,
-				height * 0.23,
-			)
-			context.globalCompositeOperation = 'source-over'
-			drawJettyReflection({
-				context,
-				layer: jettyLayer,
-				stage,
-				time,
-				waterY: jetty.waterY,
-			})
-			context.drawImage(jettyLayer, 0, 0, width, height)
+			drawConstellation({ context, glow: starGlow, stars: constellation, time })
+			meteors.draw({ context, time })
 		},
-		step: meteors.step,
 	}
 }
 
-/** Leaves the context adding light, ready for the meteors. */
+const bakeSky = (stage: SceneStage) =>
+	bakeLayer({
+		paint: (context) => {
+			const { height, width } = stage
+			const random = createRandom(66)
+			fillBackdrop({
+				context,
+				stage,
+				stops: [
+					[0, '#090b12'],
+					[0.55, '#0c1019'],
+					[1, '#121926'],
+				],
+			})
+			paintMilkyWay({ context, random, stage })
+			for (let index = 0; index < DUST_COUNT; index += 1) {
+				context.globalAlpha = 0.05 + random() ** 3 * 0.3
+				context.fillStyle = random() > 0.8 ? '#ffe9d2' : '#cfd9f2'
+				const size = 0.5 + random() * 0.5
+				context.fillRect(random() * width, random() * height, size, size)
+			}
+		},
+		stage,
+	})
+
 function drawConstellation({
-	constellation: { lines, stars },
 	context,
 	glow,
+	stars,
 	time,
 }: {
-	constellation: Constellation
 	context: CanvasRenderingContext2D
 	glow: HTMLCanvasElement
+	stars: readonly ConstellationStar[]
 	time: number
 }) {
-	// The lines show for a while at first, then settle back.
-	const emphasis =
-		smoothstep((time - 0.6) / 1.6) * (1 - smoothstep((time - 9) / 5))
-	context.strokeStyle = `rgba(170,196,255,${0.09 + 0.2 * emphasis})`
-	context.lineWidth = 1
-	for (const line of lines) {
-		context.beginPath()
-		line.forEach((starIndex, position) => {
-			const { x, y } = stars[starIndex]
-			// Chrome adds a joint if a path starts with `lineTo`.
-			if (position === 0) context.moveTo(x, y)
-			else context.lineTo(x, y)
-		})
-		context.stroke()
-	}
-	context.globalCompositeOperation = 'lighter'
-	stars.forEach(({ color, size, x, y }, index) => {
-		const twinkle = 0.85 + 0.15 * Math.sin(time * 1.3 + index * 2)
-		drawGlow(context, glow, { alpha: 0.4 * twinkle, radius: size * 5.5, x, y })
-		context.globalAlpha = twinkle
+	for (const [index, { color, size, x, y }] of stars.entries()) {
+		const twinkle = 0.86 + 0.14 * Math.sin(time * 0.5 + index * 2)
+		drawGlow(context, glow, { alpha: 0.2 * twinkle, radius: size * 4.6, x, y })
+		context.globalAlpha = 0.62 * twinkle
 		context.fillStyle = color
-		fillCircle(context, x, y, size * 0.72)
-	})
+		fillCircle(context, x, y, size * 0.6)
+	}
 }
 
-/** The jetty is in front of the lake, so it needs its own reflection. */
-function drawJettyReflection({
+/** A faint slanted band of light, with darker dust through the middle. */
+function paintMilkyWay({
 	context,
-	layer,
-	stage: { height, pixelRatio, width },
-	time,
-	waterY,
+	random,
+	stage: { height, unit, width },
 }: {
 	context: CanvasRenderingContext2D
-	layer: HTMLCanvasElement
+	random: () => number
 	stage: SceneStage
-	time: number
-	waterY: number
 }) {
-	for (let y = waterY; y < height; y += REFLECTION_ROW) {
-		const depth = y - waterY
-		const sway = Math.sin(y * 0.6 - time * 1.1) * (0.4 + depth * 0.045)
-		context.globalAlpha = 0.62 * (1 - depth / (height - waterY + 40))
-		context.drawImage(
-			layer,
-			0,
-			(waterY - depth * 1.25 - REFLECTION_ROW) * pixelRatio,
-			layer.width,
-			REFLECTION_ROW * pixelRatio,
-			sway,
-			y,
-			width,
-			REFLECTION_ROW,
-		)
+	const light = createMist({ color: '#5d6c92', seed: 12 })
+	const dust = createMist({ color: '#090b12', seed: 29 })
+	context.save()
+	context.translate(width * 0.36, height * 0.5)
+	context.rotate(-0.62)
+	for (let index = 0; index < BAND_PATCHES; index += 1) {
+		const along = (index / (BAND_PATCHES - 1) - 0.5) * width * 1.5
+		const size = (300 + random() * 260) * unit
+		const x = along - size / 2
+		const lightY = (random() - 0.5) * 120 * unit - size * 0.22
+		context.globalAlpha = 0.055
+		context.drawImage(light, x, lightY, size, size * 0.44)
+		if (index % 3 !== 0) continue
+		const dustY = (random() - 0.5) * 50 * unit - size * 0.08
+		context.globalAlpha = 0.13
+		context.drawImage(dust, x, dustY, size, size * 0.16)
 	}
-	context.globalAlpha = 1
+	context.restore()
 }

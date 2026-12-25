@@ -1,4 +1,4 @@
-import type { Scene, SceneStage } from '../scene-kit/scene'
+import type { SceneStage } from '../scene-kit/scene'
 import type {
 	Constellation,
 	MeteorShower,
@@ -20,6 +20,7 @@ import {
 } from '../scene-kit/drawing'
 
 type Meteor = {
+	/** Seconds since its first light, which may still be to come. */
 	age: number
 	brightness: number
 	directionX: number
@@ -53,13 +54,11 @@ type Sprites = {
 
 type TrailColors = { end: Color; middle: Color; start: Color }
 
-const METEOR_SEED = 21
-
 const FIRST_METEOR_SECONDS = 0.8
-const RETRY_SECONDS = 0.03
+const LONGEST_WAIT_SECONDS = 9
+const SHORTEST_WAIT_SECONDS = 6.5
 const FADE_SECONDS = 1.4
 const BUSIEST_RATE = 110
-const FALL_ANGLE = Math.PI * 0.79
 const HEAD_SLOWING = 1.7
 
 /** How long the trail stays white behind the head. */
@@ -90,21 +89,16 @@ const HEAD_TAIL = 8
 
 export function createMeteors({
 	radiant,
-	shoreY,
 	shower,
 	stage,
 }: {
 	radiant: Constellation['radiant']
-	shoreY: number
 	shower: MeteorShower
 	stage: SceneStage
 }): {
 	/** Expects a context that adds light. */
-	draw: (context: CanvasRenderingContext2D) => void
-	step: NonNullable<Scene['step']>
+	draw: (params: { context: CanvasRenderingContext2D; time: number }) => void
 } {
-	const random = createRandom(METEOR_SEED)
-	const pace = lerp(1.45, 0.8, clamp(shower.rate / BUSIEST_RATE))
 	const color = toRgb(shower.color)
 	const colors: TrailColors = {
 		end: mixColors(color, METAL_WARM, 0.5),
@@ -115,30 +109,29 @@ export function createMeteors({
 		head: createHead(color),
 		train: shower.train ? createGlow(shower.train.color) : null,
 	}
-	let meteors: Meteor[] = []
-	// Counts down, rather than waiting for a set time, because a scene can be
-	// created long after the clock has started.
-	let nextIn = FIRST_METEOR_SECONDS
-
 	return {
-		draw: (context) => {
-			for (const meteor of meteors) {
+		draw: ({ context, time }) => {
+			const latest = Math.floor(time / getInterval(shower))
+			// The one before may still be fading.
+			for (const index of [latest - 1, latest]) {
+				if (index < 0) continue
+				const meteor = createMeteor({ index, radiant, shower, stage, time })
+				const { age, life, trainLife } = meteor
+				if (age <= 0 || age > life + FADE_SECONDS + trainLife) continue
 				drawMeteor({ colors, context, meteor, sprites })
 			}
 		},
-		step: ({ delta }) => {
-			for (const meteor of meteors) meteor.age += delta
-			meteors = meteors.filter(
-				({ age, life, trainLife }) => age < life + FADE_SECONDS + trainLife,
-			)
-			nextIn -= delta
-			if (nextIn > 0) return
-			nextIn = (0.75 + random() * 0.7) * pace
-			const meteor = createMeteor({ radiant, random, shoreY, shower, stage })
-			if (meteor) meteors.push(meteor)
-			else nextIn = RETRY_SECONDS
-		},
 	}
+}
+
+/** A moment with a meteor in the sky, for people who prefer no motion. */
+export function getMeteorStillTime(shower: MeteorShower): number {
+	const { life, startsAt } = createTiming({
+		index: 0,
+		random: createMeteorRandom(0),
+		shower,
+	})
+	return startsAt + life * 0.55
 }
 
 /** A teardrop of glowing air around a small white core, facing right. */
@@ -171,48 +164,46 @@ function createHead(color: Color): HTMLCanvasElement {
 	return canvas
 }
 
-/** Returns null when the meteor would start too close to the shore. */
+/** Every meteor depends only on its index, so nothing needs remembering. */
 function createMeteor({
+	index,
 	radiant,
-	random,
-	shoreY,
 	shower,
-	stage: { unit, width },
+	stage: { height, unit, width },
+	time,
 }: {
+	index: number
 	radiant: Constellation['radiant']
-	random: () => number
-	shoreY: number
 	shower: MeteorShower
 	stage: SceneStage
-}): Meteor | null {
-	// They still leave from the radiant, but all of them fall down and to the left.
-	const angle = FALL_ANGLE + (random() + random() - 1) * 0.3
-	const distance = (0.05 + random() * 0.95) * width * 0.62
-	// Meteors look longer the farther they are from the radiant.
-	const stretch = Math.min(1.3, distance / (width * 0.4))
-	const brightness = 0.42 + random() ** 2 * 0.58
-	const length =
-		(90 + 110 * stretch) *
-		(shower.lengthScale ?? 1) *
-		(0.6 + random() * 0.4 + brightness * 0.4) *
-		unit ** 0.5
-	const offsetX = (random() - 0.5) * width * 0.16
+	time: number
+}): Meteor {
+	const random = createMeteorRandom(index)
+	const { life, startsAt } = createTiming({ index, random, shower })
+	const brightness = 0.5 + random() ** 1.5 * 0.5
+	const angle = Math.PI * (0.72 + random() * 0.16)
+	const distance = (50 + random() * 170) * unit
+	// Half of them start near the radiant, and the others anywhere above.
+	const isStray = random() > 0.45
+	const strayX = width * (0.1 + random() * 0.6)
+	const strayY = height * (0.04 + random() * 0.16)
 	const directionX = Math.cos(angle)
 	const directionY = Math.sin(angle)
-	const y = radiant.y + directionY * distance
-	if (y > shoreY * 0.82) return null
 	const flareAt = 0.6 + random() * 0.16
 	const sparkCount =
 		brightness > SPARK_BRIGHTNESS ? 3 + Math.floor(random() * 3) : 0
 	return {
-		age: 0,
+		age: time - startsAt,
 		brightness,
 		directionX,
 		directionY,
 		flareAt,
-		length,
-		// Speeds are stretched out a lot, and still in the right order.
-		life: 1.15 + 34 / shower.speed + random() * 0.5,
+		length:
+			(130 + random() * 110) *
+			(0.8 + brightness * 0.2) *
+			(shower.lengthScale ?? 1) *
+			unit ** 0.5,
+		life,
 		phase: random() * TAU,
 		sparks: Array.from({ length: sparkCount }, () => ({
 			at: flareAt - 0.12 + random() * 0.2,
@@ -220,10 +211,29 @@ function createMeteor({
 			life: 0.7 + random() * 0.7,
 			size: 0.6 + random() * 0.6,
 		})),
-		trainLife: brightness > 0.6 ? (shower.train?.strength ?? 0) * 1.6 : 0,
-		x: radiant.x + offsetX + directionX * distance,
-		y,
+		trainLife:
+			brightness > SPARK_BRIGHTNESS ? (shower.train?.strength ?? 0) * 1.6 : 0,
+		x: isStray ? strayX : radiant.x + directionX * distance,
+		y: isStray ? strayY : radiant.y + directionY * distance,
 	}
+}
+
+const createMeteorRandom = (index: number) => createRandom(index * 97 + 5)
+
+function createTiming({
+	index,
+	random,
+	shower,
+}: {
+	index: number
+	random: () => number
+	shower: MeteorShower
+}): { life: number; startsAt: number } {
+	const interval = getInterval(shower)
+	const wait = FIRST_METEOR_SECONDS + random() * interval * 0.45
+	// Speeds are stretched out a lot, and still in the right order.
+	const life = 1.15 + 34 / shower.speed + random() * 0.5
+	return { life, startsAt: index * interval + wait }
 }
 
 function drawHead({
@@ -435,6 +445,9 @@ function getBurn({
 function getHeadPosition({ age, life }: Meteor): number {
 	return 1 - (1 - clamp(age / life)) ** HEAD_SLOWING
 }
+
+const getInterval = ({ rate }: MeteorShower) =>
+	lerp(LONGEST_WAIT_SECONDS, SHORTEST_WAIT_SECONDS, clamp(rate / BUSIEST_RATE))
 
 /** Negative until the head gets there. */
 function getSecondsSincePassed({

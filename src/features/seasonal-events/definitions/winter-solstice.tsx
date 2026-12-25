@@ -113,10 +113,10 @@ export const winterSolsticeEvent: SeasonalEvent = {
 			}),
 		),
 	southernTileAccent: {
-		colors: ['#9aa9ab', '#5a6a6d', '#26323a', '#ffb765', '#9aa9ab'],
+		colors: ['#9aa9ab', '#5a6a6d', '#26323a', '#71879a', '#9aa9ab'],
 	},
 	tileAccent: {
-		colors: ['#b9cbe2', '#4d6784', '#1d3150', '#ffb765', '#b9cbe2'],
+		colors: ['#b9cbe2', '#4d6784', '#1d3150', '#8fa8c8', '#b9cbe2'],
 	},
 }
 

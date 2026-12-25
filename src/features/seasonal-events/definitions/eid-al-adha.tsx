@@ -80,7 +80,7 @@ export const eidAlAdhaEvent: SeasonalEvent = {
 			module.launchEidAlAdhaScene(),
 		),
 	tileAccent: {
-		colors: ['#dfe8f2', '#7f97ad', '#24384a', '#ffc67c', '#dfe8f2'],
+		colors: ['#dfe8f2', '#7f97ad', '#24384a', '#9fb4c6', '#dfe8f2'],
 	},
 }
 
