@@ -33,23 +33,32 @@ const SUNRISE_SECONDS = 40
 
 // The globe, its clouds, city lights, thin blue line of air, and a few stars.
 // `v` holds the radius, the top of the globe, the tilt, and pixels per unit.
+// `cover` blends the globe into the sky over a pixel or so. Without it, the edge
+// of the globe is jagged.
 const EARTH_SHADER = `precision highp float;
 uniform vec2 r;uniform vec4 v;uniform float t,rise;uniform sampler2D m;
 float h(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
 return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
+vec2 spot(vec2 d){float z=sqrt(max(0.,1.-dot(d,d)));float ca=cos(v.z),sa=sin(v.z);
+return vec2(asin(clamp(-ca*d.y-sa*z,-1.,1.)),atan(d.x,ca*z-sa*d.y)+t);}
+vec4 map(vec2 s){return texture2D(m,vec2(fract(s.y/6.28318+.5),.5-s.x/3.14159));}
 void main(){vec2 p=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y);float R=v.x,px=v.w;vec2 d=(p-vec2(r.x*.5,v.y+R))/R;float q=length(d);
 vec3 L=normalize(vec3(.86,mix(-.12,.2,rise),-.38));vec3 col=vec3(.043,.047,.062);
 vec2 e=d/max(q,1e-4);float lim=dot(vec3(e.x,-e.y,0.),L);float day=smoothstep(-.28,.42,lim);float dawn=smoothstep(-.3,.05,lim)*(1.-smoothstep(.12,.5,lim));
-if(q>1.){float a=(q-1.)*R/px;
+float cover=smoothstep(-1.1,.9,(1.-q)*R);vec3 sky=col;
+if(cover<1.){float a=max(0.,q-1.)*R/px;
 col+=vec3(.20,.46,.95)*(exp(-a/7.)*.95+exp(-a/26.)*.3)*day;
 col+=vec3(1.,.46,.2)*exp(-a/3.4)*dawn*1.0;col+=vec3(.9,.36,.3)*exp(-a/16.)*dawn*.2;
 col+=vec3(.10,.24,.20)*(exp(-pow((a-9.)/4.,2.))*.5+exp(-a/9.)*.35)*(1.-day);
 vec2 g=floor(p/(px*3.));float s=h(vec3(g,3.));if(s>.9972)col+=vec3(.75,.8,.95)*fract(s*913.)*exp(-dot(fract(p/(px*3.))-.5,fract(p/(px*3.))-.5)*14.)*smoothstep(10.,60.,a)*(1.-smoothstep(.0,.55,day)*.6);
-}else{float z=sqrt(1.-q*q);vec3 N=vec3(d.x,-d.y,z);float ca=cos(v.z),sa=sin(v.z);
-vec3 w=vec3(N.x,ca*N.y-sa*N.z,sa*N.y+ca*N.z);float lat=asin(clamp(w.y,-1.,1.)),lon=atan(w.x,w.z)+t;
-vec3 g=vec3(cos(lat)*sin(lon),sin(lat),cos(lat)*cos(lon));vec4 M=texture2D(m,vec2(fract(lon/6.28318+.5),.5-lat/3.14159));
+sky=col;}
+if(cover>0.){if(q>1.)d=e*.9999;float z=sqrt(max(0.,1.-dot(d,d)));vec3 N=vec3(d.x,-d.y,z);
+vec2 at=spot(d);float lat=at.x,lon=at.y;
+vec3 g=vec3(cos(lat)*sin(lon),sin(lat),cos(lat)*cos(lon));vec4 M=map(at);
+// Near the edge, one pixel covers a lot of ground, so coasts need more samples.
+if(z<.5){float o=.375/R;M=(map(spot(d-vec2(0.,o)))+map(spot(d-vec2(0.,o/3.)))+map(spot(d+vec2(0.,o/3.)))+map(spot(d+vec2(0.,o))))*.25;}
 float land=smoothstep(.35,.65,M.r+(fbm(g*42.)-.5)*.25);float l=dot(N,L);float lit=smoothstep(-.06,.34,l);
 vec3 G=mix(vec3(.10,.15,.085),vec3(.36,.25,.14),smoothstep(.4,.6,fbm(g*6.)+.18*(1.-abs(abs(lat)-.42)*3.)));
 vec3 S=mix(vec3(.012,.05,.115),G*.8,land);
@@ -60,7 +69,7 @@ vec3 surf=S*lit*1.05;float tw=smoothstep(-.12,.02,l)*(1.-smoothstep(.02,.26,l));
 surf+=S*vec3(.30,.42,.70)*.34;
 float ci=M.g*(.35+1.3*n(g*220.))*smoothstep(.02,.25,z);surf+=vec3(1.,.70,.36)*pow(ci,1.35)*1.5*(1.-cl*.72)*(1.-smoothstep(-.1,.1,l));
 float f=pow(1.-z,5.);surf=mix(surf,vec3(.16,.38,.78)*day+vec3(.9,.42,.24)*dawn*.35+vec3(.03,.07,.09)*(1.-day),clamp(f*1.15,0.,.9));
-col=surf;}
+col=mix(sky,surf,cover);}
 col=col/(1.+col*.22);gl_FragColor=vec4(col,1.);}`
 
 /** Earth from orbit at sunrise, turned towards home when it is known. */
