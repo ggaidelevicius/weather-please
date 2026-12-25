@@ -46,12 +46,9 @@ try {
 	)
 	const env = {
 		...process.env,
-		DATABASE_URL:
-			process.env.DATABASE_URL || 'postgresql://localhost:5432/weather_please',
 		NEXT_PUBLIC_WEATHER_PLEASE_BUILD_TARGET: 'extension',
 		WEATHER_PLEASE_BUILD_TARGET: 'extension',
 	}
-	runCommand(['exec', 'prisma', 'generate'], env)
 	runCommand(['exec', 'next', 'build', '--webpack'], env)
 	buildExtensionOutput({ rootDirectory: stage })
 	fs.moveSync(path.join(stage, 'extension'), path.join(rootPath, 'extension'), {

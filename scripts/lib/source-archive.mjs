@@ -81,8 +81,6 @@ const isExcluded = (file) => {
 	const normalized = file.split(path.sep).join('/')
 	const name = path.basename(file)
 	return (
-		normalized.startsWith('src/generated/') ||
-		normalized === 'src/generated' ||
 		normalized.startsWith('.husky/_') ||
 		(name.startsWith('.env') && name !== '.env.example') ||
 		name === '.npmrc' ||

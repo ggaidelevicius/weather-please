@@ -1,6 +1,10 @@
 import { clamp } from './drawing'
 
-export type CreateScene = (params: { stage: SceneStage }) => SceneSetup
+export type CreateScene = (params: {
+	/** Repaints now, for a change that should show even while paused. */
+	requestRedraw: () => void
+	stage: SceneStage
+}) => SceneSetup
 
 export type Scene = {
 	dispose?: () => void

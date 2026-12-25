@@ -1,192 +1,129 @@
 import type { ReactNode } from 'react'
 
 import { act, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import type { CalendarEvent } from '../../model/calendar-event'
 
-import {
-	getCurrentTimestamp,
-	getSystemTimeZone,
-} from '../../../../shared/lib/time'
 import { UpcomingEvents } from '../upcoming-events'
 
-class ResizeObserverMock implements ResizeObserver {
-	static instances: ResizeObserverMock[] = []
-	readonly observedElements = new Set<Element>()
-	disconnect = vi.fn(() => this.observedElements.clear())
-	observe = vi.fn((target: Element) => this.observedElements.add(target))
-	unobserve = vi.fn((target: Element) => this.observedElements.delete(target))
+const NOW = Temporal.Instant.from('2026-09-20T08:00:00Z').epochMilliseconds
 
-	constructor(private readonly callback: ResizeObserverCallback) {
-		ResizeObserverMock.instances.push(this)
-	}
-
-	notify(target: Element) {
-		if (this.observedElements.has(target)) {
-			this.callback([], this)
-		}
-	}
-}
+let notifyResize: () => void = () => {}
 
 vi.mock('@lingui/react/macro', () => ({
 	Trans: ({ children }: { children: ReactNode }) => children,
 }))
 
 beforeEach(() => {
-	vi.stubGlobal('ResizeObserver', ResizeObserverMock)
+	vi.stubGlobal(
+		'ResizeObserver',
+		class {
+			disconnect = vi.fn()
+			observe = vi.fn()
+
+			constructor(callback: () => void) {
+				notifyResize = callback
+			}
+		},
+	)
+	vi.spyOn(Temporal.Now, 'timeZoneId').mockReturnValue('UTC')
 })
 
 afterEach(() => {
-	ResizeObserverMock.instances = []
 	vi.restoreAllMocks()
 	vi.unstubAllGlobals()
 })
 
-describe('UpcomingEvents', () => {
-	it('expands descriptions in place and omits the control when none exists', () => {
-		render(
-			<UpcomingEvents
-				accounts={[]}
-				events={[
-					createEvent({
-						description: 'Review progress and anything blocking the team.',
-						id: 'described-event',
-						location: 'Meeting room 3',
-						subject: 'Team standup',
-						webLink: 'https://calendar.example/events/described-event',
-					}),
-					createEvent({
-						description: null,
-						id: 'event-without-description',
-						startTimestamp: getCurrentTimestamp() + 7_200_000,
-						subject: 'Coffee with Alex',
-					}),
-				]}
-				locale="en"
-			/>,
-		)
+it('opens the details of an event in place, and only offers to when there are some', () => {
+	render(
+		<UpcomingEvents
+			{...createProps()}
+			events={[
+				createEvent({
+					description: 'Review progress and anything blocking the team.',
+					location: 'Meeting room 3',
+					subject: 'Team standup',
+					webLink: 'https://calendar.example/events/described-event',
+				}),
+				createEvent({ id: 'event-2', subject: 'Coffee with Alex' }),
+			]}
+		/>,
+	)
 
-		expect(
-			screen.getByRole('region', { name: 'Upcoming calendar events' }),
-		).toBeInTheDocument()
-		expect(
-			screen.queryByText('Review progress and anything blocking the team.'),
-		).not.toBeInTheDocument()
+	const button = screen.getByRole('button')
+	expect(button).toHaveTextContent('Team standup')
+	expect(button).toHaveAttribute('aria-expanded', 'false')
+	expect(screen.queryByText('Meeting room 3')).toBeNull()
 
-		const descriptionButton = screen.getByRole('button', {
-			name: 'Event description',
-		})
-		expect(descriptionButton).toHaveAttribute('aria-expanded', 'false')
-		expect(screen.getAllByRole('button')).toHaveLength(1)
+	fireEvent.click(button)
 
-		const sourceLink = screen.getByRole('link', {
-			name: 'View source event',
-		})
-		expect(sourceLink).toHaveAttribute(
-			'href',
-			'https://calendar.example/events/described-event',
-		)
-		expect(sourceLink).not.toHaveTextContent('Team standup')
-		expect(screen.getByText('Meeting room 3')).toBeInTheDocument()
+	expect(button).toHaveAttribute('aria-expanded', 'true')
+	expect(screen.getByText('Meeting room 3')).toBeInTheDocument()
+	expect(
+		screen.getByText('Review progress and anything blocking the team.'),
+	).toBeInTheDocument()
+	expect(
+		screen.getByRole('link', { name: 'View source event' }),
+	).toHaveAttribute('href', 'https://calendar.example/events/described-event')
+})
 
-		fireEvent.click(descriptionButton)
+it('groups tomorrow by the viewer calendar date across a daylight-saving change', () => {
+	const timeZone = 'America/New_York'
+	vi.spyOn(Temporal.Now, 'timeZoneId').mockReturnValue(timeZone)
+	const appointment = Temporal.ZonedDateTime.from(
+		`2026-03-08T09:30[${timeZone}]`,
+	)
+	render(
+		<UpcomingEvents
+			{...createProps()}
+			events={[
+				createEvent({
+					endTimestamp: appointment.add({ hours: 1 }).epochMilliseconds,
+					startTimestamp: appointment.epochMilliseconds,
+				}),
+			]}
+			now={
+				Temporal.ZonedDateTime.from(`2026-03-07T23:30[${timeZone}]`)
+					.epochMilliseconds
+			}
+		/>,
+	)
 
-		expect(descriptionButton).toHaveAttribute('aria-expanded', 'true')
-		expect(
-			screen.getByText('Review progress and anything blocking the team.'),
-		).toBeInTheDocument()
+	expect(screen.getByRole('heading', { name: 'tomorrow' })).toBeInTheDocument()
+	expect(screen.getByRole('listitem')).toHaveTextContent('9:30 AM, 1h')
+})
+
+it('fades the end of the list only while there is more below', () => {
+	const { container } = render(<UpcomingEvents {...createProps()} />)
+	const scroller = container.querySelector('.overflow-y-auto')
+	if (!scroller) throw new Error('The events must be able to scroll.')
+
+	let contentHeight = 500
+	Object.defineProperties(scroller, {
+		clientHeight: { configurable: true, value: 300 },
+		scrollHeight: { configurable: true, get: () => contentHeight },
 	})
+	act(() => notifyResize())
+	expect(scroller.className).toContain('mask-[')
 
-	it('groups tomorrow by the viewer calendar date across a daylight-saving change', () => {
-		const timeZone = 'America/New_York'
-		const now = Temporal.ZonedDateTime.from(`2026-03-07T23:30[${timeZone}]`)
-		vi.spyOn(Temporal.Now, 'instant').mockReturnValue(now.toInstant())
-		vi.spyOn(Temporal.Now, 'timeZoneId').mockReturnValue(timeZone)
-		const appointment = Temporal.ZonedDateTime.from(
-			`2026-03-08T09:30[${timeZone}]`,
-		)
-		render(
-			<UpcomingEvents
-				accounts={[]}
-				events={[
-					createEvent({
-						endTimestamp: appointment.add({ hours: 1 }).epochMilliseconds,
-						startTimestamp: appointment.epochMilliseconds,
-					}),
-				]}
-				locale="en-US"
-			/>,
-		)
+	contentHeight = 200
+	act(() => notifyResize())
+	expect(scroller.className).not.toContain('mask-[')
+})
 
-		expect(screen.getByText('Tomorrow • March 8')).toBeInTheDocument()
-		expect(screen.getByText('9:30 AM')).toBeInTheDocument()
-		expect(screen.getByText('1h')).toBeInTheDocument()
-	})
+it('cannot be reached while another weather view is showing', () => {
+	render(<UpcomingEvents {...createProps()} isVisible={false} />)
 
-	it('keeps the overflow fade in sync when events are replaced and regrouped without changing their count', () => {
-		const instant = Temporal.PlainDateTime.from('2026-09-20T08:00')
-			.toZonedDateTime(getSystemTimeZone())
-			.toInstant()
-		const now = instant.epochMilliseconds
-		vi.spyOn(Temporal.Now, 'instant').mockReturnValue(instant)
-		const { rerender, unmount } = render(
-			<UpcomingEvents
-				accounts={[]}
-				events={[createEvent({ id: 'original-event' })]}
-				locale="en"
-			/>,
-		)
-		const section = screen.getByRole('region', {
-			name: 'Upcoming calendar events',
-		})
-		const originalCard = screen.getByRole('article')
-		const originalHeading = screen.getByText(/^Today/)
-		const resizeObserver = ResizeObserverMock.instances.find((observer) =>
-			observer.observedElements.has(originalCard),
-		)
-		if (!resizeObserver) {
-			throw new Error('The calendar event must be observed for size changes.')
-		}
-		expect(resizeObserver.observedElements).toEqual(new Set(section.children))
+	expect(screen.getByText('Calendar event').closest('[inert]')).not.toBeNull()
+})
 
-		let contentHeight = 500
-		Object.defineProperties(section, {
-			clientHeight: { configurable: true, value: 300 },
-			scrollHeight: { configurable: true, get: () => contentHeight },
-		})
-		act(() => resizeObserver.notify(originalCard))
-		expect(section.className).toContain('mask-[')
-
-		rerender(
-			<UpcomingEvents
-				accounts={[]}
-				events={[
-					createEvent({
-						endTimestamp: now + 90_000_000,
-						id: 'replacement-event',
-						startTimestamp: now + 86_400_000,
-					}),
-				]}
-				locale="en"
-			/>,
-		)
-		const replacementCard = screen.getByRole('article')
-		expect(replacementCard).not.toBe(originalCard)
-		expect(screen.getByText(/^Tomorrow/)).toBeInTheDocument()
-		expect(resizeObserver.observedElements).not.toContain(originalCard)
-		expect(resizeObserver.observedElements).not.toContain(originalHeading)
-		expect(resizeObserver.observedElements).toEqual(new Set(section.children))
-		expect(resizeObserver.disconnect).not.toHaveBeenCalled()
-
-		contentHeight = 200
-		act(() => resizeObserver.notify(replacementCard))
-		expect(section.className).not.toContain('mask-[')
-
-		unmount()
-		expect(resizeObserver.observedElements.size).toBe(0)
-		expect(resizeObserver.disconnect).toHaveBeenCalledOnce()
-	})
+const createProps = () => ({
+	accounts: [],
+	events: [createEvent()],
+	isVisible: true,
+	locale: 'en-US',
+	now: NOW,
 })
 
 const createEvent = (
@@ -194,12 +131,12 @@ const createEvent = (
 ): CalendarEvent => ({
 	accountId: 'account-1',
 	description: null,
-	endTimestamp: getCurrentTimestamp() + 3_600_000,
+	endTimestamp: NOW + 3_600_000,
 	icalUid: null,
 	id: 'event-1',
 	isAllDay: false,
 	location: null,
-	startTimestamp: getCurrentTimestamp() + 1_800_000,
+	startTimestamp: NOW + 1_800_000,
 	subject: 'Calendar event',
 	webLink: null,
 	...overrides,

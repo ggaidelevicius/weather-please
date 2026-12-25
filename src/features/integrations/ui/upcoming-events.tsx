@@ -1,401 +1,57 @@
-import type { FragmentInstance, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
-import { Trans } from '@lingui/react/macro'
-import {
-	IconChevronDown,
-	IconExternalLink,
-	IconMapPin,
-} from '@tabler/icons-react'
-import { clsx } from 'clsx'
-import { AnimatePresence, motion } from 'framer-motion'
-import { Fragment, useEffect, useId, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 
 import type { CalendarAccountSummary } from '../hooks/use-calendar-connection'
 import type { CalendarEvent } from '../model/calendar-event'
 
-import { getCurrentTimestamp, getDateTime } from '../../../shared/lib/time'
-import {
-	CALENDAR_ACCOUNT_CATEGORY_STYLES,
-	CalendarAccountCategory,
-} from '../model/account-category'
+import { BlurredMargin } from '../../../shared/ui/blurred-margin'
+import { ContainedScroller } from '../../../shared/ui/contained-scroller'
+import { EventAgenda } from './event-agenda'
 
-const NOW_TICK_INTERVAL_MS = 60_000
-
-const EVENT_CARD_CLASS_NAME =
-	'w-full shrink-0 overflow-hidden rounded-xl border border-white/10 bg-dark-950/85 shadow-sm backdrop-blur-xl'
-
-const EVENT_ACTION_CLASS_NAME =
-	'flex h-6 w-6 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-dark-200 shadow-sm transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-500'
-
+// Runs down the right on wide screens and across the top on narrow ones. The
+// wrapper must not create a stacking context: the margin goes behind the
+// forecast while the events stay in front of it.
 export const UpcomingEvents = ({
 	accounts,
 	events,
+	isVisible,
 	locale,
+	notice,
+	now,
 }: Readonly<{
 	accounts: CalendarAccountSummary[]
 	events: CalendarEvent[]
+	isVisible: boolean
 	locale: string
-}>) => {
-	// Tabs can stay open well past an event's start, so the reference time
-	// ticks every minute to keep labels honest and drop events that ended.
-	const [now, setNow] = useState(() => getCurrentTimestamp())
-	const [hasMoreBelow, setHasMoreBelow] = useState(false)
-	const sectionHeadingId = useId()
-	const sectionRef = useRef<HTMLElement | null>(null)
-	const contentRef = useRef<FragmentInstance | null>(null)
-	const visibleEvents = events.filter((event) => event.endTimestamp > now)
-	const hasVisibleEvents = visibleEvents.length > 0
-	const visibleEventCount = visibleEvents.length
-
-	useEffect(() => {
-		const tickInterval = setInterval(() => {
-			setNow(getCurrentTimestamp())
-		}, NOW_TICK_INTERVAL_MS)
-
-		return () => {
-			clearInterval(tickInterval)
-		}
-	}, [])
-
-	// The section lives inside the main view frame, whose native wheel/touch
-	// listeners switch between weather views. Scroll gestures over the events
-	// must stay within the list, so propagation is stopped before they reach
-	// the frame. React's synthetic handlers attach at the root and would fire
-	// too late for this.
-	useEffect(() => {
-		const section = sectionRef.current
-		const content = contentRef.current
-		if (!hasVisibleEvents || !section || !content) {
-			return
-		}
-
-		const stopPropagation = (event: Event) => {
-			event.stopPropagation()
-		}
-		const eventNames = ['wheel', 'touchstart', 'touchend'] as const
-		for (const eventName of eventNames) {
-			section.addEventListener(eventName, stopPropagation, { passive: true })
-		}
-
-		const updateBottomOverflow = () => {
-			setHasMoreBelow(
-				section.scrollTop + section.clientHeight < section.scrollHeight - 1,
-			)
-		}
-		section.addEventListener('scroll', updateBottomOverflow, { passive: true })
-		const resizeObserver = new ResizeObserver(updateBottomOverflow)
-		content.observeUsing(resizeObserver)
-		// A changed count can affect overflow without resizing surviving cards.
-		const initialMeasureFrame = requestAnimationFrame(updateBottomOverflow)
-
-		return () => {
-			for (const eventName of eventNames) {
-				section.removeEventListener(eventName, stopPropagation)
-			}
-			section.removeEventListener('scroll', updateBottomOverflow)
-			content.unobserveUsing(resizeObserver)
-			resizeObserver.disconnect()
-			cancelAnimationFrame(initialMeasureFrame)
-		}
-	}, [hasVisibleEvents, visibleEventCount])
-
-	if (!hasVisibleEvents) {
-		return null
-	}
-
-	const accountsById = new Map(
-		accounts.map((account) => [account.accountId, account]),
-	)
-	const dayGroups = groupEventsByDay({ events: visibleEvents, now })
-
-	return (
-		<motion.section
-			animate={{ opacity: 1, x: 0 }}
-			aria-labelledby={sectionHeadingId}
-			className={clsx(
-				'flex max-h-[75vh] w-84 max-w-[calc(100vw-2rem)] scrollbar-thin [scrollbar-color:rgba(255,255,255,0.25)_transparent] flex-col items-stretch gap-2 overflow-y-auto overscroll-contain pr-1',
-				hasMoreBelow &&
-					'mask-[linear-gradient(to_bottom,black_calc(100%-3rem),transparent)]',
-			)}
+	notice?: ReactNode
+	now: number
+}>) => (
+	<div className="pointer-events-none absolute inset-x-0 top-0 lg:bottom-0 lg:left-auto lg:w-80">
+		<BlurredMargin
+			// Narrow screens can have tiles underneath, so it covers those.
+			className="inset-x-0 top-0 -bottom-32 z-5 [--edge-direction:to_bottom] [--edge-size:12rem] [--edge-start:calc(100%-12rem)] lg:bottom-0 lg:left-auto lg:z-1 lg:w-220 lg:[--edge-direction:to_left] lg:[--edge-size:600px] lg:[--edge-start:280px]"
+			isVisible={isVisible}
+		/>
+		<motion.div
+			animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
+			aria-hidden={!isVisible}
+			className="relative z-10 flex max-h-[45vh] flex-col gap-6 px-8 pt-8 text-sm leading-4.75 text-white/94 [--muted-text:rgb(255_255_255/0.84)] max-lg:in-[body:has([data-weather-alerts])]:pt-20 lg:h-full lg:max-h-none lg:pb-20"
+			inert={!isVisible}
 			initial={{ opacity: 0, x: 8 }}
-			ref={sectionRef}
-			transition={{ duration: 0.3 }}
+			transition={{ duration: 0.25, ease: 'easeOut' }}
 		>
-			<Fragment ref={contentRef}>
-				<h2 className="sr-only" id={sectionHeadingId}>
-					<Trans>Upcoming calendar events</Trans>
-				</h2>
-				{dayGroups.map((dayGroup) => (
-					<Fragment key={dayGroup.date.toString()}>
-						<p className="px-1 pt-1 text-xs font-semibold tracking-wide text-dark-100">
-							{getDayHeadingLabel({
-								date: dayGroup.date,
-								locale,
-								now,
-							})}
-						</p>
-						{dayGroup.events.map((event) => (
-							<EventCard
-								account={accountsById.get(event.accountId)}
-								event={event}
-								key={`${event.accountId}:${event.id}`}
-								locale={locale}
-								now={now}
-							/>
-						))}
-					</Fragment>
-				))}
-			</Fragment>
-		</motion.section>
-	)
-}
-
-const EventCard = ({
-	account,
-	event,
-	locale,
-	now,
-}: Readonly<{
-	account: CalendarAccountSummary | undefined
-	event: CalendarEvent
-	locale: string
-	now: number
-}>) => {
-	const category = account?.category ?? CalendarAccountCategory.Personal
-	const descriptionId = useId()
-	const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false)
-	const hasActions = Boolean(event.description || event.webLink)
-	const hasFooter = Boolean(event.location || hasActions)
-	const durationLabel = event.isAllDay
-		? null
-		: formatDurationLabel(event.startTimestamp, event.endTimestamp)
-	const cardContent = (
-		<>
-			<div className="w-16 shrink-0">
-				<p className="text-sm font-semibold whitespace-nowrap text-white tabular-nums">
-					{getEventTimeLabel({ event, locale, now })}
-				</p>
-				{durationLabel ? (
-					<p className="text-xs text-dark-200 tabular-nums">{durationLabel}</p>
-				) : null}
-			</div>
-			<span
-				aria-hidden
-				className={clsx(
-					'w-1 shrink-0 self-stretch rounded-full',
-					CALENDAR_ACCOUNT_CATEGORY_STYLES[category].dotClassName,
-				)}
-			/>
-			<div className="min-w-0 flex-1">
-				<p className="text-sm font-semibold wrap-break-word text-white">
-					{event.subject || <Trans>Untitled event</Trans>}
-				</p>
-			</div>
-		</>
-	)
-
-	return (
-		<motion.article
-			className={EVENT_CARD_CLASS_NAME}
-			layout="position"
-			title={account?.accountLabel ?? undefined}
-		>
-			<div
-				className={clsx(
-					'flex min-w-0 items-center gap-3 px-3 pt-3',
-					hasFooter ? 'pb-2' : 'pb-3',
-				)}
-			>
-				{cardContent}
-			</div>
-			{hasFooter ? (
-				<div className="flex min-h-6 items-end gap-2 px-3 pb-2">
-					{event.location ? (
-						<div className="flex min-w-0 flex-1 items-center gap-1.5 text-xs text-dark-200">
-							<IconMapPin
-								aria-hidden
-								className="shrink-0"
-								size={13}
-								strokeWidth={1.75}
-							/>
-							<p className="min-w-0 wrap-break-word">{event.location}</p>
-						</div>
-					) : null}
-					{hasActions ? (
-						<div className="ml-auto flex shrink-0 items-center gap-1">
-							{event.webLink ? (
-								<a
-									className={EVENT_ACTION_CLASS_NAME}
-									href={event.webLink}
-									rel="noopener noreferrer"
-									target="_blank"
-								>
-									<IconExternalLink aria-hidden size={14} strokeWidth={1.75} />
-									<span className="sr-only">
-										<Trans>View source event</Trans>
-									</span>
-								</a>
-							) : null}
-							{event.description ? (
-								<button
-									aria-controls={descriptionId}
-									aria-expanded={isDescriptionExpanded}
-									className={clsx(
-										EVENT_ACTION_CLASS_NAME,
-										isDescriptionExpanded &&
-											'border-white/20 bg-white/10 text-white',
-									)}
-									onClick={() =>
-										setIsDescriptionExpanded(
-											(currentIsExpanded) => !currentIsExpanded,
-										)
-									}
-									type="button"
-								>
-									<motion.span
-										animate={{ rotate: isDescriptionExpanded ? 180 : 0 }}
-										className="flex"
-										initial={false}
-										transition={{
-											damping: 24,
-											stiffness: 320,
-											type: 'spring',
-										}}
-									>
-										<IconChevronDown aria-hidden size={14} strokeWidth={1.75} />
-									</motion.span>
-									<span className="sr-only">
-										<Trans>Event description</Trans>
-									</span>
-								</button>
-							) : null}
-						</div>
-					) : null}
-				</div>
+			{notice ? (
+				<div className="pointer-events-auto -mx-4">{notice}</div>
 			) : null}
-			<AnimatePresence initial={false}>
-				{event.description && isDescriptionExpanded ? (
-					<motion.div
-						animate={{ height: 'auto', opacity: 1 }}
-						exit={{ height: 0, opacity: 0 }}
-						id={descriptionId}
-						initial={{ height: 0, opacity: 0 }}
-						transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-					>
-						<div className="border-t border-white/8 px-3 py-3">
-							<p className="text-xs leading-relaxed whitespace-pre-wrap text-dark-100">
-								{event.description}
-							</p>
-						</div>
-					</motion.div>
-				) : null}
-			</AnimatePresence>
-		</motion.article>
-	)
-}
-
-type DayGroup = {
-	date: Temporal.PlainDate
-	events: CalendarEvent[]
-}
-
-// Events already running are grouped under today, regardless of when they
-// started, since that is when they are actionable.
-const groupEventsByDay = ({
-	events,
-	now,
-}: Readonly<{
-	events: CalendarEvent[]
-	now: number
-}>): DayGroup[] => {
-	const dayGroups: DayGroup[] = []
-
-	for (const event of events) {
-		const effectiveStart = Math.max(event.startTimestamp, now)
-		const date = getDateTime({ timestamp: effectiveStart }).toPlainDate()
-		const currentGroup = dayGroups[dayGroups.length - 1]
-
-		if (currentGroup?.date.equals(date)) {
-			currentGroup.events.push(event)
-		} else {
-			dayGroups.push({ date, events: [event] })
-		}
-	}
-
-	return dayGroups
-}
-
-const getDayHeadingLabel = ({
-	date,
-	locale,
-	now,
-}: Readonly<{
-	date: Temporal.PlainDate
-	locale: string
-	now: number
-}>): ReactNode => {
-	const today = getDateTime({ timestamp: now }).toPlainDate()
-	const dateLabel = date.toLocaleString(locale, {
-		day: 'numeric',
-		month: 'long',
-	})
-
-	if (date.equals(today)) {
-		return <Trans>Today • {dateLabel}</Trans>
-	}
-
-	if (date.equals(today.add({ days: 1 }))) {
-		return <Trans>Tomorrow • {dateLabel}</Trans>
-	}
-
-	return `${date.toLocaleString(locale, { weekday: 'long' })} • ${dateLabel}`
-}
-
-const getEventTimeLabel = ({
-	event,
-	locale,
-	now,
-}: Readonly<{
-	event: CalendarEvent
-	locale: string
-	now: number
-}>): ReactNode => {
-	if (event.isAllDay) {
-		return <Trans>All day</Trans>
-	}
-
-	if (event.startTimestamp <= now) {
-		return <Trans>Now</Trans>
-	}
-
-	return getDateTime({ timestamp: event.startTimestamp }).toLocaleString(
-		locale,
-		{
-			hour: 'numeric',
-			minute: '2-digit',
-		},
-	)
-}
-
-const formatDurationLabel = (
-	startTimestamp: number,
-	endTimestamp: number,
-): ReactNode => {
-	const totalMinutes = Math.round((endTimestamp - startTimestamp) / 60_000)
-	const hours = Math.floor(totalMinutes / 60)
-	const minutes = totalMinutes % 60
-
-	if (hours === 0) {
-		return <Trans>{minutes}m</Trans>
-	}
-
-	if (minutes === 0) {
-		return <Trans>{hours}h</Trans>
-	}
-
-	return (
-		<Trans>
-			{hours}h {minutes}m
-		</Trans>
-	)
-}
+			<ContainedScroller>
+				<EventAgenda
+					accounts={accounts}
+					events={events}
+					locale={locale}
+					now={now}
+				/>
+			</ContainedScroller>
+		</motion.div>
+	</div>
+)

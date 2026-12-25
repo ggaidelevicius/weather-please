@@ -129,7 +129,6 @@ iOSInjectionProject/
 
 # Sentry Auth Token
 .sentryclirc
-/src/generated/prisma
 
 .env
 # Browser test output and local environment overrides
@@ -137,3 +136,7 @@ iOSInjectionProject/
 /test-results/
 .env.*
 !.env.example
+
+# promo material working files and video renders
+/.promo
+/assets/youtube/*.mp4

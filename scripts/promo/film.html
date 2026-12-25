@@ -1,0 +1,583 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<style>
+			@font-face {
+				font-family: Geist;
+				src: url(geist-latin.woff2);
+				font-weight: 100 900;
+			}
+			* {
+				margin: 0;
+				box-sizing: border-box;
+			}
+			body {
+				width: 1920px;
+				height: 1080px;
+				overflow: hidden;
+				background: #000;
+				color: #fff;
+				font-family: Geist;
+				-webkit-font-smoothing: antialiased;
+			}
+			canvas,
+			.shade {
+				position: absolute;
+				inset: 0;
+				width: 1920px;
+				height: 1080px;
+			}
+			.line {
+				position: absolute;
+				font-weight: 600;
+				letter-spacing: -0.04em;
+				line-height: 1.04;
+				font-size: 96px;
+				white-space: nowrap;
+				text-shadow: 0 2px 40px rgb(0 0 0/0.35);
+			}
+			.line span {
+				display: inline-block;
+				will-change: transform;
+			}
+			.c {
+				left: 0;
+				right: 0;
+				text-align: center;
+			}
+			.small {
+				font-weight: 500;
+				letter-spacing: -0.015em;
+			}
+			#names {
+				position: absolute;
+				left: 0;
+				right: 0;
+				top: 888px;
+				display: flex;
+				justify-content: center;
+				gap: 44px;
+				font-size: 34px;
+				font-weight: 500;
+				letter-spacing: -0.015em;
+			}
+			#days {
+				position: absolute;
+				left: 126px;
+				top: 690px;
+				display: flex;
+				gap: 30px;
+				font-size: 34px;
+				font-weight: 500;
+				letter-spacing: -0.015em;
+			}
+			#mark {
+				position: absolute;
+				left: 0;
+				right: 0;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				gap: 40px;
+				font-weight: 600;
+				letter-spacing: -0.045em;
+				font-size: 132px;
+				line-height: 1;
+			}
+			#mark b {
+				font-weight: 600;
+				color: #f2675e;
+			}
+		</style>
+	</head>
+	<body>
+		<canvas id="c" width="3840" height="2160"></canvas>
+		<canvas id="wall" width="3840" height="2160"></canvas>
+		<div class="shade" id="shade"></div>
+		<div id="text"></div>
+		<div id="mark">
+			<svg id="logo" width="132" height="132" viewBox="0 0 560 560">
+				<defs>
+					<clipPath id="below"><path id="under" /></clipPath>
+					<clipPath id="k"><circle cx="280" cy="280" r="252" /></clipPath>
+				</defs>
+				<circle id="disc" cx="280" cy="280" fill="#20242a" r="252" />
+				<g clip-path="url(#k)">
+					<path id="line" fill="#d03629" />
+					<path id="paint" clip-path="url(#below)" fill="#ee5e55" />
+				</g>
+				<circle
+					id="ring"
+					cx="280"
+					cy="280"
+					fill="none"
+					pathLength="1"
+					r="265"
+					stroke="#e2e4e5"
+					stroke-width="30"
+					transform="rotate(-90 280 280)"
+				/>
+			</svg>
+			<div>
+				<span id="w1" style="display: inline-block">Weather</span>
+				<b id="w2" style="display: inline-block">Please</b>
+			</div>
+		</div>
+		<div id="names"></div>
+		<div id="days"></div>
+		<script type="module">
+			import { ART_WEEK, CUE, FLIGHT, LENGTH } from './cues.js'
+			import { swoop } from './ease.js'
+			import { createWall } from './wall.js'
+
+			const clamp = (x) => Math.max(0, Math.min(1, x))
+			const out = (x) => 1 - (1 - clamp(x)) ** 4
+			const inOut = (x) => {
+				const k = clamp(x)
+				return k < 0.5 ? 8 * k ** 4 : 1 - (-2 * k + 2) ** 4 / 2
+			}
+			const smooth = (x) => {
+				const k = clamp(x)
+				return k * k * (3 - 2 * k)
+			}
+			const mix = (a, b, k) => a + (b - a) * k
+			const glide = (x) => {
+				const k = clamp(x)
+				return k ** 3 / (k ** 3 + (1 - k) ** 3)
+			}
+			const get = (id) => document.getElementById(id)
+
+			const shots = window.__shots
+			const loadFrame = async (name, t) => {
+				const { count, fps, start } = shots[name]
+				const i = Math.max(
+					0,
+					Math.min(count - 1, Math.round((t - start) * fps)),
+				)
+				const response = await fetch(
+					`frames/${name}/${String(i).padStart(4, '0')}.jpg`,
+				)
+				return createImageBitmap(await response.blob())
+			}
+			const context = get('c').getContext('2d')
+			context.imageSmoothingQuality = 'high'
+			const drawWall = createWall({
+				canvas: get('wall'),
+				load: ({ id, isNear, t }) =>
+					loadFrame(
+						isNear && shots[`near-${id}`] ? `near-${id}` : `far-${id}`,
+						t,
+					),
+			})
+
+			// The camera moves in on the calendar as the main beat starts.
+			const bay = (t) => {
+				const k = inOut((t - (CUE.calendar - 0.6)) / 1.2)
+				const push = 0.08 * smooth((t - CUE.calendar - 0.3) / 4)
+				return [
+					mix(mix(1.07, 1, out((t - CUE.day + 0.2) / 3)), 1.95 + push, k),
+					0,
+					mix(0, 0.23, k),
+				]
+			}
+			const LAYOUTS = ['tiles', 'dock', 'clock', 'caption', 'soft-edge']
+			// Every full picture: when it shows, how it fades in, and its camera.
+			const LAYERS = [
+				{
+					cam: (t) => [
+						mix(1.24, 1.02, out((t - CUE.earth + 0.3) / 2.6)),
+						0.6,
+						1,
+						0,
+						mix(110, 0, out((t - CUE.earth + 0.3) / 1.5)),
+					],
+					fade: 0.55,
+					from: CUE.earth - 0.3,
+					name: 'earth',
+					to: CUE.day + 0.3,
+				},
+				{
+					cam: bay,
+					fade: 0.35,
+					from: CUE.day - 0.2,
+					name: 'bayclean',
+					to: CUE.dayText[0] + 0.35,
+				},
+				{
+					cam: bay,
+					fade: 0.35,
+					from: CUE.dayText[0] - 0.12,
+					name: 'bay',
+					to: CUE.layouts[0] + 0.25,
+				},
+				...LAYOUTS.map((name, i) => ({
+					cam: (t) => [
+						mix(1.015, 1, out((t - CUE.layouts[0] + 0.1) / 3)),
+						0.5,
+						0.5,
+					],
+					fade: i ? 0.18 : 0.3,
+					from: CUE.layouts[i] - 0.1,
+					name,
+					to: (CUE.layouts[i + 1] ?? CUE.scenes[0] + 0.3) + 0.2,
+				})),
+				{
+					cam: (t) => [
+						mix(1, 1.32, inOut((t - CUE.alertOpens + 0.5) / 1.4)),
+						0,
+						0,
+					],
+					fade: 0.01,
+					from: CUE.alert - 0.5,
+					name: 'alert',
+					to: CUE.art[0] + 0.35,
+				},
+				// Each day's picture slides across the one before.
+				...CUE.art.map((at, i) => ({
+					cam: (t) => [mix(1.12, 1, out((t - at + 0.25) / 1.7)), 0.62, 0.5],
+					fade: 0.001,
+					from: at - 0.25,
+					name: `art-week-${i}`,
+					to: (CUE.art[i + 1] ?? CUE.end) + 0.3,
+					wipe: 0.42,
+				})),
+				{
+					cam: (t) => [mix(1.12, 1.24, smooth((t - CUE.end) / 5)), 0.6, 0],
+					fade: 0.45,
+					from: CUE.end - 0.3,
+					name: 'end',
+					to: 90,
+				},
+			]
+
+			// Type. Every group of words has its own cue, so it can land on a hit.
+			const sceneEnd = CUE.alert - 0.3
+			const LINES = [
+				{
+					groups: ['Your', 'new', 'tab'].map((w, i) => [w, CUE.open[i]]),
+					to: CUE.openAnswer[0] - 0.12,
+					y: 472,
+				},
+				{
+					groups: [
+						['just got', CUE.openAnswer[0]],
+						['a', CUE.openAnswer[1]],
+						['new look.', CUE.openAnswer[2]],
+					],
+					to: CUE.logo - 0.25,
+					y: 472,
+				},
+				{
+					groups: [['Your weather and your day,', CUE.dayText[0]]],
+					size: 80,
+					to: CUE.calendar - 0.8,
+					x: 700,
+					y: 170,
+				},
+				{
+					groups: [['side by side.', CUE.dayText[1]]],
+					size: 80,
+					to: CUE.calendar - 0.8,
+					x: 700,
+					y: 258,
+				},
+				{
+					groups: [['Google and Outlook', CUE.calendarText[0]]],
+					size: 80,
+					to: CUE.layouts[0] - 0.4,
+					x: 1010,
+					y: 430,
+				},
+				{
+					groups: [['calendars, built in.', CUE.calendarText[1]]],
+					size: 80,
+					to: CUE.layouts[0] - 0.4,
+					x: 1010,
+					y: 518,
+				},
+				{
+					groups: [['Five layouts.', CUE.layouts[0]]],
+					to: CUE.scenes[0] - 0.5,
+					y: 772,
+				},
+				{
+					groups: [['A background for', CUE.sceneText]],
+					size: 116,
+					to: sceneEnd,
+					x: 110,
+					y: 762,
+				},
+				...FLIGHT.map(([, phrase], i) => ({
+					groups: [[phrase, CUE.sceneWords[i]]],
+					isRolling: true,
+					size: 116,
+					to: (CUE.sceneWords[i + 1] ?? CUE.pull) - 0.1,
+					x: 110,
+					y: 886,
+				})),
+				{
+					groups: [['every occasion.', CUE.pull]],
+					isRolling: true,
+					size: 116,
+					to: sceneEnd,
+					x: 110,
+					y: 886,
+				},
+				{
+					groups: [['A heads-up', CUE.alertOpens]],
+					to: CUE.art[0] - 0.35,
+					x: 900,
+					y: 520,
+				},
+				{
+					groups: [['before it hits.', CUE.alertText]],
+					to: CUE.art[0] - 0.35,
+					x: 900,
+					y: 620,
+				},
+				{
+					groups: [['New art,', CUE.artText[0]]],
+					size: 124,
+					to: CUE.end - 0.3,
+					x: 120,
+					y: 392,
+				},
+				{
+					groups: [['every day.', CUE.artText[1]]],
+					size: 124,
+					to: CUE.end - 0.3,
+					x: 120,
+					y: 520,
+				},
+				{
+					groups: ['Free.', 'Open source.', 'No ads.', 'No tracking.'].map(
+						(fact, i) => [fact, CUE.endFacts[i]],
+					),
+					isSmall: true,
+					size: 42,
+					to: 90,
+					y: 584,
+				},
+				{
+					groups: [['weather-please.app', CUE.endAddress]],
+					isSmall: true,
+					size: 34,
+					to: 90,
+					y: 656,
+				},
+			].map((line) => {
+				const element = document.createElement('div')
+				element.className = `line${line.isSmall ? ' small' : ''}${line.x === undefined ? ' c' : ''}`
+				if (line.x !== undefined) element.style.left = `${line.x}px`
+				element.style.top = `${line.y}px`
+				if (line.size) element.style.fontSize = `${line.size}px`
+				const words = line.groups.flatMap(([text, at]) =>
+					text.split(' ').map((word, i) => ({ at: at + i * 0.045, word })),
+				)
+				element.innerHTML = words
+					.map(({ word }) => `<span>${word}</span>`)
+					.join(' ')
+				get('text').append(element)
+				return { ...line, element, words }
+			})
+			// Each word is already moving when its hit lands.
+			const showWord = (element, t, from, to, rise = 34, isRolling = false) => {
+				const enter = out((t - from + 0.05) / (isRolling ? 0.36 : 0.55))
+				const leave = smooth((t - to) / (isRolling ? 0.1 : 0.16))
+				element.style.opacity = clamp((t - from + 0.05) / 0.16) * (1 - leave)
+				element.style.transform = `translateY(${(1 - enter) * rise - leave * (isRolling ? 46 : 10)}px)`
+				const blur = (1 - enter) * 14 + leave * 9
+				element.style.filter = blur > 0.05 ? `blur(${blur}px)` : 'none'
+			}
+			// The logo draws itself: the ring is traced, a pen draws the dark line from
+			// left to right, and lighter paint fills in behind it.
+			const trace = (d) => {
+				const path = document.createElementNS(
+					'http://www.w3.org/2000/svg',
+					'path',
+				)
+				path.setAttribute('d', d)
+				const length = path.getTotalLength()
+				return Array.from({ length: 121 }, (_, i) =>
+					path.getPointAtLength((length * i) / 120),
+				)
+			}
+			const TOP = trace(
+				'M30 251C153.3 176.1 276.7 195 400 282.8C443.3 311.6 486.7 325.8 530 340.3',
+			)
+			const BOTTOM = trace(
+				'M30 286.1C153.3 200.8 276.7 225.3 400 318C443.3 342.7 486.7 357.1 530 370.8',
+			)
+			get('under').setAttribute(
+				'd',
+				`M${BOTTOM.map(({ x, y }) => `${x} ${y}`).join('L')}L545 380V560H15V286Z`,
+			)
+			// The colour comes off the line as it is drawn, its lower edge trailing.
+			const drawFill = (k) => {
+				const front = mix(10, 548, k)
+				// The edge leans back and bellies out on the way, then straightens up
+				// as it settles against the ring.
+				const lean = Math.sin(Math.PI * k)
+				const edge = Array.from({ length: 41 }, (_, i) => {
+					const down = i / 40
+					const x =
+						front -
+						lean * (270 * smooth(down) - 70 * Math.sin(Math.PI * down) ** 2)
+					return `${x} ${mix(180, 560, down)}`
+				})
+				get('paint').setAttribute(
+					'd',
+					k > 0 ? `M-20 150L${edge.join('L')}L-20 560Z` : 'M0 0',
+				)
+			}
+			// The pen's tip is round, so the line narrows towards it.
+			const drawStroke = (tip) => {
+				const drawn = TOP.map(({ x, y }, i) => {
+					const width = Math.sqrt(1 - (1 - clamp((tip - x) / 34)) ** 2)
+					const middle = (y + BOTTOM[i].y) / 2
+					const half = ((BOTTOM[i].y - y) / 2) * width
+					return { high: middle - half, low: middle + half + 3 * width, x }
+				}).filter(({ x }) => x <= tip)
+				if (drawn.length < 2) return 'M0 0'
+				const points = [
+					...drawn.map(({ high, x }) => `${x} ${high}`),
+					...drawn.toReversed().map(({ low, x }) => `${x} ${low}`),
+				]
+				return `M${points.join('L')}Z`
+			}
+			const drawLogo = (t, from, second, to) => {
+				const leave = smooth((t - to) / 0.16)
+				const ring = smooth((t - from + 0.25) / 0.66)
+				get('logo').style.opacity = 1 - leave
+				get('logo').style.filter =
+					leave > 0.01 ? `blur(${leave * 9}px)` : 'none'
+				get('ring').style.strokeDasharray = `${ring} 2`
+				get('ring').style.opacity = ring > 0.002 ? 1 : 0
+				get('disc').style.opacity = smooth((t - from + 0.1) / 0.5)
+
+				get('line').setAttribute(
+					'd',
+					drawStroke(mix(20, 568, swoop((t - second - 0.02) / 0.7))),
+				)
+				drawFill(swoop((t - second - 0.08) / 1.05))
+			}
+			const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+			const FIRST_DAY = DAYS.length - ART_WEEK.length
+			const days = get('days')
+			days.innerHTML = DAYS.map((name) => `<span>${name}</span>`).join('')
+			const names = get('names')
+			names.innerHTML = ['Tiles', 'Dock', 'Clock', 'Caption', 'Soft edge']
+				.map((name) => `<span>${name}</span>`)
+				.join('')
+
+			window.seek = async (t) => {
+				const live = LAYERS.filter((layer) => t >= layer.from && t < layer.to)
+				const images = await Promise.all(
+					live.map(({ name }) => loadFrame(name, t)),
+				)
+				context.globalAlpha = 1
+				context.fillStyle = '#000'
+				context.fillRect(0, 0, 3840, 2160)
+				for (const [i, layer] of live.entries()) {
+					const [scale, originX, originY, , dy = 0] = layer.cam(t)
+					context.save()
+					if (layer.wipe) {
+						const edge = 1 - smooth((t - layer.from) / layer.wipe)
+						context.beginPath()
+						context.rect(edge * 3840, 0, 3840, 2160)
+						context.clip()
+					}
+					context.globalAlpha = smooth((t - layer.from) / layer.fade)
+					context.drawImage(
+						images[i],
+						(1 - scale) * originX * 3840,
+						(1 - scale) * originY * 2160 + dy * 2,
+						3840 * scale,
+						2160 * scale,
+					)
+					context.restore()
+					images[i].close()
+				}
+				const isWall = t >= CUE.scenes[0] - 0.55 && t < CUE.alert + 0.2
+				const wall = get('wall')
+				wall.style.display = isWall ? '' : 'none'
+				if (isWall) {
+					await drawWall(t)
+					wall.style.opacity =
+						smooth((t - CUE.scenes[0] + 0.55) / 0.85) *
+						(1 - smooth((t - CUE.alert + 0.25) / 0.4))
+				}
+
+				for (const { element, isRolling, isSmall, to, words } of LINES) {
+					const isLive = t > words[0].at - 0.1 && t < to + 0.25
+					element.style.display = isLive ? '' : 'none'
+					if (isLive)
+						for (const [i, { at }] of words.entries())
+							showWord(
+								element.children[i],
+								t,
+								at,
+								to,
+								isSmall ? 14 : isRolling ? 74 : 34,
+								isRolling,
+							)
+				}
+				// Dimming that keeps the type readable over brighter scenes.
+				const during = (from, to, fade = 0.3, rise = fade) =>
+					smooth((t - from) / rise) * (1 - smooth((t - to) / fade))
+				const scenes = during(CUE.scenes[0] - 0.05, CUE.alert - 0.25, 0.3, 1.2)
+				const wide = during(CUE.pull, CUE.alert - 0.3, 0.5)
+				const art = during(CUE.art[0] - 0.2, CUE.end - 0.3, 0.4, 1)
+				const title = Math.max(
+					during(CUE.logo - 0.1, CUE.day - 0.2),
+					smooth((t - CUE.end) / 0.4),
+				)
+				get('shade').style.background =
+					`radial-gradient(75% 85% at 0% 100%,rgb(0 0 0/${mix(0.85, 0.9, wide) * scenes}),transparent),radial-gradient(62% 78% at 0% 50%,rgb(0 0 0/${0.62 * art}),transparent),radial-gradient(60% 50% at 50% 42%,rgb(0 0 0/${0.35 * title}),transparent)`
+
+				const isEnd = t > CUE.layouts[0]
+				const from = isEnd ? CUE.end : CUE.logo
+				const second = isEnd ? CUE.endWord : CUE.logoWord
+				const to = isEnd ? 90 : CUE.day - 0.18
+				const hasMark = t > from - 0.25 && t < to + 0.3
+				get('mark').style.display = hasMark ? 'flex' : 'none'
+				get('mark').style.top = isEnd ? '400px' : '430px'
+				if (hasMark) {
+					drawLogo(t, from, second, to)
+					showWord(get('w1'), t, from, to)
+					showWord(get('w2'), t, second, to)
+				}
+				const hasNames = t > CUE.layouts[0] && t < CUE.scenes[0]
+				names.style.display = hasNames ? 'flex' : 'none'
+				if (hasNames)
+					for (const [i, element] of [...names.children].entries()) {
+						showWord(
+							element,
+							t,
+							CUE.layouts[0] + 0.12 + i * 0.05,
+							CUE.scenes[0] - 0.5,
+							14,
+						)
+						const isActive =
+							smooth((t - CUE.layouts[i] + 0.1) / 0.2) *
+							(i < 4 ? 1 - smooth((t - CUE.layouts[i + 1] + 0.1) / 0.2) : 1)
+						element.style.opacity *= mix(0.38, 1, isActive)
+					}
+				const hasDays = t > CUE.art[0] - 0.05 && t < CUE.end
+				days.style.display = hasDays ? 'flex' : 'none'
+				if (hasDays)
+					for (const [i, element] of [...days.children].entries()) {
+						showWord(element, t, CUE.art[0] + i * 0.03, CUE.end - 0.3, 14)
+						const at = CUE.art[i - FIRST_DAY] ?? 90
+						const next = CUE.art[i - FIRST_DAY + 1] ?? 90
+						const isActive =
+							smooth((t - at + 0.1) / 0.24) *
+							(1 - smooth((t - next + 0.1) / 0.24))
+						element.style.opacity *= mix(0.42, 1, isActive)
+					}
+				document.body.style.opacity = 1 - smooth((t - LENGTH + 1.1) / 0.8)
+			}
+		</script>
+	</body>
+</html>

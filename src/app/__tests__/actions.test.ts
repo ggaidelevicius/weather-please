@@ -21,9 +21,7 @@ vi.mock(import('../../server/rate-limit'), async (importOriginal) => {
 
 vi.mock('../../server/prisma', () => ({
 	prisma: {
-		formSubmission: {
-			create: vi.fn(),
-		},
+		orm: { public: { FormSubmission: { create: vi.fn() } } },
 	},
 }))
 
@@ -60,7 +58,7 @@ describe('submitForm', () => {
 			]),
 		)
 		vi.mocked(enforceRateLimit).mockResolvedValue({ ok: true })
-		vi.mocked(prisma.formSubmission.create).mockResolvedValue({
+		vi.mocked(prisma.orm.public.FormSubmission.create).mockResolvedValue({
 			createdAt: new Date(),
 			email: null,
 			id: 1,
@@ -84,7 +82,7 @@ describe('submitForm', () => {
 			message: expect.stringContaining('42'),
 			status: 'error',
 		})
-		expect(prisma.formSubmission.create).not.toHaveBeenCalled()
+		expect(prisma.orm.public.FormSubmission.create).not.toHaveBeenCalled()
 	})
 
 	it('rejects honeypot submissions', async () => {
@@ -94,7 +92,7 @@ describe('submitForm', () => {
 		)
 
 		expect(result).toEqual({ message: 'Message received', status: 'success' })
-		expect(prisma.formSubmission.create).not.toHaveBeenCalled()
+		expect(prisma.orm.public.FormSubmission.create).not.toHaveBeenCalled()
 	})
 
 	it('rejects invalid payloads', async () => {
@@ -107,27 +105,25 @@ describe('submitForm', () => {
 			message: expect.stringContaining('message'),
 			status: 'error',
 		})
-		expect(prisma.formSubmission.create).not.toHaveBeenCalled()
+		expect(prisma.orm.public.FormSubmission.create).not.toHaveBeenCalled()
 	})
 
 	it('accepts valid submissions', async () => {
 		const result = await submitForm(initialState, createFormData())
 
 		expect(result).toEqual({ message: 'Message received', status: 'success' })
-		expect(prisma.formSubmission.create).toHaveBeenCalledWith(
+		expect(prisma.orm.public.FormSubmission.create).toHaveBeenCalledWith(
 			expect.objectContaining({
-				data: expect.objectContaining({
-					locale: 'en',
-					message: 'Hello there',
-					userAgent: 'vitest',
-				}),
+				locale: 'en',
+				message: 'Hello there',
+				userAgent: 'vitest',
 			}),
 		)
 	})
 
 	it('reports storage failures as retryable errors', async () => {
 		using _log = vi.spyOn(console, 'error').mockImplementation(() => {})
-		vi.mocked(prisma.formSubmission.create).mockRejectedValueOnce(
+		vi.mocked(prisma.orm.public.FormSubmission.create).mockRejectedValueOnce(
 			new Error('Database unavailable'),
 		)
 

@@ -293,7 +293,9 @@ export const ChartTooltip = ({
 			style={{
 				left: `${(tooltip.x / CHART_WIDTH) * 100}%`,
 				top: `${(tooltip.y / CHART_HEIGHT) * 100}%`,
-				transform: 'translate(-50%, calc(-100% - 0.5rem))',
+				// Slides from its left end to its right end across the chart, so it never
+				// hangs over either side.
+				transform: `translate(${(tooltip.x / CHART_WIDTH) * -100}%, calc(-100% - 0.5rem))`,
 			}}
 		>
 			<span className="block font-semibold text-white">{tooltip.value}</span>

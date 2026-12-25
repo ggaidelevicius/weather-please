@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
 	SEASONAL_BACKGROUND_AUTOMATIC,
+	SEASONAL_BACKGROUND_DAILY_ART,
 	SeasonalEventId,
 } from '../../../seasonal-events/core/types'
 import {
@@ -10,13 +11,46 @@ import {
 	hasValidCoordinates,
 	repairConfig,
 } from '../config'
+import { DashboardLayout } from '../dashboard-layout'
+
+describe('dashboard layout configuration', () => {
+	it('defaults to clock', () => {
+		expect(createDefaultConfig().dashboardLayout).toBe(DashboardLayout.Clock)
+	})
+
+	it.each(Object.values(DashboardLayout))(
+		'accepts and preserves the %s layout',
+		(dashboardLayout) => {
+			const config = { ...createDefaultConfig(), dashboardLayout }
+
+			expect(configSchema.safeParse(config).success).toBe(true)
+			expect(repairConfig(config).dashboardLayout).toBe(dashboardLayout)
+		},
+	)
+
+	it.each([undefined, null, 'unsupported-layout'])(
+		'repairs the layout %s to clock without resetting preferences',
+		(dashboardLayout) => {
+			expect(
+				repairConfig({
+					...createDefaultConfig(),
+					dashboardLayout,
+					daysToRetrieve: '7',
+				}),
+			).toMatchObject({
+				dashboardLayout: DashboardLayout.Clock,
+				daysToRetrieve: '7',
+			})
+		},
+	)
+})
 
 describe('seasonal background configuration', () => {
-	it('defaults to automatic seasonal backgrounds', () => {
+	it('defaults to daily art that gives way to seasonal scenes', () => {
 		expect(createDefaultConfig().seasonalBackground).toBe(
-			SEASONAL_BACKGROUND_AUTOMATIC,
+			SEASONAL_BACKGROUND_DAILY_ART,
 		)
-		expect(createDefaultConfig().shouldPreferSeasonalBackgrounds).toBe(false)
+		expect(createDefaultConfig().shouldPreferSeasonalBackgrounds).toBe(true)
 	})
 
 	it.each([SEASONAL_BACKGROUND_AUTOMATIC, ...Object.values(SeasonalEventId)])(
@@ -71,6 +105,16 @@ describe('seasonal background configuration', () => {
 })
 
 describe('repairConfig', () => {
+	it.each([undefined, null, '80', -1, 101])(
+		'repairs the daily art vividness %s to the middle',
+		(dailyArtVividness) => {
+			expect(
+				repairConfig({ ...createDefaultConfig(), dailyArtVividness })
+					.dailyArtVividness,
+			).toBe(50)
+		},
+	)
+
 	it('repairs invalid fields while preserving valid preferences', () => {
 		const config = repairConfig({
 			daysToRetrieve: '900',

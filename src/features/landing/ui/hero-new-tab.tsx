@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import {
 	IconArrowLeft,
 	IconArrowRight,
+	IconMapPin,
 	IconPlus,
 	IconPuzzle,
 	IconReload,
@@ -15,13 +16,13 @@ import { useEffect, useState } from 'react'
 
 import type { Data } from '../../weather/model/types'
 
+import { getCurrentDateTime } from '../../../shared/lib/time'
 import { createSpoofedCalendarData } from '../../integrations/model/spoofed-calendar'
-import { UpcomingEvents } from '../../integrations/ui/upcoming-events'
 import { Hemisphere } from '../../seasonal-events/core/types'
 import { TileIdentifier } from '../../settings/model/tile-identifier'
 import { TemperatureUnit, UnitSystem } from '../../settings/model/unit-system'
-import { Tile } from '../../weather/ui/tile'
-import { HERO_FORECAST_LOCATION } from '../model/hero-location'
+import { SoftEdgeForecast } from '../../weather/ui/layouts/soft-edge-forecast'
+import { HeroEarth } from './hero-earth'
 import { LandingI18nProvider } from './landing-i18n-provider'
 import { SiteLogo } from './site-logo'
 
@@ -30,7 +31,6 @@ export const HERO_TAB_OPEN_DELAY_MS = 1850
 export const HeroNewTab = ({ forecast }: Readonly<{ forecast: Data }>) => {
 	const shouldReduceMotion = useReducedMotion()
 	const [scene, setScene] = useState<'idle' | 'open' | 'playing'>('idle')
-	const [calendarData] = useState(createSpoofedCalendarData)
 	const isOpen = scene === 'open'
 
 	useEffect(() => {
@@ -54,98 +54,70 @@ export const HeroNewTab = ({ forecast }: Readonly<{ forecast: Data }>) => {
 	return (
 		<LandingI18nProvider>
 			<div
-				aria-label="Weather Please open in a new browser tab, showing a three-day forecast and upcoming calendar events"
-				className="@container relative mx-auto mt-14 hidden h-(--hero-frame-height) w-[calc(100%-6rem)] max-w-248 overflow-hidden rounded-t-2xl border border-b-0 border-white/8 bg-dark-800 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)] [--hero-frame-height:35rem] [--hero-scale:tan(atan2(100cqw,1600px))] lg:block"
+				aria-label="Weather Please open in a new browser tab, showing a five-day forecast and upcoming calendar events over the turning Earth at sunrise"
+				className="@container relative mx-auto mt-14 hidden h-(--hero-frame-height) w-[calc(100%-6rem)] max-w-248 rounded-t-2xl border border-b-0 border-white/8 bg-dark-800 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)] [--hero-frame-height:35rem] [--hero-scale:tan(atan2(100cqw,1600px))] lg:block"
 				data-hero-new-tab={scene}
 				role="img"
 			>
-				{/* Laid out at a 1600px desktop size and scaled to fit, so the tiles stay
-			    centred exactly as in the app. */}
-				<div
-					className="pointer-events-none absolute top-0 left-1/2 flex h-[calc(var(--hero-frame-height)/var(--hero-scale))] w-400 origin-top -translate-x-1/2 scale-(--hero-scale) flex-col select-none"
-					inert
-				>
-					<div className="flex h-10.5 shrink-0 items-end gap-0.5 bg-[#18191b] px-2.5">
-						<BrowserTab
-							icon={<span className="size-4 rounded bg-[#5f6368]" />}
-							isActive={!isOpen}
-							label="Inbox"
-						/>
-						<BrowserTab
-							className={clsx(
-								'transition-[width,opacity,padding] duration-400 ease-out',
-								!isOpen && 'w-0! px-0! opacity-0',
-							)}
-							icon={<SiteLogo size={16} />}
-							isActive={isOpen}
-							label="New tab"
-						/>
-						<div className="relative ml-1 flex size-7.5 items-center justify-center self-center rounded-full text-[#bdc1c6]">
-							{scene === 'playing' && (
-								<>
-									<span className="absolute inset-0 animate-hero-new-tab-hover rounded-full bg-white/12" />
-									<HeroCursor />
-								</>
-							)}
-							<IconPlus className="relative" size={18} />
+				{/* Kept out of the rounded layer below, because Chrome ignores the masks
+			    on the blur inside rounded corners. The top is the height of the
+			    browser's toolbars. */}
+				<div className="absolute inset-x-0 top-[calc(5.375rem*var(--hero-scale))] bottom-0 isolate overflow-hidden [--edge-scale:var(--hero-scale)]">
+					<HeroEarth isOpen={isOpen} />
+				</div>
+				{/* Laid out at a 1600px desktop size and scaled to fit, so the
+			    layout matches the app. */}
+				<div className="absolute inset-0 overflow-hidden rounded-t-[inherit]">
+					<div
+						className="pointer-events-none absolute top-0 left-1/2 flex h-[calc(var(--hero-frame-height)/var(--hero-scale))] w-400 origin-top -translate-x-1/2 scale-(--hero-scale) flex-col select-none"
+						inert
+					>
+						<div className="flex h-10.5 shrink-0 items-end gap-0.5 bg-[#18191b] px-2.5">
+							<BrowserTab
+								icon={<span className="size-4 rounded bg-[#5f6368]" />}
+								isActive={!isOpen}
+								label="Inbox"
+							/>
+							<BrowserTab
+								className={clsx(
+									'transition-[width,opacity,padding] duration-400 ease-out',
+									!isOpen && 'w-0! px-0! opacity-0',
+								)}
+								icon={<SiteLogo size={16} />}
+								isActive={isOpen}
+								label="New tab"
+							/>
+							<div className="relative ml-1 flex size-7.5 items-center justify-center self-center rounded-full text-[#bdc1c6]">
+								{scene === 'playing' && (
+									<>
+										<span className="absolute inset-0 animate-hero-new-tab-hover rounded-full bg-white/12" />
+										<HeroCursor />
+									</>
+								)}
+								<IconPlus className="relative" size={18} />
+							</div>
 						</div>
-					</div>
-					<div className="flex h-11 shrink-0 items-center gap-4 bg-[#35363a] px-3.5 text-[#9aa0a6]">
-						<IconArrowLeft size={16} />
-						<IconArrowRight size={16} />
-						<IconReload size={16} />
-						<div
-							className={clsx(
-								'flex h-7.5 flex-1 items-center rounded-full bg-[#202124] px-3.5 text-[13px]',
-								isOpen && 'ring-2 ring-[#8ab4f8]',
-							)}
-						>
-							Search Google or type a URL
+						<div className="flex h-11 shrink-0 items-center gap-4 bg-[#35363a] px-3.5 text-[#9aa0a6]">
+							<IconArrowLeft size={16} />
+							<IconArrowRight size={16} />
+							<IconReload size={16} />
+							<div
+								className={clsx(
+									'flex h-7.5 flex-1 items-center rounded-full bg-[#202124] px-3.5 text-[13px]',
+									isOpen && 'ring-2 ring-[#8ab4f8]',
+								)}
+							>
+								Search Google or type a URL
+							</div>
+							<IconPuzzle size={16} />
 						</div>
-						<IconPuzzle size={16} />
-					</div>
-					<div className="relative flex-1 bg-dark-800">
-						{isOpen ? (
-							<>
-								<div className="absolute inset-0 flex items-center justify-center gap-5">
-									{forecast.map((day, index) => (
-										<div className="w-64" key={day.day}>
-											<Tile
-												{...day}
-												delayBaseline={
-													shouldReduceMotion ? 0 : TILE_DELAY_SECONDS
-												}
-												hemisphere={Hemisphere.Southern}
-												identifier={TileIdentifier.Day}
-												index={index}
-												isSeasonalEventBackgroundEnabled={
-													isSeasonalEventDisabled
-												}
-												isSeasonalEventEnabled={isSeasonalEventDisabled}
-												onToggleSeasonalEvent={ignoreSeasonalEventToggle}
-												onToggleSeasonalEventBackground={
-													ignoreSeasonalEventToggle
-												}
-												showSeasonalEvents={false}
-												showSeasonalTileGlow={false}
-												temperatureUnit={TemperatureUnit.Celsius}
-												timeZone={HERO_FORECAST_LOCATION.timeZone}
-												unitSystem={UnitSystem.Metric}
-											/>
-										</div>
-									))}
-								</div>
-								<div className="absolute top-6 right-5.5">
-									<UpcomingEvents
-										accounts={calendarData.accounts}
-										events={calendarData.events.slice(0, HERO_EVENT_COUNT)}
-										locale="en"
-									/>
-								</div>
-							</>
-						) : (
-							<PreviousPage />
-						)}
+						<div className="relative flex-1">
+							{isOpen ? (
+								<HeroDashboard forecast={forecast} />
+							) : (
+								<PreviousPage />
+							)}
+						</div>
 					</div>
 				</div>
 			</div>
@@ -153,13 +125,58 @@ export const HeroNewTab = ({ forecast }: Readonly<{ forecast: Data }>) => {
 	)
 }
 
-// Tiles start their entrance just after the tab opens, on the cursor's press.
-const TILE_DELAY_SECONDS = 0.1
-// Enough to show the calendar without crowding the tiles.
-const HERO_EVENT_COUNT = 3
+const HERO_EVENT_IDS = new Set([
+	'spoof-coffee',
+	'spoof-dentist',
+	'spoof-one-on-one',
+	'spoof-standup',
+])
 
-const isSeasonalEventDisabled = () => false
-const ignoreSeasonalEventToggle = () => undefined
+const SEASONAL_DAY_SETTINGS = {
+	hemisphere: Hemisphere.Southern,
+	isSeasonalEventBackgroundEnabled: () => false,
+	isSeasonalEventEnabled: () => false,
+	onToggleSeasonalEvent: () => undefined,
+	onToggleSeasonalEventBackground: () => undefined,
+	showSeasonalEvents: false,
+}
+
+const HeroDashboard = ({ forecast }: Readonly<{ forecast: Data }>) => {
+	const [{ accounts, events }] = useState(createSpoofedCalendarData)
+	const [today] = useState(getCurrentDateTime)
+
+	return (
+		<div className="absolute inset-0">
+			<SoftEdgeForecast
+				accounts={accounts}
+				// The forecast is for Perth, so its days start at Perth's midnight.
+				// Counting from the visitor's own date keeps the day names right.
+				days={forecast.map((day, index) => ({
+					...day,
+					day: today.add({ days: index }).startOfDay().epochMilliseconds / 1000,
+				}))}
+				delay={0}
+				events={events.filter(({ id }) => HERO_EVENT_IDS.has(id))}
+				identifier={TileIdentifier.Day}
+				locale="en"
+				location={
+					<p className="flex items-center gap-1.25 text-xs text-(--location-text)">
+						<IconMapPin
+							aria-hidden
+							className="shrink-0"
+							size={11}
+							strokeWidth={2}
+						/>
+						Perth, Western Australia
+					</p>
+				}
+				seasonalDaySettings={SEASONAL_DAY_SETTINGS}
+				temperatureUnit={TemperatureUnit.Celsius}
+				unitSystem={UnitSystem.Metric}
+			/>
+		</div>
+	)
+}
 
 const BrowserTab = ({
 	className,

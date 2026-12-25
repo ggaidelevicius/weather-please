@@ -1,5 +1,3 @@
-import type { Prisma } from '../generated/prisma/client'
-
 import { getCurrentInstant } from '../shared/lib/time'
 import { prisma } from './prisma'
 
@@ -60,30 +58,27 @@ export const enforceRateLimit = async (
 
 	const rule = RATE_LIMIT_RULES[options.scope]
 	const now = getCurrentInstant()
-	const windowStart = now.subtract({ milliseconds: rule.windowMs }).toString()
+	const windowStart = new Date(now.epochMilliseconds - rule.windowMs)
 
 	try {
 		// Serializable isolation prevents concurrent requests from both passing
 		// the count check; a serialization conflict rejects and fails closed below.
-		const result = await prisma.$transaction(
-			async (tx: Prisma.TransactionClient) => {
+		const result = await prisma.transaction(
+			async (tx) => {
+				const recentEntries = tx.orm.public.RateLimitEntry.where({
+					key,
+				}).where((entry) => entry.createdAt.gte(windowStart))
+
 				// Count requests in the current window
-				const recentCount = await tx.rateLimitEntry.count({
-					where: {
-						createdAt: { gte: windowStart },
-						key,
-					},
-				})
+				const { recentCount } = await recentEntries.aggregate((aggregate) => ({
+					recentCount: aggregate.count(),
+				}))
 
 				if (recentCount >= rule.maxRequests) {
 					// Find the oldest entry in the window to calculate retry time
-					const oldestEntry = await tx.rateLimitEntry.findFirst({
-						orderBy: { createdAt: 'asc' },
-						where: {
-							createdAt: { gte: windowStart },
-							key,
-						},
-					})
+					const oldestEntry = await recentEntries
+						.orderBy((entry) => entry.createdAt.asc())
+						.first()
 
 					const retryAfter = oldestEntry
 						? Math.max(
@@ -101,9 +96,7 @@ export const enforceRateLimit = async (
 				}
 
 				// Record this request
-				await tx.rateLimitEntry.create({
-					data: { key },
-				})
+				await tx.orm.public.RateLimitEntry.create({ key })
 
 				return { ok: true as const }
 			},
@@ -135,15 +128,11 @@ const cleanupExpiredEntries = async (): Promise<void> => {
 	const maxWindowMs = Math.max(
 		...Object.values(RATE_LIMIT_RULES).map((r) => r.windowMs),
 	)
-	const cutoff = getCurrentInstant()
-		.subtract({ milliseconds: maxWindowMs })
-		.toString()
+	const cutoff = new Date(getCurrentInstant().epochMilliseconds - maxWindowMs)
 
-	await prisma.rateLimitEntry.deleteMany({
-		where: {
-			createdAt: { lt: cutoff },
-		},
-	})
+	await prisma.orm.public.RateLimitEntry.where((entry) =>
+		entry.createdAt.lt(cutoff),
+	).deleteAndCount()
 }
 
 export type { RateLimitScope }

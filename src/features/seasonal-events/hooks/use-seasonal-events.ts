@@ -1,16 +1,25 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
+import type { DailyArtSettings } from '../../daily-art/model/daily-art'
+import type { DailyArtBackground } from '../../daily-art/render/launch-daily-art'
 import type {
 	SeasonalBackground,
+	SeasonalEffectId,
 	SeasonalEventLocation,
 	SeasonalEventOverride,
 } from '../core/types'
 
 import { getCurrentDate, getCurrentDateTime } from '../../../shared/lib/time'
+import {
+	getDailyArtDay,
+	getDailyArtId,
+	MIDDLE_VIVIDNESS,
+} from '../../daily-art/model/daily-art'
 import { applySeasonalEventEffectBlur } from '../core/effect-blur'
 import {
 	Hemisphere,
 	SEASONAL_BACKGROUND_AUTOMATIC,
+	SEASONAL_BACKGROUND_DAILY_ART,
 	SEASONAL_EVENT_OVERRIDE_NONE,
 	SeasonalEventId,
 } from '../core/types'
@@ -19,6 +28,7 @@ import { hasSouthernBackground, isLikelySoftwareRenderer } from '../core/utils'
 type SeasonalEventsModule = typeof import('../core/seasonal-events-module')
 
 type UseSeasonalEventsOptions = {
+	dailyArt?: DailyArtSettings
 	enabledEvents?: Set<SeasonalEventId>
 	hemisphere?: Hemisphere
 	isEnabled: boolean
@@ -42,6 +52,7 @@ const loadSeasonalEventsModule = () => {
 }
 
 export const useSeasonalEvents = ({
+	dailyArt,
 	enabledEvents,
 	hemisphere,
 	isEnabled,
@@ -56,6 +67,7 @@ export const useSeasonalEvents = ({
 	const [dateKey, setDateKey] = useState(() => getCurrentDate().toString())
 	const [activeEvent, setActiveEvent] = useState<null | SeasonalEventId>()
 	const shouldResolveActiveEvent = isHydrated && isEnabled && isOnboarded
+	const usesDailyArt = seasonalBackground === SEASONAL_BACKGROUND_DAILY_ART
 	if (!shouldResolveActiveEvent && activeEvent !== undefined) {
 		setActiveEvent(undefined)
 	}
@@ -68,9 +80,17 @@ export const useSeasonalEvents = ({
 		isOnboarded &&
 		(!shouldUseSeasonalBackground || activeEvent !== undefined)
 	const fallbackBackground = hasPermanentBackground ? seasonalBackground : null
-	const effectiveActiveEvent = canShowBackground
+	const effectiveActiveEvent: null | SeasonalEffectId = canShowBackground
 		? ((shouldUseSeasonalBackground ? activeEvent : null) ?? fallbackBackground)
 		: null
+	const dailyArtDay = getDailyArtDay(Temporal.PlainDate.from(dateKey))
+	const dailyArtId =
+		effectiveActiveEvent === SEASONAL_BACKGROUND_DAILY_ART && dailyArt
+			? getDailyArtId({ ...dailyArt, day: dailyArtDay })
+			: null
+	const dailyArtVividness = dailyArt?.dailyArtVividness ?? MIDDLE_VIVIDNESS
+	const dailyArtVividnessRef = useRef(dailyArtVividness)
+	const dailyArtBackgroundRef = useRef<DailyArtBackground | null>(null)
 	const effectHemisphere = hasSouthernBackground(effectiveActiveEvent)
 		? (hemisphere ?? Hemisphere.Northern)
 		: undefined
@@ -123,8 +143,11 @@ export const useSeasonalEvents = ({
 		shouldResolveActiveEvent,
 	])
 
+	const shouldFollowDate =
+		shouldResolveActiveEvent || (usesDailyArt && isHydrated && isOnboarded)
+
 	useEffect(() => {
-		if (!shouldResolveActiveEvent) {
+		if (!shouldFollowDate) {
 			return
 		}
 
@@ -151,13 +174,16 @@ export const useSeasonalEvents = ({
 				clearTimeout(timeoutId)
 			}
 		}
-	}, [shouldResolveActiveEvent])
+	}, [shouldFollowDate])
 
 	useEffect(() => {
 		if (isLikelySoftwareRenderer()) {
 			return
 		}
-		if (!effectiveActiveEvent) {
+		if (
+			!effectiveActiveEvent ||
+			effectiveActiveEvent === SEASONAL_BACKGROUND_DAILY_ART
+		) {
 			return
 		}
 		let cleanup = () => {}
@@ -196,6 +222,44 @@ export const useSeasonalEvents = ({
 			cleanup()
 		}
 	}, [effectiveActiveEvent, effectHemisphere, effectLatitude, effectLongitude])
+
+	useEffect(() => {
+		if (!dailyArtId || isLikelySoftwareRenderer()) {
+			return
+		}
+		let hasCanceled = false
+
+		const showDailyArt = async () => {
+			try {
+				const { launchDailyArt } =
+					await import('../../daily-art/render/launch-daily-art')
+				if (hasCanceled) {
+					return
+				}
+				dailyArtBackgroundRef.current = launchDailyArt({
+					day: dailyArtDay,
+					id: dailyArtId,
+					vividness: dailyArtVividnessRef.current,
+				})
+			} catch (error) {
+				console.error('Failed to load daily art', error)
+			}
+		}
+
+		void showDailyArt()
+
+		return () => {
+			hasCanceled = true
+			dailyArtBackgroundRef.current?.dispose()
+			dailyArtBackgroundRef.current = null
+		}
+	}, [dailyArtDay, dailyArtId])
+
+	// Recolours the picture in place, so it does not start again.
+	useEffect(() => {
+		dailyArtVividnessRef.current = dailyArtVividness
+		dailyArtBackgroundRef.current?.setVividness(dailyArtVividness)
+	}, [dailyArtVividness])
 
 	useEffect(() => {
 		if (!effectiveActiveEvent || typeof document === 'undefined') {

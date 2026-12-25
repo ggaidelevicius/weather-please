@@ -11,7 +11,7 @@ import {
 } from '../../weather/api/weather-api'
 import { HERO_FORECAST_LOCATION } from './hero-location'
 
-export const HERO_FORECAST_DAY_COUNT = 3
+export const HERO_FORECAST_DAY_COUNT = 5
 
 export type HeroForecast = Readonly<{
 	forecast: Data
@@ -82,6 +82,8 @@ const SAMPLE_DAYS = [
 	{ description: 1, max: 24, min: 13, rain: 0, uv: 9, wind: 18 },
 	{ description: 0, max: 27, min: 15, rain: 0, uv: 10, wind: 22 },
 	{ description: 2, max: 22, min: 14, rain: 10, uv: 8, wind: 16 },
+	{ description: 61, max: 19, min: 12, rain: 80, uv: 4, wind: 24 },
+	{ description: 1, max: 23, min: 12, rain: 5, uv: 9, wind: 15 },
 ] as const
 
 // A mild spring day from late morning: warm afternoon, cool night.

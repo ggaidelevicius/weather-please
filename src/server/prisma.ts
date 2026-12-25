@@ -1,21 +1,20 @@
+import postgres from '@prisma/orm-postgres/runtime'
+import { contractFromJson } from '@prisma/orm-postgres/static'
 import 'dotenv/config'
-import { PrismaPg } from '@prisma/adapter-pg'
 
-import { PrismaClient } from '../generated/prisma/client'
+import type { Contract } from '../../prisma/contract/contract'
 
-const connectionString = process.env.DATABASE_URL
+import contractJson from '../../prisma/contract/contract.json'
 
-if (!connectionString) {
+const url = process.env.DATABASE_URL
+
+if (!url) {
 	throw new Error(
 		'DATABASE_URL environment variable is not set. Please configure your database connection.',
 	)
 }
 
-const adapter = new PrismaPg({ connectionString })
-
-const prisma = new PrismaClient({
-	adapter,
-	log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
+export const prisma = postgres({
+	contract: contractFromJson<Contract>(contractJson),
+	url,
 })
-
-export { prisma }

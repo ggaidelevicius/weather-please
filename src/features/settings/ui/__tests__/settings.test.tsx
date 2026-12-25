@@ -1,58 +1,76 @@
 import type { ReactNode } from 'react'
 
+import { i18n } from '@lingui/core'
+import { I18nProvider } from '@lingui/react'
 import {
+	act,
 	cleanup,
 	fireEvent,
-	render,
+	render as renderWithoutProvider,
 	screen,
 	within,
 } from '@testing-library/react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type {
 	CalendarAccountSummary,
 	CalendarConnection,
 } from '../../../integrations/hooks/use-calendar-connection'
 import type { Config } from '../../model/config'
-import type { IntegrationsPromo } from '../settings'
 
 import { AsyncStatus } from '../../../../shared/hooks/async-status'
+import { DailyArtId } from '../../../daily-art/model/daily-art'
 import { CalendarAccountCategory } from '../../../integrations/model/account-category'
 import { CalendarProvider } from '../../../integrations/model/calendar-provider'
 import {
 	Hemisphere,
 	HEMISPHERE_OVERRIDE_NONE,
 	SEASONAL_BACKGROUND_AUTOMATIC,
+	SEASONAL_BACKGROUND_DAILY_ART,
 	SEASONAL_EVENT_OVERRIDE_NONE,
 	SeasonalEventId,
 } from '../../../seasonal-events/core/types'
 import { BOOLEAN_CONFIG_DEFAULTS } from '../../model/boolean-settings'
+import { DashboardLayout } from '../../model/dashboard-layout'
 import { TileIdentifier } from '../../model/tile-identifier'
 import { TemperatureUnit, UnitSystem } from '../../model/unit-system'
 import { GeneralSettingsSection } from '../sections/general-settings'
 import { Settings } from '../settings'
 
+vi.mock('@lingui/core/macro', () => ({
+	msg: ([message]: TemplateStringsArray) => ({ id: message, message }),
+}))
+
 vi.mock('@lingui/react/macro', () => ({
 	Trans: ({ children }: { children: ReactNode }) => children,
 }))
+
+beforeEach(() => i18n.loadAndActivate({ locale: 'en', messages: {} }))
+
+const render = (ui: ReactNode) =>
+	renderWithoutProvider(ui, {
+		wrapper: ({ children }: { children: ReactNode }) => (
+			<I18nProvider i18n={i18n}>{children}</I18nProvider>
+		),
+	})
 
 const renderSettings = ({
 	calendarConnection = createCalendarConnection(),
 	handleChange = vi.fn(),
 	input = createConfig(),
-	integrationsPromo = createIntegrationsPromo(),
+	onOpen = vi.fn(),
 }: {
 	calendarConnection?: CalendarConnection
 	handleChange?: (k: keyof Config, v: Config[keyof Config]) => void
 	input?: Config
-	integrationsPromo?: IntegrationsPromo
+	onOpen?: () => void
 } = {}) =>
 	render(
 		<Settings
 			calendarConnection={calendarConnection}
 			handleChange={handleChange}
 			input={input}
-			integrationsPromo={integrationsPromo}
+			onOpen={onOpen}
 		/>,
 	)
 
@@ -208,6 +226,7 @@ describe('Settings modal navigation', () => {
 		).toHaveValue(SEASONAL_BACKGROUND_AUTOMATIC)
 		expect(options).toHaveLength(expectedValues.length)
 		const labels = options.map((option) => option.textContent)
+		expect(labels.shift()).toBe('Automatic (seasonal)')
 		expect(labels).toEqual(
 			labels.toSorted((left, right) => (left ?? '').localeCompare(right ?? '')),
 		)
@@ -272,6 +291,164 @@ describe('Settings modal navigation', () => {
 
 		rerender(<GeneralSettingsSection {...props} />)
 		expect(screen.queryByLabelText(switchLabel)).not.toBeInTheDocument()
+	})
+
+	it('lists layouts alphabetically in whichever language is shown', () => {
+		const getLayouts = () =>
+			within(screen.getByLabelText('Layout'))
+				.getAllByRole('option')
+				.map((option) => option.textContent)
+		render(
+			<GeneralSettingsSection
+				handleChange={vi.fn()}
+				hasSoftwareRenderer={true}
+				input={createConfig()}
+				localeKeys={['en']}
+			/>,
+		)
+		expect(getLayouts()).toEqual([
+			'Caption',
+			'Clock',
+			'Dock',
+			'Soft edge',
+			'Tiles',
+		])
+
+		act(() =>
+			i18n.loadAndActivate({
+				locale: 'de',
+				messages: { Caption: 'Textzeile', Clock: 'Uhr', Tiles: 'Kacheln' },
+			}),
+		)
+		expect(getLayouts()).toEqual([
+			'Dock',
+			'Kacheln',
+			'Soft edge',
+			'Textzeile',
+			'Uhr',
+		])
+	})
+
+	it('switches daily art on and off from its own section', () => {
+		const handleChange = vi.fn()
+		const props = {
+			handleChange,
+			hasSoftwareRenderer: true,
+			input: createConfig(),
+			localeKeys: ['en' as const],
+		}
+		const { rerender } = render(<GeneralSettingsSection {...props} />)
+		const switchLabel = 'Show a new background every day'
+
+		expect(screen.getByLabelText(switchLabel)).not.toBeChecked()
+		expect(
+			screen.queryByRole('checkbox', { name: 'Silk' }),
+		).not.toBeInTheDocument()
+		fireEvent.click(screen.getByLabelText(switchLabel))
+		// Seasonal scenes were showing, so they carry on.
+		expect(handleChange).toHaveBeenCalledWith(
+			'shouldPreferSeasonalBackgrounds',
+			true,
+		)
+		expect(handleChange).toHaveBeenLastCalledWith(
+			'seasonalBackground',
+			SEASONAL_BACKGROUND_DAILY_ART,
+		)
+
+		rerender(
+			<GeneralSettingsSection
+				{...props}
+				input={{
+					...props.input,
+					seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
+				}}
+			/>,
+		)
+		expect(screen.getByLabelText(switchLabel)).toBeChecked()
+		expect(screen.queryByLabelText('Background style')).not.toBeInTheDocument()
+		fireEvent.click(screen.getByLabelText(switchLabel))
+		expect(handleChange).toHaveBeenLastCalledWith(
+			'seasonalBackground',
+			SEASONAL_BACKGROUND_AUTOMATIC,
+		)
+	})
+
+	it('lets people tick the daily art styles they want', () => {
+		const handleChange = vi.fn()
+		const props = {
+			handleChange,
+			hasSoftwareRenderer: true,
+			input: {
+				...createConfig(),
+				seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
+			},
+			localeKeys: ['en' as const],
+		}
+		const { rerender } = render(<GeneralSettingsSection {...props} />)
+		const styles = screen.getAllByRole('checkbox', {
+			name: /^(?!Show a new background)/,
+		})
+		expect(styles).toHaveLength(Object.values(DailyArtId).length)
+		for (const style of styles) expect(style).toBeChecked()
+
+		rerender(
+			<GeneralSettingsSection
+				{...props}
+				input={{ ...props.input, dailyArtSelection: [DailyArtId.Silk] }}
+			/>,
+		)
+		fireEvent.click(screen.getByRole('checkbox', { name: 'Agate' }))
+		expect(handleChange).toHaveBeenLastCalledWith('dailyArtSelection', [
+			DailyArtId.Agate,
+			DailyArtId.Silk,
+		])
+		handleChange.mockClear()
+		// At least one style always stays chosen.
+		fireEvent.click(screen.getByRole('checkbox', { name: 'Silk' }))
+		expect(handleChange).not.toHaveBeenCalled()
+	})
+
+	it('scales daily art from muted to vivid', () => {
+		const handleChange = vi.fn()
+		render(
+			<GeneralSettingsSection
+				handleChange={handleChange}
+				hasSoftwareRenderer={true}
+				input={{
+					...createConfig(),
+					seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
+				}}
+				localeKeys={['en']}
+			/>,
+		)
+
+		const slider = screen.getByRole('slider', { name: 'Colour mood' })
+		expect(slider).toHaveValue('50')
+		fireEvent.change(slider, { target: { value: '80' } })
+		expect(handleChange).toHaveBeenLastCalledWith('dailyArtVividness', 80)
+	})
+
+	it('chooses between daily art and the seasonal scene on seasonal dates', () => {
+		const handleChange = vi.fn()
+		render(
+			<GeneralSettingsSection
+				handleChange={handleChange}
+				hasSoftwareRenderer={true}
+				input={{
+					...createConfig(),
+					seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
+				}}
+				localeKeys={['en']}
+			/>,
+		)
+
+		const seasonalDates = screen.getByLabelText('On seasonal dates')
+		expect(seasonalDates).toHaveDisplayValue('Keep the daily art')
+		fireEvent.change(seasonalDates, { target: { value: 'scene' } })
+		expect(handleChange).toHaveBeenLastCalledWith(
+			'shouldPreferSeasonalBackgrounds',
+			true,
+		)
 	})
 
 	it('keeps General background controls available when seasonal events are disabled', () => {
@@ -473,21 +650,16 @@ describe('Settings modal navigation', () => {
 		)
 	})
 
-	it('reports settings opening and integrations views for the calendar promo', () => {
-		const integrationsPromo = createIntegrationsPromo({
-			shouldHighlightIntegrations: true,
-		})
+	it('reports when settings opens', () => {
+		const onOpen = vi.fn()
 
-		renderSettings({ integrationsPromo })
+		renderSettings({ onOpen })
+
+		expect(onOpen).not.toHaveBeenCalled()
 
 		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
 
-		expect(integrationsPromo.onSettingsOpened).toHaveBeenCalled()
-		expect(integrationsPromo.onIntegrationsViewed).not.toHaveBeenCalled()
-
-		fireEvent.click(screen.getByRole('button', { name: 'Integrations' }))
-
-		expect(integrationsPromo.onIntegrationsViewed).toHaveBeenCalled()
+		expect(onOpen).toHaveBeenCalledOnce()
 	})
 
 	it('shows the CAMS explainer in a help popover', () => {
@@ -523,15 +695,6 @@ const createCalendarAccount = (
 	...overrides,
 })
 
-const createIntegrationsPromo = (
-	overrides: Partial<IntegrationsPromo> = {},
-): IntegrationsPromo => ({
-	onIntegrationsViewed: vi.fn(),
-	onSettingsOpened: vi.fn(),
-	shouldHighlightIntegrations: false,
-	...overrides,
-})
-
 const createCalendarConnection = (
 	overrides: Partial<CalendarConnection> = {},
 ): CalendarConnection => ({
@@ -552,6 +715,9 @@ const createCalendarConnection = (
 
 const createConfig = (): Config => ({
 	...BOOLEAN_CONFIG_DEFAULTS,
+	dailyArtSelection: Object.values(DailyArtId),
+	dailyArtVividness: 50,
+	dashboardLayout: DashboardLayout.Tiles,
 	daysToRetrieve: '3',
 	hemisphereOverride: HEMISPHERE_OVERRIDE_NONE,
 	identifier: TileIdentifier.Day,
@@ -561,6 +727,7 @@ const createConfig = (): Config => ({
 	lon: '115.8613',
 	seasonalBackground: SEASONAL_BACKGROUND_AUTOMATIC,
 	seasonalEventOverride: SEASONAL_EVENT_OVERRIDE_NONE,
+	shouldPreferSeasonalBackgrounds: false,
 	temperatureUnit: TemperatureUnit.Celsius,
 	unitSystem: UnitSystem.Metric,
 })

@@ -1,4 +1,8 @@
-import type { HemisphereOverride, SeasonalEventOverride } from './types'
+import type {
+	HemisphereOverride,
+	SeasonalEffectId,
+	SeasonalEventOverride,
+} from './types'
 
 import { Hemisphere, HEMISPHERE_OVERRIDE_NONE, SeasonalEventId } from './types'
 
@@ -8,7 +12,7 @@ const EVENTS_WITH_SOUTHERN_BACKGROUND: ReadonlySet<string> = new Set([
 ])
 
 export const hasSouthernBackground = (
-	eventId: null | SeasonalEventOverride,
+	eventId: null | SeasonalEffectId | SeasonalEventOverride,
 ): boolean => eventId !== null && EVENTS_WITH_SOUTHERN_BACKGROUND.has(eventId)
 
 /**

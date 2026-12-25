@@ -38,13 +38,20 @@ export const SEASONAL_EVENT_OVERRIDE_NONE = 'none' as const
 
 export const SEASONAL_BACKGROUND_AUTOMATIC = 'automatic' as const
 
+export const SEASONAL_BACKGROUND_DAILY_ART = 'daily-art' as const
+
 export const HEMISPHERE_OVERRIDE_NONE = 'none' as const
 
 export type HemisphereOverride = Hemisphere | typeof HEMISPHERE_OVERRIDE_NONE
 
 export type SeasonalBackground =
-	| SeasonalEventId
+	| SeasonalEffectId
 	| typeof SEASONAL_BACKGROUND_AUTOMATIC
+
+/** Anything that can be drawn behind the dashboard. */
+export type SeasonalEffectId =
+	| SeasonalEventId
+	| typeof SEASONAL_BACKGROUND_DAILY_ART
 
 export type SeasonalEvent = {
 	details?: SeasonalEventDetails

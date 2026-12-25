@@ -6,8 +6,11 @@ import { launchScene } from '../scene-kit/launch-scene'
 import { createEarthDayScene } from './earth-day-scene'
 
 export const launchEarthDayScene = async ({
+	container,
 	location,
 }: {
+	/** Shows the scene inside this element instead of behind the whole page. */
+	container?: HTMLElement
 	location?: SeasonalEventLocation
 }) => {
 	const landMap = new Image()
@@ -15,10 +18,12 @@ export const launchEarthDayScene = async ({
 	await landMap.decode()
 
 	return launchScene({
+		container,
 		createScene: ({ stage }) =>
 			createEarthDayScene({ landMap, location, stage }),
 		eventId: SeasonalEventId.EarthDay,
-		maxDpr: 1.35,
+		// A small picture can afford to be sharper.
+		maxDpr: container ? 2 : 1.35,
 		stillTime: 12,
 	})
 }

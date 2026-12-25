@@ -33,14 +33,21 @@ rebuild the extension after changing provider configuration.
 For Prisma CLI commands, export `DATABASE_URL` in your shell or put it in
 `.env`; Prisma's dotenv configuration reads `.env`, while Next.js also loads
 `.env.local`. A local PostgreSQL database is needed to submit bug reports, but
-generating types and compiling the website do not require a live database
-connection.
+compiling the website does not require a live database connection.
+
+After editing `prisma/schema.prisma`, run these in order and commit everything
+they write under `prisma`:
 
 ```bash
-pnpm db:generate
-pnpm db:migrate       # Local schema changes
-pnpm db:deploy        # Apply committed migrations to the configured database
+pnpm db:generate                 # Update the contract the client and types use
+pnpm db:plan --name add_field    # Write the migration
+pnpm db:migrate                  # Apply migrations to the configured database
 ```
+
+Add new enum values at the end of the enum, because Prisma compares their order
+with the database. A database that existed before Prisma 8 needs
+`pnpm exec prisma db sign` once before its first `pnpm db:migrate`. It checks
+that the tables match and records that, without changing them.
 
 For Google Calendar, create a **Chrome Extension** OAuth client in Google Cloud
 with the extension ID shown in `chrome://extensions`. The published Weather
@@ -126,8 +133,9 @@ Oxlint check, and tests.
 
 `pnpm build` and `pnpm build:extension` produce `extension/`. Load that
 directory as an unpacked extension to try the build locally. `pnpm build:web`
-produces the website build used by `pnpm start` and Vercel (through
-`vercel.json`).
+produces the website build used by `pnpm start` and Vercel. On Vercel,
+`vercel.json` applies any new migrations first, and a failed migration stops the
+deployment.
 
 Extension builds run in a temporary staging directory that contains only the
 `/demo` route and its shared page setup, so website pages and their bundles are
@@ -148,11 +156,39 @@ the public Chrome client registered for the published extension ID and checks
 that ID before writing the ZIP. The unpacked extension keeps its development
 configuration. Run `pnpm source:archive` separately if you need the source ZIP.
 Source packaging uses an explicit list of build inputs. Local environment files,
-credentials, symlinks, generated Prisma code, and generated outputs are
-excluded. The archive includes scripts, translations, schema/migrations, and the
-lockfile. Do not replace this policy with a recursive copy of the workspace
-root.
+credentials, symlinks, and generated outputs are excluded. The archive includes
+scripts, translations, schema/migrations, and the lockfile. Do not replace this
+policy with a recursive copy of the workspace root.
 
 A push to `main` whose latest commit message contains `(release)` creates its
 version tag and GitHub release. Upload the Chrome ZIP to the Chrome Web Store
 separately.
+
+## Promo material
+
+`scripts/promo` makes the store images, the homepage's pictures in
+`src/features/landing/images`, and the video by filming the real app with sample
+weather and calendar events. It needs `pnpm dev` running on port 3000, Google
+Chrome, and `ffmpeg`. Don't edit the app while it films, because the dev server
+reloads the page.
+
+```bash
+node scripts/promo/shots.mjs                   # App footage for the video
+node scripts/promo/music.mjs "path/to/song"    # Soundtrack, cut to length
+node scripts/promo/film.mjs video assets/youtube/promo.mp4
+node scripts/promo/film.mjs wall 22.1          # Wall of scenes for the images
+node scripts/promo/images.mjs                  # Store images in every language
+node scripts/promo/site.mjs                    # Pictures for the homepage
+```
+
+Run them in that order. `shots.mjs` also takes the names of the shots to film
+again, and `film.mjs still 3 12.5` makes a contact sheet of those moments. The
+song is not in the repository. `music.mjs` also needs Xcode's Swift and the
+Klevgrand Revolv plugin, which makes the reversed reverb that opens the video.
+
+The store description for each language is `description.txt`, beside its images
+in `assets/<language>`. Image text lives in `copy.mjs`, timing in `cues.js`, the
+video's text and camera moves in `film.html`, and the wall of scenes in
+`wall.js`. For `film.mjs`, a lower `CRF` gives higher quality and larger files
+(default 10). Git ignores the working files in `.promo/` and the rendered
+videos.

@@ -7,7 +7,13 @@ import {
 	WEATHER_TILE_MIN_WIDTH_PX,
 } from '../model/tile-grid'
 
+// Narrower screens show the calendar events above the tiles instead.
+const EVENTS_BESIDE_MIN_VIEWPORT_PX = 1024
+
+const EVENTS_WIDTH_PX = 320
+
 type UseWeatherTileGridParams = {
+	hasEventsBeside?: boolean
 	horizontalPadding?: number
 	tileCount: number
 }
@@ -17,6 +23,7 @@ type UseWeatherTileGridResult = {
 }
 
 export const useWeatherTileGrid = ({
+	hasEventsBeside = false,
 	horizontalPadding = 40,
 	tileCount,
 }: UseWeatherTileGridParams): UseWeatherTileGridResult => {
@@ -26,7 +33,10 @@ export const useWeatherTileGrid = ({
 		const updateColumnCount = () => {
 			setColumnCount(
 				getWeatherTileColumnCount({
-					availableWidth: getAvailableWidth({ horizontalPadding }),
+					availableWidth: getAvailableWidth({
+						hasEventsBeside,
+						horizontalPadding,
+					}),
 					tileCount,
 				}),
 			)
@@ -41,7 +51,7 @@ export const useWeatherTileGrid = ({
 			window.removeEventListener('resize', updateColumnCount)
 			window.visualViewport?.removeEventListener('resize', updateColumnCount)
 		}
-	}, [horizontalPadding, tileCount])
+	}, [hasEventsBeside, horizontalPadding, tileCount])
 
 	return {
 		gridStyle: {
@@ -51,10 +61,12 @@ export const useWeatherTileGrid = ({
 }
 
 type AvailableWidthParams = {
+	hasEventsBeside: boolean
 	horizontalPadding: number
 }
 
 const getAvailableWidth = ({
+	hasEventsBeside,
 	horizontalPadding,
 }: AvailableWidthParams): number => {
 	if (typeof window === 'undefined') {
@@ -66,5 +78,10 @@ const getAvailableWidth = ({
 		document.documentElement.clientWidth ||
 		window.innerWidth
 
-	return Math.max(0, viewportWidth - horizontalPadding)
+	const eventsWidth =
+		hasEventsBeside && viewportWidth >= EVENTS_BESIDE_MIN_VIEWPORT_PX
+			? EVENTS_WIDTH_PX
+			: 0
+
+	return Math.max(0, viewportWidth - horizontalPadding - eventsWidth)
 }

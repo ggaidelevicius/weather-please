@@ -48,6 +48,15 @@ describe('IdentifiedLocationIndicator', () => {
 		expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
 	})
 
+	it('always shows the location as text, even when the pill was closed', () => {
+		localStorage.setItem(STORAGE_KEY, 'false')
+		render(<IdentifiedLocationIndicator {...locationProps} variant="text" />)
+
+		expect(screen.getByText('Perth, Australia')).toBeVisible()
+		expect(screen.queryByRole('button')).toBeNull()
+		expect(localStorage.getItem(STORAGE_KEY)).toBe('false')
+	})
+
 	it('persists closing and opening across remounts', () => {
 		const setItem = vi.spyOn(Storage.prototype, 'setItem')
 		const first = render(<IdentifiedLocationIndicator {...locationProps} />, {

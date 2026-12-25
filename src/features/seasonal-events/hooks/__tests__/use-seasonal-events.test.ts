@@ -1,14 +1,17 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { launchDailyArt } from '../../../daily-art/render/launch-daily-art'
 import type {
 	SeasonalBackground,
 	SeasonalEventLocation,
 } from '../../core/types'
 
+import { DailyArtId } from '../../../daily-art/model/daily-art'
 import {
 	Hemisphere,
 	SEASONAL_BACKGROUND_AUTOMATIC,
+	SEASONAL_BACKGROUND_DAILY_ART,
 	SEASONAL_EVENT_OVERRIDE_NONE,
 	SeasonalEventId,
 } from '../../core/types'
@@ -16,6 +19,7 @@ import { useSeasonalEvents } from '../use-seasonal-events'
 
 const effects = vi.hoisted(() => ({
 	isSoftwareRenderer: vi.fn<() => boolean>(),
+	launchDailyArt: vi.fn<typeof launchDailyArt>(),
 	run: vi.fn<
 		(params: {
 			eventId: SeasonalEventId
@@ -32,6 +36,10 @@ vi.mock('../../core/seasonal-events-module', async (importOriginal) => ({
 	runSeasonalEvent: effects.run,
 }))
 
+vi.mock('../../../daily-art/render/launch-daily-art', () => ({
+	launchDailyArt: effects.launchDailyArt,
+}))
+
 vi.mock('../../core/utils', async (importOriginal) => ({
 	...(await importOriginal<typeof import('../../core/utils')>()),
 	isLikelySoftwareRenderer: effects.isSoftwareRenderer,
@@ -41,6 +49,9 @@ beforeEach(() => {
 	vi.useFakeTimers({ toFake: ['Date'] })
 	vi.setSystemTime(atLocalTime('2026-12-25T12:00:00'))
 	effects.isSoftwareRenderer.mockReset().mockReturnValue(false)
+	effects.launchDailyArt
+		.mockReset()
+		.mockReturnValue({ dispose: vi.fn(), setVividness: vi.fn() })
 	effects.run.mockReset().mockResolvedValue(vi.fn())
 })
 
@@ -929,3 +940,102 @@ const atLocalTime = (dateTime: string) =>
 	Temporal.PlainDateTime.from(dateTime).toZonedDateTime(
 		Temporal.Now.timeZoneId(),
 	).epochMilliseconds
+
+describe('daily art', () => {
+	const dailyArt = {
+		dailyArtSelection: [DailyArtId.Silk],
+		dailyArtVividness: 50,
+	}
+
+	it('draws the chosen style and removes it when the style changes', async () => {
+		const cleanup = vi.fn()
+		effects.launchDailyArt.mockReturnValue({
+			dispose: cleanup,
+			setVividness: vi.fn(),
+		})
+		const { rerender, result } = renderHook(
+			(style: DailyArtId) =>
+				useSeasonalEvents({
+					dailyArt: { ...dailyArt, dailyArtSelection: [style] },
+					isEnabled: false,
+					seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
+				}),
+			{ initialProps: DailyArtId.Silk },
+		)
+		await waitFor(() =>
+			expect(effects.launchDailyArt).toHaveBeenCalledExactlyOnceWith({
+				day: expect.any(Number),
+				id: DailyArtId.Silk,
+				vividness: 50,
+			}),
+		)
+		expect(result.current).toBe(SEASONAL_BACKGROUND_DAILY_ART)
+		expect(effects.run).not.toHaveBeenCalled()
+
+		rerender(DailyArtId.Agate)
+		await waitFor(() => expect(effects.launchDailyArt).toHaveBeenCalledTimes(2))
+		expect(cleanup).toHaveBeenCalledOnce()
+	})
+
+	it('recolours the picture without starting it again', async () => {
+		const background = { dispose: vi.fn(), setVividness: vi.fn() }
+		effects.launchDailyArt.mockReturnValue(background)
+		const { rerender } = renderHook(
+			(dailyArtVividness: number) =>
+				useSeasonalEvents({
+					dailyArt: { ...dailyArt, dailyArtVividness },
+					isEnabled: false,
+					seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
+				}),
+			{ initialProps: 50 },
+		)
+		await waitFor(() => expect(effects.launchDailyArt).toHaveBeenCalledOnce())
+
+		rerender(80)
+		expect(background.setVividness).toHaveBeenLastCalledWith(80)
+		expect(effects.launchDailyArt).toHaveBeenCalledOnce()
+		expect(background.dispose).not.toHaveBeenCalled()
+	})
+
+	it('gives way to the seasonal scene only when that is preferred', async () => {
+		const { rerender, result } = renderHook(
+			(shouldPreferSeasonalBackgrounds: boolean) =>
+				useSeasonalEvents({
+					dailyArt,
+					enabledEvents: new Set([SeasonalEventId.ChristmasDay]),
+					isEnabled: true,
+					seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
+					shouldPreferSeasonalBackgrounds,
+				}),
+			{ initialProps: true },
+		)
+		await waitFor(() =>
+			expect(result.current).toBe(SeasonalEventId.ChristmasDay),
+		)
+		await waitFor(() => expect(effects.run).toHaveBeenCalled())
+		expect(effects.launchDailyArt).not.toHaveBeenCalled()
+
+		rerender(false)
+		await waitFor(() => expect(effects.launchDailyArt).toHaveBeenCalledOnce())
+		expect(result.current).toBe(SEASONAL_BACKGROUND_DAILY_ART)
+	})
+
+	it('changes at midnight even when seasonal events are off', async () => {
+		vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
+		vi.setSystemTime(atLocalTime('2026-12-25T23:59:59'))
+		const { unmount } = renderHook(() =>
+			useSeasonalEvents({
+				dailyArt,
+				isEnabled: false,
+				seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
+			}),
+		)
+		await act(async () => vi.advanceTimersByTimeAsync(0))
+		await act(async () => vi.advanceTimersByTimeAsync(1_000))
+		await act(async () => vi.advanceTimersByTimeAsync(0))
+		const days = effects.launchDailyArt.mock.calls.map(([{ day }]) => day)
+		expect(days.at(-1)).toBe(days[0] + 1)
+		unmount()
+		expect(vi.getTimerCount()).toBe(0)
+	})
+})

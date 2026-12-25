@@ -4,10 +4,12 @@ import type { LocaleKey } from '../../../shared/lib/i18n'
 
 import { locales } from '../../../shared/lib/i18n'
 import { getCurrentTimestamp } from '../../../shared/lib/time'
+import { DailyArtId, MIDDLE_VIVIDNESS } from '../../daily-art/model/daily-art'
 import {
 	Hemisphere,
 	HEMISPHERE_OVERRIDE_NONE,
 	SEASONAL_BACKGROUND_AUTOMATIC,
+	SEASONAL_BACKGROUND_DAILY_ART,
 	SEASONAL_EVENT_OVERRIDE_NONE,
 	SeasonalEventId,
 } from '../../seasonal-events/core/types'
@@ -16,6 +18,7 @@ import {
 	BOOLEAN_CONFIG_DEFAULTS,
 	BOOLEAN_CONFIG_SCHEMA_SHAPE,
 } from './boolean-settings'
+import { DashboardLayout } from './dashboard-layout'
 import { TileIdentifier } from './tile-identifier'
 import { TemperatureUnit, UnitSystem } from './unit-system'
 
@@ -26,6 +29,9 @@ const LATITUDE_PATTERN = /^[-+]?(90(\.0+)?|[1-8]?\d(\.\d+)?)$/
 const LONGITUDE_PATTERN = /^[-+]?(180(\.0+)?|(1[0-7]\d|[1-9]?\d)(\.\d+)?)$/
 
 export const configSchema = z.object({
+	dailyArtSelection: z.array(z.enum(DailyArtId)).min(1),
+	dailyArtVividness: z.number().min(0).max(100),
+	dashboardLayout: z.enum(DashboardLayout),
 	daysToRetrieve: z.string().regex(/^[1-9]$/),
 	hemisphereOverride: z.union([
 		z.literal(HEMISPHERE_OVERRIDE_NONE),
@@ -38,6 +44,7 @@ export const configSchema = z.object({
 	lon: z.union([z.literal(''), z.string().regex(LONGITUDE_PATTERN)]),
 	seasonalBackground: z.union([
 		z.literal(SEASONAL_BACKGROUND_AUTOMATIC),
+		z.literal(SEASONAL_BACKGROUND_DAILY_ART),
 		z.enum(SeasonalEventId),
 	]),
 	seasonalEventOverride: z.union([
@@ -62,9 +69,12 @@ export const createDefaultConfig = (): Config => ({
 	lang: 'en',
 	lat: '',
 	lon: '',
-	seasonalBackground: SEASONAL_BACKGROUND_AUTOMATIC,
+	seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
 	seasonalEventOverride: SEASONAL_EVENT_OVERRIDE_NONE,
 	...BOOLEAN_CONFIG_DEFAULTS,
+	dailyArtSelection: Object.values(DailyArtId),
+	dailyArtVividness: MIDDLE_VIVIDNESS,
+	dashboardLayout: DashboardLayout.Clock,
 	daysToRetrieve: '3',
 	identifier: TileIdentifier.Day,
 	installed: getCurrentTimestamp(),
@@ -78,8 +88,18 @@ export const hasValidCoordinates = ({
 }: Pick<Config, 'lat' | 'lon'>): boolean =>
 	LATITUDE_PATTERN.test(lat) && LONGITUDE_PATTERN.test(lon)
 
+/**
+ * What people had before these settings existed. These new defaults only reach
+ * new installs, so an update never changes someone's background.
+ */
+const EXISTING_INSTALL_DEFAULTS = {
+	seasonalBackground: SEASONAL_BACKGROUND_AUTOMATIC,
+	shouldPreferSeasonalBackgrounds: false,
+} as const satisfies Partial<Config>
+
+/** Fills in whatever a stored config is missing or has invalid. */
 export const repairConfig = (input: Record<string, unknown>): Config => {
-	const defaults = createDefaultConfig()
+	const defaults = { ...createDefaultConfig(), ...EXISTING_INSTALL_DEFAULTS }
 	const validFields: Record<string, unknown> = {}
 	for (const [key, schema] of Object.entries(configSchema.shape)) {
 		const result = schema.safeParse(input[key])

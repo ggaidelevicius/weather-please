@@ -114,7 +114,7 @@ const CompactAlertButton = ({
 					: alert.variant === AlertVariant.LightBlue
 						? 'bg-blue-500/95 font-medium select-none'
 						: 'bg-linear-to-tl from-blue-700 to-blue-500',
-				'h-11 max-w-[calc(100vw-1.5rem)]',
+				'h-11 max-w-full',
 			)}
 			initial={false}
 			onClick={onToggle}
@@ -130,7 +130,7 @@ const CompactAlertButton = ({
 					opacity: isExpanded ? 1 : 0,
 					x: isExpanded ? 0 : -6,
 				}}
-				className="absolute inset-y-0 right-0 left-0 flex items-center pr-10 pl-12 text-sm font-medium whitespace-nowrap"
+				className="absolute inset-y-0 right-0 left-0 flex items-center pr-10 pl-12 text-sm font-medium whitespace-nowrap max-sm:pr-3 max-sm:text-[13px] max-sm:leading-4 max-sm:whitespace-normal"
 				initial={false}
 				transition={{ duration: 0.2 }}
 			>
@@ -155,7 +155,9 @@ const CompactAlertButton = ({
 }
 
 interface AlertProps extends Alerts {
+	isAlignedToColumn?: boolean
 	shouldShowDegradedForecastAlert?: boolean
+	shouldUseRow?: boolean
 	showPrecipitationAlerts: boolean
 	showUvAlerts: boolean
 	showVisibilityAlerts: boolean
@@ -169,7 +171,9 @@ export const WeatherAlert = ({
 	hoursOfLowVisibility,
 	hoursOfStrongWind,
 	hoursOfStrongWindGusts,
+	isAlignedToColumn = false,
 	shouldShowDegradedForecastAlert = false,
+	shouldUseRow = false,
 	showPrecipitationAlerts,
 	showUvAlerts,
 	showVisibilityAlerts,
@@ -475,7 +479,12 @@ export const WeatherAlert = ({
 						},
 					}}
 					aria-live="assertive"
-					className="fixed top-0 left-0 z-31 flex w-auto flex-col items-start gap-2 p-3"
+					className={clsx(
+						'fixed top-0 left-0 z-31 flex w-auto max-w-full flex-col items-start gap-2 p-3',
+						isAlignedToColumn && 'pt-8 pl-8',
+						shouldUseRow && 'lg:flex-row',
+					)}
+					data-weather-alerts
 					exit={{ opacity: 0, scale: 0.95 }}
 					initial={{ opacity: 0 }}
 					role="alert"
@@ -504,6 +513,7 @@ export const WeatherAlert = ({
 				}}
 				aria-live="assertive"
 				className="fixed top-0 left-0 z-31 flex w-full flex-col"
+				data-weather-alerts
 				exit={{ opacity: 0, scale: 0.95 }}
 				initial={{ opacity: 0 }}
 				role="alert"

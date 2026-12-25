@@ -18,12 +18,14 @@ interface IdentifiedLocationIndicatorProps {
 	lat: string
 	locale: string
 	lon: string
+	variant?: 'pill' | 'text'
 }
 
 export const IdentifiedLocationIndicator = ({
 	lat,
 	locale,
 	lon,
+	variant = 'pill',
 }: Readonly<IdentifiedLocationIndicatorProps>) => {
 	const { hasResolved, label, status } = useIdentifiedLocation({
 		lat,
@@ -51,6 +53,26 @@ export const IdentifiedLocationIndicator = ({
 
 	if (!lat || !lon || !hasResolved) {
 		return null
+	}
+
+	if (variant === 'text') {
+		return (
+			<p
+				className="flex max-w-[calc(100vw-6rem)] items-center gap-1.25 text-xs text-(--location-text,rgb(255_255_255/0.5))"
+				title={`${lat}, ${lon}`}
+			>
+				<IconMapPin
+					aria-hidden
+					className="shrink-0"
+					size={11}
+					strokeWidth={2}
+				/>
+				<span className="sr-only">
+					<Trans>Location</Trans>
+				</span>
+				<span className="truncate">{locationContent}</span>
+			</p>
+		)
 	}
 
 	return (

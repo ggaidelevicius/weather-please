@@ -133,12 +133,13 @@ export const IconButton = ({
 	return (
 		<HeadlessButton
 			className={clsx(
-				'cursor-pointer rounded-md bg-dark-100/10 p-2 text-white ring-1 ring-white/5 select-none hover:bg-dark-100/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:bg-dark-100/30',
+				// The invisible edge keeps the small circle easy to tap.
+				'flex size-7.5 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-dark-950/78 text-blue-300 shadow-sm backdrop-blur-md transition-colors select-none after:absolute after:-inset-2 hover:bg-dark-950/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500',
 				className,
 			)}
 			onClick={onClick}
 		>
-			<Icon aria-hidden size={20} />
+			<Icon aria-hidden size={14} strokeWidth={2} />
 			<span className="sr-only">{children}</span>
 		</HeadlessButton>
 	)

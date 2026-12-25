@@ -9,12 +9,6 @@ export type BooleanConfigKey = {
 	[K in keyof Config]: Config[K] extends boolean ? K : never
 }[keyof Config]
 
-export type IntegrationsPromo = {
-	onIntegrationsViewed: () => void
-	onSettingsOpened: () => void
-	shouldHighlightIntegrations: boolean
-}
-
 export type SeasonalEventSection = {
 	eventIds: SeasonalEventId[]
 	id: string
@@ -33,7 +27,7 @@ export interface SettingsProps {
 	calendarConnection: CalendarConnection
 	handleChange: (k: keyof Config, v: Config[keyof Config]) => void
 	input: Config
-	integrationsPromo: IntegrationsPromo
+	onOpen: () => void
 }
 
 export type SettingsSectionDefinition = {

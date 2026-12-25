@@ -1,4 +1,4 @@
-import type { SeasonalEventId } from '../core/types'
+import type { SeasonalEffectId } from '../core/types'
 import type { CreateScene, Scene, SceneStage } from './scene'
 
 import { createSettingsModalAnimationController } from '../../../shared/lib/settings-modal-animation-controller'
@@ -26,10 +26,11 @@ type PreparedScene = {
 }
 
 /**
- * Mounts a scene behind the dashboard and keeps it running. The scene is
- * prepared in the background, then fades in.
+ * Mounts a scene behind the dashboard, or inside a container, and keeps it
+ * running. The scene is prepared in the background, then fades in.
  */
 export function launchScene({
+	container,
 	createScene,
 	detailBrightness = DEFAULT_DETAIL_BRIGHTNESS,
 	eventId,
@@ -37,10 +38,12 @@ export function launchScene({
 	maxPixels = DEFAULT_MAX_PIXELS,
 	stillTime,
 }: {
+	/** A positioned element to fill. The scene pauses while it is out of view. */
+	container?: HTMLElement
 	createScene: CreateScene
 	/** Dims the scene behind detail views, so their text stays readable. */
 	detailBrightness?: number
-	eventId: SeasonalEventId
+	eventId: SeasonalEffectId
 	maxDpr?: number
 	maxPixels?: number
 	/** The moment, in seconds, that shows the scene best without motion. */
@@ -59,6 +62,7 @@ export function launchScene({
 	let prepared: null | PreparedScene = null
 	let shouldAnimate = !motionPreference.matches
 	let hasCanceled = false
+	let isInView = true
 	let animationFrameId: null | number = null
 	let animationGeneration = 0
 	let setupGeneration = 0
@@ -77,11 +81,12 @@ export function launchScene({
 		inset: '0',
 		opacity: '0',
 		pointerEvents: 'none',
-		position: 'fixed',
+		position: container ? 'absolute' : 'fixed',
 		width: '100%',
 		zIndex: '0',
 	})
-	document.body.appendChild(canvas)
+	const parent = container ?? document.body
+	parent.appendChild(canvas)
 
 	const drawScene = () => {
 		if (!prepared) return
@@ -101,8 +106,8 @@ export function launchScene({
 	const prepareScene = async () => {
 		setupGeneration += 1
 		const generation = setupGeneration
-		const height = Math.max(1, window.innerHeight)
-		const width = Math.max(1, window.innerWidth)
+		const height = Math.max(1, container?.clientHeight ?? window.innerHeight)
+		const width = Math.max(1, container?.clientWidth ?? window.innerWidth)
 		const dpr =
 			getCanvasDpr({ height, maxDpr, maxPixels, width }) * quality.getScale()
 		const stage = createSceneStage({
@@ -110,7 +115,7 @@ export function launchScene({
 			viewportHeight: height,
 			viewportWidth: width,
 		})
-		const setup = createScene({ stage })
+		const setup = createScene({ requestRedraw: drawScene, stage })
 		let deadline = performance.now() + SETUP_SLICE_MS
 		let result = setup.next()
 		while (!result.done) {
@@ -173,7 +178,7 @@ export function launchScene({
 
 	const syncAnimation = () => {
 		stopAnimation()
-		if (!prepared || !shouldAnimate || document.hidden) return
+		if (!prepared || !shouldAnimate || !isInView || document.hidden) return
 		lastTime = performance.now()
 		requestFrame(animationGeneration)
 	}
@@ -184,6 +189,13 @@ export function launchScene({
 		// A still scene is posed at another moment, so its state starts afresh.
 		startSetup()
 	}
+
+	const viewObserver = container
+		? new IntersectionObserver((entries) => {
+				isInView = entries.at(-1)?.isIntersecting ?? true
+				syncAnimation()
+			})
+		: null
 
 	const handleResize = () => {
 		// The old scene stretches to fit until its replacement is ready.
@@ -197,6 +209,7 @@ export function launchScene({
 		clearTimeout(resizeTimeoutId)
 		stopAnimation()
 		animationController.dispose()
+		viewObserver?.disconnect()
 		window.removeEventListener('resize', handleResize)
 		document.removeEventListener('visibilitychange', syncAnimation)
 		motionPreference.removeEventListener('change', handleMotionPreferenceChange)
@@ -205,6 +218,7 @@ export function launchScene({
 		canvas.remove()
 	}
 
+	if (container) viewObserver?.observe(container)
 	window.addEventListener('resize', handleResize)
 	document.addEventListener('visibilitychange', syncAnimation)
 	motionPreference.addEventListener('change', handleMotionPreferenceChange)

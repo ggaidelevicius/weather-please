@@ -3,9 +3,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Config } from '../../model/config'
 
+import { DailyArtId } from '../../../daily-art/model/daily-art'
 import {
 	HEMISPHERE_OVERRIDE_NONE,
 	SEASONAL_BACKGROUND_AUTOMATIC,
+	SEASONAL_BACKGROUND_DAILY_ART,
 	SEASONAL_EVENT_OVERRIDE_NONE,
 	SeasonalEventId,
 } from '../../../seasonal-events/core/types'
@@ -14,11 +16,13 @@ import {
 	CONFIG_MIGRATION_STATE_STORAGE_KEY,
 	CURRENT_CONFIG_VERSION,
 	LEGACY_TO_2026_04_10_MIGRATION_ID,
+	SWITCH_TO_CLOCK_LAYOUT_MIGRATION_ID,
 } from '../../migrations/config-migrations'
 import {
 	BOOLEAN_CONFIG_DEFAULTS,
 	SEASONAL_EVENT_BACKGROUND_BOOLEAN_SETTINGS,
 } from '../../model/boolean-settings'
+import { DashboardLayout } from '../../model/dashboard-layout'
 import { TileIdentifier } from '../../model/tile-identifier'
 import { TemperatureUnit, UnitSystem } from '../../model/unit-system'
 import { useConfig } from '../use-config'
@@ -68,6 +72,9 @@ vi.mock('../../../../shared/lib/helpers', () => ({
 
 const mockValidConfig: Config = {
 	...BOOLEAN_CONFIG_DEFAULTS,
+	dailyArtSelection: Object.values(DailyArtId),
+	dailyArtVividness: 50,
+	dashboardLayout: DashboardLayout.Tiles,
 	daysToRetrieve: '3',
 	displayedReviewPrompt: false,
 	hemisphereOverride: HEMISPHERE_OVERRIDE_NONE,
@@ -138,6 +145,9 @@ describe('useConfig - Core Functionality', () => {
 
 		expect(result.current.config).toEqual({
 			...BOOLEAN_CONFIG_DEFAULTS,
+			dailyArtSelection: Object.values(DailyArtId),
+			dailyArtVividness: 50,
+			dashboardLayout: DashboardLayout.Clock,
 			daysToRetrieve: '3',
 			displayedReviewPrompt: false,
 			hemisphereOverride: HEMISPHERE_OVERRIDE_NONE,
@@ -147,7 +157,7 @@ describe('useConfig - Core Functionality', () => {
 			lat: '',
 			lon: '',
 			periodicLocationUpdate: false,
-			seasonalBackground: SEASONAL_BACKGROUND_AUTOMATIC,
+			seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
 			seasonalEventOverride: SEASONAL_EVENT_OVERRIDE_NONE,
 			showAlerts: true,
 			showAutumnEquinoxEvent: true,
@@ -196,18 +206,22 @@ describe('useConfig - Core Functionality', () => {
 	})
 
 	it('loads valid config from localStorage on mount', async () => {
-		localStorageMock.config = JSON.stringify(mockValidConfig)
+		const validConfig = {
+			...mockValidConfig,
+			dashboardLayout: DashboardLayout.Dock,
+		}
+		localStorageMock.config = JSON.stringify(validConfig)
 
 		const { result } = renderHook(() => useConfig())
 
 		await waitFor(() => {
-			expect(result.current.config).toEqual(mockValidConfig)
-			expect(result.current.input).toEqual(mockValidConfig)
+			expect(result.current.config).toEqual(validConfig)
+			expect(result.current.input).toEqual(validConfig)
 		})
 
 		expect(JSON.parse(localStorageMock.config)).toMatchObject({
 			configVersion: CURRENT_CONFIG_VERSION,
-			...mockValidConfig,
+			...validConfig,
 		})
 		expect(readMigrationState()).toMatchObject({
 			completedMigrationIds: [],
@@ -216,6 +230,7 @@ describe('useConfig - Core Functionality', () => {
 			skippedMigrationIds: [
 				LEGACY_TO_2026_04_10_MIGRATION_ID,
 				ADD_SEASONAL_EVENT_BACKGROUND_SETTINGS_MIGRATION_ID,
+				SWITCH_TO_CLOCK_LAYOUT_MIGRATION_ID,
 			],
 		})
 	})
@@ -242,6 +257,7 @@ describe('useConfig - Core Functionality', () => {
 		expect(readMigrationState()).toMatchObject({
 			completedMigrationIds: [
 				ADD_SEASONAL_EVENT_BACKGROUND_SETTINGS_MIGRATION_ID,
+				SWITCH_TO_CLOCK_LAYOUT_MIGRATION_ID,
 			],
 			currentVersion: CURRENT_CONFIG_VERSION,
 		})
@@ -276,6 +292,63 @@ describe('useConfig - Core Functionality', () => {
 			...previousConfig,
 			...expectedPreferences,
 		})
+	})
+
+	it('moves a dashboard saved before layouts to clock and keeps its background', async () => {
+		const previousConfig: Record<string, unknown> = {
+			...mockValidConfig,
+			configVersion: '2026.08.12',
+		}
+		delete previousConfig.dailyArtSelection
+		delete previousConfig.dailyArtVividness
+		delete previousConfig.dashboardLayout
+		localStorageMock.config = JSON.stringify(previousConfig)
+
+		const { result } = renderHook(() => useConfig())
+
+		await waitFor(() =>
+			expect(result.current.config).toMatchObject({
+				dailyArtSelection: Object.values(DailyArtId),
+				dailyArtVividness: 50,
+				dashboardLayout: DashboardLayout.Clock,
+				seasonalBackground: SEASONAL_BACKGROUND_AUTOMATIC,
+			}),
+		)
+	})
+
+	it('moves tiles to clock once, then keeps tiles if chosen again', async () => {
+		localStorageMock.config = JSON.stringify({
+			...mockValidConfig,
+			configVersion: '2026.08.12',
+			dashboardLayout: DashboardLayout.Tiles,
+		})
+		const { result, unmount } = renderHook(() => useConfig())
+
+		await waitFor(() =>
+			expect(result.current.config.dashboardLayout).toBe(DashboardLayout.Clock),
+		)
+
+		act(() => {
+			result.current.handleChange('dashboardLayout', DashboardLayout.Tiles)
+		})
+		unmount()
+		const { result: reloaded } = renderHook(() => useConfig())
+
+		await waitFor(() => expect(reloaded.current.isHydrated).toBe(true))
+		expect(reloaded.current.config.dashboardLayout).toBe(DashboardLayout.Tiles)
+	})
+
+	it('keeps another layout that was already chosen', async () => {
+		localStorageMock.config = JSON.stringify({
+			...mockValidConfig,
+			configVersion: '2026.08.12',
+			dashboardLayout: DashboardLayout.SoftEdge,
+		})
+
+		const { result } = renderHook(() => useConfig())
+
+		await waitFor(() => expect(result.current.isHydrated).toBe(true))
+		expect(result.current.config.dashboardLayout).toBe(DashboardLayout.SoftEdge)
 	})
 
 	it('saves a fixed background and restores it after reloading', async () => {
@@ -410,7 +483,10 @@ describe('useConfig - Core Functionality', () => {
 			unitSystem: UnitSystem.Imperial,
 		})
 		expect(readMigrationState()).toMatchObject({
-			completedMigrationIds: [LEGACY_TO_2026_04_10_MIGRATION_ID],
+			completedMigrationIds: [
+				LEGACY_TO_2026_04_10_MIGRATION_ID,
+				SWITCH_TO_CLOCK_LAYOUT_MIGRATION_ID,
+			],
 			currentVersion: CURRENT_CONFIG_VERSION,
 			failedMigrationIds: [],
 			skippedMigrationIds: [

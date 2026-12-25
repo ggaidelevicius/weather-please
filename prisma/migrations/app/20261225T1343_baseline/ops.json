@@ -1,0 +1,188 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.LOCALE",
+    "label": "Create enum type \"LOCALE\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "LOCALE"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"LOCALE\"",
+        "sql": "CREATE TYPE \"public\".\"LOCALE\" AS ENUM ('bn', 'de', 'en', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'lt', 'ru', 'vi', 'zh', 'pt')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.FormSubmission",
+    "label": "Create table \"FormSubmission\"",
+    "summary": "Creates table \"FormSubmission\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "FormSubmission"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"FormSubmission\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"FormSubmission\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"FormSubmission\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"FormSubmission\"",
+        "sql": "CREATE TABLE \"public\".\"FormSubmission\" (\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"email\" text,\n  \"id\" SERIAL NOT NULL,\n  \"ipSubmittedFrom\" text NOT NULL,\n  \"locale\" \"LOCALE\" NOT NULL,\n  \"message\" text NOT NULL,\n  \"referrerUrl\" text NOT NULL,\n  \"userAgent\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"FormSubmission\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"FormSubmission\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"FormSubmission\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.RateLimitEntry",
+    "label": "Create table \"RateLimitEntry\"",
+    "summary": "Creates table \"RateLimitEntry\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "RateLimitEntry"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"RateLimitEntry\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RateLimitEntry\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"RateLimitEntry\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"RateLimitEntry\"",
+        "sql": "CREATE TABLE \"public\".\"RateLimitEntry\" (\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"key\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"RateLimitEntry\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"RateLimitEntry\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"RateLimitEntry\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.RateLimitEntry.RateLimitEntry_key_createdAt_idx",
+    "label": "Create index \"RateLimitEntry_key_createdAt_idx\" on \"RateLimitEntry\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "RateLimitEntry_key_createdAt_idx",
+        "table": "RateLimitEntry"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"RateLimitEntry_key_createdAt_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"RateLimitEntry_key_createdAt_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"RateLimitEntry_key_createdAt_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"RateLimitEntry_key_createdAt_idx\"",
+        "sql": "CREATE INDEX \"RateLimitEntry_key_createdAt_idx\" ON \"public\".\"RateLimitEntry\" (\"key\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"RateLimitEntry_key_createdAt_idx\" exists on \"RateLimitEntry\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"RateLimitEntry_key_createdAt_idx\"",
+          "i",
+          "I",
+          "\"public\".\"RateLimitEntry\"",
+          "btree",
+          "[\"key\",\"createdAt\"]",
+          "[0,0]"
+        ]
+      }
+    ]
+  }
+]

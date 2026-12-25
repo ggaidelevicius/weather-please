@@ -243,7 +243,7 @@ export const BOOLEAN_SETTINGS = [
 	},
 	{
 		category: BooleanSettingCategory.Seasonal,
-		defaultValue: false,
+		defaultValue: true,
 		key: 'shouldPreferSeasonalBackgrounds',
 	},
 	{

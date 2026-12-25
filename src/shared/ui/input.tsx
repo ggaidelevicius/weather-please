@@ -275,6 +275,62 @@ export const Textarea = ({
 	)
 }
 
+interface SliderProps {
+	label: ReactNode
+	max: number
+	maxLabel: ReactNode
+	min: number
+	minLabel: ReactNode
+	onChange: (value: number) => void
+	step: number
+	value: number
+}
+
+export const Slider = ({
+	label,
+	layout,
+	max,
+	maxLabel,
+	min,
+	minLabel,
+	onChange,
+	step,
+	value,
+}: Readonly<FieldLayoutProps & SliderProps>) => (
+	<Field className={getFieldClassName(layout)}>
+		<Label className={getLabelClassName({ layout })}>{label}</Label>
+		<div
+			className={clsx(
+				'min-w-0',
+				layout === 'split' ? 'mt-2 md:mt-0 md:w-56' : 'mt-1.5',
+			)}
+		>
+			<div className="relative flex h-5 items-center">
+				<span
+					aria-hidden="true"
+					className="absolute left-1/2 h-2.5 w-0.5 -translate-x-1/2 rounded-full bg-dark-400"
+				/>
+				<HeadlessInput
+					className="relative h-1 w-full cursor-pointer appearance-none rounded-full bg-dark-500 focus:outline-none [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&:focus-visible::-moz-range-thumb]:outline-2 [&:focus-visible::-moz-range-thumb]:outline-offset-2 [&:focus-visible::-moz-range-thumb]:outline-blue-500 [&:focus-visible::-webkit-slider-thumb]:outline-2 [&:focus-visible::-webkit-slider-thumb]:outline-offset-2 [&:focus-visible::-webkit-slider-thumb]:outline-blue-500"
+					max={max}
+					min={min}
+					onChange={(event) => onChange(event.target.valueAsNumber)}
+					step={step}
+					type="range"
+					value={value}
+				/>
+			</div>
+			<div
+				aria-hidden="true"
+				className="mt-1 flex justify-between text-xs text-dark-200"
+			>
+				<span>{minLabel}</span>
+				<span>{maxLabel}</span>
+			</div>
+		</div>
+	</Field>
+)
+
 interface SwitchProps {
 	checked: boolean
 	description?: ReactNode

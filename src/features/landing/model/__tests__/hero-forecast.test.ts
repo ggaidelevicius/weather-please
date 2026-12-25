@@ -50,6 +50,8 @@ const mockLiveForecast = ({ hourCount }: { hourCount: number }) => {
 		forecastDay('2026-10-20'),
 		forecastDay('2026-10-21'),
 		forecastDay('2026-10-22'),
+		forecastDay('2026-10-23'),
+		forecastDay('2026-10-24'),
 	])
 	vi.mocked(mapWeatherResponseToNext24HoursData).mockReturnValue(
 		nextHours(hourCount),
@@ -68,7 +70,7 @@ afterEach(() => {
 })
 
 describe('getHeroForecast', () => {
-	it('preserves the first three Perth midnight timestamps for an hour', async () => {
+	it('preserves the first five Perth midnight timestamps for an hour', async () => {
 		mockLiveForecast({ hourCount: 24 })
 
 		const { forecast, revalidateSeconds } = await getHeroForecast()
@@ -83,6 +85,8 @@ describe('getHeroForecast', () => {
 			perthMidnight('2026-10-19'),
 			perthMidnight('2026-10-20'),
 			perthMidnight('2026-10-21'),
+			perthMidnight('2026-10-22'),
+			perthMidnight('2026-10-23'),
 		])
 		expect(forecast[0]).toMatchObject({ max: 20, min: 10, rain: 30 })
 		expect(revalidateSeconds).toBe(60 * 60)
@@ -116,6 +120,8 @@ describe('getHeroForecast', () => {
 			perthMidnight('2026-10-19'),
 			perthMidnight('2026-10-20'),
 			perthMidnight('2026-10-21'),
+			perthMidnight('2026-10-22'),
+			perthMidnight('2026-10-23'),
 		])
 		expect(hourly.times[0]).toBe(NOW_SECONDS)
 		expect(hourly.labels.start).toBe('9 AM')
@@ -123,7 +129,7 @@ describe('getHeroForecast', () => {
 		expect(revalidateSeconds).toBe(5 * 60)
 	})
 
-	it('falls back when the daily forecast has fewer than three days', async () => {
+	it('falls back when the daily forecast has fewer than five days', async () => {
 		mockLiveForecast({ hourCount: 24 })
 		vi.mocked(mapWeatherResponseToForecastData).mockReturnValue([
 			forecastDay('2026-10-19'),
@@ -131,7 +137,7 @@ describe('getHeroForecast', () => {
 
 		const { forecast, revalidateSeconds } = await getHeroForecast()
 
-		expect(forecast).toHaveLength(3)
+		expect(forecast).toHaveLength(5)
 		expect(forecast[0].max).toBe(24)
 		expect(revalidateSeconds).toBe(5 * 60)
 	})

@@ -78,7 +78,7 @@ export const Settings = ({
 	calendarConnection,
 	handleChange,
 	input,
-	integrationsPromo,
+	onOpen,
 }: Readonly<SettingsProps>) => {
 	const [activeSection, setActiveSection] =
 		useState<SettingsSectionId>('general')
@@ -112,12 +112,12 @@ export const Settings = ({
 	return (
 		<>
 			<IconButton
-				className="fixed right-4 bottom-4 z-2 shadow-md"
+				className="fixed right-4 bottom-4 z-2"
 				icon={IconSettings}
 				onClick={() => {
 					setActiveSection('general')
 					setIsOpen(true)
-					integrationsPromo.onSettingsOpened()
+					onOpen()
 				}}
 			>
 				<Trans>Settings</Trans>
@@ -154,26 +154,11 @@ export const Settings = ({
 													: 'flex w-full cursor-pointer items-center gap-2.5 rounded-xl bg-transparent px-3 py-2.5 text-left text-sm font-medium text-dark-100 transition hover:bg-white/6 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500'
 											}
 											key={section.id}
-											onClick={() => {
-												setActiveSection(section.id)
-												if (section.id === 'integrations') {
-													integrationsPromo.onIntegrationsViewed()
-												}
-											}}
+											onClick={() => setActiveSection(section.id)}
 											type="button"
 										>
 											<span className="shrink-0">{section.icon}</span>
 											<span className="min-w-0">{section.title}</span>
-											{section.id === 'integrations' &&
-											integrationsPromo.shouldHighlightIntegrations ? (
-												<span
-													aria-hidden
-													className="relative ml-auto flex size-2 shrink-0"
-												>
-													<span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75" />
-													<span className="relative inline-flex size-2 rounded-full bg-blue-400" />
-												</span>
-											) : null}
 										</button>
 									))}
 								</nav>
@@ -248,5 +233,3 @@ export const renderActiveSection = ({
 			)
 	}
 }
-
-export type { IntegrationsPromo } from './settings-types'

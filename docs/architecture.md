@@ -10,7 +10,11 @@ sitemap, and `/bug` with its server action. The root layout shares navigation,
 the footer, global styles, and analytics across the website, including the bug
 form. The form keeps a failed submission editable and confirms a successful
 submission. Marketing copy renders on the server, with client boundaries around
-interactive demonstrations and their English translation providers.
+interactive demonstrations and their English translation providers. The hero
+shows the app's own Soft edge layout with a live forecast over the Earth Day
+scene, which runs live once the example tab opens and pauses out of view. Phones
+hide the hero and never load the scene. The other sections show pictures of the
+app.
 
 The website uses Cache Components to retain the hero forecast's conditional
 refresh policy: one hour for live weather and five minutes for sample data.
@@ -87,6 +91,18 @@ modules. Chart geometry and map projection/interpolation live in the weather
 model and can be tested without mounting the dashboard. Settings sections are
 separate components under `features/settings/ui/sections`.
 
+The forecast has five layouts: tiles, dock, clock, caption, and soft edge. Tiles
+render in the forecast view. The others live in `features/weather/ui/layouts`
+and render in an overlay outside that view, because its opacity hint would stop
+their panels blurring the seasonal background. Event badges load after the
+forecast, so they are positioned without taking part in layout.
+
+Calendar events are listed directly on the background, over a margin whose blur
+builds up through stacked, separately masked layers. Soft edge lists them in its
+own column. The other layouts show `UpcomingEvents` on the right, or across the
+top on narrow screens, and only while there are events left. The forecast stays
+centred until it would reach them.
+
 Seasonal definitions contain dates, descriptions, and tile accents. They import
 animation implementations dynamically only when an event runs. Date selection
 does not load every animation implementation.
@@ -100,6 +116,24 @@ tab stays responsive, and create WebGL resources after the last `yield`. Their
 randomness is seeded, so resizing keeps the same picture. The four seasons share
 one scene, as do the meteor showers.
 
+Daily art, in `features/daily-art`, is a background that belongs to no date.
+Each of its styles is one shader. The local date alone decides the picture: it
+picks one of the styles ticked in settings, then the palette and composition
+numbers, so every tab shows the same one. It runs through `launchScene` as a
+single scene and redraws about 30 times a second. Colours come in sets of a deep
+ground and a contrasting light. Shaders should not blend the two over large
+areas, because the midpoint is a muddy grey. The colour mood setting reshapes
+the day's palette and the picture's contrast: muted draws the light into the
+ground's own hue, and vivid gives the ground a second hue. The middle leaves the
+palette as written. Changing it recolours a running picture without restarting
+it.
+
+New installs start with the Clock layout and daily art, which gives way to
+seasonal scenes on their dates. Existing installs move from tiles to Clock once,
+through a settings migration, and keep any layout chosen after that. They keep
+their background, because `repairConfig` fills missing background settings with
+what people had before.
+
 New Year's Eve and New Year's Day share one scene, driven by the clock and the
 saved location's sunrise and sunset. Its landscape is seeded, so the new canvas
 matches the old one when the event changes at midnight.
@@ -112,6 +146,6 @@ Router exports include executable inline bootstrap/flight scripts. Preserve the
 Pages Router build for the extension.
 
 The extension builder copies approved source inputs into a temporary directory,
-excludes `src/app` there, generates Prisma types, and exports with an explicit
-extension target. It then packages the exported `/demo` page as `index.html`.
-The original checkout stays available to editors and website builds throughout.
+excludes `src/app` there, and exports with an explicit extension target. It then
+packages the exported `/demo` page as `index.html`. The original checkout stays
+available to editors and website builds throughout.

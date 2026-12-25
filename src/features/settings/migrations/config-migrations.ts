@@ -1,15 +1,17 @@
 import { isLocationInAustralia } from '../../../shared/lib/location'
 import { getCurrentInstant } from '../../../shared/lib/time'
 import { SEASONAL_EVENT_BACKGROUND_BOOLEAN_SETTINGS } from '../model/boolean-settings'
+import { DashboardLayout } from '../model/dashboard-layout'
 import { SEASONAL_EVENT_TOGGLE_KEY_BY_ID } from '../model/seasonal-event-toggle-map'
 import { TemperatureUnit, UnitSystem } from '../model/unit-system'
 
 export const CONFIG_MIGRATION_STATE_STORAGE_KEY =
 	'weather-please:config-migration-state'
 
-const PREVIOUS_CONFIG_VERSION = '2026.04.10' as const
+const UNITS_CONFIG_VERSION = '2026.04.10' as const
+const SEASONAL_BACKGROUNDS_CONFIG_VERSION = '2026.08.12' as const
 
-export const CURRENT_CONFIG_VERSION = '2026.08.12' as const
+export const CURRENT_CONFIG_VERSION = '2026.12.25' as const
 
 export type ConfigMigrationState = {
 	completedMigrationIds: string[]
@@ -21,16 +23,13 @@ export type ConfigMigrationState = {
 
 export type ConfigMigrationStatus = 'completed' | 'failed' | 'skipped'
 
-export type ConfigVersion =
-	| 'legacy'
-	| CurrentConfigVersion
-	| PreviousConfigVersion
+export type ConfigVersion = 'legacy' | KnownConfigVersion
 
 type ConfigMigration = {
 	fromVersion: ConfigVersion
 	id: string
 	migrate: (input: Record<string, unknown>) => ConfigMigrationResult
-	toVersion: CurrentConfigVersion | PreviousConfigVersion
+	toVersion: KnownConfigVersion
 }
 
 type ConfigMigrationResult = {
@@ -38,17 +37,21 @@ type ConfigMigrationResult = {
 	status: Exclude<ConfigMigrationStatus, 'failed'>
 }
 
-type CurrentConfigVersion = typeof CURRENT_CONFIG_VERSION
-type PreviousConfigVersion = typeof PREVIOUS_CONFIG_VERSION
+type KnownConfigVersion = (typeof KNOWN_CONFIG_VERSIONS)[number]
+
+const KNOWN_CONFIG_VERSIONS = [
+	UNITS_CONFIG_VERSION,
+	SEASONAL_BACKGROUNDS_CONFIG_VERSION,
+	CURRENT_CONFIG_VERSION,
+] as const
 
 export const LEGACY_TO_2026_04_10_MIGRATION_ID = 'legacy-to-2026.04.10'
 export const ADD_SEASONAL_EVENT_BACKGROUND_SETTINGS_MIGRATION_ID =
 	'add-seasonal-event-background-settings'
+export const SWITCH_TO_CLOCK_LAYOUT_MIGRATION_ID = 'switch-to-clock-layout'
 
-const isKnownConfigVersion = (
-	value: unknown,
-): value is CurrentConfigVersion | PreviousConfigVersion =>
-	value === CURRENT_CONFIG_VERSION || value === PREVIOUS_CONFIG_VERSION
+const isKnownConfigVersion = (value: unknown): value is KnownConfigVersion =>
+	KNOWN_CONFIG_VERSIONS.some((version) => version === value)
 
 const getConfigVersion = (input: Record<string, unknown>): ConfigVersion =>
 	isKnownConfigVersion(input.configVersion) ? input.configVersion : 'legacy'
@@ -115,11 +118,11 @@ const legacyTo20260410Migration: ConfigMigration = {
 			status: didChangeSettings ? 'completed' : 'skipped',
 		}
 	},
-	toVersion: PREVIOUS_CONFIG_VERSION,
+	toVersion: UNITS_CONFIG_VERSION,
 }
 
 const addSeasonalEventBackgroundSettingsMigration: ConfigMigration = {
-	fromVersion: PREVIOUS_CONFIG_VERSION,
+	fromVersion: UNITS_CONFIG_VERSION,
 	id: ADD_SEASONAL_EVENT_BACKGROUND_SETTINGS_MIGRATION_ID,
 	migrate: (input) => {
 		let hasAddedSetting = false
@@ -144,12 +147,35 @@ const addSeasonalEventBackgroundSettingsMigration: ConfigMigration = {
 			status: hasAddedSetting ? 'completed' : 'skipped',
 		}
 	},
+	toVersion: SEASONAL_BACKGROUNDS_CONFIG_VERSION,
+}
+
+/**
+ * Moves everyone from the original tiles to the Clock layout once. Anyone who
+ * goes back to tiles stays there, because their settings are then current.
+ */
+const switchToClockLayoutMigration: ConfigMigration = {
+	fromVersion: SEASONAL_BACKGROUNDS_CONFIG_VERSION,
+	id: SWITCH_TO_CLOCK_LAYOUT_MIGRATION_ID,
+	migrate: (input) => {
+		const hasChosenAnotherLayout =
+			typeof input.dashboardLayout === 'string' &&
+			input.dashboardLayout !== DashboardLayout.Tiles
+
+		return hasChosenAnotherLayout
+			? { nextConfig: input, status: 'skipped' }
+			: {
+					nextConfig: { ...input, dashboardLayout: DashboardLayout.Clock },
+					status: 'completed',
+				}
+	},
 	toVersion: CURRENT_CONFIG_VERSION,
 }
 
 const CONFIG_MIGRATIONS: ConfigMigration[] = [
 	legacyTo20260410Migration,
 	addSeasonalEventBackgroundSettingsMigration,
+	switchToClockLayoutMigration,
 ]
 
 type MigrateConfigResult =

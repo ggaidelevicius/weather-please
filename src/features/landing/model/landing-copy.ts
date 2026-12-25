@@ -13,25 +13,34 @@ export const CLOSING_COPY = {
 
 export type FeatureSceneId =
 	| 'alerts'
+	| 'art'
 	| 'calendar'
 	| 'detail'
+	| 'layouts'
+	| 'occasions'
 	| 'privacy'
-	| 'seasonal'
 
 export const FEATURE_SCENE_COPY = [
 	{
 		description:
-			'Scroll down on any new tab for the next 24 hours of temperature, rain, wind, sun, and air quality.',
-		id: 'detail',
-		label: 'Hourly detail',
-		title: 'Every hour, one scroll away',
+			'Put your forecast beside the time, in a dock, or into a sentence. Or keep it down the side with your calendar.',
+		id: 'layouts',
+		label: 'Layouts',
+		title: 'Five layouts to choose from',
 	},
 	{
 		description:
-			'When extreme UV, heavy rain, or strong wind is on the way, an alert appears in the corner of your new tab.',
-		id: 'alerts',
-		label: 'Alerts',
-		title: 'A heads-up before it hits',
+			'Nine styles of art, drawn fresh each day. Pick the ones you like, and choose how vivid they look.',
+		id: 'art',
+		label: 'Daily art',
+		title: 'A new background every day',
+	},
+	{
+		description:
+			'Holidays, meteor showers, solstices, eclipses, and more each have their own. You can turn any of them off.',
+		id: 'occasions',
+		label: 'Special occasions',
+		title: 'A background for every occasion',
 	},
 	{
 		description:
@@ -43,17 +52,24 @@ export const FEATURE_SCENE_COPY = [
 	},
 	{
 		description:
+			'When extreme UV, heavy rain, or strong wind is on the way, an alert appears in the corner of your new tab.',
+		id: 'alerts',
+		label: 'Alerts',
+		title: 'A heads-up before it hits',
+	},
+	{
+		description:
+			'Scroll down on any new tab for the next 24 hours of temperature, rain, wind, sun, and air quality.',
+		id: 'detail',
+		label: 'Hourly detail',
+		title: 'Every hour, one scroll away',
+	},
+	{
+		description:
 			'Your location and calendar data go straight from your browser to the weather and calendar providers.',
 		id: 'privacy',
 		label: 'Privacy',
 		title: 'Private by design',
-	},
-	{
-		description:
-			'Subtle effects mark solstices, meteor shower peaks, holidays, and more. Each one can be turned off.',
-		id: 'seasonal',
-		label: 'Special occasions',
-		title: 'Seasonal touches',
 	},
 ] as const satisfies ReadonlyArray<{
 	description: string

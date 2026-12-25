@@ -2,34 +2,33 @@ import { act, cleanup, render, screen } from '@testing-library/react'
 import { useReducedMotion } from 'framer-motion'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { ForecastLayoutProps } from '../../../weather/ui/layouts/forecast-layout-types'
+
 import { HERO_TAB_OPEN_DELAY_MS, HeroNewTab } from '../hero-new-tab'
 
 vi.mock('framer-motion', () => ({
 	useReducedMotion: vi.fn(() => false),
 }))
 
-vi.mock('../../../weather/ui/tile', () => ({
-	Tile: ({
-		delayBaseline,
-		max,
-		timeZone,
-	}: {
-		delayBaseline: number
-		max: number
-		timeZone?: string
-	}) => (
-		<div
-			data-delay={delayBaseline}
-			data-testid="tile"
-			data-time-zone={timeZone}
-		>
-			{max}
+vi.mock('../hero-earth', () => ({ HeroEarth: () => null }))
+
+vi.mock('../../../weather/ui/layouts/soft-edge-forecast', () => ({
+	SoftEdgeForecast: ({
+		days,
+		events,
+	}: Pick<ForecastLayoutProps, 'days' | 'events'>) => (
+		<div data-events={events.length} data-testid="forecast">
+			{days.map(({ day, max }) => (
+				<span key={day}>
+					{Temporal.Instant.fromEpochMilliseconds(day * 1000)
+						.toZonedDateTimeISO(Temporal.Now.timeZoneId())
+						.toPlainDateTime()
+						.toString({ smallestUnit: 'minute' })}{' '}
+					{max}
+				</span>
+			))}
 		</div>
 	),
-}))
-
-vi.mock('../../../integrations/ui/upcoming-events', () => ({
-	UpcomingEvents: () => <div data-testid="upcoming-events" />,
 }))
 
 const forecast = [
@@ -40,6 +39,7 @@ const forecast = [
 
 beforeEach(() => {
 	vi.useFakeTimers()
+	vi.setSystemTime(new Date(2026, 9, 19, 9))
 	vi.mocked(useReducedMotion).mockReturnValue(false)
 })
 
@@ -57,19 +57,32 @@ describe('HeroNewTab', () => {
 			vi.advanceTimersToNextFrame()
 		})
 		expect(frame).toHaveAttribute('data-hero-new-tab', 'playing')
-		expect(screen.queryByTestId('tile')).not.toBeInTheDocument()
+		expect(screen.queryByTestId('forecast')).not.toBeInTheDocument()
 
 		act(() => {
 			vi.advanceTimersByTime(HERO_TAB_OPEN_DELAY_MS)
 		})
 		expect(frame).toHaveAttribute('data-hero-new-tab', 'open')
+		expect(screen.getByTestId('forecast')).toHaveAttribute('data-events', '4')
+	})
+
+	it("counts the days from the visitor's own date", () => {
+		vi.mocked(useReducedMotion).mockReturnValue(true)
+		render(<HeroNewTab forecast={forecast} />)
+
+		act(() => {
+			vi.advanceTimersToNextFrame()
+		})
+
 		expect(
-			screen.getAllByTestId('tile').map((tile) => tile.textContent),
-		).toEqual(['21', '24', '17'])
-		expect(
-			screen.getAllByTestId('tile').map((tile) => tile.dataset.timeZone),
-		).toEqual(['Australia/Perth', 'Australia/Perth', 'Australia/Perth'])
-		expect(screen.getByTestId('upcoming-events')).toBeInTheDocument()
+			[...screen.getByTestId('forecast').children].map(
+				(day) => day.textContent,
+			),
+		).toEqual([
+			'2026-10-19T00:00 21',
+			'2026-10-20T00:00 24',
+			'2026-10-21T00:00 17',
+		])
 	})
 
 	it('skips the cursor and opens straight away with reduced motion', () => {
@@ -81,6 +94,6 @@ describe('HeroNewTab', () => {
 		})
 
 		expect(screen.getByRole('img')).toHaveAttribute('data-hero-new-tab', 'open')
-		expect(screen.getAllByTestId('tile')[0]).toHaveAttribute('data-delay', '0')
+		expect(screen.getByTestId('forecast')).toBeInTheDocument()
 	})
 })

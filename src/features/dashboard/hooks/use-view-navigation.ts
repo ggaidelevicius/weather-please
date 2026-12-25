@@ -8,10 +8,6 @@ import type {
 } from '../model/view-navigation'
 
 import { getCurrentTimestamp } from '../../../shared/lib/time'
-import {
-	getHasDismissedScrollHint,
-	persistScrollHintDismissed,
-} from '../model/scroll-hint'
 import { getAdjacentViewId } from '../model/view-navigation'
 
 const VIEW_SWITCH_SCROLL_DELTA_MIN = 1
@@ -40,9 +36,6 @@ export const useViewNavigation = ({
 	const [isViewIndicatorVisible, setIsViewIndicatorVisible] = useState(false)
 	const [previousTransitionViewId, setPreviousTransitionViewId] =
 		useState<ForecastViewId | null>(null)
-	const [hasDismissedScrollHint, setHasDismissedScrollHint] = useState(
-		getHasDismissedScrollHint,
-	)
 	const viewIndicatorTimeoutRef = useRef<null | ReturnType<typeof setTimeout>>(
 		null,
 	)
@@ -62,10 +55,6 @@ export const useViewNavigation = ({
 	const activeAvailableViewId = canShowNext24HoursView
 		? activeViewId
 		: 'forecast'
-	const shouldShowScrollHint =
-		canShowNext24HoursView &&
-		!hasDismissedScrollHint &&
-		activeAvailableViewId === 'forecast'
 
 	useEffect(
 		() => () => {
@@ -129,11 +118,6 @@ export const useViewNavigation = ({
 			getCurrentTimestamp() + VIEW_SWITCH_COOLDOWN_MS
 	}
 
-	const dismissScrollHint = () => {
-		setHasDismissedScrollHint(true)
-		persistScrollHintDismissed()
-	}
-
 	const switchActiveViewByStep = (direction: ViewStepDirection) => {
 		if (getCurrentTimestamp() < viewSwitchCooldownUntilRef.current) {
 			return
@@ -145,9 +129,6 @@ export const useViewNavigation = ({
 			direction,
 		})
 		setActiveView(nextViewId)
-		if (nextViewId !== activeAvailableViewId) {
-			dismissScrollHint()
-		}
 		viewSwitchCooldownUntilRef.current =
 			getCurrentTimestamp() + VIEW_SWITCH_COOLDOWN_MS
 	}
@@ -248,7 +229,6 @@ export const useViewNavigation = ({
 		isViewIndicatorHovered,
 		isViewIndicatorVisible,
 		previousTransitionViewId,
-		shouldShowScrollHint,
 		viewFrameRef,
 	}
 }

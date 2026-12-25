@@ -63,13 +63,13 @@ describe('server Temporal initialization', () => {
 					.epochMilliseconds / 1000
 			weather.daily = {
 				...weather.daily,
-				precipitation_probability_max: [10, 20, 30],
-				temperature_2m_max: [30, 31, 32],
-				temperature_2m_min: [20, 21, 22],
-				time: [midnight, midnight + 86_400, midnight + 2 * 86_400],
-				uv_index_max: [8, 9, 10],
-				weathercode: [1, 2, 3],
-				windspeed_10m_max: [15, 16, 17],
+				precipitation_probability_max: [10, 20, 30, 40, 50],
+				temperature_2m_max: [30, 31, 32, 33, 34],
+				temperature_2m_min: [20, 21, 22, 23, 24],
+				time: [0, 1, 2, 3, 4].map((day) => midnight + day * 86_400),
+				uv_index_max: [8, 9, 10, 11, 12],
+				weathercode: [1, 2, 3, 0, 1],
+				windspeed_10m_max: [15, 16, 17, 18, 19],
 			}
 			weather.hourly.time = weather.hourly.time.map(
 				(_, index) => midnight + index * 3600,
@@ -81,7 +81,7 @@ describe('server Temporal initialization', () => {
 
 			const { forecast, hourly, revalidateSeconds } = await getHeroForecast()
 
-			expect(forecast.map(({ max }) => max)).toEqual([30, 31, 32])
+			expect(forecast.map(({ max }) => max)).toEqual([30, 31, 32, 33, 34])
 			expect(hourly.labels.start).toBe('9 AM')
 			expect(revalidateSeconds).toBe(3600)
 			expect(errorSpy).not.toHaveBeenCalled()
@@ -93,7 +93,7 @@ describe('server Temporal initialization', () => {
 
 			const { forecast, hourly, revalidateSeconds } = await getHeroForecast()
 
-			expect(forecast).toHaveLength(3)
+			expect(forecast).toHaveLength(5)
 			expect(hourly.times).toHaveLength(24)
 			expect(hourly.labels.start).toBe('9 AM')
 			expect(revalidateSeconds).toBe(300)

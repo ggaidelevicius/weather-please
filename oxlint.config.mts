@@ -18,6 +18,8 @@ export default defineConfig({
 		'**/out/**',
 		'**/coverage/**',
 		'**/generated/**',
+		'prisma/contract/**',
+		'prisma/migrations/**',
 		'**/messages.js',
 		'extension/**',
 		'playwright-report/**',

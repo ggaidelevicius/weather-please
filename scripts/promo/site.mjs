@@ -1,0 +1,105 @@
+import { existsSync, mkdirSync } from 'node:fs'
+
+// Makes the homepage's pictures from the real app: node scripts/promo/site.mjs
+// Run "film.mjs wall 22.1" first, for the wall of backgrounds. Names after the
+// command redo only those pictures.
+import { launch, openApp, ROOT, sharp, WORK } from './app.mjs'
+const only = process.argv.slice(2)
+const FOLDER = `${ROOT}/src/features/landing/images`
+const SCENE_ONLY = 'main,main~*{visibility:hidden!important}'
+const NO_ICONS = String.raw`.group\/seasonal{display:none!important}`
+const openArt = (id, date) => ({
+	at: `${date}T08:50`,
+	config: {
+		dailyArtSelection: [id],
+		seasonalBackground: 'daily-art',
+		shouldPreferSeasonalBackgrounds: false,
+	},
+	warm: 6000,
+})
+const LAYOUT_ART = openArt('aurora', '2027-05-06')
+const PICTURES = {
+	// The first moment of the background that runs live there, at the size and
+	// for the place that the website shows.
+	hero: {
+		h: 506,
+		o: {
+			at: '2027-04-22T08:50',
+			lat: '-31.95',
+			lon: '115.86',
+			tz: 'Australia/Perth',
+			warm: 1500,
+		},
+		w: 992,
+	},
+	// Sits behind the layouts below, which all share it.
+	'layout-background': { h: 800, o: LAYOUT_ART },
+	...Object.fromEntries(
+		['caption', 'clock', 'dock', 'soft-edge', 'tiles'].map((id) => [
+			`layout-${id}`,
+			{
+				css: NO_ICONS,
+				h: 800,
+				o: {
+					...LAYOUT_ART,
+					config: {
+						...LAYOUT_ART.config,
+						dashboardLayout: id,
+						daysToRetrieve: id === 'tiles' ? '3' : '5',
+						showCalendarEvents: id === 'soft-edge',
+						showSeasonalTileGlow: false,
+					},
+				},
+			},
+		]),
+	),
+	...Object.fromEntries(
+		[
+			['agate', '2027-05-04'],
+			['aperture', '2027-05-03'],
+			['aurora', '2027-05-06'],
+			['contours', '2027-05-14'],
+			['currents', '2027-05-10'],
+			['cut-paper', '2027-05-08'],
+			['ink-in-water', '2027-05-25'],
+			['nebula', '2027-05-11'],
+			['silk', '2027-05-05'],
+		].map(([id, date]) => [
+			`art-${id}`,
+			{ dpr: 0.5, h: 800, o: openArt(id, date) },
+		]),
+	),
+}
+const save = ({ input, name, width }) =>
+	sharp(input)
+		.resize({ width })
+		.webp({ effort: 6, quality: 90, smartSubsample: true })
+		.toFile(`${FOLDER}/${name}.webp`)
+mkdirSync(FOLDER, { recursive: true })
+mkdirSync(`${WORK}/site`, { recursive: true })
+const queue = Object.entries(PICTURES).filter(
+	([name]) => !only.length || only.some((start) => name.startsWith(start)),
+)
+const browser = await launch()
+await Promise.all(
+	Array.from({ length: 4 }, async () => {
+		while (queue.length) {
+			const [name, { css = SCENE_ONLY, dpr = 1.5, h, o, w = 1280 }] =
+				queue.shift()
+			// Drawn at twice the final size, so the edges come out smooth.
+			const page = await openApp({ browser, dpr: dpr * 2, h, w, ...o })
+			await page.addStyleTag({ content: css })
+			await page.tick(16)
+			const picture = `${WORK}/site/${name}.png`
+			await page.shoot(picture, { type: 'png' })
+			await save({ input: picture, name, width: w * dpr })
+			if (page.errors[0]) console.log(name, page.errors[0])
+			await page.done()
+		}
+	}),
+)
+const wall = `${WORK}/store/wall.jpg`
+if (existsSync(wall) && (!only.length || only.includes('occasions')))
+	await save({ input: wall, name: 'occasions', width: 2560 })
+await browser.close()
+console.log('done')

@@ -7,7 +7,7 @@ import { expect, it } from 'vitest'
 
 import { createSourceArchive } from '../lib/source-archive.mjs'
 
-it('packages build inputs without local secrets, generated files, or symlinks', () => {
+it('packages build inputs without local secrets or symlinks', () => {
 	const rootDirectory = fs.mkdtempSync(
 		path.join(os.tmpdir(), 'weather-source-test-'),
 	)
@@ -20,7 +20,6 @@ it('packages build inputs without local secrets, generated files, or symlinks', 
 			'prisma/schema.prisma',
 			'_locales/en/messages.json',
 			'src/pages/demo.tsx',
-			'src/generated/prisma/client.ts',
 			'.env',
 			'.env.local',
 			'.env.production',

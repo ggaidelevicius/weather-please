@@ -6,10 +6,13 @@ import {
 	IconCalendarEvent,
 	IconClock,
 	IconInfoCircle,
+	IconLayoutDashboard,
 	IconLock,
+	IconPalette,
 	IconSparkles,
 } from '@tabler/icons-react'
 import { clsx } from 'clsx'
+import Image from 'next/image'
 import Link from 'next/link'
 
 import type { HeroHourlyForecast } from '../model/hero-forecast'
@@ -19,23 +22,30 @@ import {
 	CALENDAR_ACCOUNT_CATEGORY_STYLES,
 	CalendarAccountCategory,
 } from '../../integrations/model/account-category'
+import occasionsPicture from '../images/occasions.webp'
 import { FEATURE_SCENE_COPY } from '../model/landing-copy'
-import { HourlyDetailVisual, SeasonalVisual } from './feature-demos'
+import { DailyArtVisual } from './daily-art-visual'
 import { GoogleApiDisclosure } from './google-api-disclosure'
+import { HourlyDetailVisual } from './hourly-detail-visual'
+import { LayoutsVisual } from './layouts-visual'
 import { PrivacyVisual } from './privacy-visual'
 
 export const FeatureShowcase = ({
 	hourly,
 }: Readonly<{ hourly: HeroHourlyForecast }>) => (
 	<div className="py-4 sm:py-8">
-		{SCENES.map((scene, index) => (
-			<ShowcaseScene
-				isFlipped={index % 2 === 1}
-				key={scene.id}
-				scene={scene}
-				visual={scene.renderVisual({ hourly })}
-			/>
-		))}
+		{SCENES.map((scene, index) =>
+			scene.id === 'occasions' ? (
+				<OccasionsScene key={scene.id} scene={scene} />
+			) : (
+				<ShowcaseScene
+					isFlipped={index % 2 === 1}
+					key={scene.id}
+					scene={scene}
+					visual={scene.renderVisual?.({ hourly })}
+				/>
+			),
+		)}
 	</div>
 )
 
@@ -45,7 +55,7 @@ type Scene = {
 	icon: typeof IconLock
 	id: FeatureSceneId
 	label: string
-	renderVisual: (props: Readonly<{ hourly: HeroHourlyForecast }>) => ReactNode
+	renderVisual?: (props: Readonly<{ hourly: HeroHourlyForecast }>) => ReactNode
 	title: string
 }
 
@@ -67,26 +77,49 @@ const ShowcaseScene = ({
 		)}
 	>
 		<div className={clsx('relative z-10', isFlipped && 'lg:order-2')}>
-			<p className="mb-3.5 flex items-center gap-1.5 text-[13px] font-medium text-sky-300">
-				<scene.icon aria-hidden className="shrink-0" size={15} />
-				{scene.label}
-			</p>
-			<h3 className="text-2xl font-medium tracking-tight text-pretty text-white sm:text-3xl">
-				{scene.title}
-			</h3>
-			<p className="mt-4 max-w-md text-pretty text-dark-100">
-				{scene.description}
-			</p>
-			{scene.footnote ? (
-				<p className="mt-6 max-w-md text-xs/5 text-pretty text-dark-300">
-					{scene.footnote}
-				</p>
-			) : null}
+			<SceneText scene={scene} />
 		</div>
 		<div className="flex min-h-0 items-center justify-center overflow-hidden">
 			{visual}
 		</div>
 	</section>
+)
+
+// The only scene that spans the page, because its picture is a whole wall of
+// backgrounds.
+const OccasionsScene = ({ scene }: Readonly<{ scene: Scene }>) => (
+	<section className="relative isolate my-8 overflow-hidden lg:my-12">
+		<Image
+			alt=""
+			className="absolute inset-0 -z-10 size-full mask-[linear-gradient(to_bottom,transparent,black_18%,black_40%,transparent_64%)] object-cover object-[42%_50%] brightness-130 lg:mask-[linear-gradient(to_bottom,transparent,black_18%,black_45%,rgb(0_0_0/0.25)_70%,transparent)]"
+			quality={85}
+			sizes="max(100vw, 72rem)"
+			src={occasionsPicture}
+		/>
+		<div className="mx-auto max-w-7xl px-4 pt-72 pb-10 sm:px-6 lg:px-8 lg:pt-[max(30rem,38vw)]">
+			<SceneText scene={scene} />
+		</div>
+	</section>
+)
+
+const SceneText = ({ scene }: Readonly<{ scene: Scene }>) => (
+	<>
+		<p className="mb-3.5 flex items-center gap-1.5 text-[13px] font-medium text-sky-300">
+			<scene.icon aria-hidden className="shrink-0" size={15} />
+			{scene.label}
+		</p>
+		<h3 className="text-2xl font-medium tracking-tight text-pretty text-white sm:text-3xl">
+			{scene.title}
+		</h3>
+		<p className="mt-4 max-w-md text-pretty text-dark-100">
+			{scene.description}
+		</p>
+		{scene.footnote ? (
+			<p className="mt-6 max-w-md text-xs/5 text-pretty text-dark-300">
+				{scene.footnote}
+			</p>
+		) : null}
+	</>
 )
 
 const SAMPLE_CALENDAR_ACCOUNTS = [
@@ -188,13 +221,18 @@ const AlertsVisual = () => (
 
 const SCENE_PRESENTATION = {
 	alerts: { icon: IconBell, renderVisual: () => <AlertsVisual /> },
+	art: { icon: IconPalette, renderVisual: () => <DailyArtVisual /> },
 	calendar: { icon: IconCalendarEvent, renderVisual: () => <CalendarVisual /> },
 	detail: {
 		icon: IconClock,
 		renderVisual: ({ hourly }) => <HourlyDetailVisual hourly={hourly} />,
 	},
+	layouts: {
+		icon: IconLayoutDashboard,
+		renderVisual: () => <LayoutsVisual />,
+	},
+	occasions: { icon: IconSparkles },
 	privacy: { icon: IconLock, renderVisual: () => <PrivacyVisual /> },
-	seasonal: { icon: IconSparkles, renderVisual: () => <SeasonalVisual /> },
 } as const satisfies Record<
 	FeatureSceneId,
 	Pick<Scene, 'icon' | 'renderVisual'>

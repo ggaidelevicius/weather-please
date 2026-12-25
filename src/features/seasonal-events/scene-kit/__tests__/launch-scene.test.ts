@@ -93,6 +93,18 @@ describe('launching a scene', () => {
 		expect(animation.pending.size).toBe(1)
 	})
 
+	it('repaints on request while paused, without moving on', () => {
+		setSettingsModalOpenState(true)
+		const { animation, createScene, scene } = launch()
+		const drawCount = scene.draw.mock.calls.length
+		createScene.mock.lastCall?.[0].requestRedraw()
+		expect(scene.draw).toHaveBeenCalledTimes(drawCount + 1)
+		expect(scene.draw).toHaveBeenLastCalledWith(
+			expect.objectContaining({ time: 0 }),
+		)
+		expect(animation.pending.size).toBe(0)
+	})
+
 	it('shows one still moment with reduced motion', () => {
 		const { animation, canvas, scene } = launch({ isReducedMotion: true })
 		expect(canvas.style.opacity).toBe('1')
@@ -102,6 +114,42 @@ describe('launching a scene', () => {
 		)
 		// Moving parts are stepped into place first.
 		expect(scene.step.mock.calls.length).toBeGreaterThanOrEqual(STILL_TIME * 30)
+	})
+
+	it('fills a container and pauses while it is out of view', () => {
+		let report: (isIntersecting: boolean) => void = () => {}
+		const disconnect = vi.fn()
+		vi.stubGlobal(
+			'IntersectionObserver',
+			class {
+				disconnect = disconnect
+				observe = vi.fn()
+				constructor(
+					callback: (entries: Array<{ isIntersecting: boolean }>) => void,
+				) {
+					report = (isIntersecting) => callback([{ isIntersecting }])
+				}
+			},
+		)
+		const container = document.createElement('div')
+		vi.spyOn(container, 'clientWidth', 'get').mockReturnValue(990)
+		vi.spyOn(container, 'clientHeight', 'get').mockReturnValue(506)
+		document.body.append(container)
+
+		const { animation, canvas } = launch({ container })
+		expect(canvas.parentElement).toBe(container)
+		expect(canvas.style.position).toBe('absolute')
+		expect([canvas.width, canvas.height]).toEqual([990, 506])
+		expect(animation.pending.size).toBe(1)
+
+		report(false)
+		expect(animation.pending.size).toBe(0)
+		report(true)
+		expect(animation.pending.size).toBe(1)
+
+		cleanupScene()
+		expect(disconnect).toHaveBeenCalledOnce()
+		expect(container).toBeEmptyDOMElement()
 	})
 
 	it('responds to motion preference changes', () => {
@@ -126,6 +174,7 @@ describe('launching a scene', () => {
 		vi.advanceTimersByTime(50)
 		expect(createScene).toHaveBeenCalledTimes(2)
 		expect(createScene).toHaveBeenLastCalledWith({
+			requestRedraw: expect.any(Function),
 			stage: expect.objectContaining({ isCompact: true, width: 390 }),
 		})
 		expect(scene.dispose).toHaveBeenCalledOnce()
@@ -187,10 +236,12 @@ describe('launching a scene', () => {
 
 const launch = ({
 	build = () => {},
+	container,
 	isReducedMotion = false,
 	pieces = 1,
 }: {
 	build?: () => void
+	container?: HTMLElement
 	isReducedMotion?: boolean
 	pieces?: number
 } = {}) => {
@@ -210,6 +261,7 @@ const launch = ({
 		return scene
 	})
 	cleanupScene = launchScene({
+		container,
 		createScene,
 		eventId: SeasonalEventId.Easter,
 		stillTime: STILL_TIME,

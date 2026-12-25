@@ -4,11 +4,6 @@
 // Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
-generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
-}
-
 datasource db {
   provider = "postgresql"
 }
@@ -25,10 +20,11 @@ enum LOCALE {
   ja
   ko
   lt
-  pt
   ru
   vi
   zh
+  // Prisma compares this order with the database, where new values go last.
+  pt
 }
 
 model FormSubmission {

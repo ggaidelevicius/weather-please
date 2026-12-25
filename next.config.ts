@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
 			})),
 		]
 	},
-	images: { qualities: [100] },
+	images: { qualities: [85, 100] },
 	partialPrefetching: true,
 	reactCompiler: true,
 }

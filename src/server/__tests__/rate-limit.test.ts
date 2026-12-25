@@ -3,26 +3,32 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { prisma } from '../prisma'
 import { enforceRateLimit } from '../rate-limit'
 
-const transactionClient = vi.hoisted(() => ({
-	rateLimitEntry: {
-		count: vi.fn(),
-		create: vi.fn(),
-		findFirst: vi.fn(),
-	},
+type EntryFilter = (entry: {
+	createdAt: { gte: (value: Date) => unknown }
+}) => unknown
+
+const rateLimitEntry = vi.hoisted(() => ({
+	aggregate: vi.fn(),
+	create: vi.fn(),
+	deleteAndCount: vi.fn(),
+	first: vi.fn(),
+	orderBy: vi.fn(),
+	where: vi.fn(),
 }))
 
 // Mock Prisma
-vi.mock('../prisma', () => ({
-	prisma: {
-		$transaction: vi.fn(
-			(work: (client: typeof transactionClient) => Promise<unknown>) =>
-				work(transactionClient),
-		),
-		rateLimitEntry: {
-			deleteMany: vi.fn(),
+vi.mock('../prisma', () => {
+	const orm = { public: { RateLimitEntry: rateLimitEntry } }
+	return {
+		prisma: {
+			orm,
+			transaction: vi.fn(
+				(work: (client: { orm: typeof orm }) => Promise<unknown>) =>
+					work({ orm }),
+			),
 		},
-	},
-}))
+	}
+})
 
 describe('enforceRateLimit', () => {
 	let testCounter = 0
@@ -30,6 +36,8 @@ describe('enforceRateLimit', () => {
 	beforeEach(() => {
 		testCounter++
 		vi.clearAllMocks()
+		rateLimitEntry.orderBy.mockReturnValue(rateLimitEntry)
+		rateLimitEntry.where.mockReturnValue(rateLimitEntry)
 	})
 
 	afterEach(() => {
@@ -48,7 +56,7 @@ describe('enforceRateLimit', () => {
 		const headers = createHeaders(`192.168.1.${testCounter}`)
 
 		// Mock transaction to allow request (count < limit)
-		vi.mocked(prisma.$transaction).mockResolvedValueOnce({ ok: true })
+		vi.mocked(prisma.transaction).mockResolvedValueOnce({ ok: true })
 
 		const result = await enforceRateLimit({
 			headers,
@@ -62,7 +70,7 @@ describe('enforceRateLimit', () => {
 		const headers = createHeaders(`192.168.2.${testCounter}`)
 
 		// Mock transaction to block request (count >= limit)
-		vi.mocked(prisma.$transaction).mockResolvedValueOnce({
+		vi.mocked(prisma.transaction).mockResolvedValueOnce({
 			ok: false,
 			retryAfter: 3600,
 		})
@@ -80,7 +88,7 @@ describe('enforceRateLimit', () => {
 		const headers = new Headers()
 		headers.set('x-forwarded-for', '192.168.3.1, 10.0.0.1, 172.16.0.1')
 
-		vi.mocked(prisma.$transaction).mockResolvedValueOnce({ ok: true })
+		vi.mocked(prisma.transaction).mockResolvedValueOnce({ ok: true })
 
 		await enforceRateLimit({
 			headers,
@@ -88,7 +96,7 @@ describe('enforceRateLimit', () => {
 		})
 
 		// Verify the transaction was called (which means IP was parsed)
-		expect(prisma.$transaction).toHaveBeenCalled()
+		expect(prisma.transaction).toHaveBeenCalled()
 	})
 
 	it('fails closed when IP cannot be identified', async () => {
@@ -107,7 +115,7 @@ describe('enforceRateLimit', () => {
 		const headers = createHeaders(`192.168.4.${testCounter}`)
 
 		// Mock database error
-		vi.mocked(prisma.$transaction).mockRejectedValueOnce(
+		vi.mocked(prisma.transaction).mockRejectedValueOnce(
 			new Error('Database connection failed'),
 		)
 
@@ -124,28 +132,28 @@ describe('enforceRateLimit', () => {
 		const headers = new Headers()
 		headers.set('x-real-ip', `192.168.5.${testCounter}`)
 
-		vi.mocked(prisma.$transaction).mockResolvedValueOnce({ ok: true })
+		vi.mocked(prisma.transaction).mockResolvedValueOnce({ ok: true })
 
 		await enforceRateLimit({
 			headers,
 			scope: 'server-action',
 		})
 
-		expect(prisma.$transaction).toHaveBeenCalled()
+		expect(prisma.transaction).toHaveBeenCalled()
 	})
 
 	it('handles cf-connecting-ip header for Cloudflare', async () => {
 		const headers = new Headers()
 		headers.set('cf-connecting-ip', `192.168.6.${testCounter}`)
 
-		vi.mocked(prisma.$transaction).mockResolvedValueOnce({ ok: true })
+		vi.mocked(prisma.transaction).mockResolvedValueOnce({ ok: true })
 
 		await enforceRateLimit({
 			headers,
 			scope: 'server-action',
 		})
 
-		expect(prisma.$transaction).toHaveBeenCalled()
+		expect(prisma.transaction).toHaveBeenCalled()
 	})
 
 	it('prioritizes x-forwarded-for over other headers', async () => {
@@ -154,7 +162,7 @@ describe('enforceRateLimit', () => {
 		headers.set('x-real-ip', '10.0.0.1')
 		headers.set('cf-connecting-ip', '172.16.0.1')
 
-		vi.mocked(prisma.$transaction).mockResolvedValueOnce({ ok: true })
+		vi.mocked(prisma.transaction).mockResolvedValueOnce({ ok: true })
 
 		await enforceRateLimit({
 			headers,
@@ -162,7 +170,7 @@ describe('enforceRateLimit', () => {
 		})
 
 		// The key should be based on the first IP in x-forwarded-for
-		expect(prisma.$transaction).toHaveBeenCalled()
+		expect(prisma.transaction).toHaveBeenCalled()
 	})
 
 	it('passes an absolute one-hour window to the database across a DST transition', async () => {
@@ -170,8 +178,7 @@ describe('enforceRateLimit', () => {
 		vi.setSystemTime(
 			Temporal.Instant.from('2026-11-01T06:30:00Z').epochMilliseconds,
 		)
-		transactionClient.rateLimitEntry.count.mockResolvedValueOnce(0)
-		transactionClient.rateLimitEntry.create.mockResolvedValueOnce({})
+		rateLimitEntry.aggregate.mockResolvedValueOnce({ recentCount: 0 })
 
 		expect(
 			await enforceRateLimit({
@@ -179,11 +186,15 @@ describe('enforceRateLimit', () => {
 				scope: 'server-action',
 			}),
 		).toEqual({ ok: true })
-		expect(transactionClient.rateLimitEntry.count).toHaveBeenCalledWith({
-			where: {
-				createdAt: { gte: '2026-11-01T05:30:00Z' },
-				key: 'server-action:ip:192.168.8.1',
-			},
+		const key = 'server-action:ip:192.168.8.1'
+		expect(rateLimitEntry.where).toHaveBeenCalledWith({ key })
+		const filterByTime: EntryFilter = rateLimitEntry.where.mock.calls[1]?.[0]
+		const gte = vi.fn()
+		filterByTime({ createdAt: { gte } })
+		expect(gte).toHaveBeenCalledWith(new Date('2026-11-01T05:30:00Z'))
+		expect(rateLimitEntry.create).toHaveBeenCalledWith({ key })
+		expect(prisma.transaction).toHaveBeenCalledWith(expect.any(Function), {
+			isolationLevel: 'Serializable',
 		})
 	})
 
@@ -192,8 +203,8 @@ describe('enforceRateLimit', () => {
 		vi.setSystemTime(
 			Temporal.Instant.from('2026-11-01T06:30:00Z').epochMilliseconds,
 		)
-		transactionClient.rateLimitEntry.count.mockResolvedValueOnce(5)
-		transactionClient.rateLimitEntry.findFirst.mockResolvedValueOnce({
+		rateLimitEntry.aggregate.mockResolvedValueOnce({ recentCount: 5 })
+		rateLimitEntry.first.mockResolvedValueOnce({
 			createdAt: new Date('2026-11-01T05:31:30Z'),
 		})
 

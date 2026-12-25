@@ -128,7 +128,8 @@ export const WeatherMapTooltip = ({
 			style={{
 				left: `${(pointX / dimensions.width) * 100}%`,
 				top: `${(pointY / dimensions.height) * 100}%`,
-				transform: 'translate(0.75rem, calc(-100% - 0.75rem))',
+				// Sits on whichever side of the pointer has more room.
+				transform: `translate(${pointX > dimensions.width / 2 ? 'calc(-100% - 0.75rem)' : '0.75rem'}, ${pointY > dimensions.height / 2 ? 'calc(-100% - 0.75rem)' : '0.75rem'})`,
 			}}
 		>
 			<dl className="grid grid-cols-[auto_auto] gap-x-3 gap-y-1">

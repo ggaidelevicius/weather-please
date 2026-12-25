@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0} between <0/>"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:555
+#: src/features/weather/ui/tile.tsx:300
 msgid "{0} km/h"
 msgstr "{0} km/h"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:557
+#: src/features/weather/ui/tile.tsx:302
 msgid "{0} mph"
 msgstr "{0} mph"
 
@@ -91,6 +91,11 @@ msgstr "{0} today"
 msgid "{0} tomorrow"
 msgstr "{0} tomorrow"
 
+#. placeholder {0}: getConditionLabel(activeDay.description)
+#: src/features/weather/ui/layouts/caption-forecast.tsx:92
+msgid "{0}, with a high of {highTemperature} and a low of {lowTemperature}."
+msgstr "{0}, with a high of {highTemperature} and a low of {lowTemperature}."
+
 #. placeholder {0}: Math.round(peakProbability.value)
 #: src/features/weather/ui/details/precipitation-detail.tsx:97
 msgid "{0}% at <0/>"
@@ -100,15 +105,15 @@ msgstr "{0}% at <0/>"
 msgid "{altitude}° above the horizon"
 msgstr "{altitude}° above the horizon"
 
-#: src/features/integrations/ui/upcoming-events.tsx:393
+#: src/features/integrations/ui/calendar-event-labels.tsx:79
 msgid "{hours}h"
 msgstr "{hours}h"
 
-#: src/features/integrations/ui/upcoming-events.tsx:397
+#: src/features/integrations/ui/calendar-event-labels.tsx:83
 msgid "{hours}h {minutes}m"
 msgstr "{hours}h {minutes}m"
 
-#: src/features/integrations/ui/upcoming-events.tsx:389
+#: src/features/integrations/ui/calendar-event-labels.tsx:75
 msgid "{minutes}m"
 msgstr "{minutes}m"
 
@@ -116,29 +121,37 @@ msgstr "{minutes}m"
 msgid "{moonBrightness} illuminated"
 msgstr "{moonBrightness} illuminated"
 
-#: src/features/weather/ui/weather-alert.tsx:307
+#: src/features/weather/ui/weather-alert.tsx:311
 msgid "{precipitationInches} inches of precipitation expected over the next {durationHours} hours"
 msgstr "{precipitationInches} inches of precipitation expected over the next {durationHours} hours"
 
-#: src/features/weather/ui/weather-alert.tsx:295
+#: src/features/weather/ui/weather-alert.tsx:299
 msgid "{precipitationInches} inches of precipitation expected over the next 24 hours"
 msgstr "{precipitationInches} inches of precipitation expected over the next 24 hours"
 
-#: src/features/weather/ui/weather-alert.tsx:287
+#: src/features/weather/ui/weather-alert.tsx:291
 msgid "{precipitationInches} inches of precipitation expected over the next hour"
 msgstr "{precipitationInches} inches of precipitation expected over the next hour"
 
-#: src/features/weather/ui/weather-alert.tsx:279
+#: src/features/weather/ui/weather-alert.tsx:283
 msgid "{precipitationMm}mm of precipitation expected over the next {durationHours} hours"
 msgstr "{precipitationMm}mm of precipitation expected over the next {durationHours} hours"
 
-#: src/features/weather/ui/weather-alert.tsx:268
+#: src/features/weather/ui/weather-alert.tsx:272
 msgid "{precipitationMm}mm of precipitation expected over the next 24 hours"
 msgstr "{precipitationMm}mm of precipitation expected over the next 24 hours"
 
-#: src/features/weather/ui/weather-alert.tsx:261
+#: src/features/weather/ui/weather-alert.tsx:265
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "{precipitationMm}mm of precipitation expected over the next hour"
+
+#: src/features/weather/ui/layouts/caption-forecast.tsx:99
+msgid "{rainChance}% chance of precipitation, and {windSpeed} km/h wind."
+msgstr "{rainChance}% chance of precipitation, and {windSpeed} km/h wind."
+
+#: src/features/weather/ui/layouts/caption-forecast.tsx:104
+msgid "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
+msgstr "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
 
 #: src/features/settings/ui/initialisation.tsx:133
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
@@ -147,14 +160,6 @@ msgstr "<0>Location access denied.</0> Check your browser's settings to allow th
 #: src/features/settings/ui/initialisation.tsx:125
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
-
-#: src/pages/demo.tsx:468
-msgid "✨ NEW: Connect your Google or Microsoft calendar"
-msgstr "✨ NEW: Connect your Google or Microsoft calendar"
-
-#: src/pages/demo.tsx:433
-msgid "✨ NEW: Try scrolling down"
-msgstr "✨ NEW: Try scrolling down"
 
 #: src/features/settings/ui/sections/about-settings.tsx:34
 msgid "🌟 Leave a review"
@@ -232,6 +237,10 @@ msgstr "Acts of charity, the sharing of food, and care for family, neighbours, a
 msgid "Add account"
 msgstr "Add account"
 
+#: src/features/daily-art/ui/daily-art-picker.tsx:12
+msgid "Agate"
+msgstr "Agate"
+
 #: src/features/dashboard/ui/view-indicator.tsx:31
 msgid "air quality"
 msgstr "air quality"
@@ -245,7 +254,7 @@ msgstr "Air quality"
 msgid "Air quality unavailable"
 msgstr "Air quality unavailable"
 
-#: src/features/integrations/ui/upcoming-events.tsx:364
+#: src/features/integrations/ui/calendar-event-labels.tsx:50
 msgid "All day"
 msgstr "All day"
 
@@ -281,7 +290,15 @@ msgstr "Animals can grow quiet, while the horizon glows like a complete circle o
 msgid "Another widely told story celebrates Krishna, whose playful exchanges of colour are said to have inspired the festival’s most famous custom."
 msgstr "Another widely told story celebrates Krishna, whose playful exchanges of colour are said to have inspired the festival’s most famous custom."
 
-#: src/features/weather/ui/tile.tsx:138
+#: src/features/daily-art/ui/daily-art-picker.tsx:13
+msgid "Aperture"
+msgstr "Aperture"
+
+#: src/features/settings/ui/sections/general-settings.tsx:93
+msgid "Appearance"
+msgstr "Appearance"
+
+#: src/features/weather/ui/tile.tsx:86
 msgid "April"
 msgstr "April"
 
@@ -292,6 +309,10 @@ msgstr "AQI"
 #: src/features/weather/ui/details/air-quality-detail.tsx:61
 msgid "AQI is measured on a scale of 0-500. Lower numbers mean cleaner air."
 msgstr "AQI is measured on a scale of 0-500. Lower numbers mean cleaner air."
+
+#: src/features/daily-art/ui/daily-art-picker.tsx:40
+msgid "Art styles"
+msgstr "Art styles"
 
 #: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:72
 msgid "As sunlight passes through Earth’s atmosphere, the shorter blue wavelengths scatter away while the longer red wavelengths bend toward the Moon."
@@ -313,16 +334,20 @@ msgstr "At each boundary, fireworks go up, bells ring, and strangers count down 
 msgid "Attributions"
 msgstr "Attributions"
 
-#: src/features/weather/ui/tile.tsx:142
+#: src/features/weather/ui/tile.tsx:90
 msgid "August"
 msgstr "August"
 
-#: src/features/settings/ui/sections/general-settings.tsx:47
+#: src/features/daily-art/ui/daily-art-picker.tsx:14
+msgid "Aurora"
+msgstr "Aurora"
+
+#: src/features/settings/ui/sections/general-settings.tsx:69
 msgid "Automatic (seasonal)"
 msgstr "Automatic (seasonal)"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:26
-#: src/features/weather/ui/tile.tsx:181
+#: src/features/weather/ui/seasonal-day-badge.tsx:238
 msgid "Autumn Equinox"
 msgstr "Autumn Equinox"
 
@@ -330,13 +355,12 @@ msgstr "Autumn Equinox"
 msgid "Average wind"
 msgstr "Average wind"
 
-#: src/features/settings/ui/sections/general-settings.tsx:68
 #: src/features/settings/ui/sections/seasonal-settings.tsx:171
-#: src/features/weather/ui/tile.tsx:604
+#: src/features/weather/ui/seasonal-day-badge.tsx:167
 msgid "Background"
 msgstr "Background"
 
-#: src/features/settings/ui/sections/general-settings.tsx:71
+#: src/features/settings/ui/sections/general-settings.tsx:122
 msgid "Background style"
 msgstr "Background style"
 
@@ -380,6 +404,10 @@ msgstr "Calendar"
 msgid "Calendar connections aren't available in this build."
 msgstr "Calendar connections aren't available in this build."
 
+#: src/features/settings/ui/sections/general-settings.tsx:52
+msgid "Caption"
+msgstr "Caption"
+
 #: src/features/seasonal-events/definitions/halloween.tsx:49
 msgid "Carved pumpkins, sweets, and playful scares echo much older customs of lanterns, bonfires, and protective charms."
 msgstr "Carved pumpkins, sweets, and playful scares echo much older customs of lanterns, bonfires, and protective charms."
@@ -389,7 +417,7 @@ msgid "Category"
 msgstr "Category"
 
 #: src/features/settings/ui/initialisation.tsx:48
-#: src/features/settings/ui/sections/general-settings.tsx:25
+#: src/features/settings/ui/sections/general-settings.tsx:31
 msgid "Celsius (°C)"
 msgstr "Celsius (°C)"
 
@@ -397,7 +425,7 @@ msgstr "Celsius (°C)"
 msgid "Centuries later, people still reach for pen and paper when a text won't do."
 msgstr "Centuries later, people still reach for pen and paper when a text won't do."
 
-#: src/features/weather/ui/weather-map/tooltip.tsx:142
+#: src/features/weather/ui/weather-map/tooltip.tsx:143
 msgid "Chance"
 msgstr "Chance"
 
@@ -406,7 +434,7 @@ msgid "Chinese records from 687 BC describe \"stars falling like rain\" — the 
 msgstr "Chinese records from 687 BC describe \"stars falling like rain\" — the oldest known account of the Lyrids, and one of the oldest documented meteor observations of any kind."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:27
-#: src/features/weather/ui/tile.tsx:182
+#: src/features/weather/ui/seasonal-day-badge.tsx:239
 msgid "Christmas Day"
 msgstr "Christmas Day"
 
@@ -414,7 +442,7 @@ msgstr "Christmas Day"
 msgid "Christmas Day marks the celebration of the birth of Jesus, and for many people it has also become a broader season of generosity, reflection, and togetherness."
 msgstr "Christmas Day marks the celebration of the birth of Jesus, and for many people it has also become a broader season of generosity, reflection, and togetherness."
 
-#: src/features/weather/ui/tile.tsx:94
+#: src/features/weather/ui/weather-descriptions.tsx:51
 msgid "clear sky"
 msgstr "clear sky"
 
@@ -422,9 +450,17 @@ msgstr "clear sky"
 msgid "Clearest hour"
 msgstr "Clearest hour"
 
+#: src/features/settings/ui/sections/general-settings.tsx:53
+msgid "Clock"
+msgstr "Clock"
+
 #: src/shared/ui/seasonal-event-modal.tsx:54
 msgid "Close"
 msgstr "Close"
+
+#: src/features/settings/ui/sections/daily-art-settings.tsx:120
+msgid "Colour mood"
+msgstr "Colour mood"
 
 #: src/features/seasonal-events/definitions/lyrids.tsx:90
 msgid "Comet Thatcher, the shower's parent body, won't return to the inner solar system until roughly the year 2283."
@@ -454,9 +490,13 @@ msgstr "Connect"
 msgid "Connected account"
 msgstr "Connected account"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:73
+#: src/features/integrations/ui/google-reconnect-notice.tsx:68
 msgid "Connecting…"
 msgstr "Connecting…"
+
+#: src/features/daily-art/ui/daily-art-picker.tsx:15
+msgid "Contours"
+msgstr "Contours"
 
 #: src/features/seasonal-events/definitions/halloween.tsx:55
 msgid "Costumes may be heroic, humorous, or unsettling, allowing people to step briefly into different roles."
@@ -465,6 +505,18 @@ msgstr "Costumes may be heroic, humorous, or unsettling, allowing people to step
 #: src/features/weather/ui/details/air-quality-detail.tsx:75
 msgid "Current AQI"
 msgstr "Current AQI"
+
+#: src/features/daily-art/ui/daily-art-picker.tsx:16
+msgid "Currents"
+msgstr "Currents"
+
+#: src/features/daily-art/ui/daily-art-picker.tsx:17
+msgid "Cut paper"
+msgstr "Cut paper"
+
+#: src/features/settings/ui/sections/daily-art-settings.tsx:52
+msgid "Daily art"
+msgstr "Daily art"
 
 #: src/features/settings/ui/sections/weather-settings.tsx:108
 msgid "Data & alerts"
@@ -479,7 +531,7 @@ msgid "Day"
 msgstr "Day"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:28
-#: src/features/weather/ui/tile.tsx:183
+#: src/features/weather/ui/seasonal-day-badge.tsx:240
 msgid "Day of the Dead"
 msgstr "Day of the Dead"
 
@@ -487,7 +539,7 @@ msgstr "Day of the Dead"
 msgid "Day of the Dead is a celebration of life, memory, and the enduring bond between the living and those who have passed."
 msgstr "Day of the Dead is a celebration of life, memory, and the enduring bond between the living and those who have passed."
 
-#: src/features/weather/ui/tile.tsx:146
+#: src/features/weather/ui/tile.tsx:94
 msgid "December"
 msgstr "December"
 
@@ -495,19 +547,19 @@ msgstr "December"
 msgid "Decorated trees, stockings, gift-giving, and shared meals now connect people across many climates and continents in a sense of home and continuity."
 msgstr "Decorated trees, stockings, gift-giving, and shared meals now connect people across many climates and continents in a sense of home and continuity."
 
-#: src/features/weather/ui/tile.tsx:102
+#: src/features/weather/ui/weather-descriptions.tsx:59
 msgid "dense drizzle"
 msgstr "dense drizzle"
 
-#: src/features/weather/ui/tile.tsx:104
+#: src/features/weather/ui/weather-descriptions.tsx:61
 msgid "dense freezing drizzle"
 msgstr "dense freezing drizzle"
 
-#: src/features/weather/ui/tile.tsx:99
+#: src/features/weather/ui/weather-descriptions.tsx:56
 msgid "depositing rime fog"
 msgstr "depositing rime fog"
 
-#: src/features/weather/ui/weather-map/tooltip.tsx:148
+#: src/features/weather/ui/weather-map/tooltip.tsx:149
 msgid "Depth"
 msgstr "Depth"
 
@@ -523,7 +575,7 @@ msgstr "Direct sunlight is making it feel warmer than the measured temperature r
 msgid "Disconnect"
 msgstr "Disconnect"
 
-#: src/pages/demo.tsx:476
+#: src/shared/ui/promo-pill.tsx:26
 msgid "Dismiss"
 msgstr "Dismiss"
 
@@ -532,7 +584,7 @@ msgid "Display"
 msgstr "Display"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:29
-#: src/features/weather/ui/tile.tsx:184
+#: src/features/weather/ui/seasonal-day-badge.tsx:241
 msgid "Diwali"
 msgstr "Diwali"
 
@@ -547,6 +599,10 @@ msgstr "Diyas and candles glow along doorways and windows, while rangoli pattern
 #: src/app/bug/page.tsx:72
 msgid "Do not fill this field if you are human"
 msgstr "Do not fill this field if you are human"
+
+#: src/features/settings/ui/sections/general-settings.tsx:54
+msgid "Dock"
+msgstr "Dock"
 
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:89
 msgid "Dragon and lion dances wind through streets packed with spectators, firecrackers, and the smell of street food — a finale that can last well past midnight."
@@ -569,7 +625,7 @@ msgid "Each Orionid meteor is a tiny grain of dust shed by Halley's Comet — th
 msgstr "Each Orionid meteor is a tiny grain of dust shed by Halley's Comet — the same object that people have been watching and recording since at least 240 BC."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:30
-#: src/features/weather/ui/tile.tsx:185
+#: src/features/weather/ui/seasonal-day-badge.tsx:242
 msgid "Earth Day"
 msgstr "Earth Day"
 
@@ -578,7 +634,7 @@ msgid "Earth Day invites a pause to notice the planet that sustains us, and to c
 msgstr "Earth Day invites a pause to notice the planet that sustains us, and to consider how we care for it."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:31
-#: src/features/weather/ui/tile.tsx:186
+#: src/features/weather/ui/seasonal-day-badge.tsx:243
 msgid "Easter"
 msgstr "Easter"
 
@@ -591,7 +647,7 @@ msgid "Eclipse glasses are essential during all partial phases. Only during the 
 msgstr "Eclipse glasses are essential during all partial phases. Only during the brief seconds of total coverage is it safe to look with the naked eye."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:32
-#: src/features/weather/ui/tile.tsx:187
+#: src/features/weather/ui/seasonal-day-badge.tsx:244
 msgid "Eid al-Adha"
 msgstr "Eid al-Adha"
 
@@ -600,7 +656,7 @@ msgid "Eid al-Adha is one of the most important festivals in Islam, closely link
 msgstr "Eid al-Adha is one of the most important festivals in Islam, closely linked to the season of the Hajj pilgrimage."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:33
-#: src/features/weather/ui/tile.tsx:188
+#: src/features/weather/ui/seasonal-day-badge.tsx:245
 msgid "Eid al-Fitr"
 msgstr "Eid al-Fitr"
 
@@ -616,7 +672,7 @@ msgstr "Estimates near the usual peak, not a prediction of meteor activity or cl
 msgid "Eta Aquariids meteor shower"
 msgstr "Eta Aquariids meteor shower"
 
-#: src/features/weather/ui/tile.tsx:189
+#: src/features/weather/ui/seasonal-day-badge.tsx:246
 msgid "Eta Aquariids Meteor Shower"
 msgstr "Eta Aquariids Meteor Shower"
 
@@ -624,12 +680,8 @@ msgstr "Eta Aquariids Meteor Shower"
 msgid "Even small choices — repairing, reusing, conserving, or simply walking a familiar trail — reflect its underlying spirit."
 msgstr "Even small choices — repairing, reusing, conserving, or simply walking a familiar trail — reflect its underlying spirit."
 
-#: src/features/integrations/ui/upcoming-events.tsx:268
-msgid "Event description"
-msgstr "Event description"
-
 #: src/features/settings/ui/sections/seasonal-settings.tsx:35
-#: src/features/weather/ui/tile.tsx:190
+#: src/features/weather/ui/seasonal-day-badge.tsx:247
 msgid "Event Horizon Day"
 msgstr "Event Horizon Day"
 
@@ -641,19 +693,19 @@ msgstr "Event Horizon Day highlights the first direct image of a black hole, cap
 msgid "Evergreens, candles, bells, and stars echo a shared theme drawn from those early traditions: light enduring through the darkest part of the year in the cultures where the holiday first formed."
 msgstr "Evergreens, candles, bells, and stars echo a shared theme drawn from those early traditions: light enduring through the darkest part of the year in the cultures where the holiday first formed."
 
-#: src/features/weather/ui/weather-alert.tsx:228
+#: src/features/weather/ui/weather-alert.tsx:232
 msgid "Extreme UV for the next {durationOfExtremeUv} hours"
 msgstr "Extreme UV for the next {durationOfExtremeUv} hours"
 
-#: src/features/weather/ui/weather-alert.tsx:232
+#: src/features/weather/ui/weather-alert.tsx:236
 msgid "Extreme UV for the next hour"
 msgstr "Extreme UV for the next hour"
 
-#: src/features/weather/ui/weather-alert.tsx:219
+#: src/features/weather/ui/weather-alert.tsx:223
 msgid "Extreme UV starting in {timeUntilExtremeUv} hours"
 msgstr "Extreme UV starting in {timeUntilExtremeUv} hours"
 
-#: src/features/weather/ui/weather-alert.tsx:217
+#: src/features/weather/ui/weather-alert.tsx:221
 msgid "Extreme UV starting in 1 hour"
 msgstr "Extreme UV starting in 1 hour"
 
@@ -690,7 +742,7 @@ msgid "Face west"
 msgstr "Face west"
 
 #: src/features/settings/ui/initialisation.tsx:52
-#: src/features/settings/ui/sections/general-settings.tsx:29
+#: src/features/settings/ui/sections/general-settings.tsx:35
 msgid "Fahrenheit (°F)"
 msgstr "Fahrenheit (°F)"
 
@@ -714,7 +766,7 @@ msgstr "Families spend the night in cemeteries, cleaning graves, laying marigold
 msgid "Family"
 msgstr "Family"
 
-#: src/features/weather/ui/tile.tsx:136
+#: src/features/weather/ui/tile.tsx:84
 msgid "February"
 msgstr "February"
 
@@ -758,7 +810,7 @@ msgstr "Freelance"
 msgid "Fri {hour}"
 msgstr "Fri {hour}"
 
-#: src/features/weather/ui/tile.tsx:130
+#: src/features/weather/ui/tile.tsx:78
 msgid "Friday"
 msgstr "Friday"
 
@@ -782,7 +834,7 @@ msgstr "Geminid meteors move slower than most showers, which is part of what mak
 msgid "Geminids meteor shower"
 msgstr "Geminids meteor shower"
 
-#: src/features/weather/ui/tile.tsx:191
+#: src/features/weather/ui/seasonal-day-badge.tsx:248
 msgid "Geminids Meteor Shower"
 msgstr "Geminids Meteor Shower"
 
@@ -790,23 +842,23 @@ msgstr "Geminids Meteor Shower"
 msgid "General"
 msgstr "General"
 
-#: src/features/weather/ui/weather-alert.tsx:340
+#: src/features/weather/ui/weather-alert.tsx:344
 msgid "Generally strong wind for the next {durationOfStrongWind} hours"
 msgstr "Generally strong wind for the next {durationOfStrongWind} hours"
 
-#: src/features/weather/ui/weather-alert.tsx:346
+#: src/features/weather/ui/weather-alert.tsx:350
 msgid "Generally strong wind for the next 24 hours"
 msgstr "Generally strong wind for the next 24 hours"
 
-#: src/features/weather/ui/weather-alert.tsx:349
+#: src/features/weather/ui/weather-alert.tsx:353
 msgid "Generally strong wind for the next hour"
 msgstr "Generally strong wind for the next hour"
 
-#: src/features/weather/ui/weather-alert.tsx:332
+#: src/features/weather/ui/weather-alert.tsx:336
 msgid "Generally strong wind starting in {timeUntilStrongWind} hours"
 msgstr "Generally strong wind starting in {timeUntilStrongWind} hours"
 
-#: src/features/weather/ui/weather-alert.tsx:330
+#: src/features/weather/ui/weather-alert.tsx:334
 msgid "Generally strong wind starting in 1 hour"
 msgstr "Generally strong wind starting in 1 hour"
 
@@ -845,7 +897,7 @@ msgstr "Good"
 msgid "Good to know"
 msgstr "Good to know"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:38
+#: src/features/integrations/ui/google-reconnect-notice.tsx:33
 msgid "Google Calendar is disconnected"
 msgstr "Google Calendar is disconnected"
 
@@ -858,7 +910,7 @@ msgid "Halley’s Comet itself returns roughly every seventy-six years, but the 
 msgstr "Halley’s Comet itself returns roughly every seventy-six years, but the stream of dust it leaves behind crosses Earth’s path each year."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:37
-#: src/features/weather/ui/tile.tsx:192
+#: src/features/weather/ui/seasonal-day-badge.tsx:249
 msgid "Halloween"
 msgstr "Halloween"
 
@@ -867,7 +919,7 @@ msgid "Halloween is a night shaped by costumes, stories, and a playful sense of 
 msgstr "Halloween is a night shaped by costumes, stories, and a playful sense of unease."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:38
-#: src/features/weather/ui/tile.tsx:193
+#: src/features/weather/ui/seasonal-day-badge.tsx:250
 msgid "Hanukkah"
 msgstr "Hanukkah"
 
@@ -887,19 +939,19 @@ msgstr "Hearts, roses, and red ribbons became familiar symbols of devotion, warm
 msgid "Heaviest hour"
 msgstr "Heaviest hour"
 
-#: src/features/weather/ui/tile.tsx:109
+#: src/features/weather/ui/weather-descriptions.tsx:66
 msgid "heavy freezing rain"
 msgstr "heavy freezing rain"
 
-#: src/features/weather/ui/tile.tsx:107
+#: src/features/weather/ui/weather-descriptions.tsx:64
 msgid "heavy rain"
 msgstr "heavy rain"
 
-#: src/features/weather/ui/tile.tsx:118
+#: src/features/weather/ui/weather-descriptions.tsx:75
 msgid "heavy snow showers"
 msgstr "heavy snow showers"
 
-#: src/features/weather/ui/tile.tsx:112
+#: src/features/weather/ui/weather-descriptions.tsx:69
 msgid "heavy snowfall"
 msgstr "heavy snowfall"
 
@@ -945,7 +997,7 @@ msgid "History and meaning"
 msgstr "History and meaning"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:39
-#: src/features/weather/ui/tile.tsx:194
+#: src/features/weather/ui/seasonal-day-badge.tsx:251
 msgid "Holi"
 msgstr "Holi"
 
@@ -974,7 +1026,7 @@ msgid "If your browser prompts you for location permissions, please select \"all
 msgstr "If your browser prompts you for location permissions, please select \"allow\"."
 
 #: src/features/settings/ui/initialisation.tsx:63
-#: src/features/settings/ui/sections/general-settings.tsx:40
+#: src/features/settings/ui/sections/general-settings.tsx:46
 msgid "Imperial (mph, in)"
 msgstr "Imperial (mph, in)"
 
@@ -993,6 +1045,10 @@ msgstr "In most years, the Leonids produce only 10–15 meteors per hour. But du
 #: src/features/seasonal-events/definitions/new-years-eve.tsx:34
 msgid "In Spain, people eat twelve grapes at midnight, one for each chime of the clock. In Japan, temple bells ring 108 times."
 msgstr "In Spain, people eat twelve grapes at midnight, one for each chime of the clock. In Japan, temple bells ring 108 times."
+
+#: src/features/daily-art/ui/daily-art-picker.tsx:18
+msgid "Ink in water"
+msgstr "Ink in water"
 
 #: src/features/settings/ui/settings.tsx:56
 msgid "Integrations"
@@ -1071,26 +1127,34 @@ msgstr "It's often less about grand gestures and more about letting someone know
 msgid "Jack-o'-lanterns were originally carved from turnips in Ireland and Scotland — the pumpkin version is a North American adaptation, chosen because pumpkins were bigger and easier to hollow out."
 msgstr "Jack-o'-lanterns were originally carved from turnips in Ireland and Scotland — the pumpkin version is a North American adaptation, chosen because pumpkins were bigger and easier to hollow out."
 
-#: src/features/weather/ui/tile.tsx:135
+#: src/features/weather/ui/tile.tsx:83
 msgid "January"
 msgstr "January"
 
-#: src/features/weather/ui/tile.tsx:141
+#: src/features/weather/ui/tile.tsx:89
 msgid "July"
 msgstr "July"
 
-#: src/features/weather/ui/tile.tsx:140
+#: src/features/weather/ui/tile.tsx:88
 msgid "June"
 msgstr "June"
 
+#: src/features/settings/ui/sections/daily-art-settings.tsx:109
+msgid "Keep the daily art"
+msgstr "Keep the daily art"
+
 #: src/features/settings/ui/initialisation.tsx:213
-#: src/features/settings/ui/sections/general-settings.tsx:115
+#: src/features/settings/ui/sections/general-settings.tsx:158
 msgid "Language"
 msgstr "Language"
 
 #: src/features/settings/ui/sections/weather-settings.tsx:45
 msgid "Latitude"
 msgstr "Latitude"
+
+#: src/features/settings/ui/sections/general-settings.tsx:96
+msgid "Layout"
+msgstr "Layout"
 
 #: src/features/settings/ui/review-prompt.tsx:44
 msgid "Leave a review"
@@ -1108,19 +1172,19 @@ msgstr "Legends and customs"
 msgid "Leonids meteor shower"
 msgstr "Leonids meteor shower"
 
-#: src/features/weather/ui/tile.tsx:195
+#: src/features/weather/ui/seasonal-day-badge.tsx:252
 msgid "Leonids Meteor Shower"
 msgstr "Leonids Meteor Shower"
 
-#: src/features/weather/ui/tile.tsx:100
+#: src/features/weather/ui/weather-descriptions.tsx:57
 msgid "light drizzle"
 msgstr "light drizzle"
 
-#: src/features/weather/ui/tile.tsx:103
+#: src/features/weather/ui/weather-descriptions.tsx:60
 msgid "light freezing drizzle"
 msgstr "light freezing drizzle"
 
-#: src/features/weather/ui/tile.tsx:108
+#: src/features/weather/ui/weather-descriptions.tsx:65
 msgid "light freezing rain"
 msgstr "light freezing rain"
 
@@ -1128,7 +1192,7 @@ msgstr "light freezing rain"
 msgid "Light shifts to a silvery tone, shadows sharpen, and temperatures may drop noticeably within minutes."
 msgstr "Light shifts to a silvery tone, shadows sharpen, and temperatures may drop noticeably within minutes."
 
-#: src/features/weather/ui/weather-alert.tsx:197
+#: src/features/weather/ui/weather-alert.tsx:201
 msgid "Live data is temporarily unavailable. Showing your last saved forecast instead."
 msgstr "Live data is temporarily unavailable. Showing your last saved forecast instead."
 
@@ -1144,16 +1208,17 @@ msgstr "Local viewing guidance appears near this shower’s usual peak."
 msgid "Local viewing guidance isn’t available for this location. Check that your selected weather location is correct."
 msgstr "Local viewing guidance isn’t available for this location. Check that your selected weather location is correct."
 
-#: src/features/settings/ui/sections/general-settings.tsx:113
+#: src/features/settings/ui/sections/general-settings.tsx:155
 msgid "Locale"
 msgstr "Locale"
 
-#: src/features/location/ui/identified-location-indicator.tsx:93
+#: src/features/location/ui/identified-location-indicator.tsx:71
+#: src/features/location/ui/identified-location-indicator.tsx:115
 #: src/features/settings/ui/sections/weather-settings.tsx:42
 msgid "Location"
 msgstr "Location"
 
-#: src/features/location/ui/identified-location-indicator.tsx:38
+#: src/features/location/ui/identified-location-indicator.tsx:40
 msgid "Location name unavailable"
 msgstr "Location name unavailable"
 
@@ -1161,23 +1226,23 @@ msgstr "Location name unavailable"
 msgid "Longitude"
 msgstr "Longitude"
 
-#: src/features/weather/ui/weather-alert.tsx:421
+#: src/features/weather/ui/weather-alert.tsx:425
 msgid "Low visibility for the next {durationOfLowVisibility} hours"
 msgstr "Low visibility for the next {durationOfLowVisibility} hours"
 
-#: src/features/weather/ui/weather-alert.tsx:430
+#: src/features/weather/ui/weather-alert.tsx:434
 msgid "Low visibility for the next 24 hours"
 msgstr "Low visibility for the next 24 hours"
 
-#: src/features/weather/ui/weather-alert.tsx:433
+#: src/features/weather/ui/weather-alert.tsx:437
 msgid "Low visibility for the next hour"
 msgstr "Low visibility for the next hour"
 
-#: src/features/weather/ui/weather-alert.tsx:410
+#: src/features/weather/ui/weather-alert.tsx:414
 msgid "Low visibility starting in {timeUntilLowVisibility} hours"
 msgstr "Low visibility starting in {timeUntilLowVisibility} hours"
 
-#: src/features/weather/ui/weather-alert.tsx:408
+#: src/features/weather/ui/weather-alert.tsx:412
 msgid "Low visibility starting in 1 hour"
 msgstr "Low visibility starting in 1 hour"
 
@@ -1186,7 +1251,7 @@ msgid "Lowest visibility"
 msgstr "Lowest visibility"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:41
-#: src/features/weather/ui/tile.tsx:196
+#: src/features/weather/ui/seasonal-day-badge.tsx:253
 msgid "Lunar New Year"
 msgstr "Lunar New Year"
 
@@ -1198,12 +1263,12 @@ msgstr "Lunar New Year begins with the first new moon of the lunar calendar and 
 msgid "Lyrids meteor shower"
 msgstr "Lyrids meteor shower"
 
-#: src/features/weather/ui/tile.tsx:197
+#: src/features/weather/ui/seasonal-day-badge.tsx:254
 msgid "Lyrids Meteor Shower"
 msgstr "Lyrids Meteor Shower"
 
-#: src/features/weather/ui/tile.tsx:95
-#: src/features/weather/ui/tile.tsx:98
+#: src/features/weather/ui/weather-descriptions.tsx:52
+#: src/features/weather/ui/weather-descriptions.tsx:55
 msgid "mainly clear"
 msgstr "mainly clear"
 
@@ -1219,7 +1284,7 @@ msgstr "Map"
 msgid "Map data unavailable"
 msgstr "Map data unavailable"
 
-#: src/features/weather/ui/tile.tsx:137
+#: src/features/weather/ui/tile.tsx:85
 msgid "March"
 msgstr "March"
 
@@ -1227,7 +1292,7 @@ msgstr "March"
 msgid "Marigolds, papel picado, sugar skulls, candles, and favourite foods form a visual language of welcome and connection."
 msgstr "Marigolds, papel picado, sugar skulls, candles, and favourite foods form a visual language of welcome and connection."
 
-#: src/features/weather/ui/tile.tsx:139
+#: src/features/weather/ui/tile.tsx:87
 msgid "May"
 msgstr "May"
 
@@ -1236,7 +1301,7 @@ msgid "Meanwhile, billions of birds are mid-migration, navigating by stars, magn
 msgstr "Meanwhile, billions of birds are mid-migration, navigating by stars, magnetic fields, and landmarks passed down through generations."
 
 #: src/features/settings/ui/initialisation.tsx:59
-#: src/features/settings/ui/sections/general-settings.tsx:36
+#: src/features/settings/ui/sections/general-settings.tsx:42
 msgid "Metric (km/h, mm)"
 msgstr "Metric (km/h, mm)"
 
@@ -1248,19 +1313,19 @@ msgstr "Midnight reaches Kiribati’s Line Islands first. American Samoa waits a
 msgid "Moderate"
 msgstr "Moderate"
 
-#: src/features/weather/ui/tile.tsx:101
+#: src/features/weather/ui/weather-descriptions.tsx:58
 msgid "moderate drizzle"
 msgstr "moderate drizzle"
 
-#: src/features/weather/ui/tile.tsx:106
+#: src/features/weather/ui/weather-descriptions.tsx:63
 msgid "moderate rain"
 msgstr "moderate rain"
 
-#: src/features/weather/ui/tile.tsx:115
+#: src/features/weather/ui/weather-descriptions.tsx:72
 msgid "moderate rain showers"
 msgstr "moderate rain showers"
 
-#: src/features/weather/ui/tile.tsx:111
+#: src/features/weather/ui/weather-descriptions.tsx:68
 msgid "moderate snowfall"
 msgstr "moderate snowfall"
 
@@ -1268,7 +1333,7 @@ msgstr "moderate snowfall"
 msgid "Mon {hour}"
 msgstr "Mon {hour}"
 
-#: src/features/weather/ui/tile.tsx:126
+#: src/features/weather/ui/tile.tsx:74
 msgid "Monday"
 msgstr "Monday"
 
@@ -1288,12 +1353,20 @@ msgstr "Most environmental gains start small and local: a restored wetland, a cl
 msgid "Most years the display is modest, but the shower is famous for its capacity to produce rare and spectacular surprises."
 msgstr "Most years the display is modest, but the shower is famous for its capacity to produce rare and spectacular surprises."
 
+#: src/features/settings/ui/sections/daily-art-settings.tsx:125
+msgid "Muted"
+msgstr "Muted"
+
+#: src/features/daily-art/ui/daily-art-picker.tsx:19
+msgid "Nebula"
+msgstr "Nebula"
+
 #: src/features/settings/ui/review-prompt.tsx:55
 msgid "Never show this again"
 msgstr "Never show this again"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:43
-#: src/features/weather/ui/tile.tsx:198
+#: src/features/weather/ui/seasonal-day-badge.tsx:255
 msgid "New Year's Day"
 msgstr "New Year's Day"
 
@@ -1302,7 +1375,7 @@ msgid "New Year’s Day serves as the calendar’s reset, marked by the first su
 msgstr "New Year’s Day serves as the calendar’s reset, marked by the first sunrise of the year and a shared moment of looking forward."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:44
-#: src/features/weather/ui/tile.tsx:199
+#: src/features/weather/ui/seasonal-day-badge.tsx:256
 msgid "New Year's Eve"
 msgstr "New Year's Eve"
 
@@ -1359,15 +1432,15 @@ msgstr "None"
 msgid "Northern"
 msgstr "Northern"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:59
+#: src/features/integrations/ui/google-reconnect-notice.tsx:54
 msgid "Not now"
 msgstr "Not now"
 
-#: src/features/weather/ui/tile.tsx:145
+#: src/features/weather/ui/tile.tsx:93
 msgid "November"
 msgstr "November"
 
-#: src/features/integrations/ui/upcoming-events.tsx:368
+#: src/features/integrations/ui/calendar-event-labels.tsx:54
 msgid "Now"
 msgstr "Now"
 
@@ -1375,13 +1448,17 @@ msgstr "Now"
 msgid "Number of days to forecast"
 msgstr "Number of days to forecast"
 
-#: src/features/weather/ui/tile.tsx:144
+#: src/features/weather/ui/tile.tsx:92
 msgid "October"
 msgstr "October"
 
 #: src/features/seasonal-events/definitions/day-of-the-dead.tsx:56
 msgid "Ofrendas commonly include water, salt, and cherished photographs, creating a space where memory feels both intimate and shared."
 msgstr "Ofrendas commonly include water, salt, and cherished photographs, creating a space where memory feels both intimate and shared."
+
+#: src/features/settings/ui/sections/daily-art-settings.tsx:95
+msgid "On seasonal dates"
+msgstr "On seasonal dates"
 
 #: src/features/seasonal-events/definitions/holi.tsx:65
 msgid "On the following day, coloured powders fill the air as people cross social boundaries in a shared expression of joy."
@@ -1395,7 +1472,7 @@ msgstr "On the longest day, twilight stretches out for hours and full darkness m
 msgid "Orionids meteor shower"
 msgstr "Orionids meteor shower"
 
-#: src/features/weather/ui/tile.tsx:200
+#: src/features/weather/ui/seasonal-day-badge.tsx:257
 msgid "Orionids Meteor Shower"
 msgstr "Orionids Meteor Shower"
 
@@ -1408,7 +1485,7 @@ msgid "Other traditions honour Lakshmi, the goddess of prosperity and fortune, w
 msgstr "Other traditions honour Lakshmi, the goddess of prosperity and fortune, while Jain and Sikh communities observe Diwali through their own sacred histories."
 
 #: src/features/settings/ui/initialisation.tsx:232
-#: src/features/settings/ui/sections/general-settings.tsx:136
+#: src/features/settings/ui/sections/general-settings.tsx:179
 msgid "Other units"
 msgstr "Other units"
 
@@ -1420,7 +1497,7 @@ msgstr "Over centuries of calendar reform, January 1 gradually became establishe
 msgid "Over time it evolved into a community tradition of visiting, disguises, and shared treats."
 msgstr "Over time it evolved into a community tradition of visiting, disguises, and shared treats."
 
-#: src/features/weather/ui/tile.tsx:97
+#: src/features/weather/ui/weather-descriptions.tsx:54
 msgid "overcast"
 msgstr "overcast"
 
@@ -1459,7 +1536,7 @@ msgstr "Overrides"
 msgid "Overview"
 msgstr "Overview"
 
-#: src/features/weather/ui/tile.tsx:96
+#: src/features/weather/ui/weather-descriptions.tsx:53
 msgid "partly cloudy"
 msgstr "partly cloudy"
 
@@ -1500,7 +1577,7 @@ msgstr "Perseid meteors enter the atmosphere at roughly 60 km/s — fast enough 
 msgid "Perseids meteor shower"
 msgstr "Perseids meteor shower"
 
-#: src/features/weather/ui/tile.tsx:201
+#: src/features/weather/ui/seasonal-day-badge.tsx:258
 msgid "Perseids Meteor Shower"
 msgstr "Perseids Meteor Shower"
 
@@ -1526,7 +1603,7 @@ msgstr "precipitation"
 msgid "Precipitation"
 msgstr "Precipitation"
 
-#: src/features/weather/ui/charts/chart.tsx:397
+#: src/features/weather/ui/charts/chart.tsx:399
 #: src/features/weather/ui/details/precipitation-detail.tsx:90
 msgid "Precipitation chance"
 msgstr "Precipitation chance"
@@ -1539,7 +1616,7 @@ msgstr "Precipitation includes rain and snow."
 msgid "Quadrantids meteor shower"
 msgstr "Quadrantids meteor shower"
 
-#: src/features/weather/ui/tile.tsx:202
+#: src/features/weather/ui/seasonal-day-badge.tsx:259
 msgid "Quadrantids Meteor Shower"
 msgstr "Quadrantids Meteor Shower"
 
@@ -1551,7 +1628,7 @@ msgstr "Radiant position"
 msgid "Rather than a solemn farewell, it treats remembrance as something vibrant, communal, and alive."
 msgstr "Rather than a solemn farewell, it treats remembrance as something vibrant, communal, and alive."
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:78
+#: src/features/integrations/ui/google-reconnect-notice.tsx:73
 #: src/features/settings/ui/sections/integrations-settings.tsx:147
 msgid "Reconnect"
 msgstr "Reconnect"
@@ -1568,8 +1645,8 @@ msgstr "Religious & cultural"
 msgid "Report a bug"
 msgstr "Report a bug"
 
-#: src/pages/demo.tsx:333
-#: src/pages/demo.tsx:347
+#: src/pages/demo.tsx:351
+#: src/pages/demo.tsx:365
 msgid "Retry"
 msgstr "Retry"
 
@@ -1582,7 +1659,7 @@ msgid "Sat {hour}"
 msgstr "Sat {hour}"
 
 #: src/features/landing/ui/__tests__/landing-i18n-provider.test.tsx:92
-#: src/features/weather/ui/tile.tsx:131
+#: src/features/weather/ui/tile.tsx:79
 msgid "Saturday"
 msgstr "Saturday"
 
@@ -1590,7 +1667,7 @@ msgstr "Saturday"
 msgid "School"
 msgstr "School"
 
-#: src/features/settings/ui/sections/general-settings.tsx:105
+#: src/features/settings/ui/sections/general-settings.tsx:108
 #: src/features/settings/ui/sections/seasonal-settings.tsx:136
 msgid "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
 msgstr "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
@@ -1620,7 +1697,7 @@ msgstr "See upcoming calendar events alongside your forecast. Weather Please con
 msgid "Seen from above, cities during Diwali are transformed — rooftops, balconies, and streets are outlined in light, and the effect is visible from space in satellite imagery."
 msgstr "Seen from above, cities during Diwali are transformed — rooftops, balconies, and streets are outlined in light, and the effect is visible from space in satellite imagery."
 
-#: src/features/weather/ui/tile.tsx:143
+#: src/features/weather/ui/tile.tsx:91
 msgid "September"
 msgstr "September"
 
@@ -1636,6 +1713,10 @@ msgstr "Settings"
 #: src/features/seasonal-events/definitions/valentines.tsx:55
 msgid "Shared sweets, flowers, and small gifts keep the celebration intimate and personal."
 msgstr "Shared sweets, flowers, and small gifts keep the celebration intimate and personal."
+
+#: src/features/settings/ui/sections/daily-art-settings.tsx:56
+msgid "Show a new background every day"
+msgstr "Show a new background every day"
 
 #: src/features/settings/ui/sections/integrations-settings.tsx:258
 msgid "Show calendar events"
@@ -1665,8 +1746,12 @@ msgstr "Show seasonal tile glow"
 msgid "Show strong wind alerts"
 msgstr "Show strong wind alerts"
 
+#: src/features/settings/ui/sections/daily-art-settings.tsx:105
+msgid "Show the seasonal scene"
+msgstr "Show the seasonal scene"
+
 #: src/features/settings/ui/sections/seasonal-settings.tsx:182
-#: src/features/weather/ui/tile.tsx:596
+#: src/features/weather/ui/seasonal-day-badge.tsx:161
 msgid "Show this event"
 msgstr "Show this event"
 
@@ -1678,6 +1763,10 @@ msgstr "Show weather alerts"
 msgid "Showing cached weather data. Retry to refresh the latest forecast."
 msgstr "Showing cached weather data. Retry to refresh the latest forecast."
 
+#: src/features/daily-art/ui/daily-art-picker.tsx:20
+msgid "Silk"
+msgstr "Silk"
+
 #: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:204
 msgid "Sky position and Moon illumination shown for {referenceLabel}."
 msgstr "Sky position and Moon illumination shown for {referenceLabel}."
@@ -1687,25 +1776,29 @@ msgstr "Sky position and Moon illumination shown for {referenceLabel}."
 msgid "Skywatching tips"
 msgstr "Skywatching tips"
 
-#: src/features/weather/ui/tile.tsx:105
+#: src/features/weather/ui/weather-descriptions.tsx:62
 msgid "slight rain"
 msgstr "slight rain"
 
-#: src/features/weather/ui/tile.tsx:114
+#: src/features/weather/ui/weather-descriptions.tsx:71
 msgid "slight rain showers"
 msgstr "slight rain showers"
 
-#: src/features/weather/ui/tile.tsx:117
+#: src/features/weather/ui/weather-descriptions.tsx:74
 msgid "slight snow showers"
 msgstr "slight snow showers"
 
-#: src/features/weather/ui/tile.tsx:110
+#: src/features/weather/ui/weather-descriptions.tsx:67
 msgid "slight snowfall"
 msgstr "slight snowfall"
 
-#: src/features/weather/ui/tile.tsx:113
+#: src/features/weather/ui/weather-descriptions.tsx:70
 msgid "snow grains"
 msgstr "snow grains"
+
+#: src/features/settings/ui/sections/general-settings.tsx:55
+msgid "Soft edge"
+msgstr "Soft edge"
 
 #: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:47
 msgid "Solar eclipses have been recorded for thousands of years, inspiring awe, uncertainty, and careful study."
@@ -1728,7 +1821,7 @@ msgid "Spoof upcoming calendar events"
 msgstr "Spoof upcoming calendar events"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:48
-#: src/features/weather/ui/tile.tsx:203
+#: src/features/weather/ui/seasonal-day-badge.tsx:260
 msgid "Spring Equinox"
 msgstr "Spring Equinox"
 
@@ -1736,23 +1829,23 @@ msgstr "Spring Equinox"
 msgid "Stories surrounding Holi vary by region, including the tale of Prahlad and Holika, which speaks to the triumph of devotion and good over harm."
 msgstr "Stories surrounding Holi vary by region, including the tale of Prahlad and Holika, which speaks to the triumph of devotion and good over harm."
 
-#: src/features/weather/ui/weather-alert.tsx:379
+#: src/features/weather/ui/weather-alert.tsx:383
 msgid "Strong wind gusts for the next {durationOfStrongWind} hours"
 msgstr "Strong wind gusts for the next {durationOfStrongWind} hours"
 
-#: src/features/weather/ui/weather-alert.tsx:385
+#: src/features/weather/ui/weather-alert.tsx:389
 msgid "Strong wind gusts for the next 24 hours"
 msgstr "Strong wind gusts for the next 24 hours"
 
-#: src/features/weather/ui/weather-alert.tsx:388
+#: src/features/weather/ui/weather-alert.tsx:392
 msgid "Strong wind gusts for the next hour"
 msgstr "Strong wind gusts for the next hour"
 
-#: src/features/weather/ui/weather-alert.tsx:371
+#: src/features/weather/ui/weather-alert.tsx:375
 msgid "Strong wind gusts starting in {timeUntilStrongWind} hours"
 msgstr "Strong wind gusts starting in {timeUntilStrongWind} hours"
 
-#: src/features/weather/ui/weather-alert.tsx:369
+#: src/features/weather/ui/weather-alert.tsx:373
 msgid "Strong wind gusts starting in 1 hour"
 msgstr "Strong wind gusts starting in 1 hour"
 
@@ -1765,7 +1858,7 @@ msgid "Suggested viewing window"
 msgstr "Suggested viewing window"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:49
-#: src/features/weather/ui/tile.tsx:204
+#: src/features/weather/ui/seasonal-day-badge.tsx:261
 msgid "Summer Solstice"
 msgstr "Summer Solstice"
 
@@ -1781,7 +1874,7 @@ msgstr "Sun"
 msgid "Sun {hour}"
 msgstr "Sun {hour}"
 
-#: src/features/weather/ui/tile.tsx:125
+#: src/features/weather/ui/tile.tsx:73
 msgid "Sunday"
 msgstr "Sunday"
 
@@ -1789,7 +1882,7 @@ msgstr "Sunday"
 msgid "Sunrise services draw people outdoors before the day has fully started, and egg hunts send children tearing across gardens and parks."
 msgstr "Sunrise services draw people outdoors before the day has fully started, and egg hunts send children tearing across gardens and parks."
 
-#: src/features/settings/ui/sections/general-settings.tsx:86
+#: src/features/settings/ui/sections/general-settings.tsx:137
 msgid "Switch to seasonal backgrounds"
 msgstr "Switch to seasonal backgrounds"
 
@@ -1814,7 +1907,7 @@ msgid "temperature"
 msgstr "temperature"
 
 #: src/features/settings/ui/initialisation.tsx:224
-#: src/features/settings/ui/sections/general-settings.tsx:127
+#: src/features/settings/ui/sections/general-settings.tsx:170
 #: src/features/weather/ui/details/temperature-detail.tsx:62
 #: src/features/weather/ui/details/temperature-detail.tsx:78
 msgid "Temperature"
@@ -1860,8 +1953,8 @@ msgstr "The event unfolds gradually, often lasting several hours from beginning 
 msgid "The exact shade of red depends on what's in Earth's atmosphere at the time. After major volcanic eruptions, the Moon can turn an especially dark, almost brownish red."
 msgstr "The exact shade of red depends on what's in Earth's atmosphere at the time. After major volcanic eruptions, the Moon can turn an especially dark, almost brownish red."
 
-#. placeholder {0}: descriptionMap[description as keyof typeof descriptionMap] ?? ( <Trans>unknown conditions</Trans> )
-#: src/features/weather/ui/tile.tsx:523
+#. placeholder {0}: getConditionLabel(code)
+#: src/features/weather/ui/weather-descriptions.tsx:17
 msgid "The expected type of weather is {0}."
 msgstr "The expected type of weather is {0}."
 
@@ -1929,28 +2022,28 @@ msgstr "The marigold paths (cempasúchil) aren't just decorative. Their strong s
 msgid "The math is oddly encouraging — the trees planted on Earth Day since 1970 now number in the billions."
 msgstr "The math is oddly encouraging — the trees planted on Earth Day since 1970 now number in the billions."
 
-#. placeholder {0}: Math.round(max)
-#: src/features/weather/ui/tile.tsx:485
+#. placeholder {0}: Math.round(temperature)
+#: src/features/weather/ui/weather-descriptions.tsx:25
 msgid "The maximum temperature will be {0} degrees celsius."
 msgstr "The maximum temperature will be {0} degrees celsius."
 
-#. placeholder {0}: Math.round((max * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:491
+#. placeholder {0}: Math.round((temperature * 9) / 5 + 32)
+#: src/features/weather/ui/weather-descriptions.tsx:29
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "The maximum temperature will be {0} degrees fahrenheit."
 
 #. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:549
+#: src/features/weather/ui/tile.tsx:294
 msgid "The maximum UV index will be {0}."
 msgstr "The maximum UV index will be {0}."
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:562
+#: src/features/weather/ui/tile.tsx:307
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "The maximum wind speed will be {0} kilometers per hour."
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:568
+#: src/features/weather/ui/tile.tsx:313
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "The maximum wind speed will be {0} miles per hour."
 
@@ -1966,13 +2059,13 @@ msgstr "The menorah is placed in a window or doorway so the light faces outward 
 msgid "The meteors enter the atmosphere at about 66 km/s, among the fastest of any annual shower, which is why they often leave persistent glowing trails."
 msgstr "The meteors enter the atmosphere at about 66 km/s, among the fastest of any annual shower, which is why they often leave persistent glowing trails."
 
-#. placeholder {0}: Math.round(min)
-#: src/features/weather/ui/tile.tsx:504
+#. placeholder {0}: Math.round(temperature)
+#: src/features/weather/ui/weather-descriptions.tsx:40
 msgid "The minimum temperature will be {0} degrees celsius."
 msgstr "The minimum temperature will be {0} degrees celsius."
 
-#. placeholder {0}: Math.round((min * 9) / 5 + 32)
-#: src/features/weather/ui/tile.tsx:510
+#. placeholder {0}: Math.round((temperature * 9) / 5 + 32)
+#: src/features/weather/ui/weather-descriptions.tsx:44
 msgid "The minimum temperature will be {0} degrees fahrenheit."
 msgstr "The minimum temperature will be {0} degrees fahrenheit."
 
@@ -2113,7 +2206,7 @@ msgid "Their radiant lies in the constellation Perseus. The shower is best place
 msgstr "Their radiant lies in the constellation Perseus. The shower is best placed in the northern hemisphere, with visibility decreasing farther south."
 
 #. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:582
+#: src/features/weather/ui/tile.tsx:327
 msgid "There is a {0}% chance of precipitation."
 msgstr "There is a {0}% chance of precipitation."
 
@@ -2165,29 +2258,37 @@ msgstr "This three-way split is central to the holiday's meaning — the act of 
 msgid "Thu {hour}"
 msgstr "Thu {hour}"
 
-#: src/features/weather/ui/tile.tsx:119
+#: src/features/weather/ui/weather-descriptions.tsx:76
 msgid "thunderstorm"
 msgstr "thunderstorm"
 
-#: src/features/weather/ui/tile.tsx:121
+#: src/features/weather/ui/weather-descriptions.tsx:78
 msgid "thunderstorm with heavy hail"
 msgstr "thunderstorm with heavy hail"
 
-#: src/features/weather/ui/tile.tsx:120
+#: src/features/weather/ui/weather-descriptions.tsx:77
 msgid "thunderstorm with slight hail"
 msgstr "thunderstorm with slight hail"
 
-#: src/features/weather/ui/tile.tsx:129
+#: src/features/weather/ui/tile.tsx:77
 msgid "Thursday"
 msgstr "Thursday"
+
+#: src/features/settings/ui/sections/daily-art-settings.tsx:131
+msgid "Tick the styles you want to see. At least one always stays on."
+msgstr "Tick the styles you want to see. At least one always stays on."
+
+#: src/features/settings/ui/sections/general-settings.tsx:56
+msgid "Tiles"
+msgstr "Tiles"
 
 #: src/features/settings/ui/initialisation.tsx:202
 msgid "To get started, let's set your language, units, and location."
 msgstr "To get started, let's set your language, units, and location."
 
-#: src/features/integrations/ui/upcoming-events.tsx:344
-msgid "Today • {dateLabel}"
-msgstr "Today • {dateLabel}"
+#: src/features/daily-art/ui/upcoming-daily-art.tsx:34
+msgid "Today"
+msgstr "Today"
 
 #: src/features/seasonal-events/definitions/christmas.tsx:78
 msgid "Today, an estimated 350 million real Christmas trees are grown across Europe alone, most of them farmed specifically for the season."
@@ -2197,19 +2298,19 @@ msgstr "Today, an estimated 350 million real Christmas trees are grown across Eu
 msgid "Today, many people travel great distances to stand within the path of totality."
 msgstr "Today, many people travel great distances to stand within the path of totality."
 
-#: src/features/integrations/ui/upcoming-events.tsx:348
-msgid "Tomorrow • {dateLabel}"
-msgstr "Tomorrow • {dateLabel}"
+#: src/features/daily-art/ui/upcoming-daily-art.tsx:36
+msgid "Tomorrow"
+msgstr "Tomorrow"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:50
 msgid "Total lunar eclipse"
 msgstr "Total lunar eclipse"
 
-#: src/features/weather/ui/tile.tsx:205
+#: src/features/weather/ui/seasonal-day-badge.tsx:262
 msgid "Total Lunar Eclipse"
 msgstr "Total Lunar Eclipse"
 
-#: src/features/weather/ui/charts/chart.tsx:349
+#: src/features/weather/ui/charts/chart.tsx:351
 #: src/features/weather/ui/details/precipitation-detail.tsx:70
 msgid "Total precipitation"
 msgstr "Total precipitation"
@@ -2218,7 +2319,7 @@ msgstr "Total precipitation"
 msgid "Total solar eclipse"
 msgstr "Total solar eclipse"
 
-#: src/features/weather/ui/tile.tsx:206
+#: src/features/weather/ui/seasonal-day-badge.tsx:263
 msgid "Total Solar Eclipse"
 msgstr "Total Solar Eclipse"
 
@@ -2234,7 +2335,7 @@ msgstr "Traditions"
 msgid "Traditions such as Nowruz continue to celebrate themes of renewal on or around the equinox."
 msgstr "Traditions such as Nowruz continue to celebrate themes of renewal on or around the equinox."
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:76
+#: src/features/integrations/ui/google-reconnect-notice.tsx:71
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:56
 #: src/features/settings/ui/initialisation.tsx:252
 msgid "Try again"
@@ -2244,7 +2345,7 @@ msgstr "Try again"
 msgid "Tue {hour}"
 msgstr "Tue {hour}"
 
-#: src/features/weather/ui/tile.tsx:127
+#: src/features/weather/ui/tile.tsx:75
 msgid "Tuesday"
 msgstr "Tuesday"
 
@@ -2277,8 +2378,7 @@ msgstr "Unhealthy"
 msgid "Unhealthy for sensitive groups"
 msgstr "Unhealthy for sensitive groups"
 
-#: src/features/weather/ui/tile.tsx:519
-#: src/features/weather/ui/tile.tsx:526
+#: src/features/weather/ui/weather-descriptions.tsx:13
 msgid "unknown conditions"
 msgstr "unknown conditions"
 
@@ -2290,15 +2390,15 @@ msgstr "Unlike a solar eclipse, a lunar eclipse needs no special equipment — y
 msgid "Unlike most meteor showers, the Geminids originate from the asteroid 3200 Phaethon rather than a comet."
 msgstr "Unlike most meteor showers, the Geminids originate from the asteroid 3200 Phaethon rather than a comet."
 
-#: src/features/integrations/ui/upcoming-events.tsx:191
+#: src/features/integrations/ui/agenda-event.tsx:42
 msgid "Untitled event"
 msgstr "Untitled event"
 
-#: src/features/integrations/ui/upcoming-events.tsx:126
+#: src/features/integrations/ui/event-agenda.tsx:26
 msgid "Upcoming calendar events"
 msgstr "Upcoming calendar events"
 
-#: src/features/settings/ui/sections/general-settings.tsx:93
+#: src/features/settings/ui/sections/general-settings.tsx:144
 msgid "Use enabled seasonal backgrounds on their dates, then return to your chosen style. Turn this off to always use your chosen background."
 msgstr "Use enabled seasonal backgrounds on their dates, then return to your chosen style. Turn this off to always use your chosen background."
 
@@ -2315,7 +2415,7 @@ msgid "UV"
 msgstr "UV"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:52
-#: src/features/weather/ui/tile.tsx:207
+#: src/features/weather/ui/seasonal-day-badge.tsx:264
 msgid "Valentine's Day"
 msgstr "Valentine's Day"
 
@@ -2327,7 +2427,7 @@ msgstr "Valentine’s Day celebrates affection in many forms, from romantic love
 msgid "Very unhealthy"
 msgstr "Very unhealthy"
 
-#: src/features/integrations/ui/upcoming-events.tsx:235
+#: src/features/integrations/ui/agenda-event.tsx:97
 msgid "View source event"
 msgstr "View source event"
 
@@ -2339,7 +2439,7 @@ msgstr "Viewing from your location"
 msgid "Viewing guidance could not be loaded."
 msgstr "Viewing guidance could not be loaded."
 
-#: src/features/weather/ui/tile.tsx:116
+#: src/features/weather/ui/weather-descriptions.tsx:73
 msgid "violent rain showers"
 msgstr "violent rain showers"
 
@@ -2347,9 +2447,9 @@ msgstr "violent rain showers"
 msgid "Visibility"
 msgstr "Visibility"
 
-#: src/features/weather/ui/details/air-quality-detail.tsx:119
-#~ msgid "Waiting for air quality data"
-#~ msgstr "Waiting for air quality data"
+#: src/features/settings/ui/sections/daily-art-settings.tsx:123
+msgid "Vivid"
+msgstr "Vivid"
 
 #: src/features/weather/ui/weather-map/weather-map.tsx:426
 msgid "Waiting for map data"
@@ -2371,11 +2471,11 @@ msgstr "We couldn't reach the location service right now - this isn't an issue w
 msgid "We couldn't reach the weather service. Please check your internet connection and try again."
 msgstr "We couldn't reach the weather service. Please check your internet connection and try again."
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:48
+#: src/features/integrations/ui/google-reconnect-notice.tsx:43
 msgid "We couldn’t reconnect your calendar."
 msgstr "We couldn’t reconnect your calendar."
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:41
+#: src/features/integrations/ui/google-reconnect-notice.tsx:36
 msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
 msgstr "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
 
@@ -2411,7 +2511,7 @@ msgstr "Weather Please uses the following third-party data sources and location 
 msgid "Wed {hour}"
 msgstr "Wed {hour}"
 
-#: src/features/weather/ui/tile.tsx:128
+#: src/features/weather/ui/tile.tsx:76
 msgid "Wednesday"
 msgstr "Wednesday"
 
@@ -2461,7 +2561,7 @@ msgstr "wind"
 
 #: src/features/weather/ui/details/wind-detail.tsx:93
 #: src/features/weather/ui/details/wind-detail.tsx:107
-#: src/features/weather/ui/weather-map/tooltip.tsx:136
+#: src/features/weather/ui/weather-map/tooltip.tsx:137
 msgid "Wind"
 msgstr "Wind"
 
@@ -2470,7 +2570,7 @@ msgid "Wind is making it feel cooler than the measured temperature right now."
 msgstr "Wind is making it feel cooler than the measured temperature right now."
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:53
-#: src/features/weather/ui/tile.tsx:208
+#: src/features/weather/ui/seasonal-day-badge.tsx:265
 msgid "Winter Solstice"
 msgstr "Winter Solstice"
 
@@ -2505,6 +2605,10 @@ msgstr "Your location is currently unavailable. Please check that location servi
 #: src/app/bug/page.tsx:66
 msgid "Your message"
 msgstr "Your message"
+
+#: src/pages/demo.tsx:521
+msgid "Your new tab has a new look. Change it in settings"
+msgstr "Your new tab has a new look. Change it in settings"
 
 #: src/features/seasonal-events/definitions/eid-al-fitr.tsx:51
 msgid "Zakat al-Fitr, a form of charitable giving, is a central obligation of the day, ensuring that all can take part in the celebration."

@@ -1,0 +1,125 @@
+import { DailyArtId } from '../model/daily-art'
+import { AGATE_SHADER } from './agate'
+import { APERTURE_SHADER } from './aperture'
+import { AURORA_SHADER } from './aurora'
+import { CONTOURS_SHADER } from './contours'
+import { CURRENTS_SHADER } from './currents'
+import { INK_SHADER } from './ink'
+import { NEBULA_SHADER } from './nebula'
+import { PAPER_SHADER } from './paper'
+import { SILK_SHADER } from './silk'
+
+const SHADERS: Record<DailyArtId, string> = {
+	[DailyArtId.Agate]: AGATE_SHADER,
+	[DailyArtId.Aperture]: APERTURE_SHADER,
+	[DailyArtId.Aurora]: AURORA_SHADER,
+	[DailyArtId.Contours]: CONTOURS_SHADER,
+	[DailyArtId.Currents]: CURRENTS_SHADER,
+	[DailyArtId.CutPaper]: PAPER_SHADER,
+	[DailyArtId.InkInWater]: INK_SHADER,
+	[DailyArtId.Nebula]: NEBULA_SHADER,
+	[DailyArtId.Silk]: SILK_SHADER,
+}
+
+/** The whole fragment shader for one style. */
+export const getDailyArtShader = (id: DailyArtId): string =>
+	`${SHADER_VERSION}${SHARED_SHADER}${SHADERS[id]}`
+
+const SHADER_VERSION = '#version 300 es\n'
+
+// Each style's file defines `draw`, which returns the colour at `p`: centred,
+// with the height of the screen as one unit. `s` holds the day's eight random
+// numbers, `a` to `d` its colours from dark to light, and `T` the seconds. `V` runs
+// from muted at -1 to vivid at 1, and leaves the picture alone at 0.
+const SHARED_SHADER = /* glsl */ `precision highp float;
+#define PI 3.14159265
+uniform vec2 R, J;
+uniform float T, V;
+uniform vec4 s0, s1;
+uniform vec3 a, b, c, d;
+out vec4 o;
+float s[8];
+
+float h2(vec2 p) {
+	vec3 q = fract(vec3(p.xyx) * .1031);
+	q += dot(q, q.yzx + 33.33);
+	return fract((q.x + q.y) * q.z);
+}
+
+float no(vec2 p) {
+	vec2 i = floor(p), f = fract(p);
+	f = f * f * f * (f * (f * 6. - 15.) + 10.);
+	return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y);
+}
+
+mat2 rot(float t) {
+	float k = cos(t), l = sin(t);
+	return mat2(k, -l, l, k);
+}
+
+// Layered noise: five layers, or three where less detail is enough.
+float fb(vec2 p) {
+	float v = 0., w = .5;
+	for (int i = 0; i < 5; i++) {
+		v += w * no(p);
+		p = rot(.6) * p * 2.03 + 11.7;
+		w *= .5;
+	}
+	return v / .97;
+}
+
+float f3(vec2 p) {
+	float v = 0., w = .55;
+	for (int i = 0; i < 3; i++) {
+		v += w * no(p);
+		p = rot(.6) * p * 2.03 + 11.7;
+		w *= .5;
+	}
+	return v / .96;
+}
+
+float ss(float x, float y, float v) {
+	return smoothstep(x, y, v);
+}
+
+// A one-pixel blend where d crosses zero, so no edge is ever jagged.
+float ed(float d) {
+	return smoothstep(-.8, .8, d / max(length(vec2(dFdx(d), dFdy(d))), 1e-6));
+}
+
+float stars(vec2 p, float dens, float size) {
+	vec2 g = floor(p), f = fract(p) - .5;
+	float r = h2(g + 3.1);
+	if (r > dens) return 0.;
+	vec2 q = vec2(h2(g + 7.7), h2(g + 1.3)) - .5;
+	float m = h2(g + 9.2);
+	return pow(m, 4.) * exp(-dot(f - q * .7, f - q * .7) / (size * size)) * (.8 + .2 * sin(T * .7 + r * 90.));
+}
+
+// Deepens a colour as it falls into shade, where it would otherwise turn grey.
+vec3 deep(vec3 k, float shade) {
+	float m = max(max(k.r, k.g), k.b);
+	return m * pow(k / m, vec3(1. + shade));
+}
+
+// Muted light lifts the shadows and dims the highlights. Vivid does the reverse.
+vec3 contrast(vec3 k) {
+	float l = dot(k, vec3(.2126, .7152, .0722));
+	return k * clamp(pow(max(l, 1e-4) / .03, V * (V < 0. ? .16 : .24)), .6, 1.6);
+}
+
+vec3 draw(vec2 p, vec2 u);
+
+void main() {
+	s = float[8](s0.x, s0.y, s0.z, s0.w, s1.x, s1.y, s1.z, s1.w);
+	vec2 g = gl_FragCoord.xy + J, u = g / R, p = (g - .5 * R) / R.y;
+	vec3 k = max(draw(p, u), 0.);
+	k = max(mix(vec3(dot(k, vec3(.2126, .7152, .0722))), k, 1.16), 0.);
+	if (V != 0.) k = contrast(k);
+	k = k / (1. + k * .35);
+	k = pow(k, vec3(1. / 2.2));
+	// Hides the steps between dark shades.
+	k += (h2(gl_FragCoord.xy + 17.) - .5) * .01;
+	o = vec4(k, 1);
+}
+`

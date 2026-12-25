@@ -19,12 +19,7 @@ export const GoogleReconnectNotice = ({
 	}
 
 	return (
-		// The trailing padding mirrors UpcomingEvents' scrollbar gutter so this
-		// card lines up with the event cards stacked beneath it.
-		<aside
-			aria-labelledby={titleId}
-			className="w-84 max-w-[calc(100vw-2rem)] pr-1"
-		>
+		<aside aria-labelledby={titleId} className="w-83 max-w-full">
 			<div className="overflow-hidden rounded-xl border border-white/10 bg-dark-950/85 text-white shadow-sm backdrop-blur-xl">
 				<div className="flex items-start gap-3 px-3 pt-3 pb-2">
 					<span

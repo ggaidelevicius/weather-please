@@ -94,7 +94,7 @@ describe('getCachedHeroForecast cache policy', () => {
 const mockLiveForecast = () => {
 	vi.mocked(fetchWeatherResponse).mockResolvedValue({} as WeatherResponse)
 	vi.mocked(mapWeatherResponseToForecastData).mockReturnValue(
-		Array.from({ length: 3 }, (_, index) => ({
+		Array.from({ length: 5 }, (_, index) => ({
 			day:
 				Temporal.PlainDate.from('2026-10-19')
 					.add({ days: index })
@@ -108,7 +108,7 @@ const mockLiveForecast = () => {
 		})),
 	)
 	vi.mocked(mapWeatherResponseToNext24HoursData).mockReturnValue(
-		Array.from({ length: 3 }, (_, index) => ({
+		Array.from({ length: 5 }, (_, index) => ({
 			airQualityAqi: null,
 			airQualityNitrogenDioxide: null,
 			airQualityOzone: null,

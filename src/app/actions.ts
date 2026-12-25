@@ -103,15 +103,13 @@ export const submitForm = async (
 	}
 
 	try {
-		await prisma.formSubmission.create({
-			data: {
-				email: result.data.email,
-				ipSubmittedFrom: ip,
-				locale: result.data.locale,
-				message: result.data.message,
-				referrerUrl: referrerUrl,
-				userAgent: userAgent,
-			},
+		await prisma.orm.public.FormSubmission.create({
+			email: result.data.email ?? null,
+			ipSubmittedFrom: ip,
+			locale: result.data.locale,
+			message: result.data.message,
+			referrerUrl: referrerUrl,
+			userAgent: userAgent,
 		})
 
 		return { message: 'Message received', status: 'success' }
