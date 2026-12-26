@@ -13,6 +13,7 @@ import type { CalendarEventsUpdate } from '../lib/shared-calendar-events'
 import type { CalendarEvent } from '../model/calendar-event'
 
 import { AsyncStatus } from '../../../shared/hooks/async-status'
+import { isFirefox } from '../../../shared/lib/browser'
 import {
 	clearLegacyCalendarCache,
 	invalidateCalendarResources,
@@ -348,7 +349,6 @@ export const useCalendarConnection = (): CalendarConnection => {
 		retryEvents,
 		setAccountCategory,
 		shouldShowGoogleReconnectNotice:
-			isGoogleAuthConfigured() &&
 			accounts.some(
 				(account) =>
 					isGoogleAccount(account) &&
@@ -357,7 +357,8 @@ export const useCalendarConnection = (): CalendarConnection => {
 			) &&
 			!accounts.some(
 				(account) => isGoogleAccount(account) && !account.isSessionExpired,
-			),
+			) &&
+			(isGoogleAuthConfigured() || isFirefox()),
 	}
 }
 

@@ -14,6 +14,7 @@ import type {
 } from '../../../integrations/hooks/use-calendar-connection'
 import type { SettingsContentProps } from '../settings-types'
 
+import { isFirefox } from '../../../../shared/lib/browser'
 import { Alert } from '../../../../shared/ui/alert'
 import { AlertVariant } from '../../../../shared/ui/alert-variant'
 import { Button } from '../../../../shared/ui/button'
@@ -71,6 +72,7 @@ export const getVisibleCalendarProviders = ({
 	configuredProviders,
 }: Pick<CalendarConnection, 'accounts' | 'configuredProviders'>) => [
 	...new Set([
+		...(isFirefox() ? [CalendarProvider.Google] : []),
 		...configuredProviders,
 		...accounts.map((account) => account.provider),
 	]),
@@ -191,6 +193,11 @@ export const CalendarProviderSection = ({
 					</Button>
 				) : null}
 			</div>
+			{provider === CalendarProvider.Google && isFirefox() ? (
+				<p className="border-t border-white/6 px-4 py-3 text-sm text-dark-100">
+					<Trans>Google Calendar now only works in Chrome.</Trans>
+				</p>
+			) : null}
 			{accounts.map((account) => (
 				<CalendarAccountRow
 					account={account}

@@ -9,7 +9,7 @@ Repository-specific guidance for agents working in this codebase.
 - React 19 with React Compiler enabled
 - TypeScript 7
 - Vitest
-- Node.js 26+; Chrome 144+ with native Temporal
+- Node.js 26+; Chrome 144+ and Firefox 139+ with native Temporal
 
 ## Working Style
 

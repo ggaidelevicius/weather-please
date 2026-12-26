@@ -575,6 +575,37 @@ describe('Settings modal navigation', () => {
 		)
 	})
 
+	it('says Google Calendar only works in Chrome, and links to Firefox reviews, in Firefox', () => {
+		vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+			'Mozilla/5.0 (Macintosh; rv:148.0) Gecko/20100101 Firefox/148.0',
+		)
+		renderSettings({
+			calendarConnection: createCalendarConnection({
+				configuredProviders: [CalendarProvider.Microsoft],
+			}),
+		})
+
+		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+		fireEvent.click(screen.getByRole('button', { name: 'Integrations' }))
+
+		const google = within(
+			screen.getByRole('region', { name: 'Google Calendar' }),
+		)
+		expect(
+			google.getByText('Google Calendar now only works in Chrome.'),
+		).toBeInTheDocument()
+		expect(google.queryByRole('button')).not.toBeInTheDocument()
+
+		fireEvent.click(screen.getByRole('button', { name: 'About' }))
+
+		expect(
+			screen.getByRole('link', { name: /Leave a review/i }),
+		).toHaveAttribute(
+			'href',
+			'https://addons.mozilla.org/firefox/addon/weather-please/reviews',
+		)
+	})
+
 	it('lists connected accounts with per-account category and disconnect controls', () => {
 		const calendarConnection = createCalendarConnection({
 			accounts: [

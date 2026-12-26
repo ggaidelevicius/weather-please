@@ -1,23 +1,24 @@
 import { config } from 'dotenv'
 import fs from 'fs-extra'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync } from 'node:fs'
-import { tmpdir } from 'node:os'
 import path from 'node:path'
 
 import { buildExtensionOutput } from './build.mjs'
 import { getExtensionSourceFiles } from './lib/extension-source.mjs'
 import { rootPath } from './lib/root.mjs'
 
-const pnpmCommand = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm'
-const stage = mkdtempSync(path.join(tmpdir(), 'weather-please-build-'))
+// Bundled file names depend on where this folder sits relative to node_modules,
+// so a fixed location lets Mozilla's reviewers reproduce the build.
+const stage = path.join(rootPath, '.extension-build')
 
-const runCommand = (args, env) => {
-	const result = spawnSync(pnpmCommand, args, {
-		cwd: stage,
-		env,
-		stdio: 'inherit',
-	})
+// Next.js runs directly because pnpm can re-link the shared node_modules to this
+// folder, which is deleted afterwards.
+const runNext = (args, env) => {
+	const result = spawnSync(
+		process.execPath,
+		[path.join(stage, 'node_modules', 'next', 'dist', 'bin', 'next'), ...args],
+		{ cwd: stage, env, stdio: 'inherit' },
+	)
 	if (result.error) throw result.error
 	if (result.status !== 0) {
 		throw new Error(
@@ -27,6 +28,7 @@ const runCommand = (args, env) => {
 }
 
 try {
+	fs.emptyDirSync(stage)
 	config({
 		path: [
 			'.env.production.local',
@@ -49,7 +51,7 @@ try {
 		NEXT_PUBLIC_WEATHER_PLEASE_BUILD_TARGET: 'extension',
 		WEATHER_PLEASE_BUILD_TARGET: 'extension',
 	}
-	runCommand(['exec', 'next', 'build', '--webpack'], env)
+	runNext(['build', '--webpack'], env)
 	buildExtensionOutput({ rootDirectory: stage })
 	fs.moveSync(path.join(stage, 'extension'), path.join(rootPath, 'extension'), {
 		overwrite: true,

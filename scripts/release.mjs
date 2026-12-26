@@ -4,6 +4,7 @@ import fs from 'fs'
 import path from 'path'
 
 import { createReleaseManifest, productionGoogleClientId } from './build.mjs'
+import { packageFirefox } from './lib/firefox-package.mjs'
 import { readJson, writeJson } from './lib/json.mjs'
 import { setCwdToRoot } from './lib/root.mjs'
 
@@ -123,6 +124,7 @@ const processReleaseType = (releaseType) => {
 		EXTENSION_DIR,
 		`weather-please-${newVersion}.zip`,
 	)
+	packageFirefox()
 	process.exit(0)
 }
 

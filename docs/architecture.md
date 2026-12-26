@@ -36,13 +36,13 @@ UI modules where possible and colocate tests with the behavior they cover.
 
 ## Dates and time
 
-The extension requires native Temporal, in Chrome 144+. The website loads a
-polyfill for browsers and servers without it. `shared/lib/time.ts` centralizes
-the current clock and system timezone. Domain code uses `Temporal.PlainDate` for
-calendar dates, `Temporal.Instant` for exact times, and `Temporal.ZonedDateTime`
-for local calendar arithmetic and formatting. Calendar days advance with
-`add({ days: 1 })`, independently of whether a daylight-saving day contains 23,
-24, or 25 hours.
+The extension requires native Temporal, in Chrome 144+ or Firefox 139+. The
+website loads a polyfill for browsers and servers without it.
+`shared/lib/time.ts` centralizes the current clock and system timezone. Domain
+code uses `Temporal.PlainDate` for calendar dates, `Temporal.Instant` for exact
+times, and `Temporal.ZonedDateTime` for local calendar arithmetic and
+formatting. Calendar days advance with `add({ days: 1 })`, independently of
+whether a daylight-saving day contains 23, 24, or 25 hours.
 
 Persisted timestamps and API payloads remain numbers or ISO strings, and
 existing weather cache records migrate on read. Temporal values are
@@ -81,7 +81,9 @@ Connections from the previous OAuth client require a one-time reconnection.
 Migration removes the old Google credentials and marks those accounts for a
 dashboard notice. Dismissal syncs across tabs, leaves reconnection available in
 Settings, and does not affect calendar access. A successful Google connection
-clears the notice. Ordinary session expiry does not trigger it. Microsoft
+clears the notice. Ordinary session expiry does not trigger it. Firefox has no
+equivalent of Chrome Identity, so there the notice and Settings say that Google
+Calendar only works in Chrome, and neither offers to connect. Microsoft
 continues to use authorization codes with PKCE and refresh tokens. Deduplication
 uses the iCalendar UID and start time to retain individual occurrences of
 recurring events.

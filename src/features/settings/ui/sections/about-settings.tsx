@@ -4,8 +4,12 @@ import { Trans } from '@lingui/react/macro'
 
 import type { SettingsContentProps } from '../settings-types'
 
+import { isFirefox } from '../../../../shared/lib/browser'
 import { locales } from '../../../../shared/lib/i18n'
-import { CHROME_STORE_URL } from '../../../landing/model/site'
+import {
+	CHROME_STORE_URL,
+	FIREFOX_STORE_URL,
+} from '../../../landing/model/site'
 import { SettingsSectionLayout, SettingsSubsection } from './section-layout'
 
 export const ATTRIBUTION_LINKS = [
@@ -27,7 +31,7 @@ export const AboutSettingsSection = ({
 			<>
 				<a
 					className="flex text-sm text-blue-300 hover:underline"
-					href={`${CHROME_STORE_URL}/reviews`}
+					href={`${isFirefox() ? FIREFOX_STORE_URL : CHROME_STORE_URL}/reviews`}
 					rel="noopener noreferrer"
 					target="_blank"
 				>

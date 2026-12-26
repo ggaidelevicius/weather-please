@@ -10,6 +10,9 @@ export const VIDEO_ID = 'Bi14qq9htGU'
 
 export const VIDEO_URL = `https://www.youtube.com/watch?v=${VIDEO_ID}`
 
+export const FIREFOX_STORE_URL =
+	'https://addons.mozilla.org/firefox/addon/weather-please'
+
 // Canonical HTML pages and their Markdown representations.
 export const MARKDOWN_PATHS = {
 	'/': '/index.md',

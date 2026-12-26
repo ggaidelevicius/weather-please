@@ -120,7 +120,7 @@ export const Initialisation = ({
 		const httpStatusCode = locationError?.httpStatusCode
 
 		if (errorCode === LocationErrorCode.PermissionDenied) {
-			if (/chrome|edg|safari/.test(userAgent)) {
+			if (/chrome|edg|firefox|safari/.test(userAgent)) {
 				return (
 					<Trans>
 						<strong>Location access denied.</strong> Click the location icon in

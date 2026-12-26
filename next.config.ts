@@ -44,6 +44,8 @@ if (process.env.WEATHER_PLEASE_BUILD_TARGET === 'extension') {
 	Object.assign(nextConfig, {
 		assetPrefix: '.',
 		cacheComponents: false,
+		// A fixed ID lets Mozilla's reviewers reproduce the build.
+		generateBuildId: () => 'extension',
 		// Static export can't send headers, and the extension has no pages to
 		// describe to crawlers.
 		headers: undefined,

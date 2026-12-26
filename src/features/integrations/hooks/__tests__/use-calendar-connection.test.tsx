@@ -373,6 +373,20 @@ describe('Chrome Google Calendar connections', () => {
 		expect(result.current.shouldShowGoogleReconnectNotice).toBe(false)
 	})
 
+	it('tells Firefox users once that their Google calendar is disconnected', async () => {
+		vi.stubGlobal('chrome', undefined)
+		vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
+			'Mozilla/5.0 (Macintosh; rv:148.0) Gecko/20100101 Firefox/148.0',
+		)
+		seedAccount({ provider: CalendarProvider.Google })
+		const { result } = renderHook(() => useCalendarConnection())
+		await waitFor(() =>
+			expect(result.current.shouldShowGoogleReconnectNotice).toBe(true),
+		)
+		await act(async () => result.current.dismissGoogleReconnectNotice())
+		expect(result.current.shouldShowGoogleReconnectNotice).toBe(false)
+	})
+
 	it('stops after two unauthorized calendar responses and offers reconnection', async () => {
 		const identity = configureChrome()
 		seedAccount({

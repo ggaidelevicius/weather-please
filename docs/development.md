@@ -9,14 +9,14 @@ older Node version. Check the project runtime with `pnpm exec node --version`.
 The `/demo` dashboard works without environment configuration. `pnpm dev` starts
 the hosted development server.
 
-The extension supports Chrome 144+. The application uses native Temporal
-throughout its date and time logic, and the extension build leaves the polyfill
-out. The website loads `@js-temporal/polyfill` only where Temporal is missing:
-its Node.js server checks at startup, and `useTemporal` checks in the browser,
-because Safari has Temporal only from 27.3. On the website, call `useTemporal`
-inside a `Suspense` boundary before rendering anything that uses dates in the
-browser. Direct Node commands outside pnpm also require Node 26+. The manifest
-enforces the minimum Chrome version.
+The extension supports Chrome 144+ and Firefox 139+. The application uses native
+Temporal throughout its date and time logic, and the extension build leaves the
+polyfill out. The website loads `@js-temporal/polyfill` only where Temporal is
+missing: its Node.js server checks at startup, and `useTemporal` checks in the
+browser, because Safari has Temporal only from 27.3. On the website, call
+`useTemporal` inside a `Suspense` boundary before rendering anything that uses
+dates in the browser. Direct Node commands outside pnpm also require Node 26+.
+The manifests enforce the minimum browser versions.
 
 TypeScript 7 provides the native `tsc` compiler used by `pnpm typecheck` and
 `pnpm tsc --noEmit`. Next.js builds use the same compiler through
@@ -139,9 +139,9 @@ produces the website build used by `pnpm start` and Vercel. On Vercel,
 `vercel.json` applies any new migrations first, and a failed migration stops the
 deployment.
 
-Extension builds run in a temporary staging directory that contains only the
-`/demo` route and its shared page setup, so website pages and their bundles are
-excluded. The build does not rename source directories or rewrite analytics
+Extension builds run in `.extension-build/`, a staging folder that contains only
+the `/demo` route and its shared page setup, so website pages and their bundles
+are excluded. The build does not rename source directories or rewrite analytics
 imports. Website builds include analytics; extension builds exclude it. Website
 builds use Turbopack, while extension builds keep webpack for the Manifest V3
 packaging.
@@ -149,14 +149,23 @@ packaging.
 ```bash
 pnpm source:archive   # Produces extension/src.zip without changing versions
 pnpm source:verify    # Extracts, installs, and builds an independent source copy
-pnpm release patch    # Builds, increments versions, and packages the Chrome ZIP
+pnpm build:firefox    # Builds the extension and packages the Firefox ZIPs
+pnpm release patch    # Builds, increments versions, and packages every ZIP
 ```
 
 The release script creates `extension/weather-please-<version>.zip` for the
 Chrome Web Store. It replaces the local Google OAuth settings in the ZIP with
 the public Chrome client registered for the published extension ID and checks
 that ID before writing the ZIP. The unpacked extension keeps its development
-configuration. Run `pnpm source:archive` separately if you need the source ZIP.
+configuration.
+
+It also creates `extension/weather-please-<version>-firefox.zip` for Mozilla's
+add-on store, and `extension/weather-please-<version>-firefox-source.zip`, which
+Mozilla asks for because the code is bundled. The Firefox ZIP is the same build
+with a manifest that adds the add-on ID and leaves out Chrome's settings.
+`pnpm build:firefox` makes both ZIPs for the current version. Like every
+extension build, it replaces the whole `extension/` folder.
+
 Source packaging uses an explicit list of build inputs. Local environment files,
 credentials, symlinks, and generated outputs are excluded. The archive includes
 scripts, translations, schema/migrations, and the lockfile. Do not replace this
@@ -164,7 +173,24 @@ policy with a recursive copy of the workspace root.
 
 A push to `main` whose latest commit message contains `(release)` creates its
 version tag and GitHub release. Upload the Chrome ZIP to the Chrome Web Store
-separately.
+and the two Firefox ZIPs to Mozilla separately.
+
+### Rebuilding the Firefox version from source
+
+These steps are for Mozilla's reviewers. They need Node.js 26
+(<https://nodejs.org>) and the pnpm version in `package.json`
+(<https://pnpm.io>). Run them from the root of the source ZIP:
+
+```bash
+pnpm install --frozen-lockfile
+NEXT_PUBLIC_MICROSOFT_CLIENT_ID=b7b65b7f-4154-44b2-b05d-a4816e17649d pnpm build:firefox
+```
+
+The result is `extension/weather-please-<version>-firefox.zip`. The client ID is
+the public identifier for optional Microsoft calendar sign-in, not a secret. A
+fixed build ID and staging folder keep the output the same between machines.
+Only the project folder's path has an effect: it can change the short variable
+names, and so the file name, of webpack's small loader script (`webpack-*.js`).
 
 ## Promo material
 

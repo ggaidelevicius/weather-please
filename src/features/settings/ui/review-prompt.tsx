@@ -4,9 +4,10 @@ import { Trans } from '@lingui/react/macro'
 
 import type { Config } from '../model/config'
 
+import { isFirefox } from '../../../shared/lib/browser'
 import { getCurrentTimestamp } from '../../../shared/lib/time'
 import { Button } from '../../../shared/ui/button'
-import { CHROME_STORE_URL } from '../../landing/model/site'
+import { CHROME_STORE_URL, FIREFOX_STORE_URL } from '../../landing/model/site'
 
 interface ReviewPromptProps {
 	config: Config
@@ -33,7 +34,7 @@ export const ReviewPrompt = ({
 				</p>
 				<div className="flex flex-row gap-2">
 					<Button
-						href={`${CHROME_STORE_URL}/reviews`}
+						href={`${isFirefox() ? FIREFOX_STORE_URL : CHROME_STORE_URL}/reviews`}
 						onClick={() =>
 							setInput((prev) => ({
 								...prev,
