@@ -1,5 +1,10 @@
 import type { MotionValue } from 'framer-motion'
-import type { MouseEvent as ReactMouseEvent, ReactNode, RefObject } from 'react'
+import type {
+	FocusEvent as ReactFocusEvent,
+	MouseEvent as ReactMouseEvent,
+	ReactNode,
+	RefObject,
+} from 'react'
 
 import { Trans } from '@lingui/react/macro'
 import { clsx } from 'clsx'
@@ -14,6 +19,7 @@ import { useRef, useState } from 'react'
 
 import type { ForecastViewId } from '../model/view-navigation'
 
+import { BlurredMargin } from '../../../shared/ui/blurred-margin'
 import { getMagnifiedSizes } from '../../weather/model/view-indicator-magnification'
 
 const VIEW_INDICATOR_LABELS: Record<ForecastViewId, string> = {
@@ -66,6 +72,13 @@ export const ViewIndicator = ({
 }>) => {
 	const pointerY = useMotionValue(Number.POSITIVE_INFINITY)
 	const indicatorRef = useRef<HTMLDivElement>(null)
+	const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false)
+	const isShown = isVisible || hasKeyboardFocus
+
+	// A clicked dot keeps its focus, which should not keep the dots on screen.
+	const handleFocus = (event: ReactFocusEvent) => {
+		setHasKeyboardFocus(event.target.matches(':focus-visible'))
+	}
 
 	const handleMouseMove = (event: ReactMouseEvent) => {
 		pointerY.set(event.clientY)
@@ -77,29 +90,45 @@ export const ViewIndicator = ({
 	}
 
 	return (
-		<nav
-			aria-label="Weather view navigation"
-			className={clsx(
-				'absolute inset-y-0 left-0 z-30 flex w-8 flex-col items-center justify-center transition-opacity duration-250 focus-within:opacity-100',
-				isVisible ? 'opacity-100' : 'opacity-0',
-			)}
-			onMouseEnter={onMouseEnter}
-			onMouseLeave={handleMouseLeave}
-			onMouseMove={handleMouseMove}
-			ref={indicatorRef}
-		>
-			{viewIds.map((viewId, index) => (
-				<ViewIndicatorDot
-					index={index}
-					indicatorRef={indicatorRef}
-					isActive={activeViewId === viewId}
-					key={viewId}
-					onSelect={() => onSelectView(viewId)}
-					pointerY={pointerY}
-					viewId={viewId}
-				/>
-			))}
-		</nav>
+		<>
+			{/* Beside the dots rather than around them, because their fade would stop
+		it blurring what is behind. */}
+			<AnimatePresence>
+				{isShown ? (
+					<BlurredMargin
+						className="top-1/2 left-0 z-30 h-112 w-48 -translate-y-1/2 [--edge-scale:0.4] [--edge-shape:ellipse_100%_50%_at_0%_50%] [--edge-size:100%] [--edge-start:0%]"
+						isRounded
+						isVisible
+						key="shade"
+					/>
+				) : null}
+			</AnimatePresence>
+			<nav
+				aria-label="Weather view navigation"
+				className={clsx(
+					'absolute inset-y-0 left-0 z-30 flex w-8 flex-col items-center justify-center transition-opacity duration-250',
+					isShown ? 'opacity-100' : 'opacity-0',
+				)}
+				onBlur={() => setHasKeyboardFocus(false)}
+				onFocus={handleFocus}
+				onMouseEnter={onMouseEnter}
+				onMouseLeave={handleMouseLeave}
+				onMouseMove={handleMouseMove}
+				ref={indicatorRef}
+			>
+				{viewIds.map((viewId, index) => (
+					<ViewIndicatorDot
+						index={index}
+						indicatorRef={indicatorRef}
+						isActive={activeViewId === viewId}
+						key={viewId}
+						onSelect={() => onSelectView(viewId)}
+						pointerY={pointerY}
+						viewId={viewId}
+					/>
+				))}
+			</nav>
+		</>
 	)
 }
 

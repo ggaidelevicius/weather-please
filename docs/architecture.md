@@ -107,7 +107,8 @@ Calendar events are listed directly on the background, over a margin whose blur
 builds up through stacked, separately masked layers. Soft edge lists them in its
 own column. The other layouts show `UpcomingEvents` on the right, or across the
 top on narrow screens, and only while there are events left. The forecast stays
-centred until it would reach them.
+centred until it would reach them. The view navigation puts a rounded patch of
+the same blur behind its dots while they show.
 
 Seasonal definitions contain dates, descriptions, and tile accents. They import
 animation implementations dynamically only when an event runs. Date selection

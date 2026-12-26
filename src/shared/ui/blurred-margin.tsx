@@ -6,16 +6,23 @@ import { motion } from 'framer-motion'
 // Each layer is masked on its own, so the blur builds up gradually instead of
 // starting at a visible line. The layers also fade in one by one: a fade on
 // their parent would make it a backdrop root and hide the scene from the blur.
-// Place it with `--edge-direction`, `--edge-start`, and `--edge-size`.
+// Place it with `--edge-start` and `--edge-size`, and with `--edge-direction` for
+// a straight edge or `--edge-shape` for a rounded one.
 export const BlurredMargin = ({
 	className,
+	isRounded = false,
 	isVisible,
-}: Readonly<{ className: string; isVisible: boolean }>) => (
+}: Readonly<{
+	className: string
+	isRounded?: boolean
+	isVisible: boolean
+}>) => (
 	<div aria-hidden className={clsx('pointer-events-none absolute', className)}>
-		{MARGIN_LAYERS.map((style, index) => (
+		{(isRounded ? ROUNDED_LAYERS : STRAIGHT_LAYERS).map((style, index) => (
 			<motion.div
 				animate={{ opacity: isVisible ? 1 : 0 }}
 				className="absolute inset-0"
+				exit={{ opacity: 0 }}
 				initial={{ opacity: 0 }}
 				key={index}
 				style={style}
@@ -30,11 +37,13 @@ const getEasedGradient = ({
 	alpha = 1,
 	color = '0 0 0',
 	end = 1,
+	isRounded,
 	start = 0,
 }: Readonly<{
 	alpha?: number
 	color?: string
 	end?: number
+	isRounded: boolean
 	start?: number
 }>): string => {
 	const stops = Array.from({ length: 9 }, (_, index) => {
@@ -45,14 +54,16 @@ const getEasedGradient = ({
 		return `rgb(${color} / ${(alpha * (1 - eased)).toFixed(3)}) calc(var(--edge-start) + var(--edge-size) * ${position.toFixed(3)})`
 	})
 
-	return `linear-gradient(var(--edge-direction), ${stops.join(', ')})`
+	return isRounded
+		? `radial-gradient(var(--edge-shape), ${stops.join(', ')})`
+		: `linear-gradient(var(--edge-direction), ${stops.join(', ')})`
 }
 
 const GRAIN_IMAGE = `url("data:image/svg+xml,${encodeURIComponent(
 	'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="grain" color-interpolation-filters="sRGB"><feTurbulence baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" type="fractalNoise"/><feColorMatrix values="3 0 0 0 -1.2 3 0 0 0 -1.2 3 0 0 0 -1.2 0 0 0 0 0.04"/></filter><rect width="160" height="160" filter="url(#grain)"/></svg>',
 )}")`
 
-const MARGIN_LAYERS: CSSProperties[] = [
+const getLayers = (isRounded: boolean): CSSProperties[] => [
 	...[
 		{ blur: 2, end: 1, start: 0.72 },
 		{ blur: 5, end: 0.82, start: 0.56 },
@@ -61,10 +72,20 @@ const MARGIN_LAYERS: CSSProperties[] = [
 		{ blur: 56, end: 0.36, start: 0 },
 	].map(({ blur, end, start }) => ({
 		backdropFilter: `blur(calc(${blur}px * var(--edge-scale, 1)))`,
-		maskImage: getEasedGradient({ end, start }),
+		maskImage: getEasedGradient({ end, isRounded, start }),
 	})),
-	{ backgroundImage: getEasedGradient({ alpha: 0.57, color: '7 8 10' }) },
+	{
+		backgroundImage: getEasedGradient({
+			alpha: 0.57,
+			color: '7 8 10',
+			isRounded,
+		}),
+	},
 	// The blur also removes the scene's grain, which leaves visible colour bands in
 	// dark scenes, so the margin gets its own.
-	{ backgroundImage: GRAIN_IMAGE, maskImage: getEasedGradient({}) },
+	{ backgroundImage: GRAIN_IMAGE, maskImage: getEasedGradient({ isRounded }) },
 ]
+
+const ROUNDED_LAYERS = getLayers(true)
+
+const STRAIGHT_LAYERS = getLayers(false)
