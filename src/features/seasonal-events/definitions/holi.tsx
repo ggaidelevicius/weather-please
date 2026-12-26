@@ -4,6 +4,7 @@ import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
 import { SeasonalEventId } from '../core/types'
 
+// Rangwali Holi in India, the day after the bonfires.
 const HOLI_DATES = new Set([
 	'2026-03-04',
 	'2027-03-22',
@@ -16,6 +17,13 @@ const HOLI_DATES = new Set([
 	'2034-03-05',
 	'2035-03-24',
 	'2036-03-12',
+	'2037-03-02',
+	'2038-03-21',
+	'2039-03-11',
+	'2040-03-29',
+	'2041-03-18',
+	'2042-03-07',
+	'2043-03-26',
 ])
 
 const EventDetails = () => (

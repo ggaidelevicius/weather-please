@@ -4,6 +4,7 @@ import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
 import { SeasonalEventId } from '../core/types'
 
+// The evening of Lakshmi Puja in India.
 const DIWALI_DATES = new Set([
 	'2026-11-08',
 	'2027-10-29',
@@ -15,12 +16,12 @@ const DIWALI_DATES = new Set([
 	'2033-10-22',
 	'2034-11-10',
 	'2035-10-30',
-	'2036-10-19',
+	'2036-10-18',
 	'2037-11-07',
 	'2038-10-27',
 	'2039-10-17',
 	'2040-11-04',
-	'2041-10-25',
+	'2041-10-24',
 	'2042-11-12',
 	'2043-11-01',
 ])

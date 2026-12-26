@@ -4,6 +4,8 @@ import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
 import { SeasonalEventId } from '../core/types'
 
+// First day of the festival in the Umm al-Qura calendar. Local moon sightings can
+// move it by a day.
 const EID_AL_FITR_DATES = new Set([
 	'2026-03-20',
 	'2027-03-09',
@@ -16,14 +18,14 @@ const EID_AL_FITR_DATES = new Set([
 	'2033-12-23',
 	'2034-12-12',
 	'2035-12-01',
-	'2036-11-20',
-	'2037-11-09',
-	'2038-10-28',
-	'2039-10-17',
-	'2040-10-06',
-	'2041-09-25',
-	'2042-09-14',
-	'2043-09-05',
+	'2036-11-19',
+	'2037-11-08',
+	'2038-10-29',
+	'2039-10-19',
+	'2040-10-07',
+	'2041-09-26',
+	'2042-09-15',
+	'2043-09-04',
 ])
 
 const EventDetails = () => (
