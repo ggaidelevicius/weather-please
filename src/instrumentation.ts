@@ -7,10 +7,6 @@ export const register = async (): Promise<void> => {
 	}
 
 	// Some hosted Node.js 26 runtimes omit Temporal despite supporting it at build time.
-	const { Temporal } = await import('@js-temporal/polyfill')
-	Object.defineProperty(globalThis, 'Temporal', {
-		configurable: true,
-		value: Temporal,
-		writable: true,
-	})
+	const { installTemporal } = await import('./shared/lib/install-temporal')
+	await installTemporal()
 }

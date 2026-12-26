@@ -10,11 +10,13 @@ The `/demo` dashboard works without environment configuration. `pnpm dev` starts
 the hosted development server.
 
 The extension supports Chrome 144+. The application uses native Temporal
-throughout its date and time logic. Browser and extension code never load a
-polyfill. The website's Node.js server checks for native Temporal at startup and
-loads `@js-temporal/polyfill` only when the hosted runtime omits it. Direct Node
-commands outside pnpm also require Node 26+. The manifest enforces the minimum
-Chrome version.
+throughout its date and time logic, and the extension build leaves the polyfill
+out. The website loads `@js-temporal/polyfill` only where Temporal is missing:
+its Node.js server checks at startup, and `useTemporal` checks in the browser,
+because Safari has Temporal only from 27.3. On the website, call `useTemporal`
+inside a `Suspense` boundary before rendering anything that uses dates in the
+browser. Direct Node commands outside pnpm also require Node 26+. The manifest
+enforces the minimum Chrome version.
 
 TypeScript 7 provides the native `tsc` compiler used by `pnpm typecheck` and
 `pnpm tsc --noEmit`. Next.js builds use the same compiler through

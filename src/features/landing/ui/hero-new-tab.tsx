@@ -12,10 +12,11 @@ import {
 } from '@tabler/icons-react'
 import { clsx } from 'clsx'
 import { useReducedMotion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 
 import type { Data } from '../../weather/model/types'
 
+import { useTemporal } from '../../../shared/hooks/use-temporal'
 import { getCurrentDateTime } from '../../../shared/lib/time'
 import { createSpoofedCalendarData } from '../../integrations/model/spoofed-calendar'
 import { Hemisphere } from '../../seasonal-events/core/types'
@@ -113,7 +114,9 @@ export const HeroNewTab = ({ forecast }: Readonly<{ forecast: Data }>) => {
 						</div>
 						<div className="relative flex-1">
 							{isOpen ? (
-								<HeroDashboard forecast={forecast} />
+								<Suspense>
+									<HeroDashboardWhenReady forecast={forecast} />
+								</Suspense>
 							) : (
 								<PreviousPage />
 							)}
@@ -140,6 +143,11 @@ const SEASONAL_DAY_SETTINGS = {
 	onToggleSeasonalEventBackground: () => undefined,
 	showSeasonalEvents: false,
 }
+
+// The page still works without this sample, so it is left out if the browser
+// cannot show dates.
+const HeroDashboardWhenReady = ({ forecast }: Readonly<{ forecast: Data }>) =>
+	useTemporal() ? <HeroDashboard forecast={forecast} /> : null
 
 const HeroDashboard = ({ forecast }: Readonly<{ forecast: Data }>) => {
 	const [{ accounts, events }] = useState(createSpoofedCalendarData)

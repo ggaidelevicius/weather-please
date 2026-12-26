@@ -35,12 +35,13 @@ UI modules where possible and colocate tests with the behavior they cover.
 
 ## Dates and time
 
-Native Temporal is required in Node 26+ and Chrome 144+. `shared/lib/time.ts`
-centralizes the current clock and system timezone. Domain code uses
-`Temporal.PlainDate` for calendar dates, `Temporal.Instant` for exact times, and
-`Temporal.ZonedDateTime` for local calendar arithmetic and formatting. Calendar
-days advance with `add({ days: 1 })`, independently of whether a daylight-saving
-day contains 23, 24, or 25 hours.
+The extension requires native Temporal, in Chrome 144+. The website loads a
+polyfill for browsers and servers without it. `shared/lib/time.ts` centralizes
+the current clock and system timezone. Domain code uses `Temporal.PlainDate` for
+calendar dates, `Temporal.Instant` for exact times, and `Temporal.ZonedDateTime`
+for local calendar arithmetic and formatting. Calendar days advance with
+`add({ days: 1 })`, independently of whether a daylight-saving day contains 23,
+24, or 25 hours.
 
 Persisted timestamps and API payloads remain numbers or ISO strings, and
 existing weather cache records migrate on read. Temporal values are

@@ -5,8 +5,10 @@ import { i18n } from '@lingui/core'
 import { I18nProvider } from '@lingui/react'
 import { Analytics } from '@vercel/analytics/react'
 import Head from 'next/head'
+import { Suspense } from 'react'
 
 import { messages } from '../locales/en/messages'
+import { useTemporal } from '../shared/hooks/use-temporal'
 
 // I18nProvider renders nothing until a locale is active, so activation must
 // happen before any page renders — not just on pages that use translations.
@@ -22,12 +24,23 @@ const App = ({ Component, pageProps }: Readonly<AppProps>) => {
 				<title>New tab</title>
 				<link href="/favicon.png" rel="icon" />
 			</Head>
-			<Component {...pageProps} />
+			<Suspense>
+				<Page Component={Component} pageProps={pageProps} />
+			</Suspense>
 			{process.env.NEXT_PUBLIC_WEATHER_PLEASE_BUILD_TARGET !== 'extension' ? (
 				<Analytics />
 			) : null}
 		</I18nProvider>
 	)
+}
+
+const Page = ({
+	Component,
+	pageProps,
+}: Readonly<Pick<AppProps, 'Component' | 'pageProps'>>) => {
+	if (!useTemporal()) throw new Error('Temporal is unavailable')
+
+	return <Component {...pageProps} />
 }
 
 export default App

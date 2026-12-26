@@ -22,11 +22,11 @@ export const MIDDLE_VIVIDNESS = 50
 
 export const DAILY_ART_IDS = Object.values(DailyArtId)
 
-const EPOCH = Temporal.PlainDate.from('1970-01-01')
+const EPOCH = '1970-01-01'
 
 /** Counts days, so the same date always draws the same picture. */
 export const getDailyArtDay = (date: Temporal.PlainDate): number =>
-	EPOCH.until(date).days
+	date.since(EPOCH).days
 
 export const getDailyArtId = ({
 	dailyArtSelection,

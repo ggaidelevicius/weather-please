@@ -24,7 +24,10 @@ import {
 	repairConfig,
 } from '../model/config'
 
-const initialState = createDefaultConfig()
+let initialState: Config | undefined
+
+// Created on first use, because Temporal may still be loading when this file is.
+const getInitialState = (): Config => (initialState ??= createDefaultConfig())
 
 const useIsomorphicLayoutEffect =
 	typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -53,7 +56,7 @@ const readConfig = (
 	nextStoredConfig: null | PersistedConfig
 } => {
 	if (!storedData) {
-		return { config: initialState, nextStoredConfig: null }
+		return { config: getInitialState(), nextStoredConfig: null }
 	}
 
 	try {
@@ -63,7 +66,7 @@ const readConfig = (
 
 		if (!migrated.success || !migrated.config) {
 			console.warn('Failed to migrate config in localStorage, using defaults')
-			return { config: initialState, nextStoredConfig: null }
+			return { config: getInitialState(), nextStoredConfig: null }
 		}
 
 		const persistedMatch = persistedConfigSchema.safeParse(migrated.config)
@@ -83,7 +86,7 @@ const readConfig = (
 		}
 	} catch {
 		console.warn('Invalid config in localStorage, using defaults')
-		return { config: initialState, nextStoredConfig: null }
+		return { config: getInitialState(), nextStoredConfig: null }
 	}
 }
 
@@ -105,11 +108,11 @@ const withConfigLock = (work: () => void) => {
 }
 
 export const useConfig = () => {
-	const [config, setConfig] = useState<Config>(initialState)
-	const [inputState, setInputState] = useState<Config>(initialState)
+	const [config, setConfig] = useState<Config>(getInitialState)
+	const [inputState, setInputState] = useState<Config>(getInitialState)
 	const [isHydrated, setIsHydrated] = useState(false)
-	const inputRef = useRef(initialState)
-	const configRef = useRef(initialState)
+	const inputRef = useRef(getInitialState())
+	const configRef = useRef(getInitialState())
 	const pendingChanges = useRef<Partial<Config>>({})
 
 	const adoptConfig = (nextConfig: Config) => {
