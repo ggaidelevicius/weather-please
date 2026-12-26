@@ -19,7 +19,7 @@ const DAYS = {
 	silk: '2027-05-05',
 }
 // The ends and the middle of the colour mood slider.
-const MOODS = { middle: 50, muted: 0, vivid: 100 }
+const MOODS = { dark: 0, middle: 50, vivid: 100 }
 // While daily art is off, settings draws the next few days instead.
 const TODAY = '[role=dialog] canvas'
 mkdirSync(FOLDER, { recursive: true })
@@ -33,6 +33,7 @@ const queue = Object.entries(DAYS)
 			vividness,
 		})),
 	)
+const pictures = []
 const browser = await launch()
 await Promise.all(
 	Array.from({ length: 4 }, async () => {
@@ -61,13 +62,19 @@ await Promise.all(
 				}, TODAY)
 			}
 			if (!picture) throw new Error(`No picture of ${id}`)
-			await sharp(Buffer.from(picture.split(',')[1], 'base64'))
-				.webp({ effort: 6, quality: 88, smartSubsample: true })
-				.toFile(`${FOLDER}/${id}-${mood}.webp`)
+			pictures.push({ name: `${id}-${mood}`, picture })
 			if (page.errors[0]) console.log(id, mood, page.errors[0])
 			await page.done()
 		}
 	}),
 )
 await browser.close()
+// Saved together at the end, because the dev server reloads the app each time.
+await Promise.all(
+	pictures.map(({ name, picture }) =>
+		sharp(Buffer.from(picture.split(',')[1], 'base64'))
+			.webp({ effort: 6, quality: 88, smartSubsample: true })
+			.toFile(`${FOLDER}/${name}.webp`),
+	),
+)
 console.log('done')

@@ -117,7 +117,7 @@ const DailyArtFields = ({
 				max={100}
 				maxLabel={<Trans>Vivid</Trans>}
 				min={0}
-				minLabel={<Trans>Muted</Trans>}
+				minLabel={<Trans>Dark</Trans>}
 				onChange={(value) => handleChange('dailyArtVividness', value)}
 				step={5}
 				value={input.dailyArtVividness}

@@ -2,38 +2,38 @@ import type { StaticImageData } from 'next/image'
 
 import Image from 'next/image'
 
+import agateDark from '../images/agate-dark.webp'
 import agateMiddle from '../images/agate-middle.webp'
-import agateMuted from '../images/agate-muted.webp'
 import agateVivid from '../images/agate-vivid.webp'
+import apertureDark from '../images/aperture-dark.webp'
 import apertureMiddle from '../images/aperture-middle.webp'
-import apertureMuted from '../images/aperture-muted.webp'
 import apertureVivid from '../images/aperture-vivid.webp'
+import auroraDark from '../images/aurora-dark.webp'
 import auroraMiddle from '../images/aurora-middle.webp'
-import auroraMuted from '../images/aurora-muted.webp'
 import auroraVivid from '../images/aurora-vivid.webp'
+import contoursDark from '../images/contours-dark.webp'
 import contoursMiddle from '../images/contours-middle.webp'
-import contoursMuted from '../images/contours-muted.webp'
 import contoursVivid from '../images/contours-vivid.webp'
+import currentsDark from '../images/currents-dark.webp'
 import currentsMiddle from '../images/currents-middle.webp'
-import currentsMuted from '../images/currents-muted.webp'
 import currentsVivid from '../images/currents-vivid.webp'
+import cutPaperDark from '../images/cut-paper-dark.webp'
 import cutPaperMiddle from '../images/cut-paper-middle.webp'
-import cutPaperMuted from '../images/cut-paper-muted.webp'
 import cutPaperVivid from '../images/cut-paper-vivid.webp'
+import inkInWaterDark from '../images/ink-in-water-dark.webp'
 import inkInWaterMiddle from '../images/ink-in-water-middle.webp'
-import inkInWaterMuted from '../images/ink-in-water-muted.webp'
 import inkInWaterVivid from '../images/ink-in-water-vivid.webp'
+import nebulaDark from '../images/nebula-dark.webp'
 import nebulaMiddle from '../images/nebula-middle.webp'
-import nebulaMuted from '../images/nebula-muted.webp'
 import nebulaVivid from '../images/nebula-vivid.webp'
+import silkDark from '../images/silk-dark.webp'
 import silkMiddle from '../images/silk-middle.webp'
-import silkMuted from '../images/silk-muted.webp'
 import silkVivid from '../images/silk-vivid.webp'
 import { DailyArtId, MIDDLE_VIVIDNESS } from '../model/daily-art'
 
 /**
  * A ready-made picture of a style, because drawing every style live slows the
- * settings down. The muted or vivid picture fades in over the middle one as the
+ * settings down. The dark or vivid picture fades in over the middle one as the
  * colour mood moves towards it.
  */
 export const DailyArtPicture = ({
@@ -41,8 +41,10 @@ export const DailyArtPicture = ({
 	vividness,
 }: Readonly<{ id: DailyArtId; vividness: number }>) => {
 	const mood = vividness / MIDDLE_VIVIDNESS - 1
-	const { middle, muted, vivid } = PICTURES[id]
-	const tinted = mood < 0 ? muted : vivid
+	const { dark, middle, vivid } = PICTURES[id]
+	const tinted = mood < 0 ? dark : vivid
+	// The real art darkens early, then more slowly.
+	const opacity = mood < 0 ? 1 - (1 + mood) ** 2 : mood
 
 	return (
 		<>
@@ -51,10 +53,10 @@ export const DailyArtPicture = ({
 				<Image
 					alt=""
 					fill
-					key={mood < 0 ? 'muted' : 'vivid'}
+					key={mood < 0 ? 'dark' : 'vivid'}
 					loading="eager"
 					src={tinted}
-					style={{ opacity: Math.abs(mood) }}
+					style={{ opacity }}
 					unoptimized
 				/>
 			)}
@@ -62,49 +64,49 @@ export const DailyArtPicture = ({
 	)
 }
 
-type Pictures = Readonly<Record<'middle' | 'muted' | 'vivid', StaticImageData>>
+type Pictures = Readonly<Record<'dark' | 'middle' | 'vivid', StaticImageData>>
 
 // Made by scripts/promo/previews.mjs.
 const PICTURES: Readonly<Record<DailyArtId, Pictures>> = {
 	[DailyArtId.Agate]: {
+		dark: agateDark,
 		middle: agateMiddle,
-		muted: agateMuted,
 		vivid: agateVivid,
 	},
 	[DailyArtId.Aperture]: {
+		dark: apertureDark,
 		middle: apertureMiddle,
-		muted: apertureMuted,
 		vivid: apertureVivid,
 	},
 	[DailyArtId.Aurora]: {
+		dark: auroraDark,
 		middle: auroraMiddle,
-		muted: auroraMuted,
 		vivid: auroraVivid,
 	},
 	[DailyArtId.Contours]: {
+		dark: contoursDark,
 		middle: contoursMiddle,
-		muted: contoursMuted,
 		vivid: contoursVivid,
 	},
 	[DailyArtId.Currents]: {
+		dark: currentsDark,
 		middle: currentsMiddle,
-		muted: currentsMuted,
 		vivid: currentsVivid,
 	},
 	[DailyArtId.CutPaper]: {
+		dark: cutPaperDark,
 		middle: cutPaperMiddle,
-		muted: cutPaperMuted,
 		vivid: cutPaperVivid,
 	},
 	[DailyArtId.InkInWater]: {
+		dark: inkInWaterDark,
 		middle: inkInWaterMiddle,
-		muted: inkInWaterMuted,
 		vivid: inkInWaterVivid,
 	},
 	[DailyArtId.Nebula]: {
+		dark: nebulaDark,
 		middle: nebulaMiddle,
-		muted: nebulaMuted,
 		vivid: nebulaVivid,
 	},
-	[DailyArtId.Silk]: { middle: silkMiddle, muted: silkMuted, vivid: silkVivid },
+	[DailyArtId.Silk]: { dark: silkDark, middle: silkMiddle, vivid: silkVivid },
 }

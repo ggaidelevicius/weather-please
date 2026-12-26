@@ -13,7 +13,7 @@ export enum DailyArtId {
 export type DailyArtSettings = {
 	/** The styles to choose from. There is always at least one. */
 	dailyArtSelection: DailyArtId[]
-	/** From muted at 0 to vivid at 100. */
+	/** From dark at 0 to vivid at 100. */
 	dailyArtVividness: number
 }
 

@@ -408,7 +408,7 @@ describe('Settings modal navigation', () => {
 		expect(handleChange).not.toHaveBeenCalled()
 	})
 
-	it('scales daily art from muted to vivid', () => {
+	it('scales daily art from dark to vivid', () => {
 		const handleChange = vi.fn()
 		render(
 			<GeneralSettingsSection
@@ -453,7 +453,7 @@ describe('Settings modal navigation', () => {
 		expect(getSilkPictures()).toEqual([['middle', '1']])
 
 		for (const [dailyArtVividness, tinted] of [
-			[20, ['muted', '0.6']],
+			[25, ['dark', '0.75']],
 			[100, ['vivid', '1']],
 		] as const) {
 			rerender(

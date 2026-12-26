@@ -109,15 +109,17 @@ describe('drawing the picture of the day', () => {
 	})
 
 	it.each(DAILY_ART_IDS)(
-		'draws the light of %s into its ground when muted, and splits the ground when vivid',
+		'draws the light of %s into its ground when dark, and splits the ground when vivid',
 		(id) => {
 			for (let offset = 0; offset < 12; offset++) {
-				const [muted, middle, vivid] = [0, MIDDLE_VIVIDNESS, 100].map(
+				const [dark, middle, vivid] = [0, MIDDLE_VIVIDNESS, 100].map(
 					(vividness) => getRecipe({ day: day + offset, id, vividness }).colors,
 				)
-				expect(getColorDistance(muted[1], muted[2])).toBeLessThan(
+				expect(getColorDistance(dark[1], dark[2])).toBeLessThan(0.02)
+				expect(getColorDistance(dark[1], dark[2])).toBeLessThan(
 					getColorDistance(middle[1], middle[2]),
 				)
+				expect(getLuminance(dark[3])).toBeLessThan(getLuminance(middle[3]) / 2)
 				expect(getColorDistance(vivid[0], vivid[1])).toBeGreaterThan(
 					getColorDistance(middle[0], middle[1]),
 				)
@@ -140,6 +142,9 @@ describe('drawing the picture of the day', () => {
 		}
 	})
 })
+
+const getLuminance = ([red, green, blue]: readonly number[]) =>
+	red * 0.2126 + green * 0.7152 + blue * 0.0722
 
 /** Compares only the tints, so brightness plays no part. */
 const getColorDistance = (

@@ -150,10 +150,10 @@ export const getDailyArtRecipe = ({
 }
 
 /**
- * Changes how many hues the palette holds, not just their strength. Muted pulls
- * the contrasting light into the ground's own hue, like one colour seen through
- * mist. Vivid splits both, so the ground gains a second jewel tone and the light
- * runs from coral to gold.
+ * Changes how many hues the palette holds, not just their strength. Dark trades
+ * the contrasting light for paler shades of the ground, so the picture becomes
+ * one deep colour. Vivid splits both, so the ground gains a second jewel tone
+ * and the light runs from coral to gold.
  */
 const getPaletteMood = ({
 	palette,
@@ -165,24 +165,23 @@ const getPaletteMood = ({
 	const isWarm = light[2] < 180
 	if (mood < 0) {
 		const amount = -mood
-		const toMist = ([lightness, chroma, hue]: Color, tint: number): Color =>
+		const isGreen = ground[2] > 120 && ground[2] < 230
+		const toGround = (
+			[lightness, chroma, hue]: Color,
+			paleness: number,
+		): Color =>
 			mixOklch({
 				amount,
-				// By way of rose, because gold on its own fades to khaki.
-				from: [lightness, chroma, isWarm ? hue - amount * 26 : hue],
-				to: [lightness - amount * 0.07, tint, ground[2]],
+				// By way of rose, because gold on its own fades to khaki. A green
+				// ground needs pearl as well.
+				from: [
+					lightness,
+					isGreen ? chroma * (1 - amount) : chroma,
+					isWarm ? hue - amount * 26 : hue,
+				],
+				to: [ground[0] * paleness, ground[1] * paleness, ground[2]],
 			})
-		const toDusk = ([lightness, chroma, hue]: Color): Color => [
-			lightness,
-			chroma * (1 - amount * 0.45),
-			hue,
-		]
-		return [
-			toDusk(deep),
-			toDusk(ground),
-			toMist(light, Math.min(ground[1] * 0.4, 0.045)),
-			toMist(highlight, Math.min(ground[1] * 0.2, 0.025)),
-		]
+		return [deep, ground, toGround(light, 1.19), toGround(highlight, 1.38)]
 	}
 	return [
 		[deep[0], deep[1] * (1 + mood * 0.25) + mood * 0.012, deep[2]],

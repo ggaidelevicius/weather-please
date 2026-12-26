@@ -30,7 +30,7 @@ const SHADER_VERSION = '#version 300 es\n'
 // Each style's file defines `draw`, which returns the colour at `p`: centred,
 // with the height of the screen as one unit. `s` holds the day's eight random
 // numbers, `a` to `d` its colours from dark to light, and `T` the seconds. `V` runs
-// from muted at -1 to vivid at 1, and leaves the picture alone at 0.
+// from dark at -1 to vivid at 1, and leaves the picture alone at 0.
 const SHARED_SHADER = /* glsl */ `precision highp float;
 #define PI 3.14159265
 uniform vec2 R, J;
@@ -102,10 +102,20 @@ vec3 deep(vec3 k, float shade) {
 	return m * pow(k / m, vec3(1. + shade));
 }
 
-// Muted light lifts the shadows and dims the highlights. Vivid does the reverse.
+// Dims bright areas far more than dark ones, and settles the shadows into the
+// app's plain background, #1a1b1e, which is lighter than most of them.
+vec3 darken(vec3 k) {
+	float l = max(dot(k, vec3(.2126, .7152, .0722)), 1e-5), n = -V;
+	float g = l * mix(1., .55, n);
+	g /= 1. + n * 42. * g;
+	k = mix(vec3(g), k * g / l, 1. - .2 * n);
+	return mix(k, vec3(.0066, .0072, .009), n * .75 * exp(-g * 120.));
+}
+
+// Deepens the shadows and lifts the highlights.
 vec3 contrast(vec3 k) {
 	float l = dot(k, vec3(.2126, .7152, .0722));
-	return k * clamp(pow(max(l, 1e-4) / .03, V * (V < 0. ? .16 : .24)), .6, 1.6);
+	return k * clamp(pow(max(l, 1e-4) / .03, V * .24), .6, 1.6);
 }
 
 vec3 draw(vec2 p, vec2 u);
@@ -115,7 +125,8 @@ void main() {
 	vec2 g = gl_FragCoord.xy + J, u = g / R, p = (g - .5 * R) / R.y;
 	vec3 k = max(draw(p, u), 0.);
 	k = max(mix(vec3(dot(k, vec3(.2126, .7152, .0722))), k, 1.16), 0.);
-	if (V != 0.) k = contrast(k);
+	if (V < 0.) k = darken(k);
+	if (V > 0.) k = contrast(k);
 	k = k / (1. + k * .35);
 	k = pow(k, vec3(1. / 2.2));
 	// Hides the steps between dark shades.
