@@ -1,6 +1,6 @@
 export const PAPER_SHADER = /* glsl */ `
 float fd(vec2 p) {
-	float t = T * .005;
+	float t = T * .002;
 	vec2 c0 = vec2(.5 + (s[0] - .5) * .5, -.1 + (s[1] - .5) * .5);
 	return length((p - c0) * vec2(.72, 1.)) * .95 + (f3(p * (1.15 + s[2] * .5) + s[3] * 50. + t) - .5) * .75;
 }
