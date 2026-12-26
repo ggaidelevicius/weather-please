@@ -30,7 +30,7 @@ export const UpcomingEvents = ({
 	<div className="pointer-events-none absolute inset-x-0 top-0 lg:bottom-0 lg:left-auto lg:w-76">
 		<BlurredMargin
 			// Narrow screens can have tiles underneath, so it covers those.
-			className="inset-x-0 top-0 -bottom-32 z-5 [--edge-direction:to_bottom] [--edge-size:12rem] [--edge-start:calc(100%-12rem)] lg:bottom-0 lg:left-auto lg:z-1 lg:w-220 lg:[--edge-direction:to_left] lg:[--edge-size:600px] lg:[--edge-start:280px]"
+			className="inset-x-0 top-0 -bottom-32 z-5 [--edge-direction:to_bottom] [--edge-size:12rem] [--edge-start:calc(100cqh-12rem)] [--trim-bottom:1] lg:bottom-0 lg:left-auto lg:z-1 lg:w-220 lg:[--edge-direction:to_left] lg:[--edge-size:600px] lg:[--edge-start:280px] lg:[--trim-bottom:0] lg:[--trim-left:1]"
 			isVisible={isVisible}
 		/>
 		<motion.div

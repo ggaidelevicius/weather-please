@@ -97,7 +97,7 @@ export const SoftEdgeMargin = ({
 	isVisible,
 }: Readonly<{ isVisible: boolean }>) => (
 	<BlurredMargin
-		className="inset-0 z-1 [--edge-direction:to_top] [--edge-size:26%] [--edge-start:60%] lg:[--edge-direction:to_right] lg:[--edge-size:calc(600px*var(--edge-scale,1))] lg:[--edge-start:calc(280px*var(--edge-scale,1))]"
+		className="inset-0 z-1 [--edge-direction:to_top] [--edge-size:26cqh] [--edge-start:60cqh] [--trim-top:1] lg:[--edge-direction:to_right] lg:[--edge-size:calc(600px*var(--edge-scale,1))] lg:[--edge-start:calc(280px*var(--edge-scale,1))] lg:[--trim-right:1] lg:[--trim-top:0]"
 		isVisible={isVisible}
 	/>
 )

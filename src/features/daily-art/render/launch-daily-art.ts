@@ -77,15 +77,16 @@ function* createDailyArtScene({
 	let drawnAt = Number.NEGATIVE_INFINITY
 	let drawnVividness = Number.NaN
 
+	const shouldDraw = ({ time }: Readonly<{ time: number }>) =>
+		time - drawnAt >= REDRAW_SECONDS ||
+		time < drawnAt ||
+		getVividness() !== drawnVividness
+
 	return {
 		dispose: art.dispose,
 		draw: ({ context, time }) => {
-			const vividness = getVividness()
-			if (
-				time - drawnAt >= REDRAW_SECONDS ||
-				time < drawnAt ||
-				vividness !== drawnVividness
-			) {
+			if (shouldDraw({ time })) {
+				const vividness = getVividness()
 				drawnAt = time
 				drawnVividness = vividness
 				canvas = art.render({
@@ -97,5 +98,6 @@ function* createDailyArtScene({
 			}
 			if (canvas) context.drawImage(canvas, 0, 0, stage.width, stage.height)
 		},
+		shouldDraw,
 	}
 }

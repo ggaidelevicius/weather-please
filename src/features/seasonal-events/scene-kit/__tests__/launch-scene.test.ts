@@ -67,6 +67,19 @@ describe('launching a scene', () => {
 		expect(scene.draw).toHaveBeenCalledTimes(drawCount + 6)
 	})
 
+	it('keeps a picture that still stands, but goes on fading in', () => {
+		const { animation, canvas, scene } = launch()
+		const drawCount = scene.draw.mock.calls.length
+		scene.shouldDraw.mockReturnValue(false)
+		animation.runFrame(600)
+		expect(scene.draw).toHaveBeenCalledTimes(drawCount)
+		expect(Number(canvas.style.opacity)).toBeGreaterThan(0)
+
+		scene.shouldDraw.mockReturnValue(true)
+		animation.runFrame(640)
+		expect(scene.draw).toHaveBeenCalledTimes(drawCount + 1)
+	})
+
 	it('pauses for a hidden tab and continues from the same moment', () => {
 		const { animation, scene } = launch()
 		animation.runFrame(40)
@@ -251,6 +264,7 @@ const launch = ({
 	const scene = {
 		dispose: vi.fn(),
 		draw: vi.fn((_: { time: number }) => {}),
+		shouldDraw: vi.fn((_: { time: number }) => true),
 		step: vi.fn((_: { delta: number; time: number }) => {}),
 	}
 	const createScene = vi.fn<CreateScene>(function* () {

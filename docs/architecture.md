@@ -127,13 +127,14 @@ Daily art, in `features/daily-art`, is a background that belongs to no date.
 Each of its styles is one shader. The local date alone decides the picture: it
 picks one of the styles ticked in settings, then the palette and composition
 numbers, so every tab shows the same one. It runs through `launchScene` as a
-single scene and redraws about 30 times a second. Colours come in sets of a deep
-ground and a contrasting light. Shaders should not blend the two over large
-areas, because the midpoint is a muddy grey. The colour mood setting reshapes
-the day's palette and the picture's contrast: muted draws the light into the
-ground's own hue, and vivid gives the ground a second hue. The middle leaves the
-palette as written. Changing it recolours a running picture without restarting
-it.
+single scene and redraws about 30 times a second. In between, `shouldDraw`
+leaves the canvas alone, because repainting it makes the page redo every blur on
+top. Colours come in sets of a deep ground and a contrasting light. Shaders
+should not blend the two over large areas, because the midpoint is a muddy grey.
+The colour mood setting reshapes the day's palette and the picture's contrast:
+muted draws the light into the ground's own hue, and vivid gives the ground a
+second hue. The middle leaves the palette as written. Changing it recolours a
+running picture without restarting it.
 
 New installs start with the Clock layout and daily art, which gives way to
 seasonal scenes on their dates. Existing installs move from tiles to Clock once,

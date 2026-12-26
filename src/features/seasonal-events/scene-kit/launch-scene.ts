@@ -88,6 +88,12 @@ export function launchScene({
 	const parent = container ?? document.body
 	parent.appendChild(canvas)
 
+	const syncReveal = () => {
+		canvas.style.opacity = String(
+			shouldAnimate ? smoothstep(elapsed / REVEAL_SECONDS) : 1,
+		)
+	}
+
 	const drawScene = () => {
 		if (!prepared) return
 		const { dpr, scene, stage } = prepared
@@ -98,9 +104,7 @@ export function launchScene({
 			context.fillStyle = grain
 			context.fillRect(0, 0, canvas.width / dpr, canvas.height / dpr)
 		}
-		canvas.style.opacity = String(
-			shouldAnimate ? smoothstep(elapsed / REVEAL_SECONDS) : 1,
-		)
+		syncReveal()
 	}
 
 	const prepareScene = async () => {
@@ -157,7 +161,8 @@ export function launchScene({
 			lastTime = time
 			elapsed += delta
 			prepared?.scene.step?.({ delta, time: elapsed })
-			drawScene()
+			if (prepared?.scene.shouldDraw?.({ time: elapsed }) ?? true) drawScene()
+			else syncReveal()
 			if (quality.reportFrame(frameTime)) startSetup()
 		}
 		requestFrame(generation)

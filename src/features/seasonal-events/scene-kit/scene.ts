@@ -10,6 +10,11 @@ export type Scene = {
 	dispose?: () => void
 	/** Paints one whole frame. The context arrives reset and scaled to stage units. */
 	draw: (params: { context: CanvasRenderingContext2D; time: number }) => void
+	/**
+	 * Returns false while the last picture still stands. Repainting it would make
+	 * the page redo every blur on top for nothing.
+	 */
+	shouldDraw?: (params: { time: number }) => boolean
 	/** Advances anything that depends on earlier frames. */
 	step?: (params: { delta: number; time: number }) => void
 }

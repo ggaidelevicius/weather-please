@@ -7,7 +7,11 @@ import { motion } from 'framer-motion'
 // starting at a visible line. The layers also fade in one by one: a fade on
 // their parent would make it a backdrop root and hide the scene from the blur.
 // Place it with `--edge-start` and `--edge-size`, and with `--edge-direction` for
-// a straight edge or `--edge-shape` for a rounded one.
+// a straight edge or `--edge-shape` for a rounded one. Blurring is expensive on
+// large displays, so set `--trim-top`, `--trim-right`, `--trim-bottom`, or
+// `--trim-left` to 1 for the side a straight edge fades towards: each blur then
+// stops where it can no longer be seen. Trimming changes what a percentage
+// means, so use `cqh` or `cqw` instead.
 export const BlurredMargin = ({
 	className,
 	isRounded = false,
@@ -17,7 +21,14 @@ export const BlurredMargin = ({
 	isRounded?: boolean
 	isVisible: boolean
 }>) => (
-	<div aria-hidden className={clsx('pointer-events-none absolute', className)}>
+	<div
+		aria-hidden
+		className={clsx(
+			'pointer-events-none absolute',
+			!isRounded && '[container-type:size]',
+			className,
+		)}
+	>
 		{(isRounded ? ROUNDED_LAYERS : STRAIGHT_LAYERS).map((style, index) => (
 			<motion.div
 				animate={{ opacity: isVisible ? 1 : 0 }}
@@ -59,6 +70,19 @@ const getEasedGradient = ({
 		: `linear-gradient(var(--edge-direction), ${stops.join(', ')})`
 }
 
+// A blur reads pixels up to about three times its radius away, so its box keeps
+// that much room beyond the end of its mask.
+const getTrimmedInset = ({
+	blur,
+	end,
+}: Readonly<{ blur: number; end: number }>): string => {
+	const reach = `(var(--edge-start) + var(--edge-size) * ${end} + ${blur * 3}px * var(--edge-scale, 1))`
+
+	return ['top', 'right', 'bottom', 'left']
+		.map((side) => `max(0px, (100% - ${reach}) * var(--trim-${side}, 0))`)
+		.join(' ')
+}
+
 const GRAIN_IMAGE = `url("data:image/svg+xml,${encodeURIComponent(
 	'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="grain" color-interpolation-filters="sRGB"><feTurbulence baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" type="fractalNoise"/><feColorMatrix values="3 0 0 0 -1.2 3 0 0 0 -1.2 3 0 0 0 -1.2 0 0 0 0 0.04"/></filter><rect width="160" height="160" filter="url(#grain)"/></svg>',
 )}")`
@@ -72,6 +96,7 @@ const getLayers = (isRounded: boolean): CSSProperties[] => [
 		{ blur: 56, end: 0.36, start: 0 },
 	].map(({ blur, end, start }) => ({
 		backdropFilter: `blur(calc(${blur}px * var(--edge-scale, 1)))`,
+		inset: isRounded ? 0 : getTrimmedInset({ blur, end }),
 		maskImage: getEasedGradient({ end, isRounded, start }),
 	})),
 	{
