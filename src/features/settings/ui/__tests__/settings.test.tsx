@@ -428,6 +428,44 @@ describe('Settings modal navigation', () => {
 		expect(handleChange).toHaveBeenLastCalledWith('dailyArtVividness', 80)
 	})
 
+	it('shows ready-made pictures that follow the colour mood', () => {
+		const props = {
+			handleChange: vi.fn(),
+			hasSoftwareRenderer: false,
+			input: {
+				...createConfig(),
+				seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
+			},
+			localeKeys: ['en' as const],
+		}
+		const { container, rerender } = render(
+			<GeneralSettingsSection {...props} />,
+		)
+		const getSilkPictures = () =>
+			[...container.querySelectorAll('img')]
+				.filter(({ src }) => src.includes('silk'))
+				.map(({ src, style }) => [
+					/silk-(\w+)/.exec(src)?.[1],
+					style.opacity || '1',
+				])
+
+		expect(container.querySelector('canvas')).not.toBeInTheDocument()
+		expect(getSilkPictures()).toEqual([['middle', '1']])
+
+		for (const [dailyArtVividness, tinted] of [
+			[20, ['muted', '0.6']],
+			[100, ['vivid', '1']],
+		] as const) {
+			rerender(
+				<GeneralSettingsSection
+					{...props}
+					input={{ ...props.input, dailyArtVividness }}
+				/>,
+			)
+			expect(getSilkPictures()).toEqual([['middle', '1'], tinted])
+		}
+	})
+
 	it('chooses between daily art and the seasonal scene on seasonal dates', () => {
 		const handleChange = vi.fn()
 		render(

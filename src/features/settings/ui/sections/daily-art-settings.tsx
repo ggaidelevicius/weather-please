@@ -58,11 +58,7 @@ export const DailyArtSettings = ({
 				onChange={handleSwitch}
 			/>
 			{isOn ? (
-				<DailyArtFields
-					handleChange={handleChange}
-					hasSoftwareRenderer={hasSoftwareRenderer}
-					input={input}
-				/>
+				<DailyArtFields handleChange={handleChange} input={input} />
 			) : (
 				<>
 					{hasSoftwareRenderer ? null : (
@@ -77,9 +73,8 @@ export const DailyArtSettings = ({
 
 const DailyArtFields = ({
 	handleChange,
-	hasSoftwareRenderer,
 	input,
-}: Omit<DailyArtSettingsProps, 'children'>) => {
+}: Pick<DailyArtSettingsProps, 'handleChange' | 'input'>) => {
 	const handleToggle = (id: DailyArtId) => {
 		const selection = DAILY_ART_IDS.filter((other) =>
 			other === id
@@ -134,7 +129,6 @@ const DailyArtFields = ({
 			</p>
 			<DailyArtPicker
 				chosenIds={input.dailyArtSelection}
-				hasPreviews={!hasSoftwareRenderer}
 				onToggle={handleToggle}
 				vividness={input.dailyArtVividness}
 			/>

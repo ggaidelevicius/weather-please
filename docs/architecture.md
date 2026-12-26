@@ -134,7 +134,9 @@ should not blend the two over large areas, because the midpoint is a muddy grey.
 The colour mood setting reshapes the day's palette and the picture's contrast:
 muted draws the light into the ground's own hue, and vivid gives the ground a
 second hue. The middle leaves the palette as written. Changing it recolours a
-running picture without restarting it.
+running picture without restarting it. The style picker in settings shows
+ready-made pictures instead of drawing nine styles live, and fades between
+muted, middle, and vivid ones to follow the setting.
 
 New installs start with the Clock layout and daily art, which gives way to
 seasonal scenes on their dates. Existing installs move from tiles to Clock once,

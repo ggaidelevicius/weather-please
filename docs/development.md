@@ -169,10 +169,11 @@ separately.
 ## Promo material
 
 `scripts/promo` makes the store images, the homepage's pictures in
-`src/features/landing/images`, and the video by filming the real app with sample
-weather and calendar events. It needs `pnpm dev` running on port 3000, Google
-Chrome, and `ffmpeg`. Don't edit the app while it films, because the dev server
-reloads the page.
+`src/features/landing/images`, the daily art pictures for settings in
+`src/features/daily-art/images`, and the video by filming the real app with
+sample weather and calendar events. It needs `pnpm dev` running on port 3000,
+Google Chrome, and `ffmpeg`. Don't edit the app while it films, because the dev
+server reloads the page.
 
 ```bash
 node scripts/promo/shots.mjs                   # App footage for the video
@@ -181,11 +182,13 @@ node scripts/promo/film.mjs video assets/youtube/promo.mp4
 node scripts/promo/film.mjs wall 22.1          # Wall of scenes for the images
 node scripts/promo/images.mjs                  # Store images in every language
 node scripts/promo/site.mjs                    # Pictures for the homepage
+node scripts/promo/previews.mjs                # Daily art for settings
 ```
 
-Run them in that order. `shots.mjs` also takes the names of the shots to film
-again, and `film.mjs still 3 12.5` makes a contact sheet of those moments. The
-song is not in the repository. `music.mjs` also needs Xcode's Swift and the
+Run them in that order. `previews.mjs` stands alone: run it after changing a
+daily art style or its colours. `shots.mjs` also takes the names of the shots to
+film again, and `film.mjs still 3 12.5` makes a contact sheet of those moments.
+The song is not in the repository. `music.mjs` also needs Xcode's Swift and the
 Klevgrand Revolv plugin, which makes the reversed reverb that opens the video.
 
 The store description for each language is `description.txt`, beside its images
