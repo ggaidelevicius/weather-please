@@ -36,7 +36,7 @@ export const SoftEdgeForecast = ({
 			className={clsx(
 				// The padding is the same on every side. The top also clears the weather
 				// alerts in the corner whenever there are any.
-				'absolute inset-x-0 top-[36vh] bottom-0 flex flex-col gap-6 px-8 pb-8 lg:top-0 lg:right-auto lg:w-80 lg:pt-8 lg:in-[body:has([data-weather-alerts])]:pt-23',
+				'absolute inset-x-0 top-[36vh] bottom-0 flex flex-col gap-6 px-6 pb-6 lg:top-0 lg:right-auto lg:w-76 lg:pt-6 lg:in-[body:has([data-weather-alerts])]:pt-21',
 				// Muted text is lighter here than on the solid panels, because a bright
 				// scene still glows through the blur.
 				'text-sm leading-4.75 text-white/94 [--location-text:rgb(255_255_255/0.72)] [--muted-text:rgb(255_255_255/0.84)]',

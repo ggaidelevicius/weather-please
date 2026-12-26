@@ -478,7 +478,7 @@ export const WeatherAlert = ({
 					}}
 					aria-live="assertive"
 					className={clsx(
-						'fixed top-0 left-0 z-31 flex w-auto max-w-full flex-col items-start gap-2 px-8 pt-8',
+						'fixed top-0 left-0 z-31 flex w-auto max-w-full flex-col items-start gap-2 px-6 pt-6',
 						shouldUseRow && 'lg:flex-row',
 					)}
 					data-weather-alerts="compact"

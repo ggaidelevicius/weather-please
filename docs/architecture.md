@@ -99,7 +99,7 @@ and render in an overlay outside that view, because its opacity hint would stop
 their panels blurring the seasonal background. Event badges load after the
 forecast, so they are positioned without taking part in layout.
 
-Everything in a corner sits 32 px from the edges in every layout: alerts, the
+Everything in a corner sits 24 px from the edges in every layout: alerts, the
 location, the settings button, notices, and the calendar. On phones, the dock
 and clock may come closer to the sides so that their days fit.
 

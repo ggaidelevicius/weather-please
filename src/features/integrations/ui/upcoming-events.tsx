@@ -27,7 +27,7 @@ export const UpcomingEvents = ({
 	notice?: ReactNode
 	now: number
 }>) => (
-	<div className="pointer-events-none absolute inset-x-0 top-0 lg:bottom-0 lg:left-auto lg:w-80">
+	<div className="pointer-events-none absolute inset-x-0 top-0 lg:bottom-0 lg:left-auto lg:w-76">
 		<BlurredMargin
 			// Narrow screens can have tiles underneath, so it covers those.
 			className="inset-x-0 top-0 -bottom-32 z-5 [--edge-direction:to_bottom] [--edge-size:12rem] [--edge-start:calc(100%-12rem)] lg:bottom-0 lg:left-auto lg:z-1 lg:w-220 lg:[--edge-direction:to_left] lg:[--edge-size:600px] lg:[--edge-start:280px]"
@@ -36,13 +36,13 @@ export const UpcomingEvents = ({
 		<motion.div
 			animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
 			aria-hidden={!isVisible}
-			className="relative z-10 flex max-h-[45vh] flex-col gap-6 px-8 pt-8 text-sm leading-4.75 text-white/94 [--muted-text:rgb(255_255_255/0.84)] max-lg:in-[body:has([data-weather-alerts])]:pt-23 lg:h-full lg:max-h-none lg:pb-24"
+			className="relative z-10 flex max-h-[45vh] flex-col gap-6 px-6 pt-6 text-sm leading-4.75 text-white/94 [--muted-text:rgb(255_255_255/0.84)] max-lg:in-[body:has([data-weather-alerts])]:pt-21 lg:h-full lg:max-h-none lg:pb-22"
 			inert={!isVisible}
 			initial={{ opacity: 0, x: 8 }}
 			transition={{ duration: 0.25, ease: 'easeOut' }}
 		>
 			{notice ? (
-				<div className="pointer-events-auto lg:-ml-8">{notice}</div>
+				<div className="pointer-events-auto lg:-ml-10">{notice}</div>
 			) : null}
 			<ContainedScroller>
 				<EventAgenda

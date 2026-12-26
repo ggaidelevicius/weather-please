@@ -24,11 +24,11 @@ export const DockForecast = ({
 }: Readonly<ForecastLayoutProps>) => (
 	<div
 		className={clsx(
-			'absolute inset-x-0 bottom-0 px-4 pb-8 sm:px-8',
+			'absolute inset-x-0 bottom-0 px-4 pb-6 sm:px-6',
 			events.length > 0
 				? [
 						BESIDE_EVENTS_CLASS_NAME,
-						days.length <= 6 ? 'max-2xl:pb-20' : 'pb-20',
+						days.length <= 6 ? 'max-2xl:pb-18' : 'pb-18',
 					]
 				: ['flex justify-center', getCornerClearance(days.length)],
 		)}
@@ -92,7 +92,7 @@ const getColumns = (dayCount: number): string => {
 // The location and settings buttons sit in the bottom corners, so the dock
 // moves above them on screens where it would reach that far.
 const getCornerClearance = (dayCount: number): string => {
-	if (dayCount <= 4) return 'max-lg:pb-20'
-	if (dayCount <= 6) return 'max-xl:pb-20'
-	return 'max-2xl:pb-20'
+	if (dayCount <= 4) return 'max-lg:pb-18'
+	if (dayCount <= 6) return 'max-xl:pb-18'
+	return 'max-2xl:pb-18'
 }

@@ -29,7 +29,7 @@ export const ClockForecast = ({
 	return (
 		<div
 			className={clsx(
-				'absolute inset-0 items-center px-4 py-8 sm:px-8',
+				'absolute inset-0 items-center px-4 py-6 sm:px-6',
 				events.length > 0
 					? [BESIDE_EVENTS_CLASS_NAME, 'max-lg:items-end max-lg:pb-20']
 					: 'flex justify-center',
