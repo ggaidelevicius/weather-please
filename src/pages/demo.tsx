@@ -282,7 +282,6 @@ const WeatherDashboard = () => {
 				<AnimatePresence>
 					<WeatherAlert
 						{...alertData}
-						isAlignedToColumn={isSoftEdgeLayout}
 						shouldShowDegradedForecastAlert={Boolean(degradedForecast)}
 						// A second row would cover this layout's date.
 						shouldUseRow={
@@ -321,7 +320,7 @@ const WeatherDashboard = () => {
 					<DirectionalView
 						activeViewId={activeAvailableViewId}
 						className={clsx(
-							'z-10 items-center p-5',
+							'z-10 items-center p-8',
 							hasEventsBeside
 								? BESIDE_EVENTS_CLASS_NAME
 								: 'flex justify-center',
@@ -330,7 +329,7 @@ const WeatherDashboard = () => {
 						viewId="forecast"
 					>
 						<div
-							className="relative grid w-fit max-w-[calc(100vw-2.5rem)] auto-rows-max grid-cols-1 items-stretch gap-5"
+							className="relative grid w-fit max-w-[calc(100vw-4rem)] auto-rows-max grid-cols-1 items-stretch gap-5"
 							style={gridStyle}
 						>
 							<Initialisation
@@ -404,14 +403,7 @@ const WeatherDashboard = () => {
 							aria-hidden={activeAvailableViewId !== 'forecast'}
 							// Like the calendar below, this stays outside the forecast view so
 							// that its opacity hint cannot stop the panels blurring the scene.
-							className={clsx(
-								'pointer-events-none absolute inset-0 will-change-transform',
-								// Caption reaches under the view navigation, which would
-								// otherwise take clicks meant for its days.
-								config.dashboardLayout === DashboardLayout.Caption
-									? 'z-31'
-									: 'z-10',
-							)}
+							className="pointer-events-none absolute inset-0 z-10 will-change-transform"
 							inert={activeAvailableViewId !== 'forecast'}
 							initial={false}
 							transition={{ duration: 0.25, ease: 'easeOut' }}
@@ -457,7 +449,7 @@ const WeatherDashboard = () => {
 							aria-hidden={activeAvailableViewId !== 'forecast'}
 							// An opacity compositing hint creates a backdrop root and prevents
 							// the notice from blurring the forecast behind this overlay.
-							className="absolute top-4 right-4 z-10 max-w-[calc(100vw-2rem)] will-change-transform"
+							className="absolute top-8 right-8 z-10 max-w-[calc(100vw-4rem)] will-change-transform"
 							inert={activeAvailableViewId !== 'forecast'}
 							initial={false}
 							transition={{ duration: 0.25, ease: 'easeOut' }}
@@ -499,7 +491,7 @@ const WeatherDashboard = () => {
 			</AnimatePresence>
 
 			{isLocationInLayout ? null : (
-				<div className="fixed bottom-4 left-4 z-31">
+				<div className="fixed bottom-8 left-8 z-31">
 					<IdentifiedLocationIndicator
 						lat={config.lat}
 						locale={config.lang}

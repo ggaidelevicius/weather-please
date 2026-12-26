@@ -112,7 +112,7 @@ export const Settings = ({
 	return (
 		<>
 			<IconButton
-				className="fixed right-4 bottom-4 z-2"
+				className="fixed right-8 bottom-8 z-2"
 				icon={IconSettings}
 				onClick={() => {
 					setActiveSection('general')

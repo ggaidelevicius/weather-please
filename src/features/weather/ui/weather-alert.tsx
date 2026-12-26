@@ -155,7 +155,6 @@ const CompactAlertButton = ({
 }
 
 interface AlertProps extends Alerts {
-	isAlignedToColumn?: boolean
 	shouldShowDegradedForecastAlert?: boolean
 	shouldUseRow?: boolean
 	showPrecipitationAlerts: boolean
@@ -171,7 +170,6 @@ export const WeatherAlert = ({
 	hoursOfLowVisibility,
 	hoursOfStrongWind,
 	hoursOfStrongWindGusts,
-	isAlignedToColumn = false,
 	shouldShowDegradedForecastAlert = false,
 	shouldUseRow = false,
 	showPrecipitationAlerts,
@@ -480,11 +478,10 @@ export const WeatherAlert = ({
 					}}
 					aria-live="assertive"
 					className={clsx(
-						'fixed top-0 left-0 z-31 flex w-auto max-w-full flex-col items-start gap-2 p-3',
-						isAlignedToColumn && 'pt-8 pl-8',
+						'fixed top-0 left-0 z-31 flex w-auto max-w-full flex-col items-start gap-2 px-8 pt-8',
 						shouldUseRow && 'lg:flex-row',
 					)}
-					data-weather-alerts
+					data-weather-alerts="compact"
 					exit={{ opacity: 0, scale: 0.95 }}
 					initial={{ opacity: 0 }}
 					role="alert"

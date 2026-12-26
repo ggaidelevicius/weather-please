@@ -10,7 +10,7 @@ export const PromoPill = ({
 }: Readonly<{ children: ReactNode; onDismiss: () => void }>) => (
 	<motion.div
 		animate={{ opacity: 1, y: 0 }}
-		className="fixed right-4 bottom-14.5 z-20 flex max-w-[calc(100vw-2rem)] items-center gap-1.5 rounded-full border border-white/10 bg-dark-950/78 py-1.5 pr-1.5 pl-3.5 text-xs font-semibold text-white shadow-sm backdrop-blur-md"
+		className="fixed right-8 bottom-18.5 z-20 flex max-w-[calc(100vw-4rem)] items-center gap-1.5 rounded-full border border-white/10 bg-dark-950/78 py-1.5 pr-1.5 pl-3.5 text-xs font-semibold text-white shadow-sm backdrop-blur-md"
 		exit={{ opacity: 0, y: 8 }}
 		initial={{ opacity: 0, y: 8 }}
 		transition={{ duration: 0.22 }}

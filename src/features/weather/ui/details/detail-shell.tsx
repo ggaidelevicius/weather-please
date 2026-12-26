@@ -40,10 +40,11 @@ export const DetailViewShell = ({
 }: Readonly<DetailViewShellProps>) => (
 	<section
 		aria-hidden={!isActive}
-		className="flex h-full w-full flex-col justify-center overflow-hidden px-6 py-10 text-white md:px-12"
+		className="flex h-full w-full flex-col justify-center overflow-hidden px-6 pt-10 pb-14 text-white [--page-start:max(1.5rem,(100vw-72rem)/2)] md:px-12 md:[--page-start:max(3rem,(100vw-72rem)/2)]"
 	>
 		<div className="mx-auto grid h-full w-full max-w-6xl grid-rows-[auto_minmax(0,1fr)] gap-7">
-			<div className="flex items-center gap-3">
+			{/* Starts after the alert icons in the corner, if it would reach them. */}
+			<div className="flex items-center gap-3 in-[body:has([data-weather-alerts=compact])]:pl-[max(0px,5.75rem-var(--page-start))]">
 				<span className={accentClassName} style={accentStyle}>
 					{icon}
 				</span>

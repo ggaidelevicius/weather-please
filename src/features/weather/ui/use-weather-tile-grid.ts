@@ -24,7 +24,7 @@ type UseWeatherTileGridResult = {
 
 export const useWeatherTileGrid = ({
 	hasEventsBeside = false,
-	horizontalPadding = 40,
+	horizontalPadding = 64,
 	tileCount,
 }: UseWeatherTileGridParams): UseWeatherTileGridResult => {
 	const [columnCount, setColumnCount] = useState(1)
