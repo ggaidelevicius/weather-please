@@ -24,6 +24,9 @@ describe('public Markdown', () => {
 			'[Try the live demo](https://weather-please.app/demo)',
 		)
 		expect(markdown).toContain(
+			'[Watch the video](https://www.youtube.com/watch?v=Bi14qq9htGU)',
+		)
+		expect(markdown).toContain(
 			'[Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy)',
 		)
 		expect(markdown).toContain(

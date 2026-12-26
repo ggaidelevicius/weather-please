@@ -42,7 +42,7 @@ test('marketing pages hydrate and update metadata without reloading the document
 		'A heads-up before it hits',
 		'All your calendars in one place',
 		'Private by design',
-		'Seasonal touches',
+		'A background for every occasion',
 	]) {
 		await expect(page.getByRole('heading', { name: title })).toBeVisible()
 	}
@@ -86,6 +86,7 @@ test('the hero demo only appears at desktop widths without leaving a mobile gap'
 		exact: true,
 		name: 'Try the live demo',
 	})
+	const video = page.getByRole('button', { name: 'Watch the video' })
 	const features = page.locator('#features')
 
 	for (const width of [390, 768, 1023, 1024, 390]) {
@@ -96,14 +97,15 @@ test('the hero demo only appears at desktop widths without leaving a mobile gap'
 		} else {
 			await expect(demo).toBeHidden()
 			await expect(demoLink).toBeVisible()
-			const demoLinkBounds = await demoLink.boundingBox()
+			await expect(video).toBeVisible()
+			const videoBounds = await video.boundingBox()
 			const featureBounds = await features.boundingBox()
-			if (!demoLinkBounds || !featureBounds) {
+			if (!videoBounds || !featureBounds) {
 				throw new Error(
-					'The homepage hero and features must have layout bounds',
+					'The homepage video and features must have layout bounds',
 				)
 			}
-			const gap = featureBounds.y - (demoLinkBounds.y + demoLinkBounds.height)
+			const gap = featureBounds.y - (videoBounds.y + videoBounds.height)
 			expect(gap).toBeGreaterThanOrEqual(24)
 			expect(gap).toBeLessThan(100)
 		}

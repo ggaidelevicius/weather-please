@@ -1,7 +1,8 @@
 import { existsSync, mkdirSync } from 'node:fs'
 
 // Makes the homepage's pictures from the real app: node scripts/promo/site.mjs
-// Run "film.mjs wall 22.1" first, for the wall of backgrounds. Names after the
+// Run "film.mjs wall 22.1" first, for the wall of backgrounds, and
+// "images.mjs" for the video's thumbnail. Names after the
 // command redo only those pictures.
 import { launch, openApp, ROOT, sharp, WORK } from './app.mjs'
 const only = process.argv.slice(2)
@@ -101,5 +102,8 @@ await Promise.all(
 const wall = `${WORK}/store/wall.jpg`
 if (existsSync(wall) && (!only.length || only.includes('occasions')))
 	await save({ input: wall, name: 'occasions', width: 2560 })
+const thumbnail = `${ROOT}/assets/youtube/thumbnail.png`
+if (existsSync(thumbnail) && (!only.length || only.includes('video')))
+	await save({ input: thumbnail, name: 'video', width: 1280 })
 await browser.close()
 console.log('done')

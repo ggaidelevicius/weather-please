@@ -13,8 +13,9 @@ submission. Marketing copy renders on the server, with client boundaries around
 interactive demonstrations and their English translation providers. The hero
 shows the app's own Soft edge layout with a live forecast over the Earth Day
 scene, which runs live once the example tab opens and pauses out of view. Phones
-hide the hero and never load the scene. The other sections show pictures of the
-app.
+hide the hero, show the video's thumbnail in its place, and never load the
+scene. Nothing loads from YouTube until someone opens the video. The other
+sections show pictures of the app.
 
 The website uses Cache Components to retain the hero forecast's conditional
 refresh policy: one hour for live weather and five minutes for sample data.

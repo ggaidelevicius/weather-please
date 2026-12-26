@@ -1,5 +1,8 @@
+import { IconPlayerPlayFilled } from '@tabler/icons-react'
+import Image from 'next/image'
 import Link from 'next/link'
 
+import videoThumbnail from '../features/landing/images/video.webp'
 import { getCachedHeroForecast } from '../features/landing/model/cached-hero-forecast'
 import { HERO_COPY } from '../features/landing/model/landing-copy'
 import { createMarketingMetadata } from '../features/landing/model/metadata'
@@ -11,6 +14,7 @@ import {
 	PRIMARY_PILL_LINK_CLASS_NAME,
 	SECONDARY_PILL_LINK_CLASS_NAME,
 } from '../features/landing/ui/pill-link'
+import { WatchVideoButton } from '../features/landing/ui/watch-video-button'
 
 export const metadata = createMarketingMetadata({
 	description:
@@ -46,7 +50,33 @@ const LandingPage = async () => {
 						<Link className={SECONDARY_PILL_LINK_CLASS_NAME} href="/demo">
 							Try the live demo
 						</Link>
+						<WatchVideoButton
+							className={`${SECONDARY_PILL_LINK_CLASS_NAME} cursor-pointer gap-1.5 max-lg:hidden`}
+						>
+							<IconPlayerPlayFilled aria-hidden size={12} />
+							Watch the video
+						</WatchVideoButton>
 					</div>
+				</div>
+				{/* Takes the place of the new tab below, which needs a wider screen. */}
+				<div className="mx-auto mt-10 max-w-2xl px-4 sm:px-6 lg:hidden">
+					<WatchVideoButton className="group relative block aspect-video w-full cursor-pointer overflow-hidden rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+						<Image
+							alt=""
+							className="object-cover"
+							fill
+							quality={85}
+							sizes="(min-width: 672px) 624px, 100vw"
+							src={videoThumbnail}
+						/>
+						<span className="absolute inset-0 rounded-2xl ring-1 ring-white/10 ring-inset" />
+						<span className="absolute inset-x-0 bottom-4 flex justify-center sm:bottom-6">
+							<span className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-medium text-dark-800 transition-colors group-hover:bg-zinc-200">
+								<IconPlayerPlayFilled aria-hidden size={12} />
+								Watch the video
+							</span>
+						</span>
+					</WatchVideoButton>
 				</div>
 				<HeroNewTab forecast={forecast} />
 			</section>

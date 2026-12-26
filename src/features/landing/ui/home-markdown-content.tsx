@@ -5,7 +5,7 @@ import {
 	FEATURE_SCENE_COPY,
 	HERO_COPY,
 } from '../model/landing-copy'
-import { CHROME_STORE_URL } from '../model/site'
+import { CHROME_STORE_URL, VIDEO_URL } from '../model/site'
 import { GoogleApiDisclosure } from './google-api-disclosure'
 
 // The landing page's text, without its decorative visuals, for /index.md.
@@ -19,6 +19,9 @@ export const HomeMarkdownContent = () => (
 			</li>
 			<li>
 				<MarkdownLink href="/demo">Try the live demo</MarkdownLink>
+			</li>
+			<li>
+				<a href={VIDEO_URL}>Watch the video</a>
 			</li>
 		</ul>
 		<h2>Features</h2>
