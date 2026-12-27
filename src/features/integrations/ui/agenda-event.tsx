@@ -94,7 +94,7 @@ export const AgendaEvent = ({
 									rel="noopener noreferrer"
 									target="_blank"
 								>
-									<Trans>View source event</Trans>
+									<Trans>Open in calendar</Trans>
 								</a>
 							) : null}
 						</div>

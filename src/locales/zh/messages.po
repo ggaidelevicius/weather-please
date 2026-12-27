@@ -43,19 +43,19 @@ msgstr "{0} {windUnitLabel}（<0/>）"
 
 #. placeholder {0}: formatHour(startTime)
 #. placeholder {1}: formatHour(endTime)
-#: src/features/weather/ui/details/detail-shell.tsx:276
+#: src/features/weather/ui/details/detail-shell.tsx:277
 msgid "{0} and {1}"
 msgstr "{0}和{1}"
 
 #. placeholder {0}: formatHour(startTime)
 #. placeholder {1}: formatHour(endTime)
-#: src/features/weather/ui/details/detail-shell.tsx:290
+#: src/features/weather/ui/details/detail-shell.tsx:291
 msgid "{0} and {1} today"
 msgstr "今天 {0}和{1}"
 
 #. placeholder {0}: formatHour(startTime)
 #. placeholder {1}: formatHour(endTime)
-#: src/features/weather/ui/details/detail-shell.tsx:298
+#: src/features/weather/ui/details/detail-shell.tsx:299
 msgid "{0} and {1} tomorrow"
 msgstr "明天 {0}和{1}"
 
@@ -82,17 +82,17 @@ msgid "{0} mph"
 msgstr "{0} 英里/小时"
 
 #. placeholder {0}: formatHour(time)
-#: src/features/weather/ui/details/detail-shell.tsx:217
+#: src/features/weather/ui/details/detail-shell.tsx:218
 msgid "{0} today"
 msgstr "今天 {0}"
 
 #. placeholder {0}: formatHour(time)
-#: src/features/weather/ui/details/detail-shell.tsx:221
+#: src/features/weather/ui/details/detail-shell.tsx:222
 msgid "{0} tomorrow"
 msgstr "明天 {0}"
 
 #. placeholder {0}: getConditionLabel(activeDay.description)
-#: src/features/weather/ui/layouts/caption-forecast.tsx:92
+#: src/features/weather/ui/layouts/caption-forecast.tsx:87
 msgid "{0}, with a high of {highTemperature} and a low of {lowTemperature}."
 msgstr "{0}，最高 {highTemperature}，最低 {lowTemperature}。"
 
@@ -105,15 +105,15 @@ msgstr "{0}%（<0/>）"
 msgid "{altitude}° above the horizon"
 msgstr "高于地平线 {altitude}°"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:79
+#: src/features/integrations/ui/calendar-event-labels.tsx:96
 msgid "{hours}h"
 msgstr "{hours}小时"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:83
+#: src/features/integrations/ui/calendar-event-labels.tsx:100
 msgid "{hours}h {minutes}m"
 msgstr "{hours}小时 {minutes}分钟"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:75
+#: src/features/integrations/ui/calendar-event-labels.tsx:92
 msgid "{minutes}m"
 msgstr "{minutes}分钟"
 
@@ -121,35 +121,35 @@ msgstr "{minutes}分钟"
 msgid "{moonBrightness} illuminated"
 msgstr "月面照亮比例：{moonBrightness}"
 
-#: src/features/weather/ui/weather-alert.tsx:311
+#: src/features/weather/ui/weather-alert.tsx:309
 msgid "{precipitationInches} inches of precipitation expected over the next {durationHours} hours"
 msgstr "预计未来{durationHours}小时降水{precipitationInches}英寸。"
 
-#: src/features/weather/ui/weather-alert.tsx:299
+#: src/features/weather/ui/weather-alert.tsx:297
 msgid "{precipitationInches} inches of precipitation expected over the next 24 hours"
 msgstr "预计未来24小时降水{precipitationInches}英寸。"
 
-#: src/features/weather/ui/weather-alert.tsx:291
+#: src/features/weather/ui/weather-alert.tsx:289
 msgid "{precipitationInches} inches of precipitation expected over the next hour"
 msgstr "预计未来1小时降水{precipitationInches}英寸。"
 
-#: src/features/weather/ui/weather-alert.tsx:283
+#: src/features/weather/ui/weather-alert.tsx:281
 msgid "{precipitationMm}mm of precipitation expected over the next {durationHours} hours"
 msgstr "预计未来{durationHours}小时降水{precipitationMm}mm。"
 
-#: src/features/weather/ui/weather-alert.tsx:272
+#: src/features/weather/ui/weather-alert.tsx:270
 msgid "{precipitationMm}mm of precipitation expected over the next 24 hours"
 msgstr "预计未来24小时降水{precipitationMm}mm。"
 
-#: src/features/weather/ui/weather-alert.tsx:265
+#: src/features/weather/ui/weather-alert.tsx:263
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "预计未来1小时降水{precipitationMm}mm。"
 
-#: src/features/weather/ui/layouts/caption-forecast.tsx:99
+#: src/features/weather/ui/layouts/caption-forecast.tsx:94
 msgid "{rainChance}% chance of precipitation, and {windSpeed} km/h wind."
 msgstr "降水概率 {rainChance}%，风速 {windSpeed} 公里/小时。"
 
-#: src/features/weather/ui/layouts/caption-forecast.tsx:104
+#: src/features/weather/ui/layouts/caption-forecast.tsx:99
 msgid "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
 msgstr "降水概率 {rainChance}%，风速 {windSpeed} 英里/小时。"
 
@@ -161,15 +161,15 @@ msgstr "<0>位置访问被拒绝。</0> 请检查浏览器设置，允许此网�
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>位置访问被拒绝。</0> 点击地址栏中的位置图标，并选择\"始终允许访问您的位置\"。然后点击下面的按钮再试一次。"
 
-#: src/features/settings/ui/sections/about-settings.tsx:34
+#: src/features/settings/ui/sections/about-settings.tsx:38
 msgid "🌟 Leave a review"
 msgstr "🌟 留下评论"
 
-#: src/features/settings/ui/sections/about-settings.tsx:42
+#: src/features/settings/ui/sections/about-settings.tsx:46
 msgid "🐛 Report a bug"
 msgstr "🐛 报告错误"
 
-#: src/features/settings/ui/sections/about-settings.tsx:85
+#: src/features/settings/ui/sections/about-settings.tsx:89
 msgid "🔒 Privacy policy"
 msgstr "🔒 隐私政策"
 
@@ -181,7 +181,7 @@ msgstr "舒适的椅子或毯子比望远镜更实用，因为流星可能出现
 msgid "A time of turning"
 msgstr "转折之时"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:40
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:43
 msgid "A total lunar eclipse occurs when the Earth moves directly between the Sun and the Moon, fully shading the lunar surface."
 msgstr "月全食发生在地球正好位于太阳与月亮之间，完全遮蔽月面之时。"
 
@@ -205,7 +205,7 @@ msgstr "在这段时间的部分时段位于地平线上方。"
 msgid "Above the horizon throughout this window."
 msgstr "在这整段时间内位于地平线上方。"
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:55
+#: src/features/seasonal-events/definitions/hanukkah.tsx:56
 msgid "According to tradition, a small supply of oil, meant for one day, lasted eight."
 msgstr "按照传统，本只够燃烧一天的一小罐油，却持续了八天。"
 
@@ -221,7 +221,7 @@ msgstr "在许多古代文化中，这一时节与丰收庆典、感恩以及迎
 msgid "Across many cultures, older symbols of rebirth — such as eggs, blossoms, and new growth — became woven into the celebration."
 msgstr "在许多文化中，更古老的重生象征——如彩蛋、花开与新芽——也被编织进了庆祝之中。"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:56
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:59
 msgid "Across many cultures, the deep red colour of the eclipsed Moon inspired myths and the name “Blood Moon”."
 msgstr "在许多文化中，被遮蔽的月亮呈现深红色，催生了诸多传说，也让它得名“血月”。"
 
@@ -229,19 +229,19 @@ msgstr "在许多文化中，被遮蔽的月亮呈现深红色，催生了诸多
 msgid "Across many cultures, traditions such as Yule and Saturnalia developed around this moment, gathering warmth, light, and community during the darkest part of the year in the regions where they first formed."
 msgstr "在许多文化中，尤尔节与农神节等传统围绕这一时刻发展，在其诞生的地区一年最黑暗的时段里凝聚温暖、光与社群。"
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:49
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:59
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "施舍行善、分享食物，以及照顾家人、邻里与有需要的人，构成庆祝的核心。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:187
+#: src/features/settings/ui/sections/integrations-settings.tsx:189
 msgid "Add account"
 msgstr "添加账户"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:12
+#: src/features/daily-art/ui/daily-art-picker.tsx:11
 msgid "Agate"
 msgstr "玛瑙"
 
-#: src/features/dashboard/ui/view-indicator.tsx:31
+#: src/features/dashboard/ui/view-indicator.tsx:37
 msgid "air quality"
 msgstr "空气质量"
 
@@ -254,7 +254,7 @@ msgstr "空气质量"
 msgid "Air quality unavailable"
 msgstr "空气质量数据不可用"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:50
+#: src/features/integrations/ui/calendar-event-labels.tsx:52
 msgid "All day"
 msgstr "全天"
 
@@ -278,7 +278,7 @@ msgstr "像巨石阵这样的古老遗迹与夏至日出对齐，许多文化的
 msgid "Ancient observatories carefully tracked this turning point of the year to guide planting cycles, calendars, and seasonal festivals."
 msgstr "古代天文台细致追踪这一年中的转折点，用以指导播种周期、历法与季节性节庆。"
 
-#: src/features/weather/ui/details/detail-shell.tsx:308
+#: src/features/weather/ui/details/detail-shell.tsx:309
 msgid "and"
 msgstr "和"
 
@@ -286,11 +286,11 @@ msgstr "和"
 msgid "Animals can grow quiet, while the horizon glows like a complete circle of sunset."
 msgstr "动物可能变得安静，地平线则像一整圈落日般泛光。"
 
-#: src/features/seasonal-events/definitions/holi.tsx:49
+#: src/features/seasonal-events/definitions/holi.tsx:57
 msgid "Another widely told story celebrates Krishna, whose playful exchanges of colour are said to have inspired the festival’s most famous custom."
 msgstr "另一个广为流传的故事颂扬克里希纳，据说他嬉戏般的抛撒颜色启发了节日最著名的习俗。"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:13
+#: src/features/daily-art/ui/daily-art-picker.tsx:12
 msgid "Aperture"
 msgstr "光之窗"
 
@@ -310,11 +310,11 @@ msgstr "AQI"
 msgid "AQI is measured on a scale of 0-500. Lower numbers mean cleaner air."
 msgstr "AQI 按 0 至 500 的等级衡量，数值越低代表空气越清洁。"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:40
+#: src/features/daily-art/ui/daily-art-picker.tsx:34
 msgid "Art styles"
 msgstr "艺术风格"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:72
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:75
 msgid "As sunlight passes through Earth’s atmosphere, the shorter blue wavelengths scatter away while the longer red wavelengths bend toward the Moon."
 msgstr "阳光穿过地球大气层时，较短的蓝色波长被散射掉，而较长的红色波长则被折射向月球。"
 
@@ -330,7 +330,7 @@ msgstr "以每秒66公里的速度，这些是你能看到的最快流星之一�
 msgid "At each boundary, fireworks go up, bells ring, and strangers count down together. The same moment of anticipation, repeated twenty-four times."
 msgstr "在每个时区边界，烟花升起，钟声响起，陌生人共同倒计时。同样的期待瞬间，重复了二十四次。"
 
-#: src/features/settings/ui/sections/about-settings.tsx:54
+#: src/features/settings/ui/sections/about-settings.tsx:58
 msgid "Attributions"
 msgstr "致谢"
 
@@ -338,7 +338,7 @@ msgstr "致谢"
 msgid "August"
 msgstr "八月"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:14
+#: src/features/daily-art/ui/daily-art-picker.tsx:13
 msgid "Aurora"
 msgstr "极光"
 
@@ -364,7 +364,7 @@ msgstr "背景"
 msgid "Background style"
 msgstr "背景样式"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:49
+#: src/features/seasonal-events/definitions/black-hole.tsx:56
 msgid "Because gravity bends light paths, parts of the disk appear warped and wrapped above and below the black hole."
 msgstr "由于引力弯曲光线路径，吸积盘的部分区域看起来扭曲变形，并在黑洞上方和下方卷曲环绕。"
 
@@ -384,7 +384,7 @@ msgstr "在这整段时间内位于地平线下方。"
 msgid "Bonfires, late gatherings, and all-night vigils have long been part of welcoming this turning point of the year."
 msgstr "篝火、深夜聚会与通宵守夜，长久以来都是迎接这一年中转折点的方式。"
 
-#: src/features/seasonal-events/definitions/holi.tsx:81
+#: src/features/seasonal-events/definitions/holi.tsx:89
 msgid "By midday, the streets, the walls, and every surface in sight are stained in layers of pink, green, yellow, and blue. It takes days to wash out."
 msgstr "到正午，街道、墙壁和一切目所能及的表面都被粉红、绿色、黄色和蓝色层层染透。需要好几天才能洗掉。"
 
@@ -396,11 +396,11 @@ msgstr "到了 18 世纪，手写便笺与印刷贺卡让这一天逐渐变成�
 msgid "Calculating local viewing times…"
 msgstr "正在计算当地观测时间…"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:232
+#: src/features/settings/ui/sections/integrations-settings.tsx:239
 msgid "Calendar"
 msgstr "日历"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:236
+#: src/features/settings/ui/sections/integrations-settings.tsx:243
 msgid "Calendar connections aren't available in this build."
 msgstr "此版本无法使用日历连接。"
 
@@ -412,7 +412,7 @@ msgstr "文字说明"
 msgid "Carved pumpkins, sweets, and playful scares echo much older customs of lanterns, bonfires, and protective charms."
 msgstr "雕刻南瓜、糖果与嬉闹的“吓人”元素，呼应着更古老的灯笼、篝火与护身符习俗。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:117
+#: src/features/settings/ui/sections/integrations-settings.tsx:119
 msgid "Category"
 msgstr "类别"
 
@@ -458,7 +458,7 @@ msgstr "时钟"
 msgid "Close"
 msgstr "关闭"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:120
+#: src/features/settings/ui/sections/daily-art-settings.tsx:115
 msgid "Colour mood"
 msgstr "色彩氛围"
 
@@ -474,7 +474,7 @@ msgstr "社区清理、植树与栖息地修复是最常见的活动之一。"
 msgid "Compact weather alerts"
 msgstr "紧凑的天气警报"
 
-#: src/features/dashboard/ui/view-indicator.tsx:32
+#: src/features/dashboard/ui/view-indicator.tsx:38
 msgid "conditions"
 msgstr "气象条件"
 
@@ -482,19 +482,19 @@ msgstr "气象条件"
 msgid "Conditions"
 msgstr "天气状况"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:189
+#: src/features/settings/ui/sections/integrations-settings.tsx:191
 msgid "Connect"
 msgstr "连接"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:104
+#: src/features/settings/ui/sections/integrations-settings.tsx:106
 msgid "Connected account"
 msgstr "已连接账户"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:68
+#: src/features/integrations/ui/google-reconnect-notice.tsx:75
 msgid "Connecting…"
 msgstr "正在连接…"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:15
+#: src/features/daily-art/ui/daily-art-picker.tsx:14
 msgid "Contours"
 msgstr "等高线"
 
@@ -506,11 +506,11 @@ msgstr "服装可以英勇、幽默或诡异，让人短暂走进不同的角色
 msgid "Current AQI"
 msgstr "当前 AQI"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:16
+#: src/features/daily-art/ui/daily-art-picker.tsx:15
 msgid "Currents"
 msgstr "流线"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:17
+#: src/features/daily-art/ui/daily-art-picker.tsx:16
 msgid "Cut paper"
 msgstr "剪纸"
 
@@ -571,15 +571,16 @@ msgstr "降水深度"
 msgid "Developer"
 msgstr "开发者"
 
-#: src/features/weather/ui/details/detail-shell.tsx:121
+#: src/features/weather/ui/details/detail-shell.tsx:122
 msgid "Direct sunlight is making it feel warmer than the measured temperature right now."
 msgstr "直射阳光使当前体感温度高于实测温度。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:112
+#: src/features/settings/ui/sections/integrations-settings.tsx:114
 msgid "Disconnect"
 msgstr "断开连接"
 
-#: src/shared/ui/promo-pill.tsx:26
+#: src/features/integrations/ui/google-reconnect-notice.tsx:60
+#: src/shared/ui/promo-pill.tsx:27
 msgid "Dismiss"
 msgstr "关闭"
 
@@ -592,11 +593,11 @@ msgstr "显示"
 msgid "Diwali"
 msgstr "排灯节"
 
-#: src/features/seasonal-events/definitions/diwali.tsx:34
+#: src/features/seasonal-events/definitions/diwali.tsx:35
 msgid "Diwali is the festival of lights, celebrating renewal, hope, and the enduring triumph of light over darkness."
 msgstr "排灯节（Diwali）是“灯之节”，庆祝更新、希望，以及光明战胜黑暗的恒久主题。"
 
-#: src/features/seasonal-events/definitions/diwali.tsx:67
+#: src/features/seasonal-events/definitions/diwali.tsx:68
 msgid "Diyas and candles glow along doorways and windows, while rangoli patterns bloom across thresholds in colour and light."
 msgstr "油灯与蜡烛沿着门口与窗沿发光，彩砂图案（rangoli）在门槛处以色彩与光绽放。"
 
@@ -612,7 +613,7 @@ msgstr "底栏"
 msgid "Dragon and lion dances wind through streets packed with spectators, firecrackers, and the smell of street food — a finale that can last well past midnight."
 msgstr "龙舞和狮舞在挤满观众的街道上穿行，鞭炮声和街头食物的香气弥漫其中——这场压轴好戏往往会延续到深夜之后。"
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:88
+#: src/features/seasonal-events/definitions/hanukkah.tsx:89
 msgid "Dreidel, often dismissed as a children's game, was historically used as a cover for Torah study during periods when it was outlawed. Each Hebrew letter on its sides forms an acronym: \"A great miracle happened there.\""
 msgstr "陀螺（dreidel）常被视为儿童玩具，但历史上曾被用来掩护在被禁止时期学习《托拉》的活动。其侧面的每个希伯来字母组成一个首字母缩写词：\"那里发生了一个伟大的奇迹。\""
 
@@ -620,7 +621,7 @@ msgstr "陀螺（dreidel）常被视为儿童玩具，但历史上曾被用来�
 msgid "During totality, the Sun’s corona — normally invisible — appears as a shimmering halo of white light. Bright stars and planets become visible in the middle of the day."
 msgstr "在全食期间，平时不可见的太阳日冕以白光闪耀的光晕形式出现。明亮的星星和行星在白天也变得可见。"
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:39
+#: src/features/seasonal-events/definitions/hanukkah.tsx:40
 msgid "Each evening, another candle is added to the menorah, gradually building the display of light."
 msgstr "每个夜晚，烛台（Menorah）上都会再点亮一支蜡烛，光芒逐渐汇聚。"
 
@@ -655,7 +656,7 @@ msgstr "在所有偏食阶段都必须佩戴日食眼镜。只有在全食的短
 msgid "Eid al-Adha"
 msgstr "宰牲节"
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:27
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:37
 msgid "Eid al-Adha is one of the most important festivals in Islam, closely linked to the season of the Hajj pilgrimage."
 msgstr "宰牲节（Eid al‑Adha）是伊斯兰最重要的节日之一，与朝觐（Hajj）的时节紧密相连。"
 
@@ -664,7 +665,7 @@ msgstr "宰牲节（Eid al‑Adha）是伊斯兰最重要的节日之一，与�
 msgid "Eid al-Fitr"
 msgstr "开斋节"
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:35
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:37
 msgid "Eid al-Fitr marks the end of Ramadan, celebrating renewal, gratitude, and the strength of shared community."
 msgstr "开斋节（Eid al‑Fitr）标志着斋月结束，庆祝更新、感恩与共同体的力量。"
 
@@ -689,7 +690,7 @@ msgstr "即使是很小的选择——修理、再利用、节约，或只是走
 msgid "Event Horizon Day"
 msgstr "事件视界日"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:27
+#: src/features/seasonal-events/definitions/black-hole.tsx:34
 msgid "Event Horizon Day highlights the first direct image of a black hole, captured in 2019 by the Event Horizon Telescope collaboration."
 msgstr "事件视界日旨在纪念2019年由事件视界望远镜合作项目拍摄的首张黑洞直接图像。"
 
@@ -697,19 +698,19 @@ msgstr "事件视界日旨在纪念2019年由事件视界望远镜合作项目�
 msgid "Evergreens, candles, bells, and stars echo a shared theme drawn from those early traditions: light enduring through the darkest part of the year in the cultures where the holiday first formed."
 msgstr "常青植物、蜡烛、铃铛与星星，呼应着早期传统中的共同主题：在一年最黑暗的时段里，光依然延续。"
 
-#: src/features/weather/ui/weather-alert.tsx:232
+#: src/features/weather/ui/weather-alert.tsx:230
 msgid "Extreme UV for the next {durationOfExtremeUv} hours"
 msgstr "接下来 {durationOfExtremeUv} 小时内的极端紫外线"
 
-#: src/features/weather/ui/weather-alert.tsx:236
+#: src/features/weather/ui/weather-alert.tsx:234
 msgid "Extreme UV for the next hour"
 msgstr "接下来一小时的极端紫外线"
 
-#: src/features/weather/ui/weather-alert.tsx:223
+#: src/features/weather/ui/weather-alert.tsx:221
 msgid "Extreme UV starting in {timeUntilExtremeUv} hours"
 msgstr "极端紫外线将于 {timeUntilExtremeUv} 小时后开始"
 
-#: src/features/weather/ui/weather-alert.tsx:221
+#: src/features/weather/ui/weather-alert.tsx:219
 msgid "Extreme UV starting in 1 hour"
 msgstr "极端紫外线将于1小时后开始"
 
@@ -750,15 +751,15 @@ msgstr "面向西方"
 msgid "Fahrenheit (°F)"
 msgstr "华氏度 (°F)"
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:57
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:59
 msgid "Families and friends gather, visit neighbours, exchange gifts, and greet one another with wishes of peace."
 msgstr "家人朋友相聚、拜访邻里、交换礼物，并以和平的祝愿彼此问候。"
 
-#: src/features/seasonal-events/definitions/diwali.tsx:73
+#: src/features/seasonal-events/definitions/diwali.tsx:74
 msgid "Families exchange sweets and gifts, clean and decorate their homes, and offer prayers for health, prosperity, and a bright year ahead."
 msgstr "家人们互赠甜点与礼物，打扫并装饰家中，并为健康、繁荣与光明的新一年祈愿。"
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:65
+#: src/features/seasonal-events/definitions/hanukkah.tsx:66
 msgid "Families gather to light the menorah, sing songs, and play games such as dreidel."
 msgstr "家人们相聚点燃烛台、唱歌，并玩诸如陀螺（dreidel）等游戏。"
 
@@ -766,7 +767,7 @@ msgstr "家人们相聚点燃烛台、唱歌，并玩诸如陀螺（dreidel）�
 msgid "Families spend the night in cemeteries, cleaning graves, laying marigold paths, and sharing meals beside the headstones. It's social, warm, and often funny — people tell stories and play music until morning."
 msgstr "家人们在墓地过夜，清扫墓碑，铺设万寿菊花路，在墓碑旁共享餐食。这是一种社交性的、温馨的，常常充满欢笑的活动——人们讲述故事，演奏音乐，直到清晨。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:55
+#: src/features/settings/ui/sections/integrations-settings.tsx:56
 msgid "Family"
 msgstr "家庭"
 
@@ -774,7 +775,7 @@ msgstr "家庭"
 msgid "February"
 msgstr "二月"
 
-#: src/features/settings/ui/sections/about-settings.tsx:26
+#: src/features/settings/ui/sections/about-settings.tsx:30
 msgid "Feedback"
 msgstr "反馈"
 
@@ -782,7 +783,7 @@ msgstr "反馈"
 msgid "Feels like now"
 msgstr "当前体感温度"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:56
+#: src/features/settings/ui/sections/integrations-settings.tsx:57
 msgid "Finance"
 msgstr "财务"
 
@@ -790,15 +791,15 @@ msgstr "财务"
 msgid "Find a wide view of the sky, allow your eyes time to adjust, and settle in — the display often strengthens after midnight."
 msgstr "找到视野开阔的地方，让眼睛适应后安坐下来——流星雨常在午夜后更加强烈。"
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:71
+#: src/features/seasonal-events/definitions/hanukkah.tsx:72
 msgid "Foods fried in oil, including latkes and sufganiyot, reflect the central symbol of the story."
 msgstr "油炸食物（包括土豆饼 latkes 和甜甜圈 sufganiyot）呼应着油的故事。"
 
-#: src/features/seasonal-events/definitions/diwali.tsx:50
+#: src/features/seasonal-events/definitions/diwali.tsx:51
 msgid "For many Hindus, the festival marks the return of Rama, Sita, Lakshmana, and Hanuman to Ayodhya after their long exile."
 msgstr "对许多印度教徒而言，这一节日纪念罗摩、悉多、拉克什曼与哈奴曼在长久流放后回到阿约提亚。"
 
-#: src/features/dashboard/ui/view-indicator.tsx:33
+#: src/features/dashboard/ui/view-indicator.tsx:39
 msgid "forecast"
 msgstr "预报"
 
@@ -806,11 +807,11 @@ msgstr "预报"
 msgid "Forecast"
 msgstr "预报"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:57
+#: src/features/settings/ui/sections/integrations-settings.tsx:58
 msgid "Freelance"
 msgstr "自由职业"
 
-#: src/features/weather/ui/details/detail-shell.tsx:250
+#: src/features/weather/ui/details/detail-shell.tsx:251
 msgid "Fri {hour}"
 msgstr "周五 {hour}"
 
@@ -846,23 +847,23 @@ msgstr "双子座流星雨"
 msgid "General"
 msgstr "通用"
 
-#: src/features/weather/ui/weather-alert.tsx:344
+#: src/features/weather/ui/weather-alert.tsx:342
 msgid "Generally strong wind for the next {durationOfStrongWind} hours"
 msgstr "接下来{durationOfStrongWind}小时内通常有大风"
 
-#: src/features/weather/ui/weather-alert.tsx:350
+#: src/features/weather/ui/weather-alert.tsx:348
 msgid "Generally strong wind for the next 24 hours"
 msgstr "接下来24小时内通常有大风"
 
-#: src/features/weather/ui/weather-alert.tsx:353
+#: src/features/weather/ui/weather-alert.tsx:351
 msgid "Generally strong wind for the next hour"
 msgstr "下一个小时内通常有大风"
 
-#: src/features/weather/ui/weather-alert.tsx:336
+#: src/features/weather/ui/weather-alert.tsx:334
 msgid "Generally strong wind starting in {timeUntilStrongWind} hours"
 msgstr "{timeUntilStrongWind}小时后开始通常有大风"
 
-#: src/features/weather/ui/weather-alert.tsx:334
+#: src/features/weather/ui/weather-alert.tsx:332
 msgid "Generally strong wind starting in 1 hour"
 msgstr "1小时后开始通常有大风"
 
@@ -871,19 +872,19 @@ msgid "Good"
 msgstr "优"
 
 #: src/features/seasonal-events/definitions/autumn-equinox.tsx:89
-#: src/features/seasonal-events/definitions/black-hole.tsx:73
+#: src/features/seasonal-events/definitions/black-hole.tsx:80
 #: src/features/seasonal-events/definitions/christmas.tsx:67
 #: src/features/seasonal-events/definitions/day-of-the-dead.tsx:63
-#: src/features/seasonal-events/definitions/diwali.tsx:80
+#: src/features/seasonal-events/definitions/diwali.tsx:81
 #: src/features/seasonal-events/definitions/earth-day.tsx:79
 #: src/features/seasonal-events/definitions/easter.tsx:42
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:56
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:64
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:66
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:66
 #: src/features/seasonal-events/definitions/eta-aquariids.tsx:81
 #: src/features/seasonal-events/definitions/geminids.tsx:97
 #: src/features/seasonal-events/definitions/halloween.tsx:62
-#: src/features/seasonal-events/definitions/hanukkah.tsx:78
-#: src/features/seasonal-events/definitions/holi.tsx:72
+#: src/features/seasonal-events/definitions/hanukkah.tsx:79
+#: src/features/seasonal-events/definitions/holi.tsx:80
 #: src/features/seasonal-events/definitions/leonids.tsx:98
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:80
 #: src/features/seasonal-events/definitions/lyrids.tsx:80
@@ -894,14 +895,14 @@ msgstr "优"
 #: src/features/seasonal-events/definitions/quadrantids.tsx:97
 #: src/features/seasonal-events/definitions/spring-equinox.tsx:78
 #: src/features/seasonal-events/definitions/summer-solstice.tsx:79
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:86
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:89
 #: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:76
 #: src/features/seasonal-events/definitions/valentines.tsx:62
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:85
 msgid "Good to know"
 msgstr "值得了解"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:33
+#: src/features/integrations/ui/google-reconnect-notice.tsx:35
 msgid "Google Calendar is disconnected"
 msgstr "Google 日历已断开连接"
 
@@ -932,7 +933,7 @@ msgstr "万圣节是一夜由服装、故事与带点不安的玩乐感塑造而
 msgid "Hanukkah"
 msgstr "光明节"
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:34
+#: src/features/seasonal-events/definitions/hanukkah.tsx:35
 msgid "Hanukkah is a Jewish festival of lights, observed over eight nights."
 msgstr "光明节（Hanukkah）是犹太人的“灯节”，持续八个夜晚。"
 
@@ -979,16 +980,16 @@ msgstr "关于英仙座流星雨的历史记录可追溯近两千年，使其成
 #: src/features/seasonal-events/definitions/autumn-equinox.tsx:62
 #: src/features/seasonal-events/definitions/christmas.tsx:31
 #: src/features/seasonal-events/definitions/day-of-the-dead.tsx:30
-#: src/features/seasonal-events/definitions/diwali.tsx:47
+#: src/features/seasonal-events/definitions/diwali.tsx:48
 #: src/features/seasonal-events/definitions/earth-day.tsx:47
 #: src/features/seasonal-events/definitions/easter.tsx:26
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:40
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:48
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:50
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:50
 #: src/features/seasonal-events/definitions/eta-aquariids.tsx:65
 #: src/features/seasonal-events/definitions/geminids.tsx:65
 #: src/features/seasonal-events/definitions/halloween.tsx:29
-#: src/features/seasonal-events/definitions/hanukkah.tsx:46
-#: src/features/seasonal-events/definitions/holi.tsx:40
+#: src/features/seasonal-events/definitions/hanukkah.tsx:47
+#: src/features/seasonal-events/definitions/holi.tsx:48
 #: src/features/seasonal-events/definitions/leonids.tsx:65
 #: src/features/seasonal-events/definitions/lyrids.tsx:64
 #: src/features/seasonal-events/definitions/new-years-eve.tsx:24
@@ -998,7 +999,7 @@ msgstr "关于英仙座流星雨的历史记录可追溯近两千年，使其成
 #: src/features/seasonal-events/definitions/quadrantids.tsx:65
 #: src/features/seasonal-events/definitions/spring-equinox.tsx:62
 #: src/features/seasonal-events/definitions/summer-solstice.tsx:62
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:53
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:56
 #: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:44
 #: src/features/seasonal-events/definitions/valentines.tsx:30
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:68
@@ -1010,7 +1011,7 @@ msgstr "历史与意义"
 msgid "Holi"
 msgstr "胡里节"
 
-#: src/features/seasonal-events/definitions/holi.tsx:27
+#: src/features/seasonal-events/definitions/holi.tsx:35
 msgid "Holi is a joyful festival of colour, celebrated with laughter, music, and shared community."
 msgstr "洒红节（Holi）是一场充满喜悦的“色彩节”，伴随笑声、音乐与共同体的欢聚。"
 
@@ -1018,11 +1019,11 @@ msgstr "洒红节（Holi）是一场充满喜悦的“色彩节”，伴随笑�
 msgid "Homes are carefully cleaned and decorated to clear away old luck and welcome prosperity for the year ahead."
 msgstr "人们会细致地打扫并装饰家中，扫去旧运，迎接来年的富足。"
 
-#: src/features/weather/ui/details/detail-shell.tsx:103
+#: src/features/weather/ui/details/detail-shell.tsx:104
 msgid "Humid air and direct sunlight are making it feel warmer than the measured temperature right now."
 msgstr "潮湿空气和直射阳光使当前体感温度高于实测温度。"
 
-#: src/features/weather/ui/details/detail-shell.tsx:112
+#: src/features/weather/ui/details/detail-shell.tsx:113
 msgid "Humid air is making it feel warmer than the measured temperature right now."
 msgstr "潮湿空气使当前体感温度高于实测温度。"
 
@@ -1039,7 +1040,7 @@ msgstr "如果您的浏览器提示您允许地点权限，请选择“允许”
 msgid "Imperial (mph, in)"
 msgstr "英制 (mph, in)"
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:74
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:76
 msgid "In many communities, everyone wears new clothes, children receive money or gifts, and doors stay open all day for visitors."
 msgstr "在许多社区，人人都穿上新衣，孩子们收到压岁钱或礼物，大门整天开着迎接来访的亲友。"
 
@@ -1055,7 +1056,7 @@ msgstr "大多数年份，狮子座流星雨每小时只产生10至15颗流星�
 msgid "In Spain, people eat twelve grapes at midnight, one for each chime of the clock. In Japan, temple bells ring 108 times."
 msgstr "在西班牙，人们会在午夜随着钟声吃下十二颗葡萄，每敲一下吃一颗。在日本，寺庙的钟会敲响108次。"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:18
+#: src/features/daily-art/ui/daily-art-picker.tsx:17
 msgid "Ink in water"
 msgstr "水中墨"
 
@@ -1068,15 +1069,15 @@ msgstr "集成"
 msgid "Invalid value. Settings will not save until this is valid."
 msgstr "无效值。此值有效之前，设置不会保存。"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:66
+#: src/features/seasonal-events/definitions/black-hole.tsx:73
 msgid "It also opened a new era of black-hole imaging, with continued work on sharper reconstructions and time-varying dynamics."
 msgstr "它也开创了黑洞成像的新纪元，在更清晰的重建和时变动力学方面的研究持续推进。"
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:41
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:43
 msgid "It begins with the sighting of the new moon, followed by a special morning prayer."
 msgstr "它从新月的出现开始，随后举行特别的清晨礼拜。"
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:33
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:43
 msgid "It centres on devotion, sacrifice, and the responsibility of generosity toward others."
 msgstr "它强调虔诚、牺牲，以及向他人慷慨的责任。"
 
@@ -1096,7 +1097,7 @@ msgstr "它邀请一种友善的恐惧、共享的笑声，以及一点点恶作
 msgid "It is a movable feast, its date determined by the cycle of the moon and the arrival of spring in the northern hemisphere."
 msgstr "它是一个“可移动的节期”，日期由月相周期与北半球春季的到来所决定。"
 
-#: src/features/seasonal-events/definitions/holi.tsx:33
+#: src/features/seasonal-events/definitions/holi.tsx:41
 msgid "It is closely associated with the arrival of spring in much of the world where the tradition first formed."
 msgstr "它与印度次大陆许多地区春天的到来紧密相关。"
 
@@ -1112,11 +1113,11 @@ msgstr "庆祝通常在 11 月 1 日与 2 日进行，第一天常用来纪念�
 msgid "It is observed around the world in both deeply religious and entirely secular ways, often blending the two."
 msgstr "世界各地既以深具宗教性的方式庆祝，也以完全世俗的方式庆祝，且两者常相互交织。"
 
-#: src/features/seasonal-events/definitions/diwali.tsx:40
+#: src/features/seasonal-events/definitions/diwali.tsx:41
 msgid "It is observed by millions across India and by communities around the world."
 msgstr "它在印度有数以百万计的人庆祝，也被世界各地的社群纪念。"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:33
+#: src/features/seasonal-events/definitions/black-hole.tsx:40
 msgid "It represents a major milestone in astronomy, combining global cooperation, radio interferometry, and years of data processing."
 msgstr "这代表了天文学的一个重要里程碑，融合了全球合作、射电干涉测量技术以及多年的数据处理工作。"
 
@@ -1148,7 +1149,7 @@ msgstr "七月"
 msgid "June"
 msgstr "六月"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:109
+#: src/features/settings/ui/sections/daily-art-settings.tsx:104
 msgid "Keep the daily art"
 msgstr "保留每日艺术"
 
@@ -1165,11 +1166,11 @@ msgstr "纬度"
 msgid "Layout"
 msgstr "布局"
 
-#: src/features/settings/ui/review-prompt.tsx:44
+#: src/features/settings/ui/review-prompt.tsx:45
 msgid "Leave a review"
 msgstr "留下评价"
 
-#: src/features/settings/ui/sections/about-settings.tsx:78
+#: src/features/settings/ui/sections/about-settings.tsx:82
 msgid "Legal"
 msgstr "法律"
 
@@ -1201,7 +1202,7 @@ msgstr "小冻雨"
 msgid "Light shifts to a silvery tone, shadows sharpen, and temperatures may drop noticeably within minutes."
 msgstr "光线会变成银灰色，阴影变得锐利，气温甚至可能在几分钟内明显下降。"
 
-#: src/features/weather/ui/weather-alert.tsx:201
+#: src/features/weather/ui/weather-alert.tsx:199
 msgid "Live data is temporarily unavailable. Showing your last saved forecast instead."
 msgstr "实时数据暂时不可用。正在显示您上次保存的预报。"
 
@@ -1235,23 +1236,23 @@ msgstr "位置名称不可用"
 msgid "Longitude"
 msgstr "经度"
 
-#: src/features/weather/ui/weather-alert.tsx:425
+#: src/features/weather/ui/weather-alert.tsx:423
 msgid "Low visibility for the next {durationOfLowVisibility} hours"
 msgstr "接下来的{durationOfLowVisibility}小时内将有低能见度"
 
-#: src/features/weather/ui/weather-alert.tsx:434
+#: src/features/weather/ui/weather-alert.tsx:432
 msgid "Low visibility for the next 24 hours"
 msgstr "接下来的24小时内将有低能见度"
 
-#: src/features/weather/ui/weather-alert.tsx:437
+#: src/features/weather/ui/weather-alert.tsx:435
 msgid "Low visibility for the next hour"
 msgstr "接下来的一个小时内将有低能见度"
 
-#: src/features/weather/ui/weather-alert.tsx:414
+#: src/features/weather/ui/weather-alert.tsx:412
 msgid "Low visibility starting in {timeUntilLowVisibility} hours"
 msgstr "低能见度将于{timeUntilLowVisibility}小时后开始"
 
-#: src/features/weather/ui/weather-alert.tsx:412
+#: src/features/weather/ui/weather-alert.tsx:410
 msgid "Low visibility starting in 1 hour"
 msgstr "低能见度将于1小时后开始"
 
@@ -1281,7 +1282,7 @@ msgstr "天琴座流星雨"
 msgid "mainly clear"
 msgstr "主要晴朗"
 
-#: src/features/dashboard/ui/view-indicator.tsx:34
+#: src/features/dashboard/ui/view-indicator.tsx:40
 msgid "map"
 msgstr "地图"
 
@@ -1338,7 +1339,7 @@ msgstr "中等雨阵"
 msgid "moderate snowfall"
 msgstr "中雪"
 
-#: src/features/weather/ui/details/detail-shell.tsx:234
+#: src/features/weather/ui/details/detail-shell.tsx:235
 msgid "Mon {hour}"
 msgstr "周一 {hour}"
 
@@ -1362,11 +1363,11 @@ msgstr "大多数环境改善从小处、从本地做起：一片恢复的湿地
 msgid "Most years the display is modest, but the shower is famous for its capacity to produce rare and spectacular surprises."
 msgstr "多数年份的景象较为克制，但它以罕见而壮观的惊喜能力闻名。"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:19
+#: src/features/daily-art/ui/daily-art-picker.tsx:18
 msgid "Nebula"
 msgstr "星云"
 
-#: src/features/settings/ui/review-prompt.tsx:55
+#: src/features/settings/ui/review-prompt.tsx:56
 msgid "Never show this again"
 msgstr "再也不显示这个"
 
@@ -1437,7 +1438,7 @@ msgstr "无"
 msgid "Northern"
 msgstr "北半球"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:54
+#: src/features/integrations/ui/google-reconnect-notice.tsx:60
 msgid "Not now"
 msgstr "以后再说"
 
@@ -1445,7 +1446,7 @@ msgstr "以后再说"
 msgid "November"
 msgstr "十一月"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:54
+#: src/features/integrations/ui/calendar-event-labels.tsx:56
 msgid "Now"
 msgstr "现在"
 
@@ -1461,17 +1462,21 @@ msgstr "十月"
 msgid "Ofrendas commonly include water, salt, and cherished photographs, creating a space where memory feels both intimate and shared."
 msgstr "祭坛（ofrendas）常会摆上清水、盐与珍爱的照片，营造出一种既私密又共享的记忆空间。"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:95
+#: src/features/settings/ui/sections/daily-art-settings.tsx:90
 msgid "On seasonal dates"
 msgstr "在节令日期"
 
-#: src/features/seasonal-events/definitions/holi.tsx:65
+#: src/features/seasonal-events/definitions/holi.tsx:73
 msgid "On the following day, coloured powders fill the air as people cross social boundaries in a shared expression of joy."
 msgstr "次日，彩粉在空气中飞扬，人们在共享的欢喜里跨越社会界限。"
 
 #: src/features/seasonal-events/definitions/summer-solstice.tsx:82
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "在最长的一天，暮色可以持续数小时，完全的黑暗可能始终不会降临。"
+
+#: src/features/integrations/ui/agenda-event.tsx:97
+msgid "Open in calendar"
+msgstr "在日历中打开"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:45
 msgid "Orionids meteor shower"
@@ -1485,7 +1490,7 @@ msgstr "猎户座流星雨"
 msgid "Other holidays"
 msgstr "其他节日"
 
-#: src/features/seasonal-events/definitions/diwali.tsx:56
+#: src/features/seasonal-events/definitions/diwali.tsx:57
 msgid "Other traditions honour Lakshmi, the goddess of prosperity and fortune, while Jain and Sikh communities observe Diwali through their own sacred histories."
 msgstr "另一些传统会敬奉财富与好运女神拉克希米；耆那教与锡克教社群也会依据各自的神圣历史来纪念排灯节。"
 
@@ -1511,19 +1516,19 @@ msgid "Overrides"
 msgstr "覆盖设置"
 
 #: src/features/seasonal-events/definitions/autumn-equinox.tsx:52
-#: src/features/seasonal-events/definitions/black-hole.tsx:24
+#: src/features/seasonal-events/definitions/black-hole.tsx:31
 #: src/features/seasonal-events/definitions/christmas.tsx:14
 #: src/features/seasonal-events/definitions/day-of-the-dead.tsx:14
-#: src/features/seasonal-events/definitions/diwali.tsx:31
+#: src/features/seasonal-events/definitions/diwali.tsx:32
 #: src/features/seasonal-events/definitions/earth-day.tsx:31
 #: src/features/seasonal-events/definitions/easter.tsx:10
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:24
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:32
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:34
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:34
 #: src/features/seasonal-events/definitions/eta-aquariids.tsx:49
 #: src/features/seasonal-events/definitions/geminids.tsx:49
 #: src/features/seasonal-events/definitions/halloween.tsx:14
-#: src/features/seasonal-events/definitions/hanukkah.tsx:31
-#: src/features/seasonal-events/definitions/holi.tsx:24
+#: src/features/seasonal-events/definitions/hanukkah.tsx:32
+#: src/features/seasonal-events/definitions/holi.tsx:32
 #: src/features/seasonal-events/definitions/leonids.tsx:49
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:31
 #: src/features/seasonal-events/definitions/lyrids.tsx:49
@@ -1534,7 +1539,7 @@ msgstr "覆盖设置"
 #: src/features/seasonal-events/definitions/quadrantids.tsx:49
 #: src/features/seasonal-events/definitions/spring-equinox.tsx:52
 #: src/features/seasonal-events/definitions/summer-solstice.tsx:52
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:37
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:40
 #: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:28
 #: src/features/seasonal-events/definitions/valentines.tsx:14
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:52
@@ -1586,7 +1591,7 @@ msgstr "英仙座流星雨"
 msgid "Perseids Meteor Shower"
 msgstr "英仙座流星雨"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:58
+#: src/features/settings/ui/sections/integrations-settings.tsx:59
 msgid "Personal"
 msgstr "个人"
 
@@ -1598,7 +1603,7 @@ msgstr "PM10 / 臭氧 / NO₂"
 msgid "PM2.5 now"
 msgstr "当前 PM2.5"
 
-#: src/features/dashboard/ui/view-indicator.tsx:35
+#: src/features/dashboard/ui/view-indicator.tsx:41
 msgid "precipitation"
 msgstr "降水"
 
@@ -1633,8 +1638,8 @@ msgstr "辐射点位置"
 msgid "Rather than a solemn farewell, it treats remembrance as something vibrant, communal, and alive."
 msgstr "它并非庄严的告别，而是把追思视作充满活力、群体性的、仍在呼吸的事。"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:73
-#: src/features/settings/ui/sections/integrations-settings.tsx:147
+#: src/features/integrations/ui/google-reconnect-notice.tsx:80
+#: src/features/settings/ui/sections/integrations-settings.tsx:149
 msgid "Reconnect"
 msgstr "重新连接"
 
@@ -1655,11 +1660,11 @@ msgstr "报告错误"
 msgid "Retry"
 msgstr "重试"
 
-#: src/features/settings/ui/sections/about-settings.tsx:18
+#: src/features/settings/ui/sections/about-settings.tsx:22
 msgid "Reverse geocoding by OpenStreetMap contributors"
 msgstr "由OpenStreetMap贡献者提供的反向地理编码"
 
-#: src/features/weather/ui/details/detail-shell.tsx:254
+#: src/features/weather/ui/details/detail-shell.tsx:255
 msgid "Sat {hour}"
 msgstr "周六 {hour}"
 
@@ -1668,7 +1673,7 @@ msgstr "周六 {hour}"
 msgid "Saturday"
 msgstr "星期六"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:59
+#: src/features/settings/ui/sections/integrations-settings.tsx:60
 msgid "School"
 msgstr "学校"
 
@@ -1689,16 +1694,16 @@ msgstr "季节性活动"
 msgid "Seasons & nature"
 msgstr "季节与自然"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:229
+#: src/features/settings/ui/sections/integrations-settings.tsx:236
 #: src/features/settings/ui/sections/weather-settings.tsx:39
 msgid "Securely stored"
 msgstr "安全存储"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:220
+#: src/features/settings/ui/sections/integrations-settings.tsx:227
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "在天气预报旁查看近期日历事件。Weather Please 会直接连接您的日历服务提供商，事件绝不会经过我们的服务器。"
 
-#: src/features/seasonal-events/definitions/diwali.tsx:83
+#: src/features/seasonal-events/definitions/diwali.tsx:84
 msgid "Seen from above, cities during Diwali are transformed — rooftops, balconies, and streets are outlined in light, and the effect is visible from space in satellite imagery."
 msgstr "从高空俯瞰，排灯节期间的城市焕然一新——屋顶、阳台和街道被灯光勾勒出轮廓，这一壮观景象在卫星图像中甚至可以从太空看到。"
 
@@ -1723,7 +1728,7 @@ msgstr "共享的甜点、鲜花与小礼物，让庆祝保持亲密而私人。
 msgid "Show a new background every day"
 msgstr "每天显示一个新背景"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:258
+#: src/features/settings/ui/sections/integrations-settings.tsx:265
 msgid "Show calendar events"
 msgstr "显示日历事件"
 
@@ -1751,7 +1756,7 @@ msgstr "显示季节性瓦片光晕"
 msgid "Show strong wind alerts"
 msgstr "显示强风警报"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:105
+#: src/features/settings/ui/sections/daily-art-settings.tsx:100
 msgid "Show the seasonal scene"
 msgstr "显示节令场景"
 
@@ -1768,7 +1773,7 @@ msgstr "显示天气警报"
 msgid "Showing cached weather data. Retry to refresh the latest forecast."
 msgstr "正在显示缓存的天气数据。请重试以刷新最新预报。"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:20
+#: src/features/daily-art/ui/daily-art-picker.tsx:19
 msgid "Silk"
 msgstr "丝绸"
 
@@ -1813,7 +1818,7 @@ msgstr "日食的记录可追溯数千年，既令人敬畏，也曾引发不安
 msgid "Some appear white, others yellow or blue-green. The colour depends on the mineral composition of each grain of dust as it burns up."
 msgstr "有些呈白色，有些呈黄色或蓝绿色。颜色取决于每粒尘埃燃烧时的矿物成分。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:41
+#: src/features/settings/ui/sections/integrations-settings.tsx:42
 msgid "Some calendar events couldn't be loaded. Please try again in a moment."
 msgstr "部分日历事件无法加载，请稍后重试。"
 
@@ -1830,27 +1835,27 @@ msgstr "模拟近期日历事件"
 msgid "Spring Equinox"
 msgstr "春分"
 
-#: src/features/seasonal-events/definitions/holi.tsx:43
+#: src/features/seasonal-events/definitions/holi.tsx:51
 msgid "Stories surrounding Holi vary by region, including the tale of Prahlad and Holika, which speaks to the triumph of devotion and good over harm."
 msgstr "围绕洒红节的故事因地区而异，包括普拉赫拉德与霍利卡的传说，讲述虔诚与善战胜伤害。"
 
-#: src/features/weather/ui/weather-alert.tsx:383
+#: src/features/weather/ui/weather-alert.tsx:381
 msgid "Strong wind gusts for the next {durationOfStrongWind} hours"
 msgstr "未来{durationOfStrongWind}小时有强风暴"
 
-#: src/features/weather/ui/weather-alert.tsx:389
+#: src/features/weather/ui/weather-alert.tsx:387
 msgid "Strong wind gusts for the next 24 hours"
 msgstr "未来24小时有强风暴"
 
-#: src/features/weather/ui/weather-alert.tsx:392
+#: src/features/weather/ui/weather-alert.tsx:390
 msgid "Strong wind gusts for the next hour"
 msgstr "未来一小时有强风暴"
 
-#: src/features/weather/ui/weather-alert.tsx:375
+#: src/features/weather/ui/weather-alert.tsx:373
 msgid "Strong wind gusts starting in {timeUntilStrongWind} hours"
 msgstr "{timeUntilStrongWind}小时后开始有强风暴"
 
-#: src/features/weather/ui/weather-alert.tsx:373
+#: src/features/weather/ui/weather-alert.tsx:371
 msgid "Strong wind gusts starting in 1 hour"
 msgstr "1小时后开始有强风暴"
 
@@ -1867,7 +1872,7 @@ msgstr "建议观测时段"
 msgid "Summer Solstice"
 msgstr "夏至"
 
-#: src/features/dashboard/ui/view-indicator.tsx:36
+#: src/features/dashboard/ui/view-indicator.tsx:42
 msgid "sun"
 msgstr "日出日落"
 
@@ -1875,7 +1880,7 @@ msgstr "日出日落"
 msgid "Sun"
 msgstr "太阳"
 
-#: src/features/weather/ui/details/detail-shell.tsx:257
+#: src/features/weather/ui/details/detail-shell.tsx:258
 msgid "Sun {hour}"
 msgstr "周日 {hour}"
 
@@ -1896,9 +1901,9 @@ msgid "Symbols and offerings"
 msgstr "象征与供品"
 
 #: src/features/seasonal-events/definitions/christmas.tsx:49
-#: src/features/seasonal-events/definitions/diwali.tsx:64
+#: src/features/seasonal-events/definitions/diwali.tsx:65
 #: src/features/seasonal-events/definitions/halloween.tsx:46
-#: src/features/seasonal-events/definitions/holi.tsx:56
+#: src/features/seasonal-events/definitions/holi.tsx:64
 #: src/features/seasonal-events/definitions/valentines.tsx:46
 msgid "Symbols and rituals"
 msgstr "象征与仪式"
@@ -1907,7 +1912,7 @@ msgstr "象征与仪式"
 msgid "Symbols of luck"
 msgstr "幸运象征"
 
-#: src/features/dashboard/ui/view-indicator.tsx:37
+#: src/features/dashboard/ui/view-indicator.tsx:43
 msgid "temperature"
 msgstr "温度"
 
@@ -1934,7 +1939,7 @@ msgstr "这一庆祝源自古老的萨温节（Samhain）与后来的万圣前�
 msgid "The colour change in autumn leaves isn’t new pigment appearing — it’s the green chlorophyll withdrawing, revealing yellows and oranges that were there all along."
 msgstr "秋叶的颜色变化并非新色素的出现——而是绿色叶绿素的退去，揭示出一直都在的黄色和橙色。"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:43
+#: src/features/seasonal-events/definitions/black-hole.tsx:50
 msgid "The dark center is the event horizon silhouette, while the bright ring is light from superheated material in the accretion flow around it."
 msgstr "黑暗的中心是事件视界的轮廓，而明亮的光环则是来自其周围吸积流中超高温物质的光。"
 
@@ -1950,11 +1955,11 @@ msgstr "宝瓶座η流星雨和猎户座流星雨是姐妹流星雨——两者�
 msgid "The Eta Aquariids are a major meteor shower formed from the debris of Halley’s Comet."
 msgstr "宝瓶座η流星雨（Eta Aquariids）是一场主要流星雨，由哈雷彗星的碎屑形成。"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:46
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:49
 msgid "The event unfolds gradually, often lasting several hours from beginning to end."
 msgstr "事件发展缓慢，从开始到结束常持续数小时。"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:96
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:99
 msgid "The exact shade of red depends on what's in Earth's atmosphere at the time. After major volcanic eruptions, the Moon can turn an especially dark, almost brownish red."
 msgstr "确切的红色深浅取决于当时地球大气中有什么。在重大火山喷发之后，月亮可能变成特别深的、几乎是棕红色的颜色。"
 
@@ -1963,11 +1968,11 @@ msgstr "确切的红色深浅取决于当时地球大气中有什么。在重大
 msgid "The expected type of weather is {0}."
 msgstr "预期的天气类型是{0}。"
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:49
+#: src/features/seasonal-events/definitions/hanukkah.tsx:50
 msgid "The festival commemorates the rededication of the Second Temple in Jerusalem."
 msgstr "这一节日纪念耶路撒冷第二圣殿的重新奉献。"
 
-#: src/features/seasonal-events/definitions/diwali.tsx:90
+#: src/features/seasonal-events/definitions/diwali.tsx:91
 msgid "The festival is also one of the biggest shopping seasons in India, with markets staying open late and fireworks continuing well past midnight."
 msgstr "这个节日也是印度最大的购物季之一，市场营业到很晚，烟火表演延续到深夜之后。"
 
@@ -1975,7 +1980,7 @@ msgstr "这个节日也是印度最大的购物季之一，市场营业到很晚
 msgid "The first Earth Day, held in 1970, grew out of environmental activism and nationwide teach-ins across the United States."
 msgstr "第一届地球日于 1970 年举行，源于环保行动与美国各地的“教学活动”（teach-ins）。"
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:67
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:69
 msgid "The first meal of Eid, eaten after a month of fasting, carries a significance that's hard to overstate — it's often dates and something sweet, shared before the morning prayer."
 msgstr "斋戒一个月后吃下的开斋节第一顿饭，其意义难以言表——通常是在晨礼前分享的椰枣和甜食。"
 
@@ -1983,7 +1988,7 @@ msgstr "斋戒一个月后吃下的开斋节第一顿饭，其意义难以言表
 msgid "The Geminids are one of the strongest and most reliable meteor showers of the year, appearing each December with frequent, bright meteors."
 msgstr "双子座流星雨（Geminids）是全年最强、也最稳定的流星雨之一，每年十二月出现，明亮流星频繁。"
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:43
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:53
 msgid "The holiday commemorates the story of Ibrahim and his willingness to sacrifice in obedience to God."
 msgstr "节日纪念易卜拉欣（Ibrahim）顺从真主、愿意献祭的故事。"
 
@@ -2052,11 +2057,11 @@ msgstr "最大风速将为每小时{0}公里。"
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "最大风速将为每小时{0}英里。"
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:59
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:69
 msgid "The meat from the sacrifice is traditionally divided into three equal parts: one for the family, one for friends and neighbours, and one for those in need."
 msgstr "宰牲的肉传统上被分成三等份：一份给家人，一份给朋友和邻居，一份给有需要的人。"
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:81
+#: src/features/seasonal-events/definitions/hanukkah.tsx:82
 msgid "The menorah is placed in a window or doorway so the light faces outward — the tradition is specifically about making the flames visible to passersby."
 msgstr "烛台被放置在窗边或门口，让光朝向外面——这一传统的核心正是让路人能看见火焰。"
 
@@ -2086,7 +2091,7 @@ msgstr "新年并非一下子就到来——它在一整天的时间里，时区
 msgid "The next potential Leonid storm window is in the 2030s, when Earth is expected to pass through a particularly dense ribbon of Tempel–Tuttle debris."
 msgstr "下一次可能出现狮子座流星暴雨的时间窗口在2030年代，届时地球预计将穿越坦普尔-塔特尔彗星特别密集的碎片带。"
 
-#: src/features/seasonal-events/definitions/holi.tsx:59
+#: src/features/seasonal-events/definitions/holi.tsx:67
 msgid "The night before Holi features Holika Dahan, a ceremonial bonfire that symbolises the passing of winter and the renewal of life."
 msgstr "洒红节前一晚会举行霍利卡焚火（Holika Dahan），象征冬去春来与生命更新。"
 
@@ -2102,7 +2107,7 @@ msgstr "在分点将鸡蛋竖立的古老传统是个迷思（一年中任何一
 msgid "The oldest known Valentine is a fifteenth-century poem, written from a cell in the Tower of London — a love letter composed under the worst possible circumstances."
 msgstr "已知最古老的情人节信物是一首15世纪的诗，写于伦敦塔的牢房中——一封在最糟糕境遇下写就的情书。"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:76
+#: src/features/seasonal-events/definitions/black-hole.tsx:83
 msgid "The original image was not a conventional photograph. It was computed from synchronized radio data recorded by observatories around Earth."
 msgstr "原始图像并非传统照片，而是由全球各地天文台记录的同步射电数据计算而来。"
 
@@ -2170,7 +2175,7 @@ msgstr "形成象限仪座流星雨的碎屑流异常狭窄，因此地球穿过
 msgid "The summer solstice marks the longest day of the year, when the sun reaches its highest path across the sky."
 msgstr "夏至标志着一年中白昼最长的一天，太阳在天空中走出最高的轨迹。"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:82
+#: src/features/seasonal-events/definitions/black-hole.tsx:89
 msgid "The target was M87*, a black hole with a mass of billions of Suns, located about 55 million light-years away."
 msgstr "观测目标是M87*，这是一个质量达数十亿个太阳的黑洞，距离地球约5500万光年。"
 
@@ -2235,7 +2240,7 @@ msgstr "它通常温和，适合耐心的观测者慢慢等待。"
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "它通常在五月上旬达到极大，南半球观测尤佳，但北半球也能看到不少划痕。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:136
+#: src/features/settings/ui/sections/integrations-settings.tsx:138
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "此账户的登录已过期，请重新连接。"
 
@@ -2243,11 +2248,11 @@ msgstr "此账户的登录已过期，请重新连接。"
 msgid "This makes the period of strongest activity short, but it can be especially spectacular."
 msgstr "这使得最强活动期非常短，但也可能格外壮观。"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:59
+#: src/features/seasonal-events/definitions/black-hole.tsx:66
 msgid "This observation gave direct visual evidence of extreme spacetime curvature near a supermassive black hole and strongly matched the predictions of general relativity."
 msgstr "这次观测为超大质量黑洞附近极端时空弯曲提供了直接的视觉证据，并与广义相对论的预测高度吻合。"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:79
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:82
 msgid "This same atmospheric filtering that produces red sunsets gives the Moon its copper and crimson tones during totality."
 msgstr "产生红色夕阳的同样大气过滤效应，也让月亮在全食时呈现铜红与绯红的色调。"
 
@@ -2255,11 +2260,11 @@ msgstr "产生红色夕阳的同样大气过滤效应，也让月亮在全食时
 msgid "This shower’s radiant stays too low while your sky is dark for a useful viewing window on this night."
 msgstr "这晚天空较暗时，该流星雨的辐射点始终过低，没有合适的观测时段。"
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:66
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:76
 msgid "This three-way split is central to the holiday's meaning — the act of giving is built directly into the ritual itself."
 msgstr "这种三等分是节日意义的核心——给予的行为被直接内嵌于仪式本身之中。"
 
-#: src/features/weather/ui/details/detail-shell.tsx:246
+#: src/features/weather/ui/details/detail-shell.tsx:247
 msgid "Thu {hour}"
 msgstr "周四 {hour}"
 
@@ -2279,7 +2284,7 @@ msgstr "有小冰雹的雷暴"
 msgid "Thursday"
 msgstr "星期四"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:131
+#: src/features/settings/ui/sections/daily-art-settings.tsx:126
 msgid "Tick the styles you want to see. At least one always stays on."
 msgstr "勾选你想看到的风格。至少会保留一种。"
 
@@ -2332,7 +2337,7 @@ msgstr "日全食"
 msgid "Traditional stories of the monster Nian are said to have inspired the use of loud sounds, firecrackers, and the colour red as symbols of protection and good fortune."
 msgstr "关于年兽的传统故事，据说启发了用爆竹般的巨响、鞭炮与红色作为护佑与吉祥的象征。"
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:62
+#: src/features/seasonal-events/definitions/hanukkah.tsx:63
 msgid "Traditions"
 msgstr "传统"
 
@@ -2340,13 +2345,13 @@ msgstr "传统"
 msgid "Traditions such as Nowruz continue to celebrate themes of renewal on or around the equinox."
 msgstr "像诺鲁孜节（Nowruz）这样的传统，至今仍在春分前后庆祝更新的主题。"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:71
+#: src/features/integrations/ui/google-reconnect-notice.tsx:78
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:56
 #: src/features/settings/ui/initialisation.tsx:252
 msgid "Try again"
 msgstr "再试一次"
 
-#: src/features/weather/ui/details/detail-shell.tsx:238
+#: src/features/weather/ui/details/detail-shell.tsx:239
 msgid "Tue {hour}"
 msgstr "周二 {hour}"
 
@@ -2387,7 +2392,7 @@ msgstr "对敏感人群不健康"
 msgid "unknown conditions"
 msgstr "未知状况"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:89
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:92
 msgid "Unlike a solar eclipse, a lunar eclipse needs no special equipment — you just look up. The whole event unfolds over several hours, visible to anyone on the nightside of Earth."
 msgstr "与日食不同，月食不需要任何特殊设备——只要抬头看就行。整个过程历时数小时，地球夜侧的任何人都能看到。"
 
@@ -2432,10 +2437,6 @@ msgstr "情人节庆祝多种形式的情感：从浪漫爱情，到友情与安
 msgid "Very unhealthy"
 msgstr "非常不健康"
 
-#: src/features/integrations/ui/agenda-event.tsx:97
-msgid "View source event"
-msgstr "查看来源事件"
-
 #: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:69
 msgid "Viewing from your location"
 msgstr "您所在地点的观测建议"
@@ -2452,7 +2453,7 @@ msgstr "猛烈的阵雨"
 msgid "Visibility"
 msgstr "能见度"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:123
+#: src/features/settings/ui/sections/daily-art-settings.tsx:118
 msgid "Vivid"
 msgstr "鲜艳"
 
@@ -2464,7 +2465,7 @@ msgstr "正在等待地图数据"
 msgid "Ways to observe"
 msgstr "如何纪念"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:36
+#: src/features/settings/ui/sections/integrations-settings.tsx:37
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "无法连接您的日历账户，请重试。"
 
@@ -2476,11 +2477,11 @@ msgstr "我们现在无法连接到位置服务。这不是您设备的问题。
 msgid "We couldn't reach the weather service. Please check your internet connection and try again."
 msgstr "无法连接天气服务。请检查您的网络连接并重试。"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:43
+#: src/features/integrations/ui/google-reconnect-notice.tsx:49
 msgid "We couldn’t reconnect your calendar."
 msgstr "无法重新连接您的日历。"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:36
+#: src/features/integrations/ui/google-reconnect-notice.tsx:39
 msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
 msgstr "我们已将 Google 登录改为通过 Chrome 进行，更加安全。只需重新连接一次，即可恢复您的日程。"
 
@@ -2488,7 +2489,7 @@ msgstr "我们已将 Google 登录改为通过 Chrome 进行，更加安全。�
 msgid "Weather"
 msgstr "天气"
 
-#: src/features/settings/ui/sections/about-settings.tsx:14
+#: src/features/settings/ui/sections/about-settings.tsx:18
 msgid "Weather data by Open-Meteo"
 msgstr "天气数据来自Open-Meteo"
 
@@ -2508,11 +2509,11 @@ msgstr "由于服务问题，天气数据无法加载 — 正在显示缓存数�
 msgid "Weather data couldn't be loaded for this location. Please check your location settings and try again."
 msgstr "无法加载此位置的天气数据。请检查您的位置设置并重试。"
 
-#: src/features/settings/ui/sections/about-settings.tsx:57
+#: src/features/settings/ui/sections/about-settings.tsx:61
 msgid "Weather Please uses the following third-party data sources and location services."
 msgstr "Weather Please 使用以下第三方数据来源和位置服务。"
 
-#: src/features/weather/ui/details/detail-shell.tsx:242
+#: src/features/weather/ui/details/detail-shell.tsx:243
 msgid "Wed {hour}"
 msgstr "周三 {hour}"
 
@@ -2524,7 +2525,7 @@ msgstr "星期三"
 msgid "What it feels like"
 msgstr "亲历感受"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:40
+#: src/features/seasonal-events/definitions/black-hole.tsx:47
 msgid "What you are seeing"
 msgstr "您所看到的"
 
@@ -2540,7 +2541,7 @@ msgstr "当这种情况发生时，流星数量会在短时间内急剧上升。
 msgid "Whether your night air is warm or cool, a comfortable place to sit or lie back makes the experience far more enjoyable."
 msgstr "无论夜风温暖还是清凉，找个舒服的地方坐下或躺下，体验都会好得多。"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:62
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:65
 msgid "While eclipses were once viewed as omens, today they are widely appreciated as shared moments of skywatching and wonder."
 msgstr "过去人们曾将月食视为征兆，如今它更常被当作共同仰望天空、共享惊奇的时刻。"
 
@@ -2548,11 +2549,11 @@ msgstr "过去人们曾将月食视为征兆，如今它更常被当作共同仰
 msgid "Why it can storm"
 msgstr "为何会出现“流星暴”"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:56
+#: src/features/seasonal-events/definitions/black-hole.tsx:63
 msgid "Why it matters"
 msgstr "为何这很重要"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:69
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:72
 msgid "Why it turns red"
 msgstr "为何会变红"
 
@@ -2560,7 +2561,7 @@ msgstr "为何会变红"
 msgid "Why the peak is brief"
 msgstr "为何极大期短暂"
 
-#: src/features/dashboard/ui/view-indicator.tsx:38
+#: src/features/dashboard/ui/view-indicator.tsx:44
 msgid "wind"
 msgstr "风"
 
@@ -2570,7 +2571,7 @@ msgstr "风"
 msgid "Wind"
 msgstr "风"
 
-#: src/features/weather/ui/details/detail-shell.tsx:130
+#: src/features/weather/ui/details/detail-shell.tsx:131
 msgid "Wind is making it feel cooler than the measured temperature right now."
 msgstr "风使当前体感温度低于实测温度。"
 
@@ -2579,19 +2580,19 @@ msgstr "风使当前体感温度低于实测温度。"
 msgid "Winter Solstice"
 msgstr "冬至"
 
-#: src/features/seasonal-events/definitions/holi.tsx:75
+#: src/features/seasonal-events/definitions/holi.tsx:83
 msgid "Within minutes of stepping outside, everyone looks the same — drenched head to toe in colour, impossible to tell apart."
 msgstr "走到户外几分钟后，所有人看起来都一样——从头到脚被颜色浸透，无法分辨。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:60
+#: src/features/settings/ui/sections/integrations-settings.tsx:61
 msgid "Work"
 msgstr "工作"
 
-#: src/features/settings/ui/review-prompt.tsx:32
+#: src/features/settings/ui/review-prompt.tsx:33
 msgid "Would you like to leave a review?"
 msgstr "你想留下评论吗？"
 
-#: src/features/settings/ui/review-prompt.tsx:29
+#: src/features/settings/ui/review-prompt.tsx:30
 msgid "You've been using Weather Please for a while"
 msgstr "您已经使用Weather Please有一段时间了"
 
@@ -2611,10 +2612,10 @@ msgstr "您的位置当前不可用。请确认设备上的位置服务已启用
 msgid "Your message"
 msgstr "您的信息"
 
-#: src/pages/demo.tsx:521
+#: src/pages/demo.tsx:520
 msgid "Your new tab has a new look. Change it in settings"
 msgstr "您的新标签页换了新外观。可在设置中更改"
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:51
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:53
 msgid "Zakat al-Fitr, a form of charitable giving, is a central obligation of the day, ensuring that all can take part in the celebration."
 msgstr "开斋捐（Zakat al‑Fitr）是一项核心义务，确保每个人都能参与庆祝。"

@@ -64,7 +64,7 @@ it('opens the details of an event in place, and only offers to when there are so
 		screen.getByText('Review progress and anything blocking the team.'),
 	).toBeInTheDocument()
 	expect(
-		screen.getByRole('link', { name: 'View source event' }),
+		screen.getByRole('link', { name: 'Open in calendar' }),
 	).toHaveAttribute('href', 'https://calendar.example/events/described-event')
 })
 

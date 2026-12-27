@@ -43,19 +43,19 @@ msgstr "{0} {windUnitLabel} в <0/>"
 
 #. placeholder {0}: formatHour(startTime)
 #. placeholder {1}: formatHour(endTime)
-#: src/features/weather/ui/details/detail-shell.tsx:276
+#: src/features/weather/ui/details/detail-shell.tsx:277
 msgid "{0} and {1}"
 msgstr "{0} и {1}"
 
 #. placeholder {0}: formatHour(startTime)
 #. placeholder {1}: formatHour(endTime)
-#: src/features/weather/ui/details/detail-shell.tsx:290
+#: src/features/weather/ui/details/detail-shell.tsx:291
 msgid "{0} and {1} today"
 msgstr "{0} и {1} сегодня"
 
 #. placeholder {0}: formatHour(startTime)
 #. placeholder {1}: formatHour(endTime)
-#: src/features/weather/ui/details/detail-shell.tsx:298
+#: src/features/weather/ui/details/detail-shell.tsx:299
 msgid "{0} and {1} tomorrow"
 msgstr "{0} и {1} завтра"
 
@@ -82,17 +82,17 @@ msgid "{0} mph"
 msgstr "{0} миль/ч"
 
 #. placeholder {0}: formatHour(time)
-#: src/features/weather/ui/details/detail-shell.tsx:217
+#: src/features/weather/ui/details/detail-shell.tsx:218
 msgid "{0} today"
 msgstr "{0} сегодня"
 
 #. placeholder {0}: formatHour(time)
-#: src/features/weather/ui/details/detail-shell.tsx:221
+#: src/features/weather/ui/details/detail-shell.tsx:222
 msgid "{0} tomorrow"
 msgstr "{0} завтра"
 
 #. placeholder {0}: getConditionLabel(activeDay.description)
-#: src/features/weather/ui/layouts/caption-forecast.tsx:92
+#: src/features/weather/ui/layouts/caption-forecast.tsx:87
 msgid "{0}, with a high of {highTemperature} and a low of {lowTemperature}."
 msgstr "{0}, максимум {highTemperature}, минимум {lowTemperature}."
 
@@ -105,15 +105,15 @@ msgstr "{0}% в <0/>"
 msgid "{altitude}° above the horizon"
 msgstr "{altitude}° над горизонтом"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:79
+#: src/features/integrations/ui/calendar-event-labels.tsx:96
 msgid "{hours}h"
 msgstr "{hours} ч"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:83
+#: src/features/integrations/ui/calendar-event-labels.tsx:100
 msgid "{hours}h {minutes}m"
 msgstr "{hours} ч {minutes} мин"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:75
+#: src/features/integrations/ui/calendar-event-labels.tsx:92
 msgid "{minutes}m"
 msgstr "{minutes} мин"
 
@@ -121,35 +121,35 @@ msgstr "{minutes} мин"
 msgid "{moonBrightness} illuminated"
 msgstr "Освещено {moonBrightness}"
 
-#: src/features/weather/ui/weather-alert.tsx:311
+#: src/features/weather/ui/weather-alert.tsx:309
 msgid "{precipitationInches} inches of precipitation expected over the next {durationHours} hours"
 msgstr "Ожидается {precipitationInches} дюйма осадков в течение следующих {durationHours} часов."
 
-#: src/features/weather/ui/weather-alert.tsx:299
+#: src/features/weather/ui/weather-alert.tsx:297
 msgid "{precipitationInches} inches of precipitation expected over the next 24 hours"
 msgstr "Ожидается {precipitationInches} дюйма осадков в течение следующих 24 часов."
 
-#: src/features/weather/ui/weather-alert.tsx:291
+#: src/features/weather/ui/weather-alert.tsx:289
 msgid "{precipitationInches} inches of precipitation expected over the next hour"
 msgstr "Ожидается {precipitationInches} дюйма осадков в течение следующего часа."
 
-#: src/features/weather/ui/weather-alert.tsx:283
+#: src/features/weather/ui/weather-alert.tsx:281
 msgid "{precipitationMm}mm of precipitation expected over the next {durationHours} hours"
 msgstr "Ожидается {precipitationMm} мм осадков в течение следующих {durationHours} часов."
 
-#: src/features/weather/ui/weather-alert.tsx:272
+#: src/features/weather/ui/weather-alert.tsx:270
 msgid "{precipitationMm}mm of precipitation expected over the next 24 hours"
 msgstr "Ожидается {precipitationMm} мм осадков в течение следующих 24 часов."
 
-#: src/features/weather/ui/weather-alert.tsx:265
+#: src/features/weather/ui/weather-alert.tsx:263
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "Ожидается {precipitationMm} мм осадков в течение следующего часа."
 
-#: src/features/weather/ui/layouts/caption-forecast.tsx:99
+#: src/features/weather/ui/layouts/caption-forecast.tsx:94
 msgid "{rainChance}% chance of precipitation, and {windSpeed} km/h wind."
 msgstr "Вероятность осадков {rainChance}%, ветер {windSpeed} км/ч."
 
-#: src/features/weather/ui/layouts/caption-forecast.tsx:104
+#: src/features/weather/ui/layouts/caption-forecast.tsx:99
 msgid "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
 msgstr "Вероятность осадков {rainChance}%, ветер {windSpeed} миль/ч."
 
@@ -161,15 +161,15 @@ msgstr "<0>Доступ к геолокации запрещен.</0> Прове
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>Доступ к геолокации запрещен.</0> Нажмите значок геолокации в адресной строке и выберите \"всегда разрешать доступ к вашему местоположению\". Затем нажмите кнопку ниже, чтобы попробовать снова."
 
-#: src/features/settings/ui/sections/about-settings.tsx:34
+#: src/features/settings/ui/sections/about-settings.tsx:38
 msgid "🌟 Leave a review"
 msgstr "🌟 Оставить отзыв"
 
-#: src/features/settings/ui/sections/about-settings.tsx:42
+#: src/features/settings/ui/sections/about-settings.tsx:46
 msgid "🐛 Report a bug"
 msgstr "🐛 Сообщить об ошибке"
 
-#: src/features/settings/ui/sections/about-settings.tsx:85
+#: src/features/settings/ui/sections/about-settings.tsx:89
 msgid "🔒 Privacy policy"
 msgstr "🔒 Политика конфиденциальности"
 
@@ -181,7 +181,7 @@ msgstr "Удобный стул или плед полезнее телеско�
 msgid "A time of turning"
 msgstr "Время перемен"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:40
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:43
 msgid "A total lunar eclipse occurs when the Earth moves directly between the Sun and the Moon, fully shading the lunar surface."
 msgstr "Полное лунное затмение происходит, когда Земля проходит прямо между Солнцем и Луной, полностью затеняя лунную поверхность."
 
@@ -205,7 +205,7 @@ msgstr "Над горизонтом в течение части этого пе
 msgid "Above the horizon throughout this window."
 msgstr "Над горизонтом в течение всего этого периода."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:55
+#: src/features/seasonal-events/definitions/hanukkah.tsx:56
 msgid "According to tradition, a small supply of oil, meant for one day, lasted eight."
 msgstr "По преданию, небольшой запас масла, рассчитанный на один день, продержался восемь."
 
@@ -221,7 +221,7 @@ msgstr "Во многих древних культурах этот момен�
 msgid "Across many cultures, older symbols of rebirth — such as eggs, blossoms, and new growth — became woven into the celebration."
 msgstr "Во многих культурах более древние символы возрождения — яйца, цветы и новая зелень — вплелись в праздник."
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:56
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:59
 msgid "Across many cultures, the deep red colour of the eclipsed Moon inspired myths and the name “Blood Moon”."
 msgstr "Во многих культурах глубокий красный цвет затмённой Луны породил мифы и название «Кровавая Луна»."
 
@@ -229,19 +229,19 @@ msgstr "Во многих культурах глубокий красный ц�
 msgid "Across many cultures, traditions such as Yule and Saturnalia developed around this moment, gathering warmth, light, and community during the darkest part of the year in the regions where they first formed."
 msgstr "Во многих культурах традиции вроде Юля и Сатурналий ...поддерживали тепло и свет в самой тёмной части года в тех регионах, где они впервые сформировались."
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:49
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:59
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "В основе праздника — благотворительность, совместная трапеза и забота о семье, соседях и тех, кто нуждается в помощи."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:187
+#: src/features/settings/ui/sections/integrations-settings.tsx:189
 msgid "Add account"
 msgstr "Добавить аккаунт"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:12
+#: src/features/daily-art/ui/daily-art-picker.tsx:11
 msgid "Agate"
 msgstr "Агат"
 
-#: src/features/dashboard/ui/view-indicator.tsx:31
+#: src/features/dashboard/ui/view-indicator.tsx:37
 msgid "air quality"
 msgstr "качество воздуха"
 
@@ -254,7 +254,7 @@ msgstr "Качество воздуха"
 msgid "Air quality unavailable"
 msgstr "Качество воздуха недоступно"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:50
+#: src/features/integrations/ui/calendar-event-labels.tsx:52
 msgid "All day"
 msgstr "Весь день"
 
@@ -278,7 +278,7 @@ msgstr "Древние сооружения, такие как Стоунхен�
 msgid "Ancient observatories carefully tracked this turning point of the year to guide planting cycles, calendars, and seasonal festivals."
 msgstr "Древние обсерватории тщательно отслеживали эту точку поворота года... чтобы определять сроки посевов, составлять календари и проводить сезонные праздники."
 
-#: src/features/weather/ui/details/detail-shell.tsx:308
+#: src/features/weather/ui/details/detail-shell.tsx:309
 msgid "and"
 msgstr "и"
 
@@ -286,11 +286,11 @@ msgstr "и"
 msgid "Animals can grow quiet, while the horizon glows like a complete circle of sunset."
 msgstr "Животные могут притихнуть, а горизонт светится, словно полный круг заката."
 
-#: src/features/seasonal-events/definitions/holi.tsx:49
+#: src/features/seasonal-events/definitions/holi.tsx:57
 msgid "Another widely told story celebrates Krishna, whose playful exchanges of colour are said to have inspired the festival’s most famous custom."
 msgstr "Другая широко известная история связана с Кришной, чьи игривые игры с красками... как считается, вдохновили самый знаменитый обычай праздника."
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:13
+#: src/features/daily-art/ui/daily-art-picker.tsx:12
 msgid "Aperture"
 msgstr "Проём света"
 
@@ -310,11 +310,11 @@ msgstr "AQI"
 msgid "AQI is measured on a scale of 0-500. Lower numbers mean cleaner air."
 msgstr "AQI измеряется по шкале от 0 до 500. Меньшие значения означают более чистый воздух."
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:40
+#: src/features/daily-art/ui/daily-art-picker.tsx:34
 msgid "Art styles"
 msgstr "Стили картин"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:72
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:75
 msgid "As sunlight passes through Earth’s atmosphere, the shorter blue wavelengths scatter away while the longer red wavelengths bend toward the Moon."
 msgstr "Когда солнечный свет проходит через атмосферу Земли, короткие синие волны рассеиваются... а более длинные красные изгибаются в сторону Луны."
 
@@ -330,7 +330,7 @@ msgstr "На скорости 66 км/с это одни из самых быс�
 msgid "At each boundary, fireworks go up, bells ring, and strangers count down together. The same moment of anticipation, repeated twenty-four times."
 msgstr "На каждой границе взлетают фейерверки, звонят колокола, и незнакомые люди вместе ведут обратный отсчёт. Один и тот же момент ожидания, повторённый двадцать четыре раза."
 
-#: src/features/settings/ui/sections/about-settings.tsx:54
+#: src/features/settings/ui/sections/about-settings.tsx:58
 msgid "Attributions"
 msgstr "Авторство"
 
@@ -338,7 +338,7 @@ msgstr "Авторство"
 msgid "August"
 msgstr "Август"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:14
+#: src/features/daily-art/ui/daily-art-picker.tsx:13
 msgid "Aurora"
 msgstr "Сияние"
 
@@ -364,7 +364,7 @@ msgstr "Фон"
 msgid "Background style"
 msgstr "Стиль фона"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:49
+#: src/features/seasonal-events/definitions/black-hole.tsx:56
 msgid "Because gravity bends light paths, parts of the disk appear warped and wrapped above and below the black hole."
 msgstr "Поскольку гравитация искривляет пути света, части диска выглядят искажёнными и загнутыми над и под чёрной дырой."
 
@@ -384,7 +384,7 @@ msgstr "Под горизонтом в течение всего этого пе
 msgid "Bonfires, late gatherings, and all-night vigils have long been part of welcoming this turning point of the year."
 msgstr "Костры, поздние встречи и ночные бдения издавна сопровождали встречу этой точки поворота года."
 
-#: src/features/seasonal-events/definitions/holi.tsx:81
+#: src/features/seasonal-events/definitions/holi.tsx:89
 msgid "By midday, the streets, the walls, and every surface in sight are stained in layers of pink, green, yellow, and blue. It takes days to wash out."
 msgstr "К полудню улицы, стены и все видимые поверхности покрыты слоями розового, зелёного, жёлтого и синего. Это отмывается несколько дней."
 
@@ -396,11 +396,11 @@ msgstr "К XVIII веку рукописные записки и печатны�
 msgid "Calculating local viewing times…"
 msgstr "Рассчитываем местное время наблюдения…"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:232
+#: src/features/settings/ui/sections/integrations-settings.tsx:239
 msgid "Calendar"
 msgstr "Календарь"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:236
+#: src/features/settings/ui/sections/integrations-settings.tsx:243
 msgid "Calendar connections aren't available in this build."
 msgstr "Подключение календарей недоступно в этой сборке."
 
@@ -412,7 +412,7 @@ msgstr "Подпись"
 msgid "Carved pumpkins, sweets, and playful scares echo much older customs of lanterns, bonfires, and protective charms."
 msgstr "Вырезанные тыквы, сладости и шуточные страшилки перекликаются с куда более древними обычаями фонарей, костров и защитных оберегов."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:117
+#: src/features/settings/ui/sections/integrations-settings.tsx:119
 msgid "Category"
 msgstr "Категория"
 
@@ -458,7 +458,7 @@ msgstr "Часы"
 msgid "Close"
 msgstr "Закрыть"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:120
+#: src/features/settings/ui/sections/daily-art-settings.tsx:115
 msgid "Colour mood"
 msgstr "Настроение цветов"
 
@@ -474,7 +474,7 @@ msgstr "Субботники, посадка деревьев и восстан�
 msgid "Compact weather alerts"
 msgstr "Компактные погодные предупреждения"
 
-#: src/features/dashboard/ui/view-indicator.tsx:32
+#: src/features/dashboard/ui/view-indicator.tsx:38
 msgid "conditions"
 msgstr "условия"
 
@@ -482,19 +482,19 @@ msgstr "условия"
 msgid "Conditions"
 msgstr "Условия"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:189
+#: src/features/settings/ui/sections/integrations-settings.tsx:191
 msgid "Connect"
 msgstr "Подключить"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:104
+#: src/features/settings/ui/sections/integrations-settings.tsx:106
 msgid "Connected account"
 msgstr "Подключенный аккаунт"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:68
+#: src/features/integrations/ui/google-reconnect-notice.tsx:75
 msgid "Connecting…"
 msgstr "Подключение…"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:15
+#: src/features/daily-art/ui/daily-art-picker.tsx:14
 msgid "Contours"
 msgstr "Линии высот"
 
@@ -506,11 +506,11 @@ msgstr "Костюмы могут быть героическими, смешн�
 msgid "Current AQI"
 msgstr "Текущий AQI"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:16
+#: src/features/daily-art/ui/daily-art-picker.tsx:15
 msgid "Currents"
 msgstr "Потоки"
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:17
+#: src/features/daily-art/ui/daily-art-picker.tsx:16
 msgid "Cut paper"
 msgstr "Вырезанная бумага"
 
@@ -571,15 +571,16 @@ msgstr "Глубина"
 msgid "Developer"
 msgstr "Разработчик"
 
-#: src/features/weather/ui/details/detail-shell.tsx:121
+#: src/features/weather/ui/details/detail-shell.tsx:122
 msgid "Direct sunlight is making it feel warmer than the measured temperature right now."
 msgstr "Прямые солнечные лучи сейчас делают ощущаемую температуру выше измеренной."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:112
+#: src/features/settings/ui/sections/integrations-settings.tsx:114
 msgid "Disconnect"
 msgstr "Отключить"
 
-#: src/shared/ui/promo-pill.tsx:26
+#: src/features/integrations/ui/google-reconnect-notice.tsx:60
+#: src/shared/ui/promo-pill.tsx:27
 msgid "Dismiss"
 msgstr "Закрыть"
 
@@ -592,11 +593,11 @@ msgstr "Отображение"
 msgid "Diwali"
 msgstr "Дивали"
 
-#: src/features/seasonal-events/definitions/diwali.tsx:34
+#: src/features/seasonal-events/definitions/diwali.tsx:35
 msgid "Diwali is the festival of lights, celebrating renewal, hope, and the enduring triumph of light over darkness."
 msgstr "Дивали — фестиваль огней, праздник обновления, надежды и неизменной победы света над тьмой."
 
-#: src/features/seasonal-events/definitions/diwali.tsx:67
+#: src/features/seasonal-events/definitions/diwali.tsx:68
 msgid "Diyas and candles glow along doorways and windows, while rangoli patterns bloom across thresholds in colour and light."
 msgstr "Дии и свечи светятся у дверей и окон, а узоры ранго́ли распускаются на порогах в цвете и свете."
 
@@ -612,7 +613,7 @@ msgstr "Нижняя панель"
 msgid "Dragon and lion dances wind through streets packed with spectators, firecrackers, and the smell of street food — a finale that can last well past midnight."
 msgstr "Танцы дракона и льва петляют по улицам, заполненным зрителями, хлопушками и запахом уличной еды — финал, который может длиться далеко за полночь."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:88
+#: src/features/seasonal-events/definitions/hanukkah.tsx:89
 msgid "Dreidel, often dismissed as a children's game, was historically used as a cover for Torah study during periods when it was outlawed. Each Hebrew letter on its sides forms an acronym: \"A great miracle happened there.\""
 msgstr "Дрейдел, который часто считают детской игрой, исторически использовался как прикрытие для изучения Торы в периоды, когда это было запрещено. Каждая еврейская буква на его гранях образует акроним: «Там произошло великое чудо»."
 
@@ -620,7 +621,7 @@ msgstr "Дрейдел, который часто считают детской 
 msgid "During totality, the Sun’s corona — normally invisible — appears as a shimmering halo of white light. Bright stars and planets become visible in the middle of the day."
 msgstr "Во время полного затмения солнечная корона — обычно невидимая — появляется как мерцающий ореол белого света. Яркие звёзды и планеты становятся видны среди бела дня."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:39
+#: src/features/seasonal-events/definitions/hanukkah.tsx:40
 msgid "Each evening, another candle is added to the menorah, gradually building the display of light."
 msgstr "Каждый вечер к ханукии добавляют ещё одну свечу, постепенно усиливая сияние."
 
@@ -655,7 +656,7 @@ msgstr "Очки для наблюдения за затмением необх�
 msgid "Eid al-Adha"
 msgstr "Ид аль-Адха"
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:27
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:37
 msgid "Eid al-Adha is one of the most important festivals in Islam, closely linked to the season of the Hajj pilgrimage."
 msgstr "Ид аль-Адха — один из важнейших праздников в исламе, тесно связанный с сезоном хаджа."
 
@@ -664,7 +665,7 @@ msgstr "Ид аль-Адха — один из важнейших праздни
 msgid "Eid al-Fitr"
 msgstr "Ид аль-Фитр"
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:35
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:37
 msgid "Eid al-Fitr marks the end of Ramadan, celebrating renewal, gratitude, and the strength of shared community."
 msgstr "Ид аль-Фитр знаменует окончание Рамадана, празднуя обновление, благодарность и силу общины."
 
@@ -689,7 +690,7 @@ msgstr "Даже небольшие выборы — починить, испо�
 msgid "Event Horizon Day"
 msgstr "День горизонта событий"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:27
+#: src/features/seasonal-events/definitions/black-hole.tsx:34
 msgid "Event Horizon Day highlights the first direct image of a black hole, captured in 2019 by the Event Horizon Telescope collaboration."
 msgstr "День горизонта событий посвящён первому прямому изображению чёрной дыры, полученному в 2019 году в рамках проекта Event Horizon Telescope."
 
@@ -697,19 +698,19 @@ msgstr "День горизонта событий посвящён первом
 msgid "Evergreens, candles, bells, and stars echo a shared theme drawn from those early traditions: light enduring through the darkest part of the year in the cultures where the holiday first formed."
 msgstr "Вечнозелёные ветви, свечи, колокольчики и звёзды перекликаются с общей темой... света, который держится в самой тёмной части года в культурах, где праздник впервые сформировался."
 
-#: src/features/weather/ui/weather-alert.tsx:232
+#: src/features/weather/ui/weather-alert.tsx:230
 msgid "Extreme UV for the next {durationOfExtremeUv} hours"
 msgstr "Экстремальный УФ за следующие {durationOfExtremeUv} часов"
 
-#: src/features/weather/ui/weather-alert.tsx:236
+#: src/features/weather/ui/weather-alert.tsx:234
 msgid "Extreme UV for the next hour"
 msgstr "Экстремальный УФ в течение следующего часа"
 
-#: src/features/weather/ui/weather-alert.tsx:223
+#: src/features/weather/ui/weather-alert.tsx:221
 msgid "Extreme UV starting in {timeUntilExtremeUv} hours"
 msgstr "Экстремальный УФ начнется через {timeUntilExtremeUv} часа(ов)"
 
-#: src/features/weather/ui/weather-alert.tsx:221
+#: src/features/weather/ui/weather-alert.tsx:219
 msgid "Extreme UV starting in 1 hour"
 msgstr "Экстремальный УФ начнется через 1 час"
 
@@ -750,15 +751,15 @@ msgstr "Смотрите на запад"
 msgid "Fahrenheit (°F)"
 msgstr "Фаренгейт (°F)"
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:57
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:59
 msgid "Families and friends gather, visit neighbours, exchange gifts, and greet one another with wishes of peace."
 msgstr "Семьи и друзья собираются, навещают соседей, обмениваются подарками и приветствуют друг друга пожеланиями мира."
 
-#: src/features/seasonal-events/definitions/diwali.tsx:73
+#: src/features/seasonal-events/definitions/diwali.tsx:74
 msgid "Families exchange sweets and gifts, clean and decorate their homes, and offer prayers for health, prosperity, and a bright year ahead."
 msgstr "Семьи обмениваются сладостями и подарками, убирают и украшают свои дома... и молятся о здоровье, благополучии и светлом предстоящем годе."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:65
+#: src/features/seasonal-events/definitions/hanukkah.tsx:66
 msgid "Families gather to light the menorah, sing songs, and play games such as dreidel."
 msgstr "Семьи собираются, чтобы зажечь менору, петь песни и играть в игры, например в дрейдл."
 
@@ -766,7 +767,7 @@ msgstr "Семьи собираются, чтобы зажечь менору, �
 msgid "Families spend the night in cemeteries, cleaning graves, laying marigold paths, and sharing meals beside the headstones. It's social, warm, and often funny — people tell stories and play music until morning."
 msgstr "Семьи проводят ночь на кладбищах, убирая могилы, выкладывая тропинки из бархатцев и разделяя трапезу у надгробий. Это тепло, по-семейному и нередко весело — люди рассказывают истории и играют музыку до утра."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:55
+#: src/features/settings/ui/sections/integrations-settings.tsx:56
 msgid "Family"
 msgstr "Семья"
 
@@ -774,7 +775,7 @@ msgstr "Семья"
 msgid "February"
 msgstr "Февраль"
 
-#: src/features/settings/ui/sections/about-settings.tsx:26
+#: src/features/settings/ui/sections/about-settings.tsx:30
 msgid "Feedback"
 msgstr "Обратная связь"
 
@@ -782,7 +783,7 @@ msgstr "Обратная связь"
 msgid "Feels like now"
 msgstr "Ощущается сейчас"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:56
+#: src/features/settings/ui/sections/integrations-settings.tsx:57
 msgid "Finance"
 msgstr "Финансы"
 
@@ -790,15 +791,15 @@ msgstr "Финансы"
 msgid "Find a wide view of the sky, allow your eyes time to adjust, and settle in — the display often strengthens after midnight."
 msgstr "Выберите место с широким обзором неба, дайте глазам привыкнуть и устройтесь поудобнее — после полуночи шоу часто становится сильнее."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:71
+#: src/features/seasonal-events/definitions/hanukkah.tsx:72
 msgid "Foods fried in oil, including latkes and sufganiyot, reflect the central symbol of the story."
 msgstr "Блюда, жаренные в масле, включая латкес и суфганийот, отражают центральный символ истории."
 
-#: src/features/seasonal-events/definitions/diwali.tsx:50
+#: src/features/seasonal-events/definitions/diwali.tsx:51
 msgid "For many Hindus, the festival marks the return of Rama, Sita, Lakshmana, and Hanuman to Ayodhya after their long exile."
 msgstr "Для многих индуистов праздник отмечает возвращение Рамы, Ситы, Лакшманы и Ханумана в Айодхью после долгого изгнания."
 
-#: src/features/dashboard/ui/view-indicator.tsx:33
+#: src/features/dashboard/ui/view-indicator.tsx:39
 msgid "forecast"
 msgstr "прогноз"
 
@@ -806,11 +807,11 @@ msgstr "прогноз"
 msgid "Forecast"
 msgstr "Прогноз"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:57
+#: src/features/settings/ui/sections/integrations-settings.tsx:58
 msgid "Freelance"
 msgstr "Фриланс"
 
-#: src/features/weather/ui/details/detail-shell.tsx:250
+#: src/features/weather/ui/details/detail-shell.tsx:251
 msgid "Fri {hour}"
 msgstr "Пт {hour}"
 
@@ -846,23 +847,23 @@ msgstr "Метеорный поток Геминиды"
 msgid "General"
 msgstr "Общие"
 
-#: src/features/weather/ui/weather-alert.tsx:344
+#: src/features/weather/ui/weather-alert.tsx:342
 msgid "Generally strong wind for the next {durationOfStrongWind} hours"
 msgstr "Обычно сильный ветер в течение следующих {durationOfStrongWind} часов"
 
-#: src/features/weather/ui/weather-alert.tsx:350
+#: src/features/weather/ui/weather-alert.tsx:348
 msgid "Generally strong wind for the next 24 hours"
 msgstr "Обычно сильный ветер в течение следующих 24 часов"
 
-#: src/features/weather/ui/weather-alert.tsx:353
+#: src/features/weather/ui/weather-alert.tsx:351
 msgid "Generally strong wind for the next hour"
 msgstr "Обычно сильный ветер в течение следующего часа"
 
-#: src/features/weather/ui/weather-alert.tsx:336
+#: src/features/weather/ui/weather-alert.tsx:334
 msgid "Generally strong wind starting in {timeUntilStrongWind} hours"
 msgstr "Обычно сильный ветер начнется через {timeUntilStrongWind} часов"
 
-#: src/features/weather/ui/weather-alert.tsx:334
+#: src/features/weather/ui/weather-alert.tsx:332
 msgid "Generally strong wind starting in 1 hour"
 msgstr "Обычно сильный ветер начнется через 1 час"
 
@@ -871,19 +872,19 @@ msgid "Good"
 msgstr "Хорошее"
 
 #: src/features/seasonal-events/definitions/autumn-equinox.tsx:89
-#: src/features/seasonal-events/definitions/black-hole.tsx:73
+#: src/features/seasonal-events/definitions/black-hole.tsx:80
 #: src/features/seasonal-events/definitions/christmas.tsx:67
 #: src/features/seasonal-events/definitions/day-of-the-dead.tsx:63
-#: src/features/seasonal-events/definitions/diwali.tsx:80
+#: src/features/seasonal-events/definitions/diwali.tsx:81
 #: src/features/seasonal-events/definitions/earth-day.tsx:79
 #: src/features/seasonal-events/definitions/easter.tsx:42
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:56
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:64
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:66
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:66
 #: src/features/seasonal-events/definitions/eta-aquariids.tsx:81
 #: src/features/seasonal-events/definitions/geminids.tsx:97
 #: src/features/seasonal-events/definitions/halloween.tsx:62
-#: src/features/seasonal-events/definitions/hanukkah.tsx:78
-#: src/features/seasonal-events/definitions/holi.tsx:72
+#: src/features/seasonal-events/definitions/hanukkah.tsx:79
+#: src/features/seasonal-events/definitions/holi.tsx:80
 #: src/features/seasonal-events/definitions/leonids.tsx:98
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:80
 #: src/features/seasonal-events/definitions/lyrids.tsx:80
@@ -894,14 +895,14 @@ msgstr "Хорошее"
 #: src/features/seasonal-events/definitions/quadrantids.tsx:97
 #: src/features/seasonal-events/definitions/spring-equinox.tsx:78
 #: src/features/seasonal-events/definitions/summer-solstice.tsx:79
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:86
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:89
 #: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:76
 #: src/features/seasonal-events/definitions/valentines.tsx:62
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:85
 msgid "Good to know"
 msgstr "Полезно знать"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:33
+#: src/features/integrations/ui/google-reconnect-notice.tsx:35
 msgid "Google Calendar is disconnected"
 msgstr "Google Календарь отключён"
 
@@ -932,7 +933,7 @@ msgstr "Хэллоуин — ночь костюмов, историй и игр
 msgid "Hanukkah"
 msgstr "Ханука"
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:34
+#: src/features/seasonal-events/definitions/hanukkah.tsx:35
 msgid "Hanukkah is a Jewish festival of lights, observed over eight nights."
 msgstr "Ханука — еврейский праздник огней, который отмечают восемь ночей."
 
@@ -979,16 +980,16 @@ msgstr "Исторические записи о Персеидах уходят
 #: src/features/seasonal-events/definitions/autumn-equinox.tsx:62
 #: src/features/seasonal-events/definitions/christmas.tsx:31
 #: src/features/seasonal-events/definitions/day-of-the-dead.tsx:30
-#: src/features/seasonal-events/definitions/diwali.tsx:47
+#: src/features/seasonal-events/definitions/diwali.tsx:48
 #: src/features/seasonal-events/definitions/earth-day.tsx:47
 #: src/features/seasonal-events/definitions/easter.tsx:26
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:40
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:48
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:50
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:50
 #: src/features/seasonal-events/definitions/eta-aquariids.tsx:65
 #: src/features/seasonal-events/definitions/geminids.tsx:65
 #: src/features/seasonal-events/definitions/halloween.tsx:29
-#: src/features/seasonal-events/definitions/hanukkah.tsx:46
-#: src/features/seasonal-events/definitions/holi.tsx:40
+#: src/features/seasonal-events/definitions/hanukkah.tsx:47
+#: src/features/seasonal-events/definitions/holi.tsx:48
 #: src/features/seasonal-events/definitions/leonids.tsx:65
 #: src/features/seasonal-events/definitions/lyrids.tsx:64
 #: src/features/seasonal-events/definitions/new-years-eve.tsx:24
@@ -998,7 +999,7 @@ msgstr "Исторические записи о Персеидах уходят
 #: src/features/seasonal-events/definitions/quadrantids.tsx:65
 #: src/features/seasonal-events/definitions/spring-equinox.tsx:62
 #: src/features/seasonal-events/definitions/summer-solstice.tsx:62
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:53
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:56
 #: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:44
 #: src/features/seasonal-events/definitions/valentines.tsx:30
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:68
@@ -1010,7 +1011,7 @@ msgstr "История и значение"
 msgid "Holi"
 msgstr "Холи"
 
-#: src/features/seasonal-events/definitions/holi.tsx:27
+#: src/features/seasonal-events/definitions/holi.tsx:35
 msgid "Holi is a joyful festival of colour, celebrated with laughter, music, and shared community."
 msgstr "Холи — радостный праздник красок, который отмечают смехом, музыкой и общностью."
 
@@ -1018,11 +1019,11 @@ msgstr "Холи — радостный праздник красок, кото�
 msgid "Homes are carefully cleaned and decorated to clear away old luck and welcome prosperity for the year ahead."
 msgstr "Дома тщательно убирают и украшают, чтобы смыть старую неудачу и встретить процветание в новом году."
 
-#: src/features/weather/ui/details/detail-shell.tsx:103
+#: src/features/weather/ui/details/detail-shell.tsx:104
 msgid "Humid air and direct sunlight are making it feel warmer than the measured temperature right now."
 msgstr "Влажный воздух и прямые солнечные лучи сейчас делают ощущаемую температуру выше измеренной."
 
-#: src/features/weather/ui/details/detail-shell.tsx:112
+#: src/features/weather/ui/details/detail-shell.tsx:113
 msgid "Humid air is making it feel warmer than the measured temperature right now."
 msgstr "Влажный воздух сейчас делает ощущаемую температуру выше измеренной."
 
@@ -1039,7 +1040,7 @@ msgstr "Если ваш браузер запрашивает разрешени
 msgid "Imperial (mph, in)"
 msgstr "Имперская система (mph, in)"
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:74
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:76
 msgid "In many communities, everyone wears new clothes, children receive money or gifts, and doors stay open all day for visitors."
 msgstr "Во многих общинах все надевают новую одежду, дети получают деньги или подарки, а двери весь день остаются открытыми для гостей."
 
@@ -1055,7 +1056,7 @@ msgstr "В большинстве лет Леониды дают всего 10�
 msgid "In Spain, people eat twelve grapes at midnight, one for each chime of the clock. In Japan, temple bells ring 108 times."
 msgstr "В Испании в полночь съедают двенадцать виноградин, по одной на каждый удар часов. В Японии храмовые колокола звонят 108 раз."
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:18
+#: src/features/daily-art/ui/daily-art-picker.tsx:17
 msgid "Ink in water"
 msgstr "Чернила в воде"
 
@@ -1068,15 +1069,15 @@ msgstr "Интеграции"
 msgid "Invalid value. Settings will not save until this is valid."
 msgstr "Недопустимое значение. Настройки не будут сохранены, пока оно не станет допустимым."
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:66
+#: src/features/seasonal-events/definitions/black-hole.tsx:73
 msgid "It also opened a new era of black-hole imaging, with continued work on sharper reconstructions and time-varying dynamics."
 msgstr "Он также открыл новую эру визуализации чёрных дыр, с продолжающейся работой над более чёткими реконструкциями и переменной во времени динамикой."
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:41
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:43
 msgid "It begins with the sighting of the new moon, followed by a special morning prayer."
 msgstr "Он начинается с появления нового месяца, за которым следует особая утренняя молитва."
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:33
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:43
 msgid "It centres on devotion, sacrifice, and the responsibility of generosity toward others."
 msgstr "Он посвящён вере, жертве и ответственности щедро делиться с другими."
 
@@ -1096,7 +1097,7 @@ msgstr "Он зовёт к дружескому страху, общему см�
 msgid "It is a movable feast, its date determined by the cycle of the moon and the arrival of spring in the northern hemisphere."
 msgstr "Это подвижный праздник: его дата определяется лунным циклом и приходом весны в северном полушарии."
 
-#: src/features/seasonal-events/definitions/holi.tsx:33
+#: src/features/seasonal-events/definitions/holi.tsx:41
 msgid "It is closely associated with the arrival of spring in much of the world where the tradition first formed."
 msgstr "Он тесно связан с приходом весны во многих частях мира, где традиция впервые возникла."
 
@@ -1112,11 +1113,11 @@ msgstr "Его отмечают 1 и 2 ноября: в первый день ч
 msgid "It is observed around the world in both deeply religious and entirely secular ways, often blending the two."
 msgstr "Его отмечают по всему миру и глубоко религиозно, и полностью светски, нередко смешивая оба подхода."
 
-#: src/features/seasonal-events/definitions/diwali.tsx:40
+#: src/features/seasonal-events/definitions/diwali.tsx:41
 msgid "It is observed by millions across India and by communities around the world."
 msgstr "Его отмечают миллионы людей по всей Индии и общины по всему миру."
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:33
+#: src/features/seasonal-events/definitions/black-hole.tsx:40
 msgid "It represents a major milestone in astronomy, combining global cooperation, radio interferometry, and years of data processing."
 msgstr "Это важная веха в астрономии, объединившая глобальное сотрудничество, радиоинтерферометрию и годы обработки данных."
 
@@ -1148,7 +1149,7 @@ msgstr "Июль"
 msgid "June"
 msgstr "Июнь"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:109
+#: src/features/settings/ui/sections/daily-art-settings.tsx:104
 msgid "Keep the daily art"
 msgstr "Оставить картину дня"
 
@@ -1165,11 +1166,11 @@ msgstr "Широта"
 msgid "Layout"
 msgstr "Макет"
 
-#: src/features/settings/ui/review-prompt.tsx:44
+#: src/features/settings/ui/review-prompt.tsx:45
 msgid "Leave a review"
 msgstr "Оставить отзыв"
 
-#: src/features/settings/ui/sections/about-settings.tsx:78
+#: src/features/settings/ui/sections/about-settings.tsx:82
 msgid "Legal"
 msgstr "Юридический"
 
@@ -1201,7 +1202,7 @@ msgstr "легкий замораживающий дождь"
 msgid "Light shifts to a silvery tone, shadows sharpen, and temperatures may drop noticeably within minutes."
 msgstr "Свет становится серебристым, тени резче, и температура может заметно упасть всего за несколько минут."
 
-#: src/features/weather/ui/weather-alert.tsx:201
+#: src/features/weather/ui/weather-alert.tsx:199
 msgid "Live data is temporarily unavailable. Showing your last saved forecast instead."
 msgstr "Актуальные данные временно недоступны. Вместо них отображается последний сохранённый прогноз."
 
@@ -1235,23 +1236,23 @@ msgstr "Название местоположения недоступно"
 msgid "Longitude"
 msgstr "Долгота"
 
-#: src/features/weather/ui/weather-alert.tsx:425
+#: src/features/weather/ui/weather-alert.tsx:423
 msgid "Low visibility for the next {durationOfLowVisibility} hours"
 msgstr "Плохая видимость в течение следующих {durationOfLowVisibility} часа(ов)"
 
-#: src/features/weather/ui/weather-alert.tsx:434
+#: src/features/weather/ui/weather-alert.tsx:432
 msgid "Low visibility for the next 24 hours"
 msgstr "Плохая видимость в течение следующих 24 часов"
 
-#: src/features/weather/ui/weather-alert.tsx:437
+#: src/features/weather/ui/weather-alert.tsx:435
 msgid "Low visibility for the next hour"
 msgstr "Плохая видимость в течение следующего часа"
 
-#: src/features/weather/ui/weather-alert.tsx:414
+#: src/features/weather/ui/weather-alert.tsx:412
 msgid "Low visibility starting in {timeUntilLowVisibility} hours"
 msgstr "Плохая видимость начнется через {timeUntilLowVisibility} часа(ов)"
 
-#: src/features/weather/ui/weather-alert.tsx:412
+#: src/features/weather/ui/weather-alert.tsx:410
 msgid "Low visibility starting in 1 hour"
 msgstr "Плохая видимость начнется через 1 час"
 
@@ -1281,7 +1282,7 @@ msgstr "Метеорный поток Лириды"
 msgid "mainly clear"
 msgstr "преимущественно ясно"
 
-#: src/features/dashboard/ui/view-indicator.tsx:34
+#: src/features/dashboard/ui/view-indicator.tsx:40
 msgid "map"
 msgstr "карта"
 
@@ -1338,7 +1339,7 @@ msgstr "умеренные дожди"
 msgid "moderate snowfall"
 msgstr "умеренный снегопад"
 
-#: src/features/weather/ui/details/detail-shell.tsx:234
+#: src/features/weather/ui/details/detail-shell.tsx:235
 msgid "Mon {hour}"
 msgstr "Пн {hour}"
 
@@ -1362,11 +1363,11 @@ msgstr "Большинство экологических успехов нач�
 msgid "Most years the display is modest, but the shower is famous for its capacity to produce rare and spectacular surprises."
 msgstr "В большинстве лет зрелище скромное, но этот поток известен способностью дарить редкие и впечатляющие сюрпризы."
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:19
+#: src/features/daily-art/ui/daily-art-picker.tsx:18
 msgid "Nebula"
 msgstr "Туманность"
 
-#: src/features/settings/ui/review-prompt.tsx:55
+#: src/features/settings/ui/review-prompt.tsx:56
 msgid "Never show this again"
 msgstr "Больше не показывать это"
 
@@ -1437,7 +1438,7 @@ msgstr "Нет"
 msgid "Northern"
 msgstr "Северное"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:54
+#: src/features/integrations/ui/google-reconnect-notice.tsx:60
 msgid "Not now"
 msgstr "Не сейчас"
 
@@ -1445,7 +1446,7 @@ msgstr "Не сейчас"
 msgid "November"
 msgstr "Ноябрь"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:54
+#: src/features/integrations/ui/calendar-event-labels.tsx:56
 msgid "Now"
 msgstr "Сейчас"
 
@@ -1461,17 +1462,21 @@ msgstr "Октябрь"
 msgid "Ofrendas commonly include water, salt, and cherished photographs, creating a space where memory feels both intimate and shared."
 msgstr "В офрендах обычно есть вода, соль и дорогие фотографии... создавая пространство, где память ощущается и интимной, и общей."
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:95
+#: src/features/settings/ui/sections/daily-art-settings.tsx:90
 msgid "On seasonal dates"
 msgstr "В сезонные даты"
 
-#: src/features/seasonal-events/definitions/holi.tsx:65
+#: src/features/seasonal-events/definitions/holi.tsx:73
 msgid "On the following day, coloured powders fill the air as people cross social boundaries in a shared expression of joy."
 msgstr "На следующий день в воздух летит цветная пудра, и люди пересекают социальные границы в общем выражении радости."
 
 #: src/features/seasonal-events/definitions/summer-solstice.tsx:82
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "В самый длинный день сумерки растягиваются на часы, а полная темнота может так и не наступить."
+
+#: src/features/integrations/ui/agenda-event.tsx:97
+msgid "Open in calendar"
+msgstr "Открыть в календаре"
 
 #: src/features/settings/ui/sections/seasonal-settings.tsx:45
 msgid "Orionids meteor shower"
@@ -1485,7 +1490,7 @@ msgstr "Метеорный поток Ориониды"
 msgid "Other holidays"
 msgstr "Другие праздники"
 
-#: src/features/seasonal-events/definitions/diwali.tsx:56
+#: src/features/seasonal-events/definitions/diwali.tsx:57
 msgid "Other traditions honour Lakshmi, the goddess of prosperity and fortune, while Jain and Sikh communities observe Diwali through their own sacred histories."
 msgstr "Другие традиции почитают Лакшми, богиню процветания... а также то, как разные общины отмечают Дивали в рамках своих священных историй."
 
@@ -1511,19 +1516,19 @@ msgid "Overrides"
 msgstr "Переопределения"
 
 #: src/features/seasonal-events/definitions/autumn-equinox.tsx:52
-#: src/features/seasonal-events/definitions/black-hole.tsx:24
+#: src/features/seasonal-events/definitions/black-hole.tsx:31
 #: src/features/seasonal-events/definitions/christmas.tsx:14
 #: src/features/seasonal-events/definitions/day-of-the-dead.tsx:14
-#: src/features/seasonal-events/definitions/diwali.tsx:31
+#: src/features/seasonal-events/definitions/diwali.tsx:32
 #: src/features/seasonal-events/definitions/earth-day.tsx:31
 #: src/features/seasonal-events/definitions/easter.tsx:10
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:24
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:32
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:34
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:34
 #: src/features/seasonal-events/definitions/eta-aquariids.tsx:49
 #: src/features/seasonal-events/definitions/geminids.tsx:49
 #: src/features/seasonal-events/definitions/halloween.tsx:14
-#: src/features/seasonal-events/definitions/hanukkah.tsx:31
-#: src/features/seasonal-events/definitions/holi.tsx:24
+#: src/features/seasonal-events/definitions/hanukkah.tsx:32
+#: src/features/seasonal-events/definitions/holi.tsx:32
 #: src/features/seasonal-events/definitions/leonids.tsx:49
 #: src/features/seasonal-events/definitions/lunar-new-year.tsx:31
 #: src/features/seasonal-events/definitions/lyrids.tsx:49
@@ -1534,7 +1539,7 @@ msgstr "Переопределения"
 #: src/features/seasonal-events/definitions/quadrantids.tsx:49
 #: src/features/seasonal-events/definitions/spring-equinox.tsx:52
 #: src/features/seasonal-events/definitions/summer-solstice.tsx:52
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:37
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:40
 #: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:28
 #: src/features/seasonal-events/definitions/valentines.tsx:14
 #: src/features/seasonal-events/definitions/winter-solstice.tsx:52
@@ -1586,7 +1591,7 @@ msgstr "Метеорный поток Персеиды"
 msgid "Perseids Meteor Shower"
 msgstr "Метеорный поток Персеиды"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:58
+#: src/features/settings/ui/sections/integrations-settings.tsx:59
 msgid "Personal"
 msgstr "Личное"
 
@@ -1598,7 +1603,7 @@ msgstr "PM10 / озон / NO₂"
 msgid "PM2.5 now"
 msgstr "PM2.5 сейчас"
 
-#: src/features/dashboard/ui/view-indicator.tsx:35
+#: src/features/dashboard/ui/view-indicator.tsx:41
 msgid "precipitation"
 msgstr "осадки"
 
@@ -1633,8 +1638,8 @@ msgstr "Положение радианта"
 msgid "Rather than a solemn farewell, it treats remembrance as something vibrant, communal, and alive."
 msgstr "Вместо торжественного прощания он делает память чем-то ярким, общим и живым."
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:73
-#: src/features/settings/ui/sections/integrations-settings.tsx:147
+#: src/features/integrations/ui/google-reconnect-notice.tsx:80
+#: src/features/settings/ui/sections/integrations-settings.tsx:149
 msgid "Reconnect"
 msgstr "Подключить снова"
 
@@ -1655,11 +1660,11 @@ msgstr "Сообщить об ошибке"
 msgid "Retry"
 msgstr "Повторить"
 
-#: src/features/settings/ui/sections/about-settings.tsx:18
+#: src/features/settings/ui/sections/about-settings.tsx:22
 msgid "Reverse geocoding by OpenStreetMap contributors"
 msgstr "Обратное геокодирование от участников OpenStreetMap"
 
-#: src/features/weather/ui/details/detail-shell.tsx:254
+#: src/features/weather/ui/details/detail-shell.tsx:255
 msgid "Sat {hour}"
 msgstr "Сб {hour}"
 
@@ -1668,7 +1673,7 @@ msgstr "Сб {hour}"
 msgid "Saturday"
 msgstr "Суббота"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:59
+#: src/features/settings/ui/sections/integrations-settings.tsx:60
 msgid "School"
 msgstr "Учеба"
 
@@ -1689,16 +1694,16 @@ msgstr "Сезонные события"
 msgid "Seasons & nature"
 msgstr "Времена года и природа"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:229
+#: src/features/settings/ui/sections/integrations-settings.tsx:236
 #: src/features/settings/ui/sections/weather-settings.tsx:39
 msgid "Securely stored"
 msgstr "Надёжно сохранено"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:220
+#: src/features/settings/ui/sections/integrations-settings.tsx:227
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "Просматривайте предстоящие события рядом с прогнозом. Weather Please подключается напрямую к поставщику календаря, и события никогда не проходят через наши серверы."
 
-#: src/features/seasonal-events/definitions/diwali.tsx:83
+#: src/features/seasonal-events/definitions/diwali.tsx:84
 msgid "Seen from above, cities during Diwali are transformed — rooftops, balconies, and streets are outlined in light, and the effect is visible from space in satellite imagery."
 msgstr "С высоты птичьего полёта города во время Дивали преображаются — крыши, балконы и улицы очерчены огнями, и этот эффект виден из космоса на спутниковых снимках."
 
@@ -1723,7 +1728,7 @@ msgstr "Общие сладости, цветы и небольшие подар
 msgid "Show a new background every day"
 msgstr "Показывать новый фон каждый день"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:258
+#: src/features/settings/ui/sections/integrations-settings.tsx:265
 msgid "Show calendar events"
 msgstr "Показывать события календаря"
 
@@ -1751,7 +1756,7 @@ msgstr "Показывать сезонное свечение плиток"
 msgid "Show strong wind alerts"
 msgstr "Показать предупреждения о сильном ветре"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:105
+#: src/features/settings/ui/sections/daily-art-settings.tsx:100
 msgid "Show the seasonal scene"
 msgstr "Показать сезонную сцену"
 
@@ -1768,7 +1773,7 @@ msgstr "Показывать метеопредупреждения"
 msgid "Showing cached weather data. Retry to refresh the latest forecast."
 msgstr "Отображаются кешированные данные о погоде. Повторите попытку, чтобы обновить последний прогноз."
 
-#: src/features/daily-art/ui/daily-art-picker.tsx:20
+#: src/features/daily-art/ui/daily-art-picker.tsx:19
 msgid "Silk"
 msgstr "Шёлк"
 
@@ -1813,7 +1818,7 @@ msgstr "Солнечные затмения записывают уже тыся
 msgid "Some appear white, others yellow or blue-green. The colour depends on the mineral composition of each grain of dust as it burns up."
 msgstr "Одни выглядят белыми, другие — жёлтыми или сине-зелёными. Цвет зависит от минерального состава каждой пылинки при сгорании."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:41
+#: src/features/settings/ui/sections/integrations-settings.tsx:42
 msgid "Some calendar events couldn't be loaded. Please try again in a moment."
 msgstr "Не удалось загрузить некоторые события. Повторите попытку через несколько секунд."
 
@@ -1830,27 +1835,27 @@ msgstr "Имитировать предстоящие события"
 msgid "Spring Equinox"
 msgstr "Весеннее равноденствие"
 
-#: src/features/seasonal-events/definitions/holi.tsx:43
+#: src/features/seasonal-events/definitions/holi.tsx:51
 msgid "Stories surrounding Holi vary by region, including the tale of Prahlad and Holika, which speaks to the triumph of devotion and good over harm."
 msgstr "Истории о Холи различаются по регионам, включая легенду... о Холике, которая говорит о победе преданности и добра над злом."
 
-#: src/features/weather/ui/weather-alert.tsx:383
+#: src/features/weather/ui/weather-alert.tsx:381
 msgid "Strong wind gusts for the next {durationOfStrongWind} hours"
 msgstr "Сильные порывы ветра в течение следующих {durationOfStrongWind} часов"
 
-#: src/features/weather/ui/weather-alert.tsx:389
+#: src/features/weather/ui/weather-alert.tsx:387
 msgid "Strong wind gusts for the next 24 hours"
 msgstr "Сильные порывы ветра в течение следующих 24 часов"
 
-#: src/features/weather/ui/weather-alert.tsx:392
+#: src/features/weather/ui/weather-alert.tsx:390
 msgid "Strong wind gusts for the next hour"
 msgstr "Сильные порывы ветра в течение следующего часа"
 
-#: src/features/weather/ui/weather-alert.tsx:375
+#: src/features/weather/ui/weather-alert.tsx:373
 msgid "Strong wind gusts starting in {timeUntilStrongWind} hours"
 msgstr "Сильные порывы ветра начнутся через {timeUntilStrongWind} часов"
 
-#: src/features/weather/ui/weather-alert.tsx:373
+#: src/features/weather/ui/weather-alert.tsx:371
 msgid "Strong wind gusts starting in 1 hour"
 msgstr "Сильные порывы ветра начнутся через 1 час"
 
@@ -1867,7 +1872,7 @@ msgstr "Рекомендуемое время наблюдения"
 msgid "Summer Solstice"
 msgstr "Летнее солнцестояние"
 
-#: src/features/dashboard/ui/view-indicator.tsx:36
+#: src/features/dashboard/ui/view-indicator.tsx:42
 msgid "sun"
 msgstr "солнце"
 
@@ -1875,7 +1880,7 @@ msgstr "солнце"
 msgid "Sun"
 msgstr "Солнце"
 
-#: src/features/weather/ui/details/detail-shell.tsx:257
+#: src/features/weather/ui/details/detail-shell.tsx:258
 msgid "Sun {hour}"
 msgstr "Вс {hour}"
 
@@ -1896,9 +1901,9 @@ msgid "Symbols and offerings"
 msgstr "Символы и подношения"
 
 #: src/features/seasonal-events/definitions/christmas.tsx:49
-#: src/features/seasonal-events/definitions/diwali.tsx:64
+#: src/features/seasonal-events/definitions/diwali.tsx:65
 #: src/features/seasonal-events/definitions/halloween.tsx:46
-#: src/features/seasonal-events/definitions/holi.tsx:56
+#: src/features/seasonal-events/definitions/holi.tsx:64
 #: src/features/seasonal-events/definitions/valentines.tsx:46
 msgid "Symbols and rituals"
 msgstr "Символы и ритуалы"
@@ -1907,7 +1912,7 @@ msgstr "Символы и ритуалы"
 msgid "Symbols of luck"
 msgstr "Символы удачи"
 
-#: src/features/dashboard/ui/view-indicator.tsx:37
+#: src/features/dashboard/ui/view-indicator.tsx:43
 msgid "temperature"
 msgstr "температура"
 
@@ -1934,7 +1939,7 @@ msgstr "Праздник вырос из древнего Самайна... и �
 msgid "The colour change in autumn leaves isn’t new pigment appearing — it’s the green chlorophyll withdrawing, revealing yellows and oranges that were there all along."
 msgstr "Изменение цвета осенних листьев — это не появление нового пигмента: зелёный хлорофилл уходит, открывая жёлтые и оранжевые тона, которые были там всегда."
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:43
+#: src/features/seasonal-events/definitions/black-hole.tsx:50
 msgid "The dark center is the event horizon silhouette, while the bright ring is light from superheated material in the accretion flow around it."
 msgstr "Тёмный центр — это силуэт горизонта событий, а яркое кольцо — свет от раскалённого вещества в потоке аккреции вокруг него."
 
@@ -1950,11 +1955,11 @@ msgstr "Эта-Аквариды и Орионид — потоки-близне�
 msgid "The Eta Aquariids are a major meteor shower formed from the debris of Halley’s Comet."
 msgstr "Эта-Акварииды — крупный метеорный поток, образованный частицами кометы Галлея."
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:46
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:49
 msgid "The event unfolds gradually, often lasting several hours from beginning to end."
 msgstr "Явление развивается постепенно и часто длится несколько часов от начала до конца."
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:96
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:99
 msgid "The exact shade of red depends on what's in Earth's atmosphere at the time. After major volcanic eruptions, the Moon can turn an especially dark, almost brownish red."
 msgstr "Точный оттенок красного зависит от того, что в данный момент находится в атмосфере Земли. После крупных вулканических извержений Луна может приобрести особенно тёмный, почти коричневато-красный цвет."
 
@@ -1963,11 +1968,11 @@ msgstr "Точный оттенок красного зависит от тог�
 msgid "The expected type of weather is {0}."
 msgstr "Ожидаемый тип погоды — {0}."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:49
+#: src/features/seasonal-events/definitions/hanukkah.tsx:50
 msgid "The festival commemorates the rededication of the Second Temple in Jerusalem."
 msgstr "Праздник посвящён повторному освящению Второго Храма в Иерусалиме."
 
-#: src/features/seasonal-events/definitions/diwali.tsx:90
+#: src/features/seasonal-events/definitions/diwali.tsx:91
 msgid "The festival is also one of the biggest shopping seasons in India, with markets staying open late and fireworks continuing well past midnight."
 msgstr "Праздник — также один из самых крупных торговых сезонов в Индии: рынки работают допоздна, а фейерверки продолжаются далеко за полночь."
 
@@ -1975,7 +1980,7 @@ msgstr "Праздник — также один из самых крупных 
 msgid "The first Earth Day, held in 1970, grew out of environmental activism and nationwide teach-ins across the United States."
 msgstr "Первый День Земли, проведённый в 1970 году, вырос из экологического активизма и общенациональных образовательных акций в США."
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:67
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:69
 msgid "The first meal of Eid, eaten after a month of fasting, carries a significance that's hard to overstate — it's often dates and something sweet, shared before the morning prayer."
 msgstr "Первая трапеза Ид, съеденная после месяца поста, имеет значение, которое трудно переоценить — обычно это финики и что-то сладкое, разделённое до утренней молитвы."
 
@@ -1983,7 +1988,7 @@ msgstr "Первая трапеза Ид, съеденная после меся
 msgid "The Geminids are one of the strongest and most reliable meteor showers of the year, appearing each December with frequent, bright meteors."
 msgstr "Геминиды — один из самых сильных и надёжных... метеорных потоков года; они появляются каждый декабрь и часто дают яркие метеоры."
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:43
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:53
 msgid "The holiday commemorates the story of Ibrahim and his willingness to sacrifice in obedience to God."
 msgstr "Праздник напоминает историю Ибрахима и его готовность принести жертву в послушании Богу."
 
@@ -2052,11 +2057,11 @@ msgstr "Максимальная скорость ветра составит {0
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "Максимальная скорость ветра составит {0} миль в час."
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:59
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:69
 msgid "The meat from the sacrifice is traditionally divided into three equal parts: one for the family, one for friends and neighbours, and one for those in need."
 msgstr "Мясо от жертвоприношения традиционно делится на три равные части: одна — для семьи, другая — для друзей и соседей, третья — для нуждающихся."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:81
+#: src/features/seasonal-events/definitions/hanukkah.tsx:82
 msgid "The menorah is placed in a window or doorway so the light faces outward — the tradition is specifically about making the flames visible to passersby."
 msgstr "Менора устанавливается в окне или дверном проёме так, чтобы свет был обращён наружу — традиция специально предполагает, что пламя должно быть видно прохожим."
 
@@ -2086,7 +2091,7 @@ msgstr "Новый год приходит не сразу — он перека
 msgid "The next potential Leonid storm window is in the 2030s, when Earth is expected to pass through a particularly dense ribbon of Tempel–Tuttle debris."
 msgstr "Следующее потенциальное окно шторма Леонид — в 2030-х годах, когда Земля должна пройти сквозь особенно плотную полосу обломков кометы Темпеля–Таттла."
 
-#: src/features/seasonal-events/definitions/holi.tsx:59
+#: src/features/seasonal-events/definitions/holi.tsx:67
 msgid "The night before Holi features Holika Dahan, a ceremonial bonfire that symbolises the passing of winter and the renewal of life."
 msgstr "Накануне Холи проводят Холика Дахан — церемониальный кост...ёр, символизирующий уход зимы и обновление жизни."
 
@@ -2102,7 +2107,7 @@ msgstr "Старая традиция ставить яйцо вертикаль
 msgid "The oldest known Valentine is a fifteenth-century poem, written from a cell in the Tower of London — a love letter composed under the worst possible circumstances."
 msgstr "Старейшая из известных валентинок — стихотворение XV века, написанное из камеры в Тауэре, — любовное письмо, составленное в наихудших возможных обстоятельствах."
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:76
+#: src/features/seasonal-events/definitions/black-hole.tsx:83
 msgid "The original image was not a conventional photograph. It was computed from synchronized radio data recorded by observatories around Earth."
 msgstr "Оригинальное изображение не было обычной фотографией. Оно было вычислено из синхронизированных радиоданных, записанных обсерваториями по всему миру."
 
@@ -2170,7 +2175,7 @@ msgstr "Поток частиц, создающий Квадрантиды, не
 msgid "The summer solstice marks the longest day of the year, when the sun reaches its highest path across the sky."
 msgstr "Летнее солнцестояние — самый длинный день года, когда солнце проходит по самой высокой дуге в небе."
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:82
+#: src/features/seasonal-events/definitions/black-hole.tsx:89
 msgid "The target was M87*, a black hole with a mass of billions of Suns, located about 55 million light-years away."
 msgstr "Целью была M87* — чёрная дыра с массой в миллиарды солнц, расположенная примерно в 55 миллионах световых лет от нас."
 
@@ -2235,7 +2240,7 @@ msgstr "Обычно это мягкий поток, который вознаг
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "Пик приходится на начало мая, и лучше всего они видны в... южном полушарии, хотя и северное небо тоже ловит свою долю следов."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:136
+#: src/features/settings/ui/sections/integrations-settings.tsx:138
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "Срок входа в этот аккаунт истек. Подключите его снова."
 
@@ -2243,11 +2248,11 @@ msgstr "Срок входа в этот аккаунт истек. Подклю�
 msgid "This makes the period of strongest activity short, but it can be especially spectacular."
 msgstr "Из-за этого период максимальной активности короткий, но может быть особенно впечатляющим."
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:59
+#: src/features/seasonal-events/definitions/black-hole.tsx:66
 msgid "This observation gave direct visual evidence of extreme spacetime curvature near a supermassive black hole and strongly matched the predictions of general relativity."
 msgstr "Это наблюдение дало прямые визуальные доказательства экстремального искривления пространства-времени вблизи сверхмассивной чёрной дыры и полностью подтвердило предсказания общей теории относительности."
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:79
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:82
 msgid "This same atmospheric filtering that produces red sunsets gives the Moon its copper and crimson tones during totality."
 msgstr "То же атмосферное рассеяние, которое даёт красные закаты, при полной фазе окрашивает Луну в медные и багряные тона."
 
@@ -2255,11 +2260,11 @@ msgstr "То же атмосферное рассеяние, которое да
 msgid "This shower’s radiant stays too low while your sky is dark for a useful viewing window on this night."
 msgstr "В тёмное время этой ночи радиант потока остаётся слишком низко для подходящих условий наблюдения."
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:66
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:76
 msgid "This three-way split is central to the holiday's meaning — the act of giving is built directly into the ritual itself."
 msgstr "Это тройное разделение занимает центральное место в смысле праздника — акт дарения встроен непосредственно в сам ритуал."
 
-#: src/features/weather/ui/details/detail-shell.tsx:246
+#: src/features/weather/ui/details/detail-shell.tsx:247
 msgid "Thu {hour}"
 msgstr "Чт {hour}"
 
@@ -2279,7 +2284,7 @@ msgstr "гроза с небольшим градом"
 msgid "Thursday"
 msgstr "Четверг"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:131
+#: src/features/settings/ui/sections/daily-art-settings.tsx:126
 msgid "Tick the styles you want to see. At least one always stays on."
 msgstr "Отметьте стили, которые хотите видеть. Хотя бы один всегда остаётся включённым."
 
@@ -2332,7 +2337,7 @@ msgstr "Полное солнечное затмение"
 msgid "Traditional stories of the monster Nian are said to have inspired the use of loud sounds, firecrackers, and the colour red as symbols of protection and good fortune."
 msgstr "Считается, что истории о чудовище Нянь вдохновили... фейерверки, громкий шум и красный цвет как символы защиты и удачи."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:62
+#: src/features/seasonal-events/definitions/hanukkah.tsx:63
 msgid "Traditions"
 msgstr "Традиции"
 
@@ -2340,13 +2345,13 @@ msgstr "Традиции"
 msgid "Traditions such as Nowruz continue to celebrate themes of renewal on or around the equinox."
 msgstr "Традиции вроде Навруза продолжают праздновать обновление в день равноденствия или рядом с ним."
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:71
+#: src/features/integrations/ui/google-reconnect-notice.tsx:78
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:56
 #: src/features/settings/ui/initialisation.tsx:252
 msgid "Try again"
 msgstr "Попробовать снова"
 
-#: src/features/weather/ui/details/detail-shell.tsx:238
+#: src/features/weather/ui/details/detail-shell.tsx:239
 msgid "Tue {hour}"
 msgstr "Вт {hour}"
 
@@ -2387,7 +2392,7 @@ msgstr "Вредное для чувствительных групп"
 msgid "unknown conditions"
 msgstr "неизвестные условия"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:89
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:92
 msgid "Unlike a solar eclipse, a lunar eclipse needs no special equipment — you just look up. The whole event unfolds over several hours, visible to anyone on the nightside of Earth."
 msgstr "В отличие от солнечного затмения, лунное не требует специального оборудования — нужно просто посмотреть вверх. Всё событие разворачивается на протяжении нескольких часов, видимое всем, кто находится на ночной стороне Земли."
 
@@ -2432,10 +2437,6 @@ msgstr "День святого Валентина отмечает привяз
 msgid "Very unhealthy"
 msgstr "Очень вредное"
 
-#: src/features/integrations/ui/agenda-event.tsx:97
-msgid "View source event"
-msgstr "Открыть исходное событие"
-
 #: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:69
 msgid "Viewing from your location"
 msgstr "Наблюдение из вашего местоположения"
@@ -2452,7 +2453,7 @@ msgstr "жесткие дождевые ливни"
 msgid "Visibility"
 msgstr "Видимость"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:123
+#: src/features/settings/ui/sections/daily-art-settings.tsx:118
 msgid "Vivid"
 msgstr "Яркие"
 
@@ -2464,7 +2465,7 @@ msgstr "Ожидание данных карты"
 msgid "Ways to observe"
 msgstr "Как наблюдать"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:36
+#: src/features/settings/ui/sections/integrations-settings.tsx:37
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "Не удалось подключить аккаунт календаря. Повторите попытку."
 
@@ -2476,11 +2477,11 @@ msgstr "Нам не удалось подключиться к службе ге
 msgid "We couldn't reach the weather service. Please check your internet connection and try again."
 msgstr "Не удалось подключиться к службе погоды. Проверьте интернет-соединение и попробуйте снова."
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:43
+#: src/features/integrations/ui/google-reconnect-notice.tsx:49
 msgid "We couldn’t reconnect your calendar."
 msgstr "Не удалось снова подключить календарь."
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:36
+#: src/features/integrations/ui/google-reconnect-notice.tsx:39
 msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
 msgstr "Теперь вход в Google выполняется через Chrome — так безопаснее. Подключитесь заново один раз, чтобы вернуть события."
 
@@ -2488,7 +2489,7 @@ msgstr "Теперь вход в Google выполняется через Chrome
 msgid "Weather"
 msgstr "Погода"
 
-#: src/features/settings/ui/sections/about-settings.tsx:14
+#: src/features/settings/ui/sections/about-settings.tsx:18
 msgid "Weather data by Open-Meteo"
 msgstr "Данные о погоде от Open-Meteo"
 
@@ -2508,11 +2509,11 @@ msgstr "Данные о погоде не удалось загрузить из
 msgid "Weather data couldn't be loaded for this location. Please check your location settings and try again."
 msgstr "Не удалось загрузить данные о погоде для этого местоположения. Проверьте настройки местоположения и попробуйте снова."
 
-#: src/features/settings/ui/sections/about-settings.tsx:57
+#: src/features/settings/ui/sections/about-settings.tsx:61
 msgid "Weather Please uses the following third-party data sources and location services."
 msgstr "Weather Please использует следующие сторонние источники данных и службы определения местоположения."
 
-#: src/features/weather/ui/details/detail-shell.tsx:242
+#: src/features/weather/ui/details/detail-shell.tsx:243
 msgid "Wed {hour}"
 msgstr "Ср {hour}"
 
@@ -2524,7 +2525,7 @@ msgstr "Среда"
 msgid "What it feels like"
 msgstr "Как это ощущается"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:40
+#: src/features/seasonal-events/definitions/black-hole.tsx:47
 msgid "What you are seeing"
 msgstr "Что вы видите"
 
@@ -2540,7 +2541,7 @@ msgstr "Когда это происходит, скорость метеоро�
 msgid "Whether your night air is warm or cool, a comfortable place to sit or lie back makes the experience far more enjoyable."
 msgstr "Будь ночной воздух тёплым или прохладным, удобное место, чтобы сидеть или лежать, сделает впечатление гораздо приятнее."
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:62
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:65
 msgid "While eclipses were once viewed as omens, today they are widely appreciated as shared moments of skywatching and wonder."
 msgstr "Если раньше затмения считали знамениями, то сегодня их широко воспринимают как общий момент наблюдения неба и удивления."
 
@@ -2548,11 +2549,11 @@ msgstr "Если раньше затмения считали знамениям
 msgid "Why it can storm"
 msgstr "Почему бывает «буря»"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:56
+#: src/features/seasonal-events/definitions/black-hole.tsx:63
 msgid "Why it matters"
 msgstr "Почему это важно"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:69
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:72
 msgid "Why it turns red"
 msgstr "Почему она краснеет"
 
@@ -2560,7 +2561,7 @@ msgstr "Почему она краснеет"
 msgid "Why the peak is brief"
 msgstr "Почему пик краток"
 
-#: src/features/dashboard/ui/view-indicator.tsx:38
+#: src/features/dashboard/ui/view-indicator.tsx:44
 msgid "wind"
 msgstr "ветер"
 
@@ -2570,7 +2571,7 @@ msgstr "ветер"
 msgid "Wind"
 msgstr "Ветер"
 
-#: src/features/weather/ui/details/detail-shell.tsx:130
+#: src/features/weather/ui/details/detail-shell.tsx:131
 msgid "Wind is making it feel cooler than the measured temperature right now."
 msgstr "Ветер сейчас делает ощущаемую температуру ниже измеренной."
 
@@ -2579,19 +2580,19 @@ msgstr "Ветер сейчас делает ощущаемую температ
 msgid "Winter Solstice"
 msgstr "Зимнее солнцестояние"
 
-#: src/features/seasonal-events/definitions/holi.tsx:75
+#: src/features/seasonal-events/definitions/holi.tsx:83
 msgid "Within minutes of stepping outside, everyone looks the same — drenched head to toe in colour, impossible to tell apart."
 msgstr "Через несколько минут после выхода на улицу все выглядят одинаково — с головы до ног залитые краской, неотличимые друг от друга."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:60
+#: src/features/settings/ui/sections/integrations-settings.tsx:61
 msgid "Work"
 msgstr "Работа"
 
-#: src/features/settings/ui/review-prompt.tsx:32
+#: src/features/settings/ui/review-prompt.tsx:33
 msgid "Would you like to leave a review?"
 msgstr "Хотели бы вы оставить отзыв?"
 
-#: src/features/settings/ui/review-prompt.tsx:29
+#: src/features/settings/ui/review-prompt.tsx:30
 msgid "You've been using Weather Please for a while"
 msgstr "Вы используете Weather Please уже довольно долго"
 
@@ -2611,10 +2612,10 @@ msgstr "Ваше местоположение сейчас недоступно.
 msgid "Your message"
 msgstr "Ваше сообщение"
 
-#: src/pages/demo.tsx:521
+#: src/pages/demo.tsx:520
 msgid "Your new tab has a new look. Change it in settings"
 msgstr "У новой вкладки новый вид. Изменить его можно в настройках"
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:51
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:53
 msgid "Zakat al-Fitr, a form of charitable giving, is a central obligation of the day, ensuring that all can take part in the celebration."
 msgstr "Закят аль-Фитр, форма благотворительности, — центральная обя...занность дня, чтобы каждый мог принять участие в празднике."
