@@ -6,6 +6,8 @@ import type { CalendarEvent } from '../model/calendar-event'
 
 import { getDateTime } from '../../../shared/lib/time'
 
+const MINUTES_PER_DAY = 24 * 60
+
 export type DayGroup = {
 	date: Temporal.PlainDate
 	events: CalendarEvent[]
@@ -63,11 +65,26 @@ export const getEventTimeLabel = ({
 	)
 }
 
-export const formatDurationLabel = (
-	startTimestamp: number,
-	endTimestamp: number,
-): ReactNode => {
-	const totalMinutes = Math.round((endTimestamp - startTimestamp) / 60_000)
+// Hours stop meaning much after a day, so longer events are rounded to days.
+export const formatDurationLabel = ({
+	event,
+	locale,
+}: Readonly<{
+	event: CalendarEvent
+	locale: string
+}>): ReactNode => {
+	const totalMinutes = Math.round(
+		(event.endTimestamp - event.startTimestamp) / 60_000,
+	)
+
+	if (totalMinutes >= MINUTES_PER_DAY) {
+		return new Intl.NumberFormat(locale, {
+			style: 'unit',
+			unit: 'day',
+			unitDisplay: 'long',
+		}).format(Math.round(totalMinutes / MINUTES_PER_DAY))
+	}
+
 	const hours = Math.floor(totalMinutes / 60)
 	const minutes = totalMinutes % 60
 

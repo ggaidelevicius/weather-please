@@ -44,7 +44,7 @@ export const AgendaEvent = ({
 			<span className="block truncate text-[13px] leading-4.5 text-(--muted-text) tabular-nums">
 				{getEventTimeLabel({ event, locale, now })}
 				{event.isAllDay ? null : (
-					<>, {formatDurationLabel(event.startTimestamp, event.endTimestamp)}</>
+					<>, {formatDurationLabel({ event, locale })}</>
 				)}
 			</span>
 		</>

@@ -94,6 +94,35 @@ it('groups tomorrow by the viewer calendar date across a daylight-saving change'
 	expect(screen.getByRole('listitem')).toHaveTextContent('9:30 AM, 1h')
 })
 
+it.each([
+	{ expected: '23h 30m', hours: 23.5, locale: 'en-US' },
+	{ expected: '1 day', hours: 24, locale: 'en-US' },
+	{ expected: '2 days', hours: 46, locale: 'en-US' },
+	{ expected: '13 days', hours: 302, locale: 'en-US' },
+	{ expected: '13 Tage', hours: 302, locale: 'de' },
+])(
+	'shows an event lasting $hours hours as $expected',
+	({ expected, hours, locale }) => {
+		const startTimestamp = NOW + 1_800_000
+		render(
+			<UpcomingEvents
+				{...createProps()}
+				events={[
+					createEvent({
+						endTimestamp: startTimestamp + hours * 3_600_000,
+						startTimestamp,
+					}),
+				]}
+				locale={locale}
+			/>,
+		)
+
+		expect(screen.getByRole('listitem').textContent).toMatch(
+			new RegExp(`, ${expected}$`),
+		)
+	},
+)
+
 it('fades the end of the list only while there is more below', () => {
 	const { container } = render(<UpcomingEvents {...createProps()} />)
 	const scroller = container.querySelector('.overflow-y-auto')
