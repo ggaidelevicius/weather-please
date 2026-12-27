@@ -13,7 +13,6 @@ import type { SeasonalDaySettings } from '../seasonal-day-badge'
 export type ForecastLayoutProps = {
 	accounts: CalendarAccountSummary[]
 	days: Data
-	delay: number
 	events: CalendarEvent[]
 	identifier: TileIdentifier
 	locale: string

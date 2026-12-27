@@ -7,6 +7,7 @@ import type { CalendarEvent } from '../model/calendar-event'
 
 import { BlurredMargin } from '../../../shared/ui/blurred-margin'
 import { ContainedScroller } from '../../../shared/ui/contained-scroller'
+import { LAYOUT_FADE } from '../../../shared/ui/layout-fade'
 import { EventAgenda } from './event-agenda'
 
 // Runs down the right on wide screens and across the top on narrow ones. The
@@ -36,22 +37,24 @@ export const UpcomingEvents = ({
 		<motion.div
 			animate={isVisible ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
 			aria-hidden={!isVisible}
-			className="relative z-10 flex max-h-[45vh] flex-col gap-6 px-6 pt-6 text-sm leading-4.75 text-white/94 [--muted-text:rgb(255_255_255/0.84)] max-lg:in-[body:has([data-weather-alerts])]:pt-21 lg:h-full lg:max-h-none lg:pb-22"
+			className="relative z-10 flex max-h-[45vh] flex-col px-6 pt-6 text-sm leading-4.75 text-white/94 [--muted-text:rgb(255_255_255/0.84)] max-lg:in-[body:has([data-weather-alerts])]:pt-21 lg:h-full lg:max-h-none lg:pb-22"
 			inert={!isVisible}
-			initial={{ opacity: 0, x: 8 }}
+			initial={false}
 			transition={{ duration: 0.25, ease: 'easeOut' }}
 		>
-			{notice ? (
-				<div className="pointer-events-auto lg:-ml-10">{notice}</div>
-			) : null}
-			<ContainedScroller>
-				<EventAgenda
-					accounts={accounts}
-					events={events}
-					locale={locale}
-					now={now}
-				/>
-			</ContainedScroller>
+			<motion.div {...LAYOUT_FADE} className="flex min-h-0 flex-col gap-6">
+				{notice ? (
+					<div className="pointer-events-auto lg:-ml-10">{notice}</div>
+				) : null}
+				<ContainedScroller>
+					<EventAgenda
+						accounts={accounts}
+						events={events}
+						locale={locale}
+						now={now}
+					/>
+				</ContainedScroller>
+			</motion.div>
 		</motion.div>
 	</div>
 )

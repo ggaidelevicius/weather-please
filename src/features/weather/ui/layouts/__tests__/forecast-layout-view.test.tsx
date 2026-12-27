@@ -204,7 +204,6 @@ const createProps = (): Omit<
 			wind: 32,
 		},
 	],
-	delay: 0,
 	events: [],
 	identifier: TileIdentifier.Day,
 	locale: 'en',

@@ -22,11 +22,6 @@ export const FORECAST_SURFACE_CLASS_NAME =
 export const BESIDE_EVENTS_CLASS_NAME =
 	'grid justify-items-center *:col-start-2 max-lg:grid-cols-[1fr_auto_1fr] lg:grid-cols-[minmax(0,1fr)_auto_minmax(20rem,1fr)]'
 
-export const FORECAST_ENTRANCE = {
-	animate: { opacity: 1, y: 0 },
-	initial: { opacity: 0, y: 8 },
-} as const
-
 export const getForecastDate = (day: number): Temporal.PlainDate =>
 	getDateTime({ timestamp: day * 1000 }).toPlainDate()
 

@@ -7,10 +7,10 @@ import { useCurrentMinute } from '../../../../shared/hooks/use-current-minute'
 import { getDateTime } from '../../../../shared/lib/time'
 import { BlurredMargin } from '../../../../shared/ui/blurred-margin'
 import { ContainedScroller } from '../../../../shared/ui/contained-scroller'
+import { LAYOUT_FADE } from '../../../../shared/ui/layout-fade'
 import { EventAgenda } from '../../../integrations/ui/event-agenda'
 import { WeatherGlyph } from '../weather-glyph'
 import {
-	FORECAST_ENTRANCE,
 	ForecastDayBadge,
 	ForecastDayName,
 	ForecastTemperatures,
@@ -19,7 +19,6 @@ import {
 export const SoftEdgeForecast = ({
 	accounts,
 	days,
-	delay,
 	events,
 	identifier,
 	locale,
@@ -32,7 +31,7 @@ export const SoftEdgeForecast = ({
 
 	return (
 		<motion.div
-			{...FORECAST_ENTRANCE}
+			{...LAYOUT_FADE}
 			className={clsx(
 				// The padding is the same on every side. The top also clears the weather
 				// alerts in the corner whenever there are any.
@@ -41,7 +40,6 @@ export const SoftEdgeForecast = ({
 				// scene still glows through the blur.
 				'text-sm leading-4.75 text-white/94 [--location-text:rgb(255_255_255/0.72)] [--muted-text:rgb(255_255_255/0.84)]',
 			)}
-			transition={{ delay, duration: 0.6, ease: 'easeOut' }}
 		>
 			{/* Phones scroll the whole column. Wider screens keep the forecast in view
 			and scroll only the calendar. */}

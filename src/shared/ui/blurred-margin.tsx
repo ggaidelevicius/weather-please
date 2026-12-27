@@ -3,6 +3,8 @@ import type { CSSProperties } from 'react'
 import { clsx } from 'clsx'
 import { motion } from 'framer-motion'
 
+import { LAYOUT_FADE } from './layout-fade'
+
 // Each layer is masked on its own, so the blur builds up gradually instead of
 // starting at a visible line. The layers also fade in one by one: a fade on
 // their parent would make it a backdrop root and hide the scene from the blur.
@@ -37,7 +39,11 @@ export const BlurredMargin = ({
 				initial={{ opacity: 0 }}
 				key={index}
 				style={style}
-				transition={{ duration: 0.4, ease: 'easeOut' }}
+				transition={
+					isRounded
+						? { duration: 0.4, ease: 'easeOut' }
+						: LAYOUT_FADE.transition
+				}
 			/>
 		))}
 	</div>

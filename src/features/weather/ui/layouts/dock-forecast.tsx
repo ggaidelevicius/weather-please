@@ -3,10 +3,10 @@ import { motion } from 'framer-motion'
 
 import type { ForecastLayoutProps } from './forecast-layout-types'
 
+import { LAYOUT_FADE } from '../../../../shared/ui/layout-fade'
 import { WeatherGlyph } from '../weather-glyph'
 import {
 	BESIDE_EVENTS_CLASS_NAME,
-	FORECAST_ENTRANCE,
 	FORECAST_SURFACE_CLASS_NAME,
 	ForecastDayBadge,
 	ForecastDayName,
@@ -15,7 +15,6 @@ import {
 
 export const DockForecast = ({
 	days,
-	delay,
 	events,
 	identifier,
 	locale,
@@ -33,50 +32,59 @@ export const DockForecast = ({
 				: ['flex justify-center', getCornerClearance(days.length)],
 		)}
 	>
-		<motion.ul
-			{...FORECAST_ENTRANCE}
-			className={clsx(
-				'pointer-events-auto grid gap-y-5.5 rounded-[18px] px-2 py-2.25 text-[13.5px] leading-4.5 text-white select-none',
-				FORECAST_SURFACE_CLASS_NAME,
-				getColumns(days.length),
-			)}
-			transition={{ delay, duration: 0.6, ease: 'easeOut' }}
-		>
-			{days.map((day) => (
-				<li
-					className={clsx(
-						'relative flex items-center gap-1.5 border-white/8 px-2 sm:gap-2.25 sm:px-3.5',
-						days.length <= 5
-							? 'sm:not-first:border-l'
-							: days.length <= 7
-								? 'xl:not-first:border-l'
-								: '2xl:not-first:border-l',
-					)}
-					key={day.day}
-				>
-					<WeatherGlyph className="size-7.5" code={day.description} />
-					<div className="min-w-14">
-						<p className="font-medium whitespace-nowrap">
-							<ForecastDayName
-								day={day.day}
-								identifier={identifier}
-								locale={locale}
+		<div className="pointer-events-auto relative">
+			{/* A fade around the panel would stop it blurring the scene, so the panel
+			and its contents each have their own. */}
+			<motion.div
+				{...LAYOUT_FADE}
+				className={clsx(
+					'absolute inset-0 rounded-[18px]',
+					FORECAST_SURFACE_CLASS_NAME,
+				)}
+			/>
+			<motion.ul
+				{...LAYOUT_FADE}
+				className={clsx(
+					'grid gap-y-5.5 px-2 py-2.25 text-[13.5px] leading-4.5 text-white select-none',
+					getColumns(days.length),
+				)}
+			>
+				{days.map((day) => (
+					<li
+						className={clsx(
+							'relative flex items-center gap-1.5 border-white/8 px-2 sm:gap-2.25 sm:px-3.5',
+							days.length <= 5
+								? 'sm:not-first:border-l'
+								: days.length <= 7
+									? 'xl:not-first:border-l'
+									: '2xl:not-first:border-l',
+						)}
+						key={day.day}
+					>
+						<WeatherGlyph className="size-7.5" code={day.description} />
+						<div className="min-w-14">
+							<p className="font-medium whitespace-nowrap">
+								<ForecastDayName
+									day={day.day}
+									identifier={identifier}
+									locale={locale}
+								/>
+							</p>
+							<ForecastTemperatures
+								className="gap-1.5"
+								day={day}
+								temperatureUnit={temperatureUnit}
 							/>
-						</p>
-						<ForecastTemperatures
-							className="gap-1.5"
-							day={day}
-							temperatureUnit={temperatureUnit}
+						</div>
+						<ForecastDayBadge
+							className="absolute -top-5.5 right-2 sm:right-3.5"
+							day={day.day}
+							settings={seasonalDaySettings}
 						/>
-					</div>
-					<ForecastDayBadge
-						className="absolute -top-5.5 right-2 sm:right-3.5"
-						day={day.day}
-						settings={seasonalDaySettings}
-					/>
-				</li>
-			))}
-		</motion.ul>
+					</li>
+				))}
+			</motion.ul>
+		</div>
 	</div>
 )
 

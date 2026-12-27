@@ -65,6 +65,7 @@ import { useCurrentMinute } from '../shared/hooks/use-current-minute'
 import { Alert } from '../shared/ui/alert'
 import { AlertVariant } from '../shared/ui/alert-variant'
 import { Button } from '../shared/ui/button'
+import { LAYOUT_FADE } from '../shared/ui/layout-fade'
 import { RingLoader } from '../shared/ui/loader'
 import { PromoPill } from '../shared/ui/promo-pill'
 
@@ -383,7 +384,7 @@ const WeatherDashboard = () => {
 							}}
 							className="pointer-events-none absolute inset-0 z-1 overflow-hidden"
 							initial={{ opacity: 0 }}
-							transition={{ duration: 0.6, ease: 'easeOut' }}
+							transition={LAYOUT_FADE.transition}
 						>
 							<CaptionShadow />
 						</motion.div>
@@ -418,7 +419,6 @@ const WeatherDashboard = () => {
 							<ForecastLayoutView
 								accounts={calendarAccounts}
 								days={forecastDays}
-								delay={entranceDelay}
 								events={visibleEvents}
 								identifier={config.identifier}
 								layout={config.dashboardLayout}

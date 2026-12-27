@@ -11,7 +11,9 @@ html[data-weather-please-app] body {
 	overscroll-behavior: none;
 }
 
-@import 'tailwindcss';
+/* Read class names from src only. The extension builds in a Git-ignored folder,
+   where Tailwind would otherwise read all of node_modules too. */
+@import 'tailwindcss' source('..');
 
 @theme {
 	--animate-hero-cursor: hero-cursor 3s ease-in-out both;

@@ -163,7 +163,6 @@ const HeroDashboard = ({ forecast }: Readonly<{ forecast: Data }>) => {
 					...day,
 					day: today.add({ days: index }).startOfDay().epochMilliseconds / 1000,
 				}))}
-				delay={0}
 				events={events.filter(({ id }) => HERO_EVENT_IDS.has(id))}
 				identifier={TileIdentifier.Day}
 				locale="en"

@@ -5,10 +5,10 @@ import type { ForecastLayoutProps } from './forecast-layout-types'
 
 import { useCurrentMinute } from '../../../../shared/hooks/use-current-minute'
 import { getDateTime } from '../../../../shared/lib/time'
+import { LAYOUT_FADE } from '../../../../shared/ui/layout-fade'
 import { WeatherGlyph } from '../weather-glyph'
 import {
 	BESIDE_EVENTS_CLASS_NAME,
-	FORECAST_ENTRANCE,
 	FORECAST_SURFACE_CLASS_NAME,
 	ForecastDayBadge,
 	ForecastDayName,
@@ -17,7 +17,6 @@ import {
 
 export const ClockForecast = ({
 	days,
-	delay,
 	events,
 	identifier,
 	locale,
@@ -35,15 +34,20 @@ export const ClockForecast = ({
 					: 'flex justify-center',
 			)}
 		>
-			<motion.div
-				{...FORECAST_ENTRANCE}
-				className={clsx(
-					'pointer-events-auto flex flex-col items-center gap-8 rounded-[22px] px-4 py-4.5 text-sm leading-4.75 text-white select-none lg:flex-row lg:gap-0 lg:pr-3 lg:pl-7',
-					FORECAST_SURFACE_CLASS_NAME,
-				)}
-				transition={{ delay, duration: 0.6, ease: 'easeOut' }}
-			>
-				<div className="border-white/8 max-lg:text-center lg:border-r lg:pr-7">
+			<div className="pointer-events-auto relative flex flex-col items-center gap-8 px-4 py-4.5 text-sm leading-4.75 text-white select-none lg:flex-row lg:gap-0 lg:pr-3 lg:pl-7">
+				{/* A fade around the panel would stop it blurring the scene, so the panel
+				and its contents each have their own. */}
+				<motion.div
+					{...LAYOUT_FADE}
+					className={clsx(
+						'absolute inset-0 rounded-[22px]',
+						FORECAST_SURFACE_CLASS_NAME,
+					)}
+				/>
+				<motion.div
+					{...LAYOUT_FADE}
+					className="relative border-white/8 max-lg:text-center lg:border-r lg:pr-7"
+				>
 					<time
 						className="block text-[34px] leading-10 tracking-[-0.035em] whitespace-nowrap tabular-nums"
 						dateTime={now.toPlainTime().toString({ smallestUnit: 'minute' })}
@@ -60,8 +64,11 @@ export const ClockForecast = ({
 							weekday: 'long',
 						})}
 					</p>
-				</div>
-				<ul className="flex flex-wrap justify-center gap-y-8 lg:pl-3">
+				</motion.div>
+				<motion.ul
+					{...LAYOUT_FADE}
+					className="flex flex-wrap justify-center gap-y-8 lg:pl-3"
+				>
 					{days.map((day) => (
 						<li
 							className="relative flex min-w-14.5 flex-col items-center px-1.5"
@@ -87,8 +94,8 @@ export const ClockForecast = ({
 							/>
 						</li>
 					))}
-				</ul>
-			</motion.div>
+				</motion.ul>
+			</div>
 		</div>
 	)
 }
