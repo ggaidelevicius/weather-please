@@ -89,13 +89,16 @@ const getTrimmedInset = ({
 		.join(' ')
 }
 
+// As coarse and as strong as the grain that `launchScene` draws over scenes.
 const GRAIN_IMAGE = `url("data:image/svg+xml,${encodeURIComponent(
-	'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="grain" color-interpolation-filters="sRGB"><feTurbulence baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" type="fractalNoise"/><feColorMatrix values="3 0 0 0 -1.2 3 0 0 0 -1.2 3 0 0 0 -1.2 0 0 0 0 0.04"/></filter><rect width="160" height="160" filter="url(#grain)"/></svg>',
+	'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="grain" color-interpolation-filters="sRGB"><feTurbulence baseFrequency="0.55" numOctaves="2" stitchTiles="stitch" type="fractalNoise"/><feColorMatrix values="2 0 0 0 -0.7 2 0 0 0 -0.7 2 0 0 0 -0.7 0 0 0 0 0.04"/></filter><rect width="160" height="160" filter="url(#grain)"/></svg>',
 )}")`
+
+const LIGHTEST_BLUR = { blur: 2, end: 1, start: 0.72 }
 
 const getLayers = (isRounded: boolean): CSSProperties[] => [
 	...[
-		{ blur: 2, end: 1, start: 0.72 },
+		LIGHTEST_BLUR,
 		{ blur: 5, end: 0.82, start: 0.56 },
 		{ blur: 12, end: 0.66, start: 0.4 },
 		{ blur: 26, end: 0.5, start: 0.22 },
@@ -112,9 +115,17 @@ const getLayers = (isRounded: boolean): CSSProperties[] => [
 			isRounded,
 		}),
 	},
-	// The blur also removes the scene's grain, which leaves visible colour bands in
-	// dark scenes, so the margin gets its own.
-	{ backgroundImage: GRAIN_IMAGE, maskImage: getEasedGradient({ isRounded }) },
+	// Even the lightest blur removes the scene's grain, which leaves a hard line
+	// and colour bands in dark scenes. So the margin's own grain appears exactly
+	// where the scene's disappears.
+	{
+		backgroundImage: GRAIN_IMAGE,
+		maskImage: getEasedGradient({
+			end: LIGHTEST_BLUR.end,
+			isRounded,
+			start: LIGHTEST_BLUR.start,
+		}),
+	},
 ]
 
 const ROUNDED_LAYERS = getLayers(true)
