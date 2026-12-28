@@ -1,6 +1,6 @@
 # Datenschutzrichtlinie für die Browsererweiterung „Weather Please“
 
-_Letzte Aktualisierung: 4. Dezember 2026_
+_Letzte Aktualisierung: 28. Dezember 2026_
 
 Diese Richtlinie erläutert, auf welche Daten die Browsererweiterung „Weather
 Please“ zugreift, wie sie diese Daten verwendet und schützt und welche
@@ -85,21 +85,23 @@ Chrome verwaltet die Anmeldung bei Google, hält Zugriffstoken im Arbeitsspeiche
 und erneuert sie bei Bedarf. Die Erweiterung erhält weder Ihr Google-Passwort
 noch ein Google-Aktualisierungstoken. Anfragen an Google verwenden HTTPS/TLS.
 
-Die Erweiterung hält Termindetails und Google-Zugriffstoken ausschließlich im
-Arbeitsspeicher. Sie speichert Ihre Kontokennung, Ihre E-Mail-Adresse und die
-gewählte Kategorie im lokalen Speicher der Erweiterung. Ihr Browserprofil und
-Ihr Betriebssystem schützen diesen Speicher. Analysen, Diagnoseberichte und
-Anwendungsprotokolle enthalten keine Google-Nutzerdaten.
+Die Erweiterung hält Google-Zugriffstoken ausschließlich im Arbeitsspeicher. Sie
+speichert die Details Ihrer anstehenden Termine, Ihre Kontokennung, Ihre
+E-Mail-Adresse und die gewählte Kategorie im lokalen Speicher der Erweiterung.
+Ihr Browserprofil und Ihr Betriebssystem schützen diesen Speicher. Termindetails
+werden gespeichert, damit ein neuer Tab sie sofort anzeigen kann, während er
+nach Änderungen sucht. Analysen, Diagnoseberichte und Anwendungsprotokolle
+enthalten keine Google-Nutzerdaten.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Aufbewahrung und Löschung
 
-Die Erweiterung verwirft Termindetails, wenn Sie die Seite schließen oder neu
-laden, wenn neue Daten sie ersetzen oder wenn Sie die Verbindung trennen. Wenn
-Sie die Verbindung in den Einstellungen der Erweiterung trennen, werden
-Kalenderanfragen beendet und die lokal gespeicherten Kontodaten gelöscht. Wenn
-Sie die Erweiterung entfernen, wird auch ihr lokaler Speicher gelöscht.
+Jedes Mal, wenn die Erweiterung Ihre Termine lädt, ersetzen sie die zuvor
+gespeicherten. Wenn Sie die Verbindung in den Einstellungen der Erweiterung
+trennen, werden Kalenderanfragen beendet und die gespeicherten Termine und
+Kontodaten gelöscht. Wenn Sie die Erweiterung entfernen, wird auch ihr lokaler
+Speicher gelöscht.
 
 Sie können den Zugriff außerdem unter
 [Verknüpfungen Ihres Google-Kontos](https://myaccount.google.com/connections)
@@ -119,9 +121,11 @@ einschließlich der Anforderungen zur eingeschränkten Nutzung.
 Sie können ein Microsoft-Outlook-Konto verbinden. Die Authentifizierung erfolgt
 direkt mit Microsoft über OAuth 2.0; wir sehen oder speichern Ihr Passwort nie.
 Die Erweiterung fordert nur Lesezugriff an und kann keine Termine ändern.
-Termine werden direkt von Microsoft abgerufen und lokal angezeigt. Token werden
-lokal gespeichert und beim Trennen gelöscht. Sie können den Zugriff zusätzlich
-in den Sicherheitseinstellungen Ihres Microsoft-Kontos widerrufen. Es gilt die
+Termine werden direkt von Microsoft abgerufen und in Ihrem Browser gespeichert,
+damit ein neuer Tab sie sofort anzeigen kann. Sie werden nicht an unsere Server
+übertragen oder dort gespeichert. Auch Token werden lokal gespeichert. Beim
+Trennen werden Termine und Token gelöscht. Sie können den Zugriff zusätzlich in
+den Sicherheitseinstellungen Ihres Microsoft-Kontos widerrufen. Es gilt die
 [Microsoft-Datenschutzerklärung](https://privacy.microsoft.com/privacystatement).
 
 ## 5. Verwendung anderer Informationen

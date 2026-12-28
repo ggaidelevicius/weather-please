@@ -1,6 +1,6 @@
 # Kebijakan Privasi Ekstensi Browser "Weather Please"
 
-_Terakhir diperbarui: 4 Desember 2026_
+_Terakhir diperbarui: 28 Desember 2026_
 
 Kebijakan ini menjelaskan data yang diakses ekstensi "Weather Please", cara data
 digunakan dan dilindungi, serta pilihan yang tersedia bagi Anda.
@@ -79,21 +79,22 @@ memori, dan memperbaruinya sesuai kebutuhan. Ekstensi tidak pernah menerima kata
 sandi Google Anda atau token refresh Google. Permintaan ke Google menggunakan
 HTTPS/TLS.
 
-Ekstensi menyimpan detail acara dan token akses Google hanya di memori. Pengenal
-akun, alamat email, dan kategori yang Anda pilih disimpan di penyimpanan lokal
-ekstensi yang dilindungi oleh profil browser dan sistem operasi Anda. Data
-pengguna Google tidak disertakan dalam analitik, laporan diagnostik, atau log
-aplikasi.
+Ekstensi menyimpan token akses Google hanya di memori. Detail acara mendatang,
+pengenal akun, alamat email, dan kategori yang Anda pilih disimpan di
+penyimpanan lokal ekstensi yang dilindungi oleh profil browser dan sistem
+operasi Anda. Detail acara disimpan agar tab baru dapat langsung menampilkannya
+sambil memeriksa perubahan. Data pengguna Google tidak disertakan dalam
+analitik, laporan diagnostik, atau log aplikasi.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Retensi dan penghapusan
 
-Ekstensi membuang detail acara saat Anda menutup atau memuat ulang halaman, saat
-data baru menggantikan data lama, atau saat Anda memutuskan koneksi. Jika Anda
-memutuskan koneksi di pengaturan ekstensi, ekstensi berhenti mengirim permintaan
-kalender dan menghapus informasi akun yang disimpan secara lokal. Menghapus
-ekstensi juga akan menghapus penyimpanan lokalnya.
+Setiap kali ekstensi memuat acara Anda, acara tersebut menggantikan acara yang
+disimpan sebelumnya. Jika Anda memutuskan koneksi di pengaturan ekstensi,
+ekstensi berhenti mengirim permintaan kalender serta menghapus acara dan
+informasi akun yang disimpan. Menghapus ekstensi juga akan menghapus penyimpanan
+lokalnya.
 
 Anda juga dapat mencabut akses di
 [Koneksi Akun Google](https://myaccount.google.com/connections), yang
@@ -110,8 +111,10 @@ termasuk persyaratan Penggunaan Terbatas.
 
 Anda juga dapat menghubungkan Outlook. Autentikasi dilakukan langsung dengan
 Microsoft melalui OAuth 2.0; kami tidak melihat atau menyimpan kata sandi. Akses
-hanya-baca, acara ditampilkan lokal, dan token lokal dihapus saat diputus. Akses
-juga dapat dicabut di Microsoft. Berlaku
+hanya-baca. Acara diambil langsung dari Microsoft dan disimpan di browser Anda
+agar tab baru dapat langsung menampilkannya. Acara tidak dikirim ke atau
+disimpan di server kami. Token juga disimpan secara lokal. Acara dan token
+dihapus saat koneksi diputus. Akses juga dapat dicabut di Microsoft. Berlaku
 [Pernyataan Privasi Microsoft](https://privacy.microsoft.com/privacystatement).
 
 ## 5. Penggunaan informasi lain

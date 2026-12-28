@@ -1,6 +1,6 @@
 # Informativa sulla privacy dell’estensione "Weather Please"
 
-_Ultimo aggiornamento: 4 dicembre 2026_
+_Ultimo aggiornamento: 28 dicembre 2026_
 
 Questa informativa spiega a quali dati accede l’estensione "Weather Please",
 come li usa e protegge e quali scelte sono disponibili.
@@ -80,23 +80,23 @@ Chrome gestisce l’accesso a Google, conserva i token di accesso in memoria e l
 rinnova quando necessario. L’estensione non riceve mai la tua password Google né
 un token di aggiornamento di Google. Le richieste a Google usano HTTPS/TLS.
 
-L’estensione conserva i dettagli degli eventi e i token di accesso di Google
-solo in memoria. Salva l’identificatore dell’account, l’indirizzo e-mail e la
-categoria scelta nello spazio di archiviazione locale dell’estensione, protetto
-dal profilo del browser e dal sistema operativo. I dati utente di Google non
-compaiono nelle analisi, nei rapporti di diagnostica o nei registri
-dell’applicazione.
+L’estensione conserva i token di accesso di Google solo in memoria. Salva i
+dettagli dei prossimi eventi, l’identificatore dell’account, l’indirizzo e-mail
+e la categoria scelta nello spazio di archiviazione locale dell’estensione,
+protetto dal profilo del browser e dal sistema operativo. I dettagli degli
+eventi vengono salvati affinché una nuova scheda possa mostrarli subito mentre
+verifica se ci sono modifiche. I dati utente di Google non compaiono nelle
+analisi, nei rapporti di diagnostica o nei registri dell’applicazione.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Conservazione ed eliminazione
 
-L’estensione elimina i dettagli degli eventi quando chiudi o ricarichi la
-pagina, quando nuovi dati li sostituiscono o quando scolleghi l’account. Se
-scolleghi l’account nelle impostazioni dell’estensione, le richieste al
-calendario si interrompono e i dati dell’account salvati in locale vengono
-eliminati. Se rimuovi l’estensione, viene eliminato anche il suo spazio di
-archiviazione locale.
+Ogni volta che l’estensione carica i tuoi eventi, questi sostituiscono quelli
+salvati in precedenza. Se scolleghi l’account nelle impostazioni
+dell’estensione, le richieste al calendario si interrompono e gli eventi e i
+dati dell’account salvati vengono eliminati. Se rimuovi l’estensione, viene
+eliminato anche il suo spazio di archiviazione locale.
 
 Puoi revocare l’accesso nelle
 [connessioni dell’Account Google](https://myaccount.google.com/connections),
@@ -112,8 +112,11 @@ inclusi i requisiti di Utilizzo limitato.
 
 Puoi collegare Outlook. L’autenticazione avviene direttamente con Microsoft
 tramite OAuth 2.0; non vediamo né conserviamo la password. L’accesso è di sola
-lettura, gli eventi sono mostrati localmente e i token locali vengono eliminati
-alla disconnessione. Puoi revocare l’accesso anche da Microsoft. Si applica
+lettura. Gli eventi vengono ottenuti direttamente da Microsoft e salvati nel tuo
+browser affinché una nuova scheda possa mostrarli subito. Non vengono trasmessi
+ai nostri server né conservati su di essi. Anche i token sono salvati in locale.
+Eventi e token vengono eliminati alla disconnessione. Puoi revocare l’accesso
+anche da Microsoft. Si applica
 l’[Informativa Microsoft](https://privacy.microsoft.com/privacystatement).
 
 ## 5. Uso di altre informazioni

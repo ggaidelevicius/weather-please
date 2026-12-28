@@ -1,6 +1,6 @@
 # Politique de confidentialité de l’extension « Weather Please »
 
-_Dernière mise à jour : 4 décembre 2026_
+_Dernière mise à jour : 28 décembre 2026_
 
 Cette politique explique les données auxquelles l’extension « Weather Please »
 accède, leur utilisation et leur protection, ainsi que vos choix.
@@ -85,23 +85,24 @@ renouvelle si nécessaire. L’extension ne reçoit jamais votre mot de passe Go
 ni de jeton d’actualisation Google. Les requêtes adressées à Google utilisent
 HTTPS/TLS.
 
-L’extension conserve les détails des événements et les jetons d’accès Google
-uniquement en mémoire. Elle enregistre l’identifiant de votre compte, votre
-adresse e-mail et la catégorie choisie dans le stockage local de l’extension,
-protégé par votre profil de navigateur et votre système d’exploitation. Les
-données utilisateur Google ne figurent ni dans les analyses, ni dans les
-rapports de diagnostic, ni dans les journaux de l’application.
+L’extension conserve les jetons d’accès Google uniquement en mémoire. Elle
+enregistre les détails de vos prochains événements, l’identifiant de votre
+compte, votre adresse e-mail et la catégorie choisie dans le stockage local de
+l’extension, protégé par votre profil de navigateur et votre système
+d’exploitation. Les détails des événements sont enregistrés afin qu’un nouvel
+onglet puisse les afficher immédiatement pendant qu’il recherche d’éventuelles
+modifications. Les données utilisateur Google ne figurent ni dans les analyses,
+ni dans les rapports de diagnostic, ni dans les journaux de l’application.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Conservation et suppression
 
-L’extension efface les détails des événements lorsque vous fermez ou rechargez
-la page, lorsque de nouvelles données les remplacent ou lorsque vous déconnectez
-le compte. La déconnexion dans les paramètres de l’extension met fin aux
-requêtes adressées à Google Agenda et supprime les informations du compte
-enregistrées localement. La désinstallation de l’extension supprime également
-son stockage local.
+Chaque fois que l’extension charge vos événements, ceux-ci remplacent ceux
+qu’elle avait enregistrés auparavant. La déconnexion dans les paramètres de
+l’extension met fin aux requêtes adressées à Google Agenda et supprime les
+événements et les informations du compte enregistrés. La désinstallation de
+l’extension supprime également son stockage local.
 
 Vous pouvez aussi révoquer l’accès dans les
 [connexions de votre compte Google](https://myaccount.google.com/connections),
@@ -119,9 +120,12 @@ y compris les exigences d’utilisation limitée.
 
 Vous pouvez aussi connecter Outlook. L’authentification se fait directement avec
 Microsoft via OAuth 2.0 ; nous ne voyons ni ne stockons votre mot de passe.
-L’accès est en lecture seule. Les événements sont récupérés auprès de Microsoft
-et affichés localement. Les jetons locaux sont supprimés à la déconnexion. Vous
-pouvez aussi révoquer l’accès chez Microsoft. La
+L’accès est en lecture seule. Les événements sont récupérés directement auprès
+de Microsoft et enregistrés dans votre navigateur afin qu’un nouvel onglet
+puisse les afficher immédiatement. Ils ne sont ni transmis à nos serveurs ni
+stockés sur ceux-ci. Les jetons sont également stockés localement. Les
+événements et les jetons sont supprimés à la déconnexion. Vous pouvez aussi
+révoquer l’accès chez Microsoft. La
 [Déclaration de confidentialité Microsoft](https://privacy.microsoft.com/privacystatement)
 s’applique.
 

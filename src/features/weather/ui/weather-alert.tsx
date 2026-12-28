@@ -77,7 +77,9 @@ const CompactAlertButton = ({
 	isExpanded: boolean
 	onToggle: () => void
 }) => {
-	const textMeasureRef = useRef<HTMLSpanElement | null>(null)
+	const buttonRef = useRef<HTMLButtonElement>(null)
+	const textMeasureRef = useRef<HTMLSpanElement>(null)
+	const [isSqueezed, setIsSqueezed] = useState(false)
 	const [textWidth, setTextWidth] = useState(0)
 	const gradientClass =
 		alert.variant === AlertVariant.LightRed
@@ -87,14 +89,26 @@ const CompactAlertButton = ({
 				: 'from-transparent to-blue-700'
 
 	useLayoutEffect(() => {
-		if (!textMeasureRef.current) {
-			return
+		const button = buttonRef.current
+		const text = textMeasureRef.current
+		if (!button || !text) return
+
+		const measure = () => {
+			setTextWidth(Math.ceil(text.getBoundingClientRect().width))
+			// A small window or a shared row can leave less room than the text needs.
+			setIsSqueezed(
+				Number.parseFloat(button.style.width) > button.offsetWidth + 1,
+			)
 		}
-		const width = Math.ceil(
-			textMeasureRef.current.getBoundingClientRect().width,
-		)
-		setTextWidth((prev) => (prev === width ? prev : width))
-	}, [alert.content])
+		measure()
+		// The text changes size after the first render, once its language and font
+		// have loaded.
+		const observer = new ResizeObserver(measure)
+		observer.observe(button)
+		observer.observe(text)
+
+		return () => observer.disconnect()
+	}, [])
 
 	const expandedWidth = Math.max(
 		COMPACT_COLLAPSED_WIDTH_PX,
@@ -114,10 +128,11 @@ const CompactAlertButton = ({
 					: alert.variant === AlertVariant.LightBlue
 						? 'bg-blue-500/95 font-medium select-none'
 						: 'bg-linear-to-tl from-blue-700 to-blue-500',
-				'h-11 max-w-full',
+				'h-11 max-w-full min-w-11',
 			)}
 			initial={false}
 			onClick={onToggle}
+			ref={buttonRef}
 			style={{ height: COMPACT_ALERT_HEIGHT_PX }}
 			transition={{ damping: 32, stiffness: 360, type: 'spring' }}
 			type="button"
@@ -130,7 +145,12 @@ const CompactAlertButton = ({
 					opacity: isExpanded ? 1 : 0,
 					x: isExpanded ? 0 : -6,
 				}}
-				className="absolute inset-y-0 right-0 left-0 flex items-center pr-10 pl-12 text-sm font-medium whitespace-nowrap max-sm:pr-3 max-sm:text-[13px] max-sm:leading-4 max-sm:whitespace-normal"
+				className={clsx(
+					'absolute inset-y-0 right-0 left-0 flex items-center pl-12 font-medium',
+					isSqueezed
+						? 'pr-3 text-xs leading-3.5 whitespace-normal'
+						: 'pr-10 text-sm whitespace-nowrap',
+				)}
 				initial={false}
 				transition={{ duration: 0.2 }}
 			>
@@ -141,6 +161,7 @@ const CompactAlertButton = ({
 				className={clsx(
 					'pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-r',
 					gradientClass,
+					isSqueezed && 'hidden',
 				)}
 			/>
 			<span

@@ -1,6 +1,6 @@
 # Chính sách quyền riêng tư của tiện ích "Weather Please"
 
-_Cập nhật lần cuối: 4 tháng 12 năm 2026_
+_Cập nhật lần cuối: 28 tháng 12 năm 2026_
 
 Chính sách này giải thích dữ liệu mà tiện ích truy cập, cách sử dụng và bảo vệ
 dữ liệu, cùng các lựa chọn của bạn.
@@ -73,21 +73,21 @@ Chrome xử lý việc đăng nhập vào Google, lưu tạm mã truy cập tron
 hạn mã khi cần. Tiện ích không bao giờ nhận mật khẩu Google hoặc mã làm mới của
 Google. Các yêu cầu gửi đến Google sử dụng HTTPS/TLS.
 
-Tiện ích chỉ giữ thông tin chi tiết về sự kiện và mã truy cập Google trong bộ
-nhớ. Mã định danh tài khoản, địa chỉ email và danh mục bạn chọn được lưu trong
-bộ nhớ cục bộ của tiện ích, được hồ sơ trình duyệt và hệ điều hành bảo vệ. Dữ
-liệu người dùng Google không xuất hiện trong dữ liệu phân tích, báo cáo chẩn
-đoán hoặc nhật ký ứng dụng.
+Tiện ích chỉ giữ mã truy cập Google trong bộ nhớ tạm. Thông tin chi tiết về các
+sự kiện sắp tới, mã định danh tài khoản, địa chỉ email và danh mục bạn chọn được
+lưu trong bộ nhớ cục bộ của tiện ích, được hồ sơ trình duyệt và hệ điều hành bảo
+vệ. Thông tin chi tiết về sự kiện được lưu để thẻ mới có thể hiển thị ngay trong
+khi kiểm tra các thay đổi. Dữ liệu người dùng Google không xuất hiện trong dữ
+liệu phân tích, báo cáo chẩn đoán hoặc nhật ký ứng dụng.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Lưu giữ và xóa
 
-Tiện ích loại bỏ thông tin chi tiết về sự kiện khi bạn đóng hoặc tải lại trang,
-khi dữ liệu mới thay thế dữ liệu cũ hoặc khi bạn ngắt kết nối. Khi bạn ngắt kết
-nối trong phần cài đặt của tiện ích, tiện ích sẽ ngừng gửi yêu cầu đến lịch và
-xóa thông tin tài khoản đã lưu cục bộ. Khi bạn gỡ tiện ích, bộ nhớ cục bộ của
-tiện ích cũng bị xóa.
+Mỗi lần tiện ích tải sự kiện của bạn, các sự kiện đó sẽ thay thế những sự kiện
+đã lưu trước đây. Khi bạn ngắt kết nối trong phần cài đặt của tiện ích, tiện ích
+sẽ ngừng gửi yêu cầu đến lịch và xóa các sự kiện cùng thông tin tài khoản đã
+lưu. Khi bạn gỡ tiện ích, bộ nhớ cục bộ của tiện ích cũng bị xóa.
 
 Bạn cũng có thể thu hồi tại
 [Kết nối Tài khoản Google](https://myaccount.google.com/connections). Chúng tôi
@@ -103,8 +103,11 @@ bao gồm yêu cầu Sử dụng hạn chế.
 ## 4. Dữ liệu Microsoft Outlook (không bắt buộc)
 
 Bạn cũng có thể kết nối Outlook. OAuth 2.0 diễn ra trực tiếp với Microsoft; mật
-khẩu không được nhận hoặc lưu. Quyền chỉ đọc, sự kiện hiển thị cục bộ và mã bị
-xóa khi ngắt kết nối. Bạn cũng có thể thu hồi tại Microsoft. Áp dụng
+khẩu không được nhận hoặc lưu. Quyền truy cập chỉ đọc. Sự kiện được lấy trực
+tiếp từ Microsoft và lưu trong trình duyệt của bạn để thẻ mới có thể hiển thị
+ngay. Sự kiện không được truyền đến hoặc lưu trên máy chủ của chúng tôi. Mã truy
+cập cũng được lưu cục bộ. Sự kiện và mã bị xóa khi ngắt kết nối. Bạn cũng có thể
+thu hồi tại Microsoft. Áp dụng
 [Tuyên bố quyền riêng tư Microsoft](https://privacy.microsoft.com/privacystatement).
 
 ## 5. Cách dùng thông tin khác

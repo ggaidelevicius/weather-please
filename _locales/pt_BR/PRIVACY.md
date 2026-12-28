@@ -1,6 +1,6 @@
 # Política de Privacidade da extensão de navegador "Weather Please"
 
-_Última atualização: 4 de dezembro de 2026_
+_Última atualização: 28 de dezembro de 2026_
 
 Esta política explica quais dados a extensão "Weather Please" acessa, como os
 utiliza e protege e quais opções estão disponíveis para você.
@@ -86,21 +86,22 @@ O Chrome gerencia o login no Google, mantém os tokens de acesso na memória e o
 renova quando necessário. A extensão nunca recebe sua senha do Google nem um
 token de atualização do Google. As solicitações ao Google usam HTTPS/TLS.
 
-A extensão mantém os detalhes dos eventos e os tokens de acesso do Google apenas
-na memória. Ela salva o identificador da conta, o endereço de e-mail e a
-categoria escolhida no armazenamento local da extensão, protegido pelo perfil do
-navegador e pelo sistema operacional. Os dados de usuário do Google não são
-incluídos em análises, relatórios de diagnóstico nem registros do aplicativo.
+A extensão mantém os tokens de acesso do Google apenas na memória. Ela salva os
+detalhes dos seus próximos eventos, o identificador da conta, o endereço de
+e-mail e a categoria escolhida no armazenamento local da extensão, protegido
+pelo perfil do navegador e pelo sistema operacional. Os detalhes dos eventos são
+salvos para que uma nova guia possa mostrá-los imediatamente enquanto verifica
+se há alterações. Os dados de usuário do Google não são incluídos em análises,
+relatórios de diagnóstico nem registros do aplicativo.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Retenção e exclusão
 
-A extensão descarta os detalhes dos eventos quando você fecha ou recarrega a
-página, quando novos dados os substituem ou quando você desconecta a conta. Ao
-desconectar a conta nas configurações da extensão, você interrompe as
-solicitações ao Google Agenda e exclui os dados da conta salvos localmente. A
-remoção da extensão também exclui o armazenamento local dela.
+Cada vez que a extensão carrega seus eventos, eles substituem os que ela havia
+salvado antes. Ao desconectar a conta nas configurações da extensão, você
+interrompe as solicitações ao Google Agenda e exclui os eventos e os dados da
+conta salvos. A remoção da extensão também exclui o armazenamento local dela.
 
 Você também pode revogar o acesso em
 [Conexões da sua Conta do Google](https://myaccount.google.com/connections), o
@@ -119,12 +120,13 @@ incluindo os requisitos de Uso Limitado.
 Você também pode conectar o Outlook. A autenticação é realizada diretamente com
 a Microsoft por meio do OAuth 2.0; nunca vemos nem armazenamos sua senha. A
 extensão solicita somente o acesso mínimo de leitura necessário para listar os
-próximos eventos e não pode criar, editar nem excluir eventos. Os dados são
-obtidos diretamente da Microsoft, exibidos localmente e não são transmitidos nem
-armazenados nos nossos servidores. Os tokens de acesso são armazenados
-localmente no navegador e excluídos quando a conta é desconectada. Você pode
-desconectar a conta nas configurações da extensão e também revogar o acesso nas
-configurações de segurança da sua conta Microsoft. A
+próximos eventos e não pode criar, editar nem excluir eventos. Os dados dos
+eventos são obtidos diretamente da Microsoft e salvos no seu navegador para que
+uma nova guia possa mostrá-los imediatamente. Eles não são transmitidos nem
+armazenados nos nossos servidores. Os tokens de acesso também são armazenados
+localmente no navegador. Os eventos e os tokens são excluídos quando a conta é
+desconectada. Você pode desconectar a conta nas configurações da extensão e
+também revogar o acesso nas configurações de segurança da sua conta Microsoft. A
 [Declaração de Privacidade da Microsoft](https://privacy.microsoft.com/privacystatement)
 é aplicável.
 

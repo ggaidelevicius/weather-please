@@ -1,6 +1,6 @@
 # Política de privacidad de la extensión de navegador "Weather Please"
 
-_Última actualización: 4 de diciembre de 2026_
+_Última actualización: 28 de diciembre de 2026_
 
 Esta política explica a qué datos accede la extensión "Weather Please", cómo los
 utiliza y protege, y las opciones disponibles para ti.
@@ -84,23 +84,24 @@ memoria y los renueva cuando es necesario. La extensión nunca recibe tu
 contraseña de Google ni un token de actualización de Google. Las solicitudes a
 Google usan HTTPS/TLS.
 
-La extensión conserva los detalles de los eventos y los tokens de acceso de
-Google solo en memoria. Guarda el identificador de tu cuenta, tu dirección de
+La extensión conserva los tokens de acceso de Google solo en memoria. Guarda los
+detalles de tus próximos eventos, el identificador de tu cuenta, tu dirección de
 correo electrónico y la categoría elegida en el almacenamiento local de la
 extensión, protegido por el perfil del navegador y el sistema operativo. Los
-datos de usuario de Google no se incluyen en análisis, informes de diagnóstico
-ni registros de la aplicación.
+detalles de los eventos se guardan para que una pestaña nueva pueda mostrarlos
+de inmediato mientras comprueba si hay cambios. Los datos de usuario de Google
+no se incluyen en análisis, informes de diagnóstico ni registros de la
+aplicación.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Conservación y eliminación
 
-La extensión descarta los detalles de los eventos cuando cierras o recargas la
-página, cuando se sustituyen por datos nuevos o cuando desconectas la cuenta. Al
-desconectar la cuenta en la configuración de la extensión, se detienen las
-solicitudes al calendario y se eliminan los datos de la cuenta guardados
-localmente. Al desinstalar la extensión, también se elimina su almacenamiento
-local.
+Cada vez que la extensión carga tus eventos, estos sustituyen a los que había
+guardado antes. Al desconectar la cuenta en la configuración de la extensión, se
+detienen las solicitudes al calendario y se eliminan los eventos y los datos de
+la cuenta guardados. Al desinstalar la extensión, también se elimina su
+almacenamiento local.
 
 También puedes revocar el acceso en
 [Conexiones de tu cuenta de Google](https://myaccount.google.com/connections),
@@ -119,8 +120,10 @@ incluidos los requisitos de Uso limitado.
 También puedes conectar Outlook. La autenticación se realiza directamente con
 Microsoft mediante OAuth 2.0; nunca vemos ni guardamos tu contraseña. La
 extensión solicita solo lectura y no puede modificar eventos. Los eventos se
-obtienen directamente de Microsoft y se muestran localmente. Los tokens se
-guardan localmente y se eliminan al desconectar. También puedes revocar el
+obtienen directamente de Microsoft y se guardan en tu navegador para que una
+pestaña nueva pueda mostrarlos de inmediato. No se transmiten a nuestros
+servidores ni se almacenan en ellos. Los tokens también se guardan localmente.
+Al desconectar, se eliminan los eventos y los tokens. También puedes revocar el
 acceso en Microsoft. Se aplica la
 [Declaración de privacidad de Microsoft](https://privacy.microsoft.com/privacystatement).
 

@@ -1,6 +1,6 @@
 # „Weather Please“ naršyklės plėtinio privatumo politika
 
-_Paskutinį kartą atnaujinta: 2026 m. gruodžio 4 d._
+_Paskutinį kartą atnaujinta: 2026 m. gruodžio 28 d._
 
 Šioje politikoje paaiškinama, kokius duomenis plėtinys pasiekia, kaip juos
 naudoja ir saugo bei kokias teises turite.
@@ -76,21 +76,21 @@ laikinojoje atmintyje ir prireikus juos atnaujina. Plėtinys niekada negauna nei
 jūsų „Google“ slaptažodžio, nei „Google“ atnaujinimo žetono. Užklausos į
 „Google“ siunčiamos naudojant HTTPS/TLS.
 
-Įvykių informaciją ir „Google“ prieigos žetonus plėtinys laiko tik
-operatyviojoje atmintyje. Paskyros identifikatorių, el. pašto adresą ir
-pasirinktą kategoriją jis įrašo į vietinę plėtinio saugyklą, kurią saugo
-naršyklės profilis ir operacinė sistema. „Google“ naudotojo duomenys nepatenka į
-analizės duomenis, diagnostikos ataskaitas ar programos žurnalus.
+„Google“ prieigos žetonus plėtinys laiko tik operatyviojoje atmintyje. Būsimų
+įvykių informaciją, paskyros identifikatorių, el. pašto adresą ir pasirinktą
+kategoriją jis įrašo į vietinę plėtinio saugyklą, kurią saugo naršyklės profilis
+ir operacinė sistema. Įvykių informacija įrašoma, kad naujas skirtukas galėtų ją
+parodyti iš karto, kol tikrina, ar yra pakeitimų. „Google“ naudotojo duomenys
+nepatenka į analizės duomenis, diagnostikos ataskaitas ar programos žurnalus.
 
 <a id="google-user-data-retention"></a>
 
 ### 3.5 Saugojimo trukmė ir ištrynimas
 
-Plėtinys pašalina įvykių informaciją iš atminties, kai uždarote ar iš naujo
-įkeliate puslapį, kai senus duomenis pakeičia nauji arba kai atjungiate paskyrą.
-Kai plėtinio nustatymuose atjungiate paskyrą, plėtinys nustoja siųsti
-kalendoriaus užklausas ir ištrina vietoje įrašytus paskyros duomenis. Pašalinus
-plėtinį ištrinama ir jo vietinė saugykla.
+Kiekvieną kartą, kai plėtinys įkelia jūsų įvykius, jie pakeičia anksčiau
+įrašytus. Kai plėtinio nustatymuose atjungiate paskyrą, plėtinys nustoja siųsti
+kalendoriaus užklausas ir ištrina įrašytus įvykius bei paskyros duomenis.
+Pašalinus plėtinį ištrinama ir jo vietinė saugykla.
 
 Prieigą taip pat galite atšaukti
 [„Google“ paskyros ryšiuose](https://myaccount.google.com/connections).
@@ -106,9 +106,11 @@ ištrinti nereikia.
 ## 4. „Microsoft Outlook“ duomenys (neprivaloma)
 
 Galite prijungti „Outlook“. OAuth 2.0 vyksta tiesiogiai su „Microsoft“;
-slaptažodžio negauname ir nesaugome. Prieiga tik skaitymo, įvykiai rodomi
-vietoje, o žetonai ištrinami atjungus. Prieigą galite atšaukti „Microsoft“.
-Taikomas
+slaptažodžio negauname ir nesaugome. Prieiga tik skaitymo. Įvykiai gaunami
+tiesiogiai iš „Microsoft“ ir įrašomi jūsų naršyklėje, kad naujas skirtukas
+galėtų juos parodyti iš karto. Jie neperduodami į mūsų serverius ir juose
+nesaugomi. Žetonai taip pat saugomi vietoje. Atjungus paskyrą įvykiai ir žetonai
+ištrinami. Prieigą galite atšaukti „Microsoft“. Taikomas
 [„Microsoft“ privatumo pareiškimas](https://privacy.microsoft.com/privacystatement).
 
 ## 5. Kitos informacijos naudojimas
