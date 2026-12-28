@@ -7,8 +7,8 @@ import { LAYOUT_FADE } from '../../../../shared/ui/layout-fade'
 import { WeatherGlyph } from '../weather-glyph'
 import {
 	BESIDE_EVENTS_CLASS_NAME,
-	FORECAST_SURFACE_CLASS_NAME,
 	ForecastDayBadge,
+	ForecastSurface,
 	ForecastTemperatures,
 	SwappingForecastDayName,
 } from './forecast-day-parts'
@@ -33,15 +33,7 @@ export const DockForecast = ({
 		)}
 	>
 		<div className="pointer-events-auto relative">
-			{/* A fade around the panel would stop it blurring the scene, so the panel
-			and its contents each have their own. */}
-			<motion.div
-				{...LAYOUT_FADE}
-				className={clsx(
-					'absolute inset-0 rounded-[18px]',
-					FORECAST_SURFACE_CLASS_NAME,
-				)}
-			/>
+			<ForecastSurface className="rounded-[18px]" />
 			<motion.ul
 				{...LAYOUT_FADE}
 				className={clsx(

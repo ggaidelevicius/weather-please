@@ -4,6 +4,7 @@ import { clsx } from 'clsx'
 import { motion } from 'framer-motion'
 
 import { LAYOUT_FADE } from './layout-fade'
+import { getNoiseImage } from './noise-image'
 
 // Each layer is masked on its own, so the blur builds up gradually instead of
 // starting at a visible line. The layers also fade in one by one: a fade on
@@ -89,24 +90,19 @@ const getTrimmedInset = ({
 		.join(' ')
 }
 
-const getNoise = ({
-	colors,
-	seed,
-}: Readonly<{ colors: string; seed: number }>): string =>
-	`<filter id="noise-${seed}" color-interpolation-filters="sRGB"><feTurbulence baseFrequency="0.55" numOctaves="2" seed="${seed}" stitchTiles="stitch" type="fractalNoise"/><feColorMatrix values="${colors}"/></filter><rect width="160" height="160" filter="url(#noise-${seed})"/>`
-
-// The first noise varies how strongly the margin darkens, so neighbouring pixels
-// round to different shades and leave no colour bands. The second is as coarse
-// and as strong as the grain that `launchScene` draws over scenes.
-const GRAIN_IMAGE = `url("data:image/svg+xml,${encodeURIComponent(
-	`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160">${getNoise({
+// The first noise varies how strongly the margin darkens, which hides colour
+// bands. The second is as coarse and as strong as the grain that `launchScene`
+// draws over scenes.
+const GRAIN_IMAGE = getNoiseImage([
+	{
 		colors: '0 0 0 0 0.03 0 0 0 0 0.03 0 0 0 0 0.04 0 0.25 0 0 -0.07',
 		seed: 1,
-	})}${getNoise({
+	},
+	{
 		colors: '2 0 0 0 -0.7 2 0 0 0 -0.7 2 0 0 0 -0.7 0 0 0 0 0.035',
 		seed: 0,
-	})}</svg>`,
-)}")`
+	},
+])
 
 const LIGHTEST_BLUR = { blur: 2, end: 1, start: 0.72 }
 
@@ -124,8 +120,7 @@ const getLayers = (isRounded: boolean): CSSProperties[] => [
 	})),
 	// Even the lightest blur removes the scene's grain, which leaves a hard line
 	// and colour bands in dark scenes. So the margin's own grain appears exactly
-	// where the scene's disappears. It shares a layer with the darkening because
-	// noise added after the darkening cannot undo its rounding.
+	// where the scene's disappears.
 	{
 		backgroundImage: `${GRAIN_IMAGE}, ${getEasedGradient({
 			alpha: 0.55,

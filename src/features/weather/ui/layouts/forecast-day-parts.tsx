@@ -1,9 +1,12 @@
 import { clsx } from 'clsx'
+import { motion } from 'framer-motion'
 
 import type { Data } from '../../model/types'
 import type { SeasonalDaySettings } from '../seasonal-day-badge'
 
 import { getDateTime } from '../../../../shared/lib/time'
+import { LAYOUT_FADE } from '../../../../shared/ui/layout-fade'
+import { getNoiseImage } from '../../../../shared/ui/noise-image'
 import { TileIdentifier } from '../../../settings/model/tile-identifier'
 import { TemperatureUnit } from '../../../settings/model/unit-system'
 import { convertTemperature } from '../../model/detail-formatting'
@@ -14,8 +17,20 @@ import {
 	MinimumTemperatureDescription,
 } from '../weather-descriptions'
 
-export const FORECAST_SURFACE_CLASS_NAME =
-	'bg-[rgb(30_31_36/0.82)] ring-1 ring-white/7 ring-inset backdrop-blur-[36px]'
+// The panel behind a forecast. A fade around it would stop it blurring the scene,
+// so the panel and its contents each have their own.
+export const ForecastSurface = ({
+	className,
+}: Readonly<{ className: string }>) => (
+	<motion.div
+		{...LAYOUT_FADE}
+		className={clsx(
+			'absolute inset-0 bg-[rgb(30_31_36/0.66)] ring-1 ring-white/7 backdrop-blur-[36px] ring-inset',
+			className,
+		)}
+		style={{ backgroundImage: SURFACE_NOISE_IMAGE }}
+	/>
+)
 
 // Centres the forecast on the screen until it would reach the calendar events on
 // the right, and then only moves it as far as it needs to.
@@ -184,3 +199,12 @@ const FullDate = ({
 		})}
 	</span>
 )
+
+// Too faint to see, and just strong enough to hide steps between the colours of
+// the blurred scene.
+const SURFACE_NOISE_IMAGE = getNoiseImage([
+	{
+		colors: '0 0 0 0 0.118 0 0 0 0 0.122 0 0 0 0 0.141 0 0.12 0 0 -0.04',
+		seed: 1,
+	},
+])
