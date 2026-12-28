@@ -12,8 +12,8 @@ import { EventAgenda } from '../../../integrations/ui/event-agenda'
 import { WeatherGlyph } from '../weather-glyph'
 import {
 	ForecastDayBadge,
-	ForecastDayName,
 	ForecastTemperatures,
+	SwappingForecastDayName,
 } from './forecast-day-parts'
 
 export const SoftEdgeForecast = ({
@@ -69,7 +69,7 @@ export const SoftEdgeForecast = ({
 				<ul className="order-1 grid shrink-0 grid-cols-[max-content_1fr_1.75rem_4.25rem] lg:order-2 lg:mt-auto">
 					{days.map((day) => (
 						<li
-							className="col-span-full grid h-9 grid-cols-subgrid items-center"
+							className="group/day col-span-full grid h-9 grid-cols-subgrid items-center"
 							key={day.day}
 						>
 							<DayWeather
@@ -114,7 +114,11 @@ const DayWeather = ({
 >) => (
 	<>
 		<div className="font-medium whitespace-nowrap">
-			<ForecastDayName day={day.day} identifier={identifier} locale={locale} />
+			<SwappingForecastDayName
+				day={day.day}
+				identifier={identifier}
+				locale={locale}
+			/>
 		</div>
 		<div className="pl-2">
 			<ForecastDayBadge

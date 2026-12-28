@@ -76,10 +76,11 @@ location, and location-label requests through `shared-resource.ts`. A Web Lock
 gives one tab ownership of each resource while other tabs wait and then reuse
 its validated cache entry. Weather keys include the location and relevant
 settings. Calendar requests use account-specific locks and share event details
-in memory through BroadcastChannel. New tabs can request a snapshot from an open
-tab. Dashboard startup removes entries written by older releases that cached
-calendar events in localStorage. Account credentials and preferences use a
-separate short lock when updating the stored account list.
+through BroadcastChannel. New tabs can request a snapshot from an open tab.
+Without one, a tab shows the events saved in localStorage, which never count as
+fresh, until its own request finishes. Dashboard startup removes saved events
+that do not belong to a connected account. Account credentials and preferences
+use a separate short lock when updating the stored account list.
 
 Switching tabs lets the current owner finish its in-flight requests and share
 the result. Waiting tabs recheck the cache and visibility after acquiring a

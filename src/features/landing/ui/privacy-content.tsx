@@ -6,7 +6,9 @@ export const PrivacyContent = () => (
 		<h1 className="text-3xl font-medium tracking-tight text-pretty text-white">
 			Privacy Policy for the &quot;Weather Please&quot; Browser Extension
 		</h1>
-		<p className="mt-4 text-sm text-dark-200">Last updated: December 4, 2026</p>
+		<p className="mt-4 text-sm text-dark-200">
+			Last updated: December 28, 2026
+		</p>
 		<Paragraph>
 			This policy explains what data the &quot;Weather Please&quot; browser
 			extension accesses, how it uses and protects that data, and the choices
@@ -125,22 +127,22 @@ export const PrivacyContent = () => (
 			Google refresh token. Requests to Google use HTTPS/TLS.
 		</Paragraph>
 		<Paragraph>
-			The extension keeps event details and Google access tokens in memory only.
-			It saves your account identifier, email address, and chosen category in
-			local extension storage, protected by your browser profile and operating
-			system. No Google user data is included in analytics, diagnostic reports,
-			or application logs.
+			The extension keeps Google access tokens in memory only. It saves your
+			upcoming event details, account identifier, email address, and chosen
+			category in local extension storage, protected by your browser profile and
+			operating system. Event details are saved so that a new tab can show them
+			immediately while it checks for changes. No Google user data is included
+			in analytics, diagnostic reports, or application logs.
 		</Paragraph>
 
 		<SubsectionHeading id="google-user-data-retention">
 			3.5 Retention and Deletion of Google User Data
 		</SubsectionHeading>
 		<Paragraph>
-			The extension discards event details when you close or reload the page,
-			when new data replaces them, or when you disconnect. Disconnecting in the
-			extension settings stops calendar requests and deletes the locally saved
-			account information. Removing the extension also removes its local
-			storage.
+			Each time the extension loads your events, they replace the ones it saved
+			before. Disconnecting in the extension settings stops calendar requests
+			and deletes the saved events and account information. Removing the
+			extension also removes its local storage.
 		</Paragraph>
 		<Paragraph>
 			You may also revoke access from your{' '}
@@ -179,8 +181,9 @@ export const PrivacyContent = () => (
 				your upcoming events. It cannot create, edit, or delete events.
 			</ListItem>
 			<ListItem>
-				Event data is fetched directly from Microsoft and displayed locally. It
-				is not transmitted to or stored on our servers.
+				Event data is fetched directly from Microsoft and saved in your browser
+				so that a new tab can show it immediately. It is not transmitted to or
+				stored on our servers, and is deleted when you disconnect the account.
 			</ListItem>
 			<ListItem>
 				Sign-in tokens are stored locally in your browser and are deleted when

@@ -9,8 +9,8 @@ import {
 	BESIDE_EVENTS_CLASS_NAME,
 	FORECAST_SURFACE_CLASS_NAME,
 	ForecastDayBadge,
-	ForecastDayName,
 	ForecastTemperatures,
+	SwappingForecastDayName,
 } from './forecast-day-parts'
 
 export const DockForecast = ({
@@ -52,7 +52,7 @@ export const DockForecast = ({
 				{days.map((day) => (
 					<li
 						className={clsx(
-							'relative flex items-center gap-1.5 border-white/8 px-2 sm:gap-2.25 sm:px-3.5',
+							'group/day relative flex items-center gap-1.5 border-white/8 px-2 sm:gap-2.25 sm:px-3.5',
 							days.length <= 5
 								? 'sm:not-first:border-l'
 								: days.length <= 7
@@ -64,7 +64,7 @@ export const DockForecast = ({
 						<WeatherGlyph className="size-7.5" code={day.description} />
 						<div className="min-w-14">
 							<p className="font-medium whitespace-nowrap">
-								<ForecastDayName
+								<SwappingForecastDayName
 									day={day.day}
 									identifier={identifier}
 									locale={locale}

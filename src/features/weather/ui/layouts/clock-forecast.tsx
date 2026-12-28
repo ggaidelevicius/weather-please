@@ -11,8 +11,8 @@ import {
 	BESIDE_EVENTS_CLASS_NAME,
 	FORECAST_SURFACE_CLASS_NAME,
 	ForecastDayBadge,
-	ForecastDayName,
 	ForecastTemperatures,
+	SwappingForecastDayName,
 } from './forecast-day-parts'
 
 export const ClockForecast = ({
@@ -71,13 +71,14 @@ export const ClockForecast = ({
 				>
 					{days.map((day) => (
 						<li
-							className="relative flex min-w-14.5 flex-col items-center px-1.5"
+							className="group/day relative flex min-w-14.5 flex-col items-center px-1.5"
 							key={day.day}
 						>
 							<p className="font-medium whitespace-nowrap">
-								<ForecastDayName
+								<SwappingForecastDayName
 									day={day.day}
 									identifier={identifier}
+									isCentered
 									locale={locale}
 								/>
 							</p>

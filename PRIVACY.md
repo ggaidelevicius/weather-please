@@ -1,6 +1,6 @@
 # Privacy Policy for the "Weather Please" Browser Extension
 
-_Last updated: December 4, 2026_
+_Last updated: December 28, 2026_
 
 This policy explains what data the "Weather Please" browser extension accesses,
 how it uses and protects that data, and the choices available to you.
@@ -77,18 +77,19 @@ Chrome handles Google sign-in, caches access tokens in memory, and renews them
 as needed. The extension never receives your Google password or a Google refresh
 token. Requests to Google use HTTPS/TLS.
 
-The extension keeps event details and Google access tokens in memory only. It
-saves your account identifier, email address, and chosen category in local
-extension storage, protected by your browser profile and operating system. No
-Google user data is included in analytics, diagnostic reports, or application
-logs.
+The extension keeps Google access tokens in memory only. It saves your upcoming
+event details, account identifier, email address, and chosen category in local
+extension storage, protected by your browser profile and operating system. Event
+details are saved so that a new tab can show them immediately while it checks
+for changes. No Google user data is included in analytics, diagnostic reports,
+or application logs.
 
 ### 3.5 Retention and Deletion of Google User Data
 
-The extension discards event details when you close or reload the page, when new
-data replaces them, or when you disconnect. Disconnecting in the extension
-settings stops calendar requests and deletes the locally saved account
-information. Removing the extension also removes its local storage.
+Each time the extension loads your events, they replace the ones it saved
+before. Disconnecting in the extension settings stops calendar requests and
+deletes the saved events and account information. Removing the extension also
+removes its local storage.
 
 You may also revoke access from your
 [Google Account connections](https://myaccount.google.com/connections), which
@@ -112,8 +113,9 @@ this integration:
   2.0. We never see or store your password.
 - The extension requests the minimum read-only access required to list your
   upcoming events. It cannot create, edit, or delete events.
-- Event data is fetched directly from Microsoft and displayed locally. It is not
-  transmitted to or stored on our servers.
+- Event data is fetched directly from Microsoft and saved in your browser so
+  that a new tab can show it immediately. It is not transmitted to or stored on
+  our servers, and is deleted when you disconnect the account.
 - Sign-in tokens are stored locally in your browser and are deleted when you
   disconnect the account.
 - You can disconnect the account in the extension's settings and revoke access

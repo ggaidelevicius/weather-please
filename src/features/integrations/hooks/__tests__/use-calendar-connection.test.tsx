@@ -689,13 +689,13 @@ describe('shared calendar fetching', () => {
 		},
 	)
 
-	it('purges previous calendar caches for every zone even with no accounts connected', () => {
+	it('deletes saved events for every zone when no accounts are connected', () => {
 		writeStoredCalendarAccounts([])
 		const prefix = 'weather-please:shared-resource:v1:'
 		const oldKeys = ['google:a:UTC', 'microsoft:b:Europe/London'].map(
 			(suffix) => prefix + 'calendar-events:' + suffix,
 		)
-		for (const key of oldKeys) localStorage.setItem(key, 'old event details')
+		for (const key of oldKeys) localStorage.setItem(key, 'saved event details')
 		localStorage.setItem(prefix + 'forecast', 'weather')
 		renderHook(() => useCalendarConnection())
 		for (const key of oldKeys) expect(localStorage.getItem(key)).toBeNull()
@@ -1107,7 +1107,7 @@ describe('shared calendar fetching', () => {
 		expect(localStorage.getItem(cacheKey)).toBeNull()
 	})
 
-	it('keeps fetched events and their credentials out of the persisted cache', async () => {
+	it('keeps credentials out of the saved events', async () => {
 		fetchEvents.mockResolvedValueOnce([event('cached')])
 		const { result } = renderHook(() => useCalendarConnection())
 		await waitFor(() => expect(result.current.events[0]?.id).toBe('cached'))
@@ -1117,7 +1117,7 @@ describe('shared calendar fetching', () => {
 		)
 			.filter((key) => key !== null && key !== CALENDAR_CONNECTION_STORAGE_KEY)
 			.map((key) => (key === null ? null : localStorage.getItem(key)))
-		expect(cacheValues.join('')).not.toContain('cached')
+		expect(cacheValues.join('')).toContain('cached')
 		expect(cacheValues.join('')).not.toContain('test-token')
 		expect(cacheValues.join('')).not.toContain('refresh-token')
 	})
@@ -1154,5 +1154,84 @@ describe('shared calendar fetching', () => {
 		act(() => notifyStorageChange())
 		await waitFor(() => expect(result.current.events[0]?.id).toBe('new'))
 		expect(fetchEvents).toHaveBeenCalledTimes(2)
+	})
+})
+
+describe('events saved for the next tab', () => {
+	const getSavedEvents = () =>
+		Array.from({ length: localStorage.length }, (_, index) =>
+			localStorage.key(index),
+		).filter((key) => key?.includes(':calendar-events:'))
+	// A new tab starts with empty memory but the same browser storage.
+	const openNewTab = () => {
+		notifyStorageChange(null)
+		return renderHook(() => useCalendarConnection())
+	}
+	const showEventsInFirstTab = async () => {
+		fetchEvents.mockResolvedValueOnce([event('earlier')])
+		const { result, unmount } = renderHook(() => useCalendarConnection())
+		await waitFor(() => expect(result.current.events[0]?.id).toBe('earlier'))
+		unmount()
+	}
+
+	it('shows the last events immediately and still fetches new ones', async () => {
+		await showEventsInFirstTab()
+
+		const pending = createDeferred()
+		fetchEvents.mockReturnValueOnce(pending.promise)
+		const { result } = openNewTab()
+		await waitFor(() => expect(result.current.events[0]?.id).toBe('earlier'))
+		await waitFor(() => expect(fetchEvents).toHaveBeenCalledTimes(2))
+		await act(async () => pending.resolve([event('latest')]))
+		await waitFor(() => expect(result.current.events[0]?.id).toBe('latest'))
+		expect(result.current.events).toHaveLength(1)
+	})
+
+	it('keeps showing the last events when new ones cannot be fetched', async () => {
+		vi.spyOn(console, 'error').mockImplementation(() => {})
+		await showEventsInFirstTab()
+
+		fetchEvents.mockRejectedValueOnce(new Error('Offline'))
+		const { result } = openNewTab()
+		await waitFor(() =>
+			expect(result.current.eventsStatus).toBe(AsyncStatus.Error),
+		)
+		expect(result.current.events[0]?.id).toBe('earlier')
+	})
+
+	it('forgets the events of a disconnected account', async () => {
+		await showEventsInFirstTab()
+		expect(getSavedEvents()).toHaveLength(1)
+
+		fetchEvents.mockResolvedValueOnce([event('latest')])
+		const { result } = openNewTab()
+		await waitFor(() => expect(result.current.events[0]?.id).toBe('latest'))
+		act(() => result.current.disconnect('account-a'))
+		await waitFor(() => expect(getSavedEvents()).toEqual([]))
+		expect(result.current.events).toEqual([])
+	})
+
+	it('forgets the events of an expired session', async () => {
+		await showEventsInFirstTab()
+
+		refreshTokens.mockRejectedValue(new CalendarReauthRequiredError())
+		fetchEvents.mockRejectedValue(new CalendarReauthRequiredError())
+		const { result } = openNewTab()
+		await waitFor(() =>
+			expect(result.current.accounts[0].isSessionExpired).toBe(true),
+		)
+		await waitFor(() => expect(getSavedEvents()).toEqual([]))
+		expect(result.current.events).toEqual([])
+	})
+
+	it('ignores saved events that are damaged', async () => {
+		await showEventsInFirstTab()
+		for (const key of getSavedEvents()) {
+			localStorage.setItem(String(key), '{"data":"damaged"}')
+		}
+
+		fetchEvents.mockResolvedValueOnce([event('latest')])
+		const { result } = openNewTab()
+		await waitFor(() => expect(result.current.events[0]?.id).toBe('latest'))
 	})
 })

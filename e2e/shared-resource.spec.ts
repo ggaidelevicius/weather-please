@@ -178,7 +178,7 @@ test(
 	verifySharedRequests('calendar-events:google:account:session:UTC'),
 )
 
-test('shares calendar data with a newly opened tab entirely in memory', async ({
+test('shares fresh calendar data with a newly opened tab', async ({
 	browser,
 }) => {
 	const context = await browser.newContext()
@@ -210,7 +210,6 @@ test('shares calendar data with a newly opened tab entirely in memory', async ({
 				value: { source: 'first tab' },
 			})
 		expect(await getFetchCount(follower, key)).toBe(0)
-		expect(await follower.evaluate(() => localStorage.length)).toBe(0)
 
 		await owner.close()
 		await follower.close()

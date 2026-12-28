@@ -43,26 +43,55 @@ export const ForecastDayName = ({
 	day,
 	identifier,
 	locale,
-}: Readonly<{ day: number; identifier: TileIdentifier; locale: string }>) => {
-	const date = getForecastDate(day)
+}: Readonly<ForecastDayNameProps>) => (
+	<>
+		<span aria-hidden>{getDayLabels({ day, identifier, locale }).shown}</span>
+		<FullDate day={day} locale={locale} />
+	</>
+)
+
+// Like the tiles, shows the other label while the pointer is over the nearest
+// `group/day`. Both labels take up room, so nothing moves when they swap. Touch
+// screens cannot hover, so they leave the other label out.
+export const SwappingForecastDayName = ({
+	day,
+	identifier,
+	isCentered = false,
+	locale,
+}: Readonly<ForecastDayNameProps & { isCentered?: boolean }>) => {
+	const { hidden, shown } = getDayLabels({ day, identifier, locale })
+	const labelClassName = clsx(
+		'col-start-1 row-start-1 transition-[scale,opacity] duration-300',
+		isCentered ? 'origin-center' : 'origin-left',
+	)
 
 	return (
 		<>
-			<span aria-hidden>
-				{date.toLocaleString(
-					locale,
-					identifier === TileIdentifier.Day
-						? { weekday: 'short' }
-						: { day: 'numeric', month: 'short' },
+			<span
+				aria-hidden
+				className={clsx(
+					'grid',
+					isCentered ? 'justify-items-center' : 'justify-items-start',
 				)}
+			>
+				<span
+					className={clsx(
+						labelClassName,
+						'delay-150 group-hover/day:scale-95 group-hover/day:opacity-0',
+					)}
+				>
+					{shown}
+				</span>
+				<span
+					className={clsx(
+						labelClassName,
+						'scale-95 opacity-0 group-hover/day:scale-100 group-hover/day:opacity-100 group-hover/day:delay-300 [@media(hover:none)]:hidden',
+					)}
+				>
+					{hidden}
+				</span>
 			</span>
-			<span className="sr-only">
-				{date.toLocaleString(locale, {
-					day: 'numeric',
-					month: 'long',
-					weekday: 'long',
-				})}
-			</span>
+			<FullDate day={day} locale={locale} />
 		</>
 	)
 }
@@ -118,4 +147,40 @@ export const ForecastTemperatures = ({
 			<ConditionDescription code={day.description} />
 		</span>
 	</div>
+)
+
+type ForecastDayNameProps = {
+	day: number
+	identifier: TileIdentifier
+	locale: string
+}
+
+const getDayLabels = ({
+	day,
+	identifier,
+	locale,
+}: Readonly<ForecastDayNameProps>) => {
+	const date = getForecastDate(day)
+	const weekday = date.toLocaleString(locale, { weekday: 'short' })
+	const dayOfMonth = date.toLocaleString(locale, {
+		day: 'numeric',
+		month: 'short',
+	})
+
+	return identifier === TileIdentifier.Day
+		? { hidden: dayOfMonth, shown: weekday }
+		: { hidden: weekday, shown: dayOfMonth }
+}
+
+const FullDate = ({
+	day,
+	locale,
+}: Readonly<Pick<ForecastDayNameProps, 'day' | 'locale'>>) => (
+	<span className="sr-only">
+		{getForecastDate(day).toLocaleString(locale, {
+			day: 'numeric',
+			month: 'long',
+			weekday: 'long',
+		})}
+	</span>
 )

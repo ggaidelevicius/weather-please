@@ -62,6 +62,7 @@ export const requestSharedResource = async <T>({
 		if (!record) return null
 		const isCacheFresh =
 			cached &&
+			!restoredRecords.has(record) &&
 			(force
 				? record.id !== initialRecord?.id && record.updatedAt >= requestedAt
 				: isRecent(record.updatedAt, maxAgeMs)) &&
@@ -96,7 +97,7 @@ export const requestSharedResource = async <T>({
 					controller.signal.throwIfAborted()
 					const latest = readMatchingCache()
 					if (latest) return latest.value
-					if (isMemoryOnly(key) && channel) {
+					if (isCalendarKey(key) && channel) {
 						await requestPeerRecord(key, controller.signal, () =>
 							Boolean(readMatchingCache()),
 						)
@@ -232,19 +233,14 @@ export const invalidateSharedResource = ({
 	})
 }
 
-// Earlier releases persisted calendar payloads alongside weather data.
-export const clearLegacyCalendarCache = (): void => {
-	try {
-		for (let index = localStorage.length - 1; index >= 0; index -= 1) {
-			const key = localStorage.key(index)
-			if (key?.startsWith(STORAGE_PREFIX + CALENDAR_EVENTS_RESOURCE_PREFIX)) {
-				localStorage.removeItem(key)
-			}
-		}
-	} catch {
-		// Calendar reads never consult storage, even when it cannot be cleaned.
-	}
-}
+// Saved events outlive the page, so anything left by an account that is no
+// longer connected is deleted.
+export const keepStoredCalendarResources = (
+	keptPrefixes: readonly string[],
+): void =>
+	removeStoredCalendarRecords(
+		(key) => !keptPrefixes.some((prefix) => key.startsWith(prefix)),
+	)
 
 export const invalidateCalendarResources = (keyPrefix: string): void => {
 	ensureTransport()
@@ -282,6 +278,7 @@ const snapshots = new WeakMap<
 	ResourceRecord,
 	WeakMap<z.ZodType, null | SharedResourceSnapshot<unknown>>
 >()
+const restoredRecords = new WeakSet<ResourceRecord>()
 const observedStorage = new Map<string, null | string>()
 const subscriptions = new Map<string, Set<() => void>>()
 const activeRequests = new Set<{
@@ -298,11 +295,11 @@ const isRecent = (updatedAt: number, maxAgeMs: number) => {
 	return age >= 0 && age <= maxAgeMs
 }
 
-const isMemoryOnly = (key: string) =>
+const isCalendarKey = (key: string) =>
 	key.startsWith(CALENDAR_EVENTS_RESOURCE_PREFIX)
 
 const readRecord = (key: string): ResourceRecord | undefined => {
-	if (isMemoryOnly(key)) return records.get(key)
+	if (isCalendarKey(key)) return records.get(key) ?? restoreRecord(key)
 	try {
 		const raw = window.localStorage.getItem(STORAGE_PREFIX + key)
 		if (
@@ -329,6 +326,21 @@ const readRecord = (key: string): ResourceRecord | undefined => {
 		// Cached data remains usable when browser storage is unavailable.
 	}
 	return records.get(key)
+}
+
+// Calendar events saved by an earlier page are shown while new ones load. They
+// never count as fresh, so every page still makes its own request.
+const restoreRecord = (key: string): ResourceRecord | undefined => {
+	try {
+		const raw = window.localStorage.getItem(STORAGE_PREFIX + key)
+		if (raw === null) return undefined
+		const parsed = recordSchema.safeParse(JSON.parse(raw))
+		if (!parsed.success) return undefined
+		restoredRecords.add(parsed.data)
+		return cacheRecord(key, parsed.data)
+	} catch {
+		return undefined
+	}
 }
 
 const cacheRecord = (key: string, record: ResourceRecord) => {
@@ -360,13 +372,24 @@ const hasSameData = (left: unknown, right: unknown) => {
 const writeRecord = (key: string, record: ResourceRecord) => {
 	readRecord(key)
 	cacheRecord(key, record)
-	if (isMemoryOnly(key)) {
+	if (isCalendarKey(key)) {
+		// The last successful result stays saved when a refresh fails.
+		if (record.hasValue && record.failureAt === undefined) {
+			persistRecord(key, record)
+		}
 		pruneMemory()
 		postMessage({ memoryKey: key, record })
 		notifySubscribers(key)
 		return record
 	}
-	let hasPersisted = false
+	const hasPersisted = persistRecord(key, record)
+	pruneMemory()
+	postMessage(hasPersisted ? { key } : { key, record })
+	notifySubscribers(key)
+	return record
+}
+
+const persistRecord = (key: string, record: ResourceRecord): boolean => {
 	try {
 		const raw = JSON.stringify(record)
 		if (raw.length * 2 > MAX_STORED_BYTES)
@@ -377,14 +400,11 @@ const writeRecord = (key: string, record: ResourceRecord) => {
 		})
 		window.localStorage.setItem(STORAGE_PREFIX + key, raw)
 		observedStorage.set(key, raw)
-		hasPersisted = true
+		return true
 	} catch {
 		// Other tabs can still receive the value through the channel.
+		return false
 	}
-	pruneMemory()
-	postMessage(hasPersisted ? { key } : { key, record })
-	notifySubscribers(key)
-	return record
 }
 
 const pruneRecords = ({
@@ -501,10 +521,8 @@ const ensureTransport = () => {
 				for (const key of subscriptions.keys()) notifySubscribers(key)
 			} else if (event.key.startsWith(STORAGE_PREFIX)) {
 				const key = event.key.slice(STORAGE_PREFIX.length)
-				if (isMemoryOnly(key)) {
-					if (event.newValue !== null) clearLegacyCalendarCache()
-					return
-				}
+				// Tabs exchange calendar events through the channel instead.
+				if (isCalendarKey(key)) return
 				const current = readRecord(key)
 				abortRequests(key, current?.revision ?? '')
 				notifySubscribers(key)
@@ -543,13 +561,17 @@ const ensureTransport = () => {
 					if ('requestMemoryKey' in message) {
 						const key = message.requestMemoryKey
 						const record = records.get(key)
-						if (isMemoryOnly(key) && record?.hasValue) {
+						if (
+							isCalendarKey(key) &&
+							record?.hasValue &&
+							!restoredRecords.has(record)
+						) {
 							postMessage({ memoryKey: key, record })
 						}
 					} else if ('forgetCalendarPrefix' in message) {
 						forgetCalendarResources(message.forgetCalendarPrefix)
 					} else if (
-						isMemoryOnly(message.memoryKey) &&
+						isCalendarKey(message.memoryKey) &&
 						(subscriptions.has(message.memoryKey) ||
 							[...activeRequests].some(({ key }) => key === message.memoryKey))
 					) {
@@ -558,7 +580,7 @@ const ensureTransport = () => {
 					return
 				}
 				const message = messageSchema.safeParse(event.data)
-				if (message.success && !isMemoryOnly(message.data.key)) {
+				if (message.success && !isCalendarKey(message.data.key)) {
 					receiveRecord(message.data.key, message.data.record)
 				}
 			})
@@ -569,7 +591,8 @@ const ensureTransport = () => {
 }
 
 const forgetCalendarResources = (prefix: string) => {
-	if (!isMemoryOnly(prefix)) return
+	if (!isCalendarKey(prefix)) return
+	removeStoredCalendarRecords((key) => key.startsWith(prefix))
 	const keys = new Set([
 		...records.keys(),
 		...subscriptions.keys(),
@@ -589,6 +612,23 @@ const forgetCalendarResources = (prefix: string) => {
 		notifySubscribers(key)
 	}
 	pruneMemory()
+}
+
+const removeStoredCalendarRecords = (
+	shouldRemove: (key: string) => boolean,
+) => {
+	try {
+		for (let index = localStorage.length - 1; index >= 0; index -= 1) {
+			const storageKey = localStorage.key(index)
+			if (!storageKey?.startsWith(STORAGE_PREFIX)) continue
+			const key = storageKey.slice(STORAGE_PREFIX.length)
+			if (isCalendarKey(key) && shouldRemove(key)) {
+				localStorage.removeItem(storageKey)
+			}
+		}
+	} catch {
+		// Without access to storage there is nothing saved to remove.
+	}
 }
 
 const postMessage = (message: object) => {

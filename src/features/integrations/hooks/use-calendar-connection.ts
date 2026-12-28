@@ -15,8 +15,8 @@ import type { CalendarEvent } from '../model/calendar-event'
 import { AsyncStatus } from '../../../shared/hooks/async-status'
 import { isFirefox } from '../../../shared/lib/browser'
 import {
-	clearLegacyCalendarCache,
 	invalidateCalendarResources,
+	keepStoredCalendarResources,
 	readSharedResource,
 	requestSharedResource,
 	runWithSharedLock,
@@ -120,7 +120,11 @@ export const useCalendarConnection = (): CalendarConnection => {
 	})
 
 	useEffect(() => {
-		clearLegacyCalendarCache()
+		keepStoredCalendarResources(
+			accountsRef.current
+				.filter((account) => !account.isSessionExpired)
+				.map(getSessionEventsPrefix),
+		)
 		const requests = requestsRef.current
 		requests.isMounted = true
 		const connectionState = {

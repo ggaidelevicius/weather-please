@@ -72,21 +72,23 @@ the last valid configuration.
 
 Calendar loads use a request generation and cancellation signal. Completed loads
 must belong to the current lifecycle and preserve account edits made during the
-request. Event details stay in memory and open tabs can share them through
-BroadcastChannel. Google requests cover the next three calendar days. The Chrome
-extension asks Chrome Identity for a token for the connected account on each
-fetch. After a 401, it removes the rejected token from Chrome's cache and
-retries once without prompting. Only account metadata persists for Google.
-Connections from the previous OAuth client require a one-time reconnection.
-Migration removes the old Google credentials and marks those accounts for a
-dashboard notice. Dismissal syncs across tabs, leaves reconnection available in
-Settings, and does not affect calendar access. A successful Google connection
-clears the notice. Ordinary session expiry does not trigger it. Firefox has no
-equivalent of Chrome Identity, so there the notice and Settings say that Google
-Calendar only works in Chrome, and neither offers to connect. Microsoft
-continues to use authorization codes with PKCE and refresh tokens. Deduplication
-uses the iCalendar UID and start time to retain individual occurrences of
-recurring events.
+request. Each account's latest events are saved in localStorage, so a new tab
+shows them immediately while it fetches again. Open tabs share fresh results
+through BroadcastChannel. Disconnecting or losing a session deletes its saved
+events. Google requests cover the next three calendar days. The Chrome extension
+asks Chrome Identity for a token for the connected account on each fetch. After
+a 401, it removes the rejected token from Chrome's cache and retries once
+without prompting. Google's account details and events persist, but its tokens
+do not. Connections from the previous OAuth client require a one-time
+reconnection. Migration removes the old Google credentials and marks those
+accounts for a dashboard notice. Dismissal syncs across tabs, leaves
+reconnection available in Settings, and does not affect calendar access. A
+successful Google connection clears the notice. Ordinary session expiry does not
+trigger it. Firefox has no equivalent of Chrome Identity, so there the notice
+and Settings say that Google Calendar only works in Chrome, and neither offers
+to connect. Microsoft continues to use authorization codes with PKCE and refresh
+tokens. Deduplication uses the iCalendar UID and start time to retain individual
+occurrences of recurring events.
 
 ## Presentation and effects
 

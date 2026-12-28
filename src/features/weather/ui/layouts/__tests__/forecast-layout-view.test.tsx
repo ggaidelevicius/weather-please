@@ -96,17 +96,46 @@ it('keeps events that fall after the last forecast day', () => {
 	expect(container).toHaveTextContent(/tomorrow.*Planning.*Monday.*Flight home/)
 })
 
-it('labels days with their dates when that identifier is chosen', () => {
+it.each([
+	DashboardLayout.Clock,
+	DashboardLayout.Dock,
+	DashboardLayout.SoftEdge,
+] as const)(
+	'shows the chosen label in the %s layout and swaps it for the other on hover',
+	(layout) => {
+		const props = createProps()
+		const { rerender } = render(
+			<ForecastLayoutView {...props} layout={layout} />,
+		)
+		const expectSwap = ({ hidden, shown }: Record<string, string>) => {
+			expect(screen.getByText(shown)).toHaveClass('group-hover/day:opacity-0')
+			expect(screen.getByText(shown)).not.toHaveClass('opacity-0')
+			expect(screen.getByText(hidden)).toHaveClass(
+				'opacity-0',
+				'group-hover/day:opacity-100',
+			)
+			expect(screen.getByText(shown).closest('li')).toHaveClass('group/day')
+		}
+		expectSwap({ hidden: 'Dec 25', shown: 'Fri' })
+
+		rerender(
+			<ForecastLayoutView
+				{...props}
+				identifier={TileIdentifier.Date}
+				layout={layout}
+			/>,
+		)
+		expectSwap({ hidden: 'Fri', shown: 'Dec 25' })
+	},
+)
+
+it('keeps one label for each day in the caption layout, where they are clicked', () => {
 	render(
-		<ForecastLayoutView
-			{...createProps()}
-			identifier={TileIdentifier.Date}
-			layout={DashboardLayout.Dock}
-		/>,
+		<ForecastLayoutView {...createProps()} layout={DashboardLayout.Caption} />,
 	)
 
-	expect(screen.getByText('Dec 25')).toBeInTheDocument()
-	expect(screen.queryByText('Fri')).toBeNull()
+	expect(screen.getByText('Fri')).toBeInTheDocument()
+	expect(screen.queryByText('Dec 25')).toBeNull()
 })
 
 it('advances the clock as each minute begins', () => {
