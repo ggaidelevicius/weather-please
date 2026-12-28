@@ -12,7 +12,7 @@ const DAYS = {
 	aperture: '2027-05-03',
 	aurora: '2027-05-06',
 	contours: '2027-05-14',
-	currents: '2027-05-10',
+	currents: '2027-04-04',
 	'cut-paper': '2027-05-08',
 	'ink-in-water': '2027-05-25',
 	nebula: '2027-05-11',
