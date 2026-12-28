@@ -406,6 +406,15 @@ describe('Settings modal navigation', () => {
 		// At least one style always stays chosen.
 		fireEvent.click(screen.getByRole('checkbox', { name: 'Silk' }))
 		expect(handleChange).not.toHaveBeenCalled()
+
+		// Dragging a picture would otherwise swallow the click.
+		const pictures = screen
+			.getByRole('group', { name: 'Art styles' })
+			.querySelectorAll('img')
+		expect(pictures.length).toBeGreaterThan(0)
+		for (const picture of pictures) {
+			expect(picture).toHaveAttribute('draggable', 'false')
+		}
 	})
 
 	it('scales daily art from dark to vivid', () => {

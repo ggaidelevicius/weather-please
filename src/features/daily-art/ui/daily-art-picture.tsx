@@ -34,7 +34,8 @@ import { DailyArtId, MIDDLE_VIVIDNESS } from '../model/daily-art'
 /**
  * A ready-made picture of a style, because drawing every style live slows the
  * settings down. The dark or vivid picture fades in over the middle one as the
- * colour mood moves towards it.
+ * colour mood moves towards it. Neither can be dragged, because a press that
+ * moves slightly would then drag the picture instead of choosing its style.
  */
 export const DailyArtPicture = ({
 	id,
@@ -48,10 +49,18 @@ export const DailyArtPicture = ({
 
 	return (
 		<>
-			<Image alt="" fill loading="eager" src={middle} unoptimized />
+			<Image
+				alt=""
+				draggable={false}
+				fill
+				loading="eager"
+				src={middle}
+				unoptimized
+			/>
 			{mood === 0 ? null : (
 				<Image
 					alt=""
+					draggable={false}
 					fill
 					key={mood < 0 ? 'dark' : 'vivid'}
 					loading="eager"
