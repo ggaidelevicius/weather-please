@@ -89,9 +89,23 @@ const getTrimmedInset = ({
 		.join(' ')
 }
 
-// As coarse and as strong as the grain that `launchScene` draws over scenes.
+const getNoise = ({
+	colors,
+	seed,
+}: Readonly<{ colors: string; seed: number }>): string =>
+	`<filter id="noise-${seed}" color-interpolation-filters="sRGB"><feTurbulence baseFrequency="0.55" numOctaves="2" seed="${seed}" stitchTiles="stitch" type="fractalNoise"/><feColorMatrix values="${colors}"/></filter><rect width="160" height="160" filter="url(#noise-${seed})"/>`
+
+// The first noise varies how strongly the margin darkens, so neighbouring pixels
+// round to different shades and leave no colour bands. The second is as coarse
+// and as strong as the grain that `launchScene` draws over scenes.
 const GRAIN_IMAGE = `url("data:image/svg+xml,${encodeURIComponent(
-	'<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="grain" color-interpolation-filters="sRGB"><feTurbulence baseFrequency="0.55" numOctaves="2" stitchTiles="stitch" type="fractalNoise"/><feColorMatrix values="2 0 0 0 -0.7 2 0 0 0 -0.7 2 0 0 0 -0.7 0 0 0 0 0.04"/></filter><rect width="160" height="160" filter="url(#grain)"/></svg>',
+	`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160">${getNoise({
+		colors: '0 0 0 0 0.03 0 0 0 0 0.03 0 0 0 0 0.04 0 0.25 0 0 -0.07',
+		seed: 1,
+	})}${getNoise({
+		colors: '2 0 0 0 -0.7 2 0 0 0 -0.7 2 0 0 0 -0.7 0 0 0 0 0.035',
+		seed: 0,
+	})}</svg>`,
 )}")`
 
 const LIGHTEST_BLUR = { blur: 2, end: 1, start: 0.72 }
@@ -108,18 +122,16 @@ const getLayers = (isRounded: boolean): CSSProperties[] => [
 		inset: isRounded ? 0 : getTrimmedInset({ blur, end }),
 		maskImage: getEasedGradient({ end, isRounded, start }),
 	})),
-	{
-		backgroundImage: getEasedGradient({
-			alpha: 0.57,
-			color: '7 8 10',
-			isRounded,
-		}),
-	},
 	// Even the lightest blur removes the scene's grain, which leaves a hard line
 	// and colour bands in dark scenes. So the margin's own grain appears exactly
-	// where the scene's disappears.
+	// where the scene's disappears. It shares a layer with the darkening because
+	// noise added after the darkening cannot undo its rounding.
 	{
-		backgroundImage: GRAIN_IMAGE,
+		backgroundImage: `${GRAIN_IMAGE}, ${getEasedGradient({
+			alpha: 0.55,
+			color: '7 8 10',
+			isRounded,
+		})}`,
 		maskImage: getEasedGradient({
 			end: LIGHTEST_BLUR.end,
 			isRounded,
