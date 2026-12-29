@@ -1,15 +1,17 @@
 import { describe, expect, it } from 'vitest'
 
+import { getDailyArtShader } from '../../shaders/daily-art-shaders'
 import {
+	COMPOSITION_COUNTS,
 	DAILY_ART_IDS,
 	DailyArtId,
+	getDailyArt,
 	getDailyArtDay,
-	getDailyArtId,
 	MIDDLE_VIVIDNESS,
 } from '../daily-art'
 import { getDailyArtRecipe } from '../daily-art-recipe'
 
-const getStyles = ({
+const getArt = ({
 	count = 600,
 	dailyArtSelection = DAILY_ART_IDS,
 	start = 20_800,
@@ -19,8 +21,11 @@ const getStyles = ({
 	start?: number
 }) =>
 	Array.from({ length: count }, (_, index) =>
-		getDailyArtId({ dailyArtSelection, day: start + index }),
+		getDailyArt({ dailyArtSelection, day: start + index }),
 	)
+
+const getStyles = (params: Parameters<typeof getArt>[0]) =>
+	getArt(params).map(({ id }) => id)
 
 describe('choosing the style of the day', () => {
 	it('shows every style once before repeating any', () => {
@@ -71,6 +76,42 @@ describe('choosing the style of the day', () => {
 		expect(
 			new Set(getStyles({ dailyArtSelection: [DailyArtId.Silk] })),
 		).toEqual(new Set([DailyArtId.Silk]))
+	})
+})
+
+describe('choosing the composition of the day', () => {
+	it.each(DAILY_ART_IDS)(
+		'shows every composition of %s, and never the same one twice running',
+		(id) => {
+			for (const dailyArtSelection of [
+				[id],
+				DAILY_ART_IDS.filter(
+					(other) => other !== DailyArtId.Silk || other === id,
+				),
+				DAILY_ART_IDS,
+			]) {
+				const compositions = getArt({ count: 900, dailyArtSelection })
+					.filter((art) => art.id === id)
+					.map(({ composition }) => composition)
+				expect(new Set(compositions).size).toBe(COMPOSITION_COUNTS[id])
+				expect(
+					compositions.some(
+						(composition, index) => composition === compositions[index + 1],
+					),
+				).toBe(false)
+			}
+		},
+	)
+
+	it.each(DAILY_ART_IDS)('has a drawing for each one of %s', (id) => {
+		const getShaders = (count: number) =>
+			Array.from({ length: count }, (_, composition) =>
+				getDailyArtShader({ composition, id }),
+			)
+		const shaders = getShaders(COMPOSITION_COUNTS[id])
+		expect(new Set(shaders).size).toBe(COMPOSITION_COUNTS[id])
+		const listed = shaders[0].match(/C == (\d)/g)?.map((test) => +test.at(-1)!)
+		expect(Math.max(0, ...(listed ?? []))).toBeLessThan(COMPOSITION_COUNTS[id])
 	})
 })
 

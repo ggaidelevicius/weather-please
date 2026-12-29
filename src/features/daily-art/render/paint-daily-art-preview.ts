@@ -1,4 +1,4 @@
-import type { DailyArtId } from '../model/daily-art'
+import type { DailyArt } from '../model/daily-art'
 
 import { createDailyArtCanvas } from './daily-art-canvas'
 import { DAILY_ART_START_SECONDS } from './launch-daily-art'
@@ -6,9 +6,8 @@ import { DAILY_ART_START_SECONDS } from './launch-daily-art'
 const PASSES = 4
 
 type PreviewParams = {
+	art: DailyArt
 	canvas: HTMLCanvasElement
-	day: number
-	id: DailyArtId
 	signal: AbortSignal
 	vividness: number
 }
@@ -31,9 +30,8 @@ export const paintDailyArtPreview = (
 }
 
 const paint = async ({
+	art,
 	canvas,
-	day,
-	id,
 	signal,
 	vividness,
 }: Readonly<PreviewParams>) => {
@@ -41,11 +39,11 @@ const paint = async ({
 	// Lets the settings respond between previews.
 	await new Promise((resolve) => setTimeout(resolve, 0))
 	if (signal.aborted) return
-	const art = createDailyArtCanvas({ day, id })
-	if (!art) return
+	const artCanvas = createDailyArtCanvas(art)
+	if (!artCanvas) return
 	let picture: HTMLCanvasElement | null = null
 	for (let pass = 0; pass < PASSES; pass++) {
-		picture = art.render({
+		picture = artCanvas.render({
 			height: canvas.height,
 			pass,
 			time: DAILY_ART_START_SECONDS,
@@ -54,5 +52,5 @@ const paint = async ({
 		})
 	}
 	if (picture) canvas.getContext('2d')?.drawImage(picture, 0, 0)
-	art.dispose()
+	artCanvas.dispose()
 }

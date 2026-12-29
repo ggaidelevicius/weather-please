@@ -1,16 +1,17 @@
 import { useEffect, useRef } from 'react'
 
-import type { DailyArtId } from '../model/daily-art'
+import type { DailyArt } from '../model/daily-art'
 
 const PREVIEW_WIDTH = 384
 const PREVIEW_HEIGHT = 240
 const REPAINT_DELAY_MS = 120
 
 export const DailyArtPreview = ({
+	composition,
 	day,
 	id,
 	vividness,
-}: Readonly<{ day: number; id: DailyArtId; vividness: number }>) => {
+}: Readonly<DailyArt & { vividness: number }>) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null)
 	const hasPaintedRef = useRef(false)
 
@@ -30,9 +31,8 @@ export const DailyArtPreview = ({
 				const { paintDailyArtPreview } =
 					await import('../render/paint-daily-art-preview')
 				await paintDailyArtPreview({
+					art: { composition, day, id },
 					canvas,
-					day,
-					id,
 					signal: controller.signal,
 					vividness,
 				})
@@ -44,7 +44,7 @@ export const DailyArtPreview = ({
 		void paint()
 
 		return () => controller.abort()
-	}, [day, id, vividness])
+	}, [composition, day, id, vividness])
 
 	return (
 		<canvas

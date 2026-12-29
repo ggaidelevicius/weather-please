@@ -21,18 +21,24 @@ const SHADERS: Record<DailyArtId, string> = {
 	[DailyArtId.Silk]: SILK_SHADER,
 }
 
-/** The whole fragment shader for one style. */
-export const getDailyArtShader = (id: DailyArtId): string =>
-	`${SHADER_VERSION}${SHARED_SHADER}${SHADERS[id]}`
+/** The whole fragment shader for one composition of a style. */
+export const getDailyArtShader = ({
+	composition,
+	id,
+}: Readonly<{ composition: number; id: DailyArtId }>): string =>
+	`${SHADER_VERSION}#define C ${composition}\n${SHARED_SHADER}${SHADERS[id]}`
 
 const SHADER_VERSION = '#version 300 es\n'
 
 // Each style's file defines `draw`, which returns the colour at `p`: centred,
 // with the height of the screen as one unit. `s` holds the day's eight random
 // numbers, `a` to `d` its colours from dark to light, and `T` the seconds. `V` runs
-// from dark at -1 to vivid at 1, and leaves the picture alone at 0.
+// from dark at -1 to vivid at 1, and leaves the picture alone at 0. `C` is the
+// composition, fixed when the shader is compiled, so the others cost nothing.
 const SHARED_SHADER = /* glsl */ `precision highp float;
 #define PI 3.14159265
+// Leans a picture left on some days and right on others.
+#define SIDE (s[6] < .5 ? -1. : 1.)
 uniform vec2 R, J;
 uniform float T, V;
 uniform vec4 s0, s1;
@@ -82,9 +88,16 @@ float ss(float x, float y, float v) {
 	return smoothstep(x, y, v);
 }
 
-// A one-pixel blend where d crosses zero, so no edge is ever jagged.
+// A one-pixel blend where d crosses zero, so no edge is ever jagged. Noise can
+// jump between two pixels, and the upper limit keeps that from drawing dots.
 float ed(float d) {
-	return smoothstep(-.8, .8, d / max(length(vec2(dFdx(d), dFdy(d))), 1e-6));
+	return smoothstep(-.8, .8, d / clamp(length(vec2(dFdx(d), dFdy(d))), 1e-6, 6. / R.y));
+}
+
+// The smaller of two distances, with a soft join of width k between them.
+float join(float x, float y, float k) {
+	float h = clamp(.5 + .5 * (y - x) / k, 0., 1.);
+	return mix(y, x, h) - k * h * (1. - h);
 }
 
 float stars(vec2 p, float dens, float size) {

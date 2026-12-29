@@ -11,8 +11,8 @@ import type {
 
 import { getCurrentDate, getCurrentDateTime } from '../../../shared/lib/time'
 import {
+	getDailyArt,
 	getDailyArtDay,
-	getDailyArtId,
 	MIDDLE_VIVIDNESS,
 } from '../../daily-art/model/daily-art'
 import { applySeasonalEventEffectBlur } from '../core/effect-blur'
@@ -84,10 +84,12 @@ export const useSeasonalEvents = ({
 		? ((shouldUseSeasonalBackground ? activeEvent : null) ?? fallbackBackground)
 		: null
 	const dailyArtDay = getDailyArtDay(Temporal.PlainDate.from(dateKey))
-	const dailyArtId =
+	const art =
 		effectiveActiveEvent === SEASONAL_BACKGROUND_DAILY_ART && dailyArt
-			? getDailyArtId({ ...dailyArt, day: dailyArtDay })
+			? getDailyArt({ ...dailyArt, day: dailyArtDay })
 			: null
+	const dailyArtId = art?.id
+	const dailyArtComposition = art?.composition ?? 0
 	const dailyArtVividness = dailyArt?.dailyArtVividness ?? MIDDLE_VIVIDNESS
 	const dailyArtVividnessRef = useRef(dailyArtVividness)
 	const dailyArtBackgroundRef = useRef<DailyArtBackground | null>(null)
@@ -237,8 +239,11 @@ export const useSeasonalEvents = ({
 					return
 				}
 				dailyArtBackgroundRef.current = launchDailyArt({
-					day: dailyArtDay,
-					id: dailyArtId,
+					art: {
+						composition: dailyArtComposition,
+						day: dailyArtDay,
+						id: dailyArtId,
+					},
 					vividness: dailyArtVividnessRef.current,
 				})
 			} catch (error) {
@@ -253,7 +258,7 @@ export const useSeasonalEvents = ({
 			dailyArtBackgroundRef.current?.dispose()
 			dailyArtBackgroundRef.current = null
 		}
-	}, [dailyArtDay, dailyArtId])
+	}, [dailyArtComposition, dailyArtDay, dailyArtId])
 
 	// Recolours the picture in place, so it does not start again.
 	useEffect(() => {

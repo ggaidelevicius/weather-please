@@ -2,7 +2,7 @@ import type {
 	SceneSetup,
 	SceneStage,
 } from '../../seasonal-events/scene-kit/scene'
-import type { DailyArtId } from '../model/daily-art'
+import type { DailyArt } from '../model/daily-art'
 
 import { SEASONAL_BACKGROUND_DAILY_ART } from '../../seasonal-events/core/types'
 import { launchScene } from '../../seasonal-events/scene-kit/launch-scene'
@@ -22,23 +22,17 @@ export type DailyArtBackground = {
 
 /** Shows the day's picture behind the dashboard. */
 export const launchDailyArt = ({
-	day,
-	id,
+	art,
 	vividness: initialVividness,
-}: Readonly<{
-	day: number
-	id: DailyArtId
-	vividness: number
-}>): DailyArtBackground => {
+}: Readonly<{ art: DailyArt; vividness: number }>): DailyArtBackground => {
 	let vividness = initialVividness
 	let redraw = () => {}
 	const dispose = launchScene({
 		createScene: ({ requestRedraw, stage }) => {
 			redraw = requestRedraw
 			return createDailyArtScene({
-				day,
+				art,
 				getVividness: () => vividness,
-				id,
 				stage,
 			})
 		},
@@ -58,19 +52,17 @@ export const launchDailyArt = ({
 }
 
 function* createDailyArtScene({
-	day,
+	art,
 	getVividness,
-	id,
 	stage,
 }: Readonly<{
-	day: number
+	art: DailyArt
 	getVividness: () => number
-	id: DailyArtId
 	stage: SceneStage
 }>): SceneSetup {
 	yield
-	const art = createDailyArtCanvas({ day, id })
-	if (!art) throw new Error('WebGL 2 is unavailable for daily art')
+	const artCanvas = createDailyArtCanvas(art)
+	if (!artCanvas) throw new Error('WebGL 2 is unavailable for daily art')
 	const height = Math.round(stage.height * stage.pixelRatio)
 	const width = Math.round(stage.width * stage.pixelRatio)
 	let canvas: HTMLCanvasElement | null = null
@@ -83,13 +75,13 @@ function* createDailyArtScene({
 		getVividness() !== drawnVividness
 
 	return {
-		dispose: art.dispose,
+		dispose: artCanvas.dispose,
 		draw: ({ context, time }) => {
 			if (shouldDraw({ time })) {
 				const vividness = getVividness()
 				drawnAt = time
 				drawnVividness = vividness
-				canvas = art.render({
+				canvas = artCanvas.render({
 					height,
 					time: DAILY_ART_START_SECONDS + time,
 					vividness,

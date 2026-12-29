@@ -1,4 +1,4 @@
-import type { DailyArtId } from '../model/daily-art'
+import type { DailyArt } from '../model/daily-art'
 import type { DailyArtRecipe } from '../model/daily-art-recipe'
 
 import { createShaderCanvas } from '../../seasonal-events/scene-kit/shader'
@@ -23,11 +23,12 @@ export type DailyArtCanvas = {
 
 /** Null when WebGL 2 is unavailable. */
 export function createDailyArtCanvas({
+	composition,
 	day,
 	id,
-}: Readonly<{ day: number; id: DailyArtId }>): DailyArtCanvas | null {
+}: Readonly<DailyArt>): DailyArtCanvas | null {
 	const shader = createShaderCanvas({
-		fragmentSource: getDailyArtShader(id),
+		fragmentSource: getDailyArtShader({ composition, id }),
 		isWebGl2: true,
 	})
 	if (!shader) return null

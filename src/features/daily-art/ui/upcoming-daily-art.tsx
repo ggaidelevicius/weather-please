@@ -3,7 +3,7 @@ import { Trans } from '@lingui/react/macro'
 import type { DailyArtSettings } from '../model/daily-art'
 
 import { getCurrentDate } from '../../../shared/lib/time'
-import { getDailyArtDay, getDailyArtId } from '../model/daily-art'
+import { getDailyArt, getDailyArtDay } from '../model/daily-art'
 import { DailyArtPreview } from './daily-art-preview'
 
 const UPCOMING_DAYS = [0, 1, 2]
@@ -19,13 +19,12 @@ export const UpcomingDailyArt = ({
 		<ul className="grid grid-cols-3 gap-3">
 			{UPCOMING_DAYS.map((offset) => {
 				const date = today.add({ days: offset })
-				const day = getDailyArtDay(date)
+				const art = getDailyArt({ ...settings, day: getDailyArtDay(date) })
 				return (
 					<li key={offset}>
 						<span className="block aspect-8/5 overflow-hidden rounded-lg bg-dark-700">
 							<DailyArtPreview
-								day={day}
-								id={getDailyArtId({ ...settings, day })}
+								{...art}
 								vividness={settings.dailyArtVividness}
 							/>
 						</span>

@@ -964,8 +964,11 @@ describe('daily art', () => {
 		)
 		await waitFor(() =>
 			expect(effects.launchDailyArt).toHaveBeenCalledExactlyOnceWith({
-				day: expect.any(Number),
-				id: DailyArtId.Silk,
+				art: {
+					composition: expect.any(Number),
+					day: expect.any(Number),
+					id: DailyArtId.Silk,
+				},
 				vividness: 50,
 			}),
 		)
@@ -1033,7 +1036,7 @@ describe('daily art', () => {
 		await act(async () => vi.advanceTimersByTimeAsync(0))
 		await act(async () => vi.advanceTimersByTimeAsync(1_000))
 		await act(async () => vi.advanceTimersByTimeAsync(0))
-		const days = effects.launchDailyArt.mock.calls.map(([{ day }]) => day)
+		const days = effects.launchDailyArt.mock.calls.map(([{ art }]) => art.day)
 		expect(days.at(-1)).toBe(days[0] + 1)
 		unmount()
 		expect(vi.getTimerCount()).toBe(0)
