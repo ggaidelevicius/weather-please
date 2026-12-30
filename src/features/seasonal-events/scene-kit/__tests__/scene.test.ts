@@ -21,6 +21,7 @@ describe('scene stage', () => {
 			pixelRatio: 2,
 			unit: 0.66,
 			width: 390,
+			zoom: 1,
 		})
 	})
 })

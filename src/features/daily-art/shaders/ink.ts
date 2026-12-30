@@ -1,18 +1,15 @@
+import type { StyleShader } from './style-shader'
+
+import { getSoftSize } from './style-shader'
+
 // Compositions: 0 is a cloud of ink, 1 a plume that falls from the top, 2 a ribbon
 // across the screen, 3 two inks that meet, and 4 marbling from edge to edge.
-export const INK_SHADER = /* glsl */ `
+export const INK_SHADER: StyleShader = {
+	fragment: /* glsl */ `
 vec3 draw(vec2 p, vec2 u) {
-	float t = .24 + T * (C == 4 ? .0024 : .004), down = .5 - p.y, loose = 1.;
-	vec2 q = p;
-	if (C == 0) q = rot((s[5] - .5) * 1.6) * (p - vec2(.42 + (s[0] - .5) * .25, .1 - s[1] * .1));
-	if (C == 1) {
-		q = (p - vec2((s[0] - .5) * .9, 0)) * vec2(1.35, .85);
-		loose = .35 + .95 * ss(0., .75, down);
-	}
-	if (C == 2) q = rot((s[0] - .5) * 1.3) * p * 1.05;
-	if (C == 4) q = p * .6;
-	vec2 w1 = vec2(fb(q * 1.5 + s[2] * 40. + vec2(0, t)), fb(q * 1.5 + s[3] * 40. - vec2(t, 0))) - .5;
-	vec2 w2 = vec2(fb(q * 2.1 + w1 * 3.8 + 5. + t), fb(q * 2.1 + w1 * 3.8 + 19. - t)) - .5;
+	float down = .5 - p.y, loose = C == 1 ? .35 + .95 * ss(0., .75, down) : 1.;
+	vec4 swirl = soft();
+	vec2 q = turn(p), w1 = swirl.xy, w2 = swirl.zw;
 	vec2 z = q + (w1 * .62 + w2 * .5) * loose;
 	float f = fb(q * 1.6 + w2 * 4.6 + w1 * 2.);
 	float den, light = ss(.36, .64, f);
@@ -44,4 +41,29 @@ vec3 draw(vec2 p, vec2 u) {
 	k += d * pow(sheet, 9.) * den * den * .07;
 	return k;
 }
-`
+`,
+	// The two swirls that carry the ink are soft. Its fine creases are not.
+	layer: {
+		fragment: /* glsl */ `
+vec4 fill() {
+	float t = FLOW;
+	vec2 q = turn(place());
+	vec2 w1 = vec2(fb(q * 1.5 + s[2] * 40. + vec2(0, t)), fb(q * 1.5 + s[3] * 40. - vec2(t, 0))) - .5;
+	vec2 w2 = vec2(fb(q * 2.1 + w1 * 3.8 + 5. + t), fb(q * 2.1 + w1 * 3.8 + 19. - t)) - .5;
+	return vec4(w1, w2);
+}
+`,
+		getSize: getSoftSize,
+	},
+	shared: /* glsl */ `
+#define FLOW (.24 + T * (C == 4 ? .0024 : .004))
+
+// Turns and stretches the picture to suit the composition.
+vec2 turn(vec2 p) {
+	if (C == 0) return rot((s[5] - .5) * 1.6) * (p - vec2(.42 + (s[0] - .5) * .25, .1 - s[1] * .1));
+	if (C == 1) return (p - vec2((s[0] - .5) * .9, 0)) * vec2(1.35, .85);
+	if (C == 2) return rot((s[0] - .5) * 1.3) * p * 1.05;
+	return C == 4 ? p * .6 : p;
+}
+`,
+}

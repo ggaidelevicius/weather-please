@@ -7,14 +7,14 @@ export type CreateScene = (params: {
 }) => SceneSetup
 
 export type Scene = {
+	/**
+	 * A canvas that the scene paints itself. It is shown as it is, which saves
+	 * copying every frame, so the scene also has to add the film grain.
+	 */
+	canvas?: HTMLCanvasElement
 	dispose?: () => void
 	/** Paints one whole frame. The context arrives reset and scaled to stage units. */
 	draw: (params: { context: CanvasRenderingContext2D; time: number }) => void
-	/**
-	 * Returns false while the last picture still stands. Repainting it would make
-	 * the page redo every blur on top for nothing.
-	 */
-	shouldDraw?: (params: { time: number }) => boolean
 	/** Advances anything that depends on earlier frames. */
 	step?: (params: { delta: number; time: number }) => void
 }
@@ -35,6 +35,8 @@ export type SceneStage = {
 	/** Scales sizes that should follow the height of the stage. */
 	unit: number
 	width: number
+	/** How many CSS pixels wide a stage unit is. */
+	zoom: number
 }
 
 const COMPACT_WIDTH = 640
@@ -69,5 +71,6 @@ export function createSceneStage({
 		pixelRatio: dpr * zoom,
 		unit: isCompact ? 0.66 : height / REFERENCE_HEIGHT,
 		width: viewportWidth / zoom,
+		zoom,
 	}
 }

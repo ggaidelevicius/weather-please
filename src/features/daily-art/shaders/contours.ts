@@ -1,6 +1,9 @@
+import type { StyleShader } from './style-shader'
+
 // Compositions: 0 is open country, 1 a single summit, 2 a close-up with bold
 // lines, 3 lines that flow side by side, and 4 islands in still water.
-export const CONTOURS_SHADER = /* glsl */ `
+export const CONTOURS_SHADER: StyleShader = {
+	fragment: /* glsl */ `
 #define SEA .42
 
 float ld(vec2 p) {
@@ -64,4 +67,5 @@ vec3 draw(vec2 p, vec2 u) {
 	k += lc * ln * shine * mix(.2, .62, mj) * (.16 + .84 * w) * (.4 + .8 * lit);
 	return k;
 }
-`
+`,
+}

@@ -12,8 +12,10 @@ vec3 starField(vec2 p, float cells, float density, float bright) {
 		if (shown <= 0.) continue;
 		float away = length(q - i - vec2(h2(i + 7.7), h2(i + 1.3)));
 		if (away > .5) continue;
-		float r = away / px, heat = h2(i + 5.5);
-		float power = min(.02 / (1.002 - h2(i + 9.2)), 7.) * bright;
+		float r = away / px, power = min(.02 / (1.002 - h2(i + 9.2)), 7.) * bright;
+		// Only bright stars reach further than a few pixels.
+		if (r > 2.8 && power < 1.07) continue;
+		float heat = h2(i + 5.5);
 		power *= 1. + .12 * sin(T * .6 + heat * 90.);
 		float size = .62 + .26 * log2(1. + power);
 		vec3 tint = heat < .5 ? mix(vec3(1., .78, .6), vec3(1., .95, .9), heat * 2.) : mix(vec3(.92, .95, 1.), vec3(.68, .8, 1.), heat * 2. - 1.);

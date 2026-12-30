@@ -4,6 +4,7 @@ import type { CreateScene, Scene, SceneStage } from './scene'
 import { SEASONAL_EVENT_DETAIL_BRIGHTNESS_ATTRIBUTE } from '../core/effect-blur'
 import { getCanvasDpr } from '../core/utils'
 import { createGrainPattern, smoothstep } from './drawing'
+import { createPacer } from './pacer'
 import { createQualityController } from './quality'
 import { createSceneStage } from './scene'
 
@@ -13,6 +14,9 @@ const SETUP_SLICE_MS = 10
 const SETTLE_STEP_SECONDS = 1 / 30
 // Scenes move slowly, so faster displays need not draw every refresh.
 const MIN_FRAME_MS = 12
+// Scenes that follow the display draw every refresh up to 165Hz, and every second
+// one on displays that are faster still.
+const FOLLOWING_MIN_FRAME_MS = 5.5
 const MAX_DELTA_SECONDS = 0.05
 const DEFAULT_MAX_DPR = 2
 const DEFAULT_MAX_PIXELS = 5_000_000
@@ -33,6 +37,7 @@ export function launchScene({
 	createScene,
 	detailBrightness = DEFAULT_DETAIL_BRIGHTNESS,
 	eventId,
+	isFollowingDisplay = false,
 	maxDpr = DEFAULT_MAX_DPR,
 	maxPixels = DEFAULT_MAX_PIXELS,
 	stillTime,
@@ -43,6 +48,8 @@ export function launchScene({
 	/** Dims the scene behind detail views, so their text stays readable. */
 	detailBrightness?: number
 	eventId: SeasonalEffectId
+	/** Draws as often as the display refreshes, while the page keeps up. */
+	isFollowingDisplay?: boolean
 	maxDpr?: number
 	maxPixels?: number
 	/** The moment, in seconds, that shows the scene best without motion. */
@@ -50,12 +57,14 @@ export function launchScene({
 }): () => void {
 	if (typeof window === 'undefined') return () => {}
 
-	const canvas = document.createElement('canvas')
+	let canvas = document.createElement('canvas')
 	const context = canvas.getContext('2d')
 	if (!context) throw new Error('Unable to create seasonal scene canvas')
 
 	const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
 	const quality = createQualityController()
+	const pacer = isFollowingDisplay ? createPacer() : null
+	const minFrameMs = pacer ? FOLLOWING_MIN_FRAME_MS : MIN_FRAME_MS
 	const grain = createGrainPattern(context)
 	let prepared: null | PreparedScene = null
 	let shouldAnimate = !motionPreference.matches
@@ -66,6 +75,7 @@ export function launchScene({
 	let setupGeneration = 0
 	let resizeTimeoutId: ReturnType<typeof setTimeout> | undefined
 	let lastTime = performance.now()
+	let lastRefresh = lastTime
 	let elapsed = 0
 
 	canvas.setAttribute('aria-hidden', 'true')
@@ -97,8 +107,8 @@ export function launchScene({
 		const { dpr, scene, stage } = prepared
 		resetContext({ context, scale: stage.pixelRatio })
 		scene.draw({ context, time: shouldAnimate ? elapsed : stillTime })
-		resetContext({ context, scale: dpr })
-		if (grain) {
+		if (grain && !scene.canvas) {
+			resetContext({ context, scale: dpr })
 			context.fillStyle = grain
 			context.fillRect(0, 0, canvas.width / dpr, canvas.height / dpr)
 		}
@@ -133,11 +143,35 @@ export function launchScene({
 		settleScene({ scene, stillTime, time: shouldAnimate ? elapsed : stillTime })
 		prepared?.scene.dispose?.()
 		prepared = { dpr, scene, stage }
-		canvas.width = Math.round(width * dpr)
-		canvas.height = Math.round(height * dpr)
+		if (!scene.canvas) {
+			canvas.width = Math.round(width * dpr)
+			canvas.height = Math.round(height * dpr)
+		}
 		quality.restart()
 		drawScene()
+		if (scene.canvas) showSceneCanvas({ canvas: scene.canvas, scene })
 		syncAnimation()
+	}
+
+	// The new canvas keeps the look of the old one, which effects may have changed.
+	const showSceneCanvas = ({
+		canvas: nextCanvas,
+		scene,
+	}: {
+		canvas: HTMLCanvasElement
+		scene: Scene
+	}) => {
+		for (const { name, value } of canvas.attributes) {
+			if (name !== 'height' && name !== 'width') {
+				nextCanvas.setAttribute(name, value)
+			}
+		}
+		// Disposing of a scene loses its context too, but by then it is not shown.
+		nextCanvas.addEventListener('webglcontextlost', () => {
+			if (prepared?.scene === scene) startSetup()
+		})
+		canvas.replaceWith(nextCanvas)
+		canvas = nextCanvas
 	}
 
 	const startSetup = () => {
@@ -154,14 +188,17 @@ export function launchScene({
 		animationFrameId = null
 		if (!shouldAnimate || document.hidden) return
 		const frameTime = time - lastTime
-		if (frameTime >= MIN_FRAME_MS) {
+		const refreshTime = time - lastRefresh
+		lastRefresh = time
+		const isDue = pacer?.reportRefresh(refreshTime) ?? true
+		if (isDue && frameTime >= minFrameMs) {
 			const delta = Math.min(frameTime / 1000, MAX_DELTA_SECONDS)
 			lastTime = time
 			elapsed += delta
 			prepared?.scene.step?.({ delta, time: elapsed })
-			if (prepared?.scene.shouldDraw?.({ time: elapsed }) ?? true) drawScene()
-			else syncReveal()
-			if (quality.reportFrame(frameTime)) startSetup()
+			drawScene()
+			// A scene that skips refreshes on purpose is not slow.
+			if (quality.reportFrame(pacer ? refreshTime : frameTime)) startSetup()
 		}
 		requestFrame(generation)
 	}
@@ -183,6 +220,8 @@ export function launchScene({
 		stopAnimation()
 		if (!prepared || !shouldAnimate || !isInView || document.hidden) return
 		lastTime = performance.now()
+		lastRefresh = lastTime
+		pacer?.restart()
 		requestFrame(animationGeneration)
 	}
 

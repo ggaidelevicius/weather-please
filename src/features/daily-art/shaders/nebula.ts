@@ -1,15 +1,29 @@
+import type { StyleShader } from './style-shader'
+
 import { NIGHT_SKY_SHADER } from './night-sky'
+import { getSoftSize } from './style-shader'
 
 // Compositions: 0 is a drifting band, 1 a pillar, 2 a ring, 3 a dark cloud in front
 // of the glow, and 4 a close-up.
-export const NEBULA_SHADER = /* glsl */ `${NIGHT_SKY_SHADER}
+export const NEBULA_SHADER: StyleShader = {
+	fragment: /* glsl */ `
 vec3 draw(vec2 p, vec2 u) {
-	vec2 sky = p;
-	if (C == 0) sky = p = rot((s[0] - .5) * 2.) * (p - vec2(.25, 0));
-	if (C == 1) p = rot(1.571 + (s[0] - .5) * .5) * (p - vec2(.22 * SIDE, 0));
-	if (C == 2) p -= vec2((s[0] - .5) * .4, 0);
-	if (C == 3) p = rot(SIDE * (.35 + s[0] * .4)) * p;
-	if (C == 4) p = rot(s[0] * 6.) * (p - vec2(.2 * SIDE, 0)) * .46;
+	vec2 q = turn(p), sky = C == 0 ? q : p;
+	vec4 gas = soft();
+	vec3 k = gas.rgb;
+	float thick = gas.a;
+	float crowd = .3 + 1.4 * ss(.38, .66, f3(q * 1.9 + s[2] * 20.));
+	k += starField(sky, 150., .5 * crowd, .75) * exp(-thick * 1.8);
+	k += starField(sky + 3.7, 42., .3 * crowd, .8) * exp(-thick * 1.4);
+	k += starField(sky + 8.1, 4., .3, 3.2) * exp(-thick * .3);
+	return k;
+}
+`,
+	// The gas is soft all over. Its last channel is how much it hides the stars.
+	layer: {
+		fragment: /* glsl */ `
+vec4 fill() {
+	vec2 p = turn(place());
 	float t = T * (C == 4 ? .0014 : .003);
 	vec2 q = vec2(fb(p * 1.3 + s[1] * 40. + t), fb(p * 1.3 + s[2] * 40. - t));
 	float f = fb(p * 1.7 + q * 2.4 + s[3] * 30.);
@@ -68,10 +82,20 @@ vec3 draw(vec2 p, vec2 u) {
 	k /= 1. + dot(k, vec3(.2126, .7152, .0722)) * 1.5;
 
 	float thick = dust * 2.4 + band * f * 1.3;
-	float crowd = .3 + 1.4 * ss(.38, .66, f3(p * 1.9 + s[2] * 20.));
-	k += starField(sky, 150., .5 * crowd, .75) * exp(-thick * 1.8);
-	k += starField(sky + 3.7, 42., .3 * crowd, .8) * exp(-thick * 1.4);
-	k += starField(sky + 8.1, 4., .3, 3.2) * exp(-thick * .3);
-	return k;
+	return vec4(k, thick);
 }
-`
+`,
+		getSize: getSoftSize,
+	},
+	shared: /* glsl */ `${NIGHT_SKY_SHADER}
+// Turns the picture to suit the composition.
+vec2 turn(vec2 p) {
+	if (C == 0) p = rot((s[0] - .5) * 2.) * (p - vec2(.25, 0));
+	if (C == 1) p = rot(1.571 + (s[0] - .5) * .5) * (p - vec2(.22 * SIDE, 0));
+	if (C == 2) p -= vec2((s[0] - .5) * .4, 0);
+	if (C == 3) p = rot(SIDE * (.35 + s[0] * .4)) * p;
+	if (C == 4) p = rot(s[0] * 6.) * (p - vec2(.2 * SIDE, 0)) * .46;
+	return p;
+}
+`,
+}

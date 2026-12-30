@@ -7,6 +7,7 @@ import { getDailyArtRecipe } from '../model/daily-art-recipe'
 import { getDailyArtShader } from '../shaders/daily-art-shaders'
 
 export type DailyArtCanvas = {
+	canvas: HTMLCanvasElement
 	dispose: () => void
 	/**
 	 * Draws the picture at a moment in seconds. Later passes shift it by part of a
@@ -21,14 +22,24 @@ export type DailyArtCanvas = {
 	}) => HTMLCanvasElement | null
 }
 
+type Grain = {
+	/** How many pixels wide each grain is. */
+	size: number
+	/** From 0 to 1. */
+	strength: number
+	tile: HTMLCanvasElement
+}
+
 /** Null when WebGL 2 is unavailable. */
 export function createDailyArtCanvas({
 	composition,
 	day,
+	grain,
 	id,
-}: Readonly<DailyArt>): DailyArtCanvas | null {
+}: Readonly<DailyArt & { grain?: Grain }>): DailyArtCanvas | null {
 	const shader = createShaderCanvas({
-		fragmentSource: getDailyArtShader({ composition, id }),
+		...getDailyArtShader({ composition, id }),
+		grain: grain?.tile,
 		isWebGl2: true,
 	})
 	if (!shader) return null
@@ -39,6 +50,7 @@ export function createDailyArtCanvas({
 	let recipe = getRecipe(MIDDLE_VIVIDNESS)
 
 	return {
+		canvas: shader.canvas,
 		dispose: shader.dispose,
 		render: ({ height, pass = 0, time, vividness, width }) => {
 			if (vividness !== recipe.vividness) recipe = getRecipe(vividness)
@@ -47,6 +59,7 @@ export function createDailyArtCanvas({
 				opacity: 1 / (pass + 1),
 				uniforms: {
 					...recipe.uniforms,
+					G: grain ? [grain.strength, grain.size] : [0, 1],
 					J: pass === 0 ? [0, 0] : getPixelShift(pass),
 					R: [width, height],
 					T: time,

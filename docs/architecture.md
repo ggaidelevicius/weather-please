@@ -147,28 +147,34 @@ clock, pausing, resizing, reduced motion, film grain, and lowering the
 resolution on slow devices. Scenes `yield` between heavy pieces so that a new
 tab stays responsive, and create WebGL resources after the last `yield`. Their
 randomness is seeded, so resizing keeps the same picture. The four seasons share
-one scene, as do the meteor showers.
+one scene, as do the meteor showers. Scenes draw at most about 80 times a
+second, unless they set `isFollowingDisplay`. Those draw at every refresh, and
+`scene-kit/pacer.ts` lowers their rate while the page misses refreshes, so that
+interactions stay smooth.
 
 Daily art, in `features/daily-art`, is a background that belongs to no date.
-Each of its styles is one shader that can arrange its picture in several
-compositions. The local date alone decides the picture: it picks one of the
-styles ticked in settings, then the composition, the palette, and the numbers
-that vary the details, so every tab shows the same one. A style goes through all
-its compositions before repeating one. To add a composition, write a branch for
-the next `C` in the shader and raise the style's number in `COMPOSITION_COUNTS`.
-It runs through `launchScene` as a single scene and redraws about 30 times a
-second. In between, `shouldDraw` leaves the canvas alone, because repainting it
-makes the page redo every blur on top. Colours come in sets of a deep ground and
-a contrasting light. Shaders should not blend the two over large areas, because
-the midpoint is a muddy grey. Aurora and Nebula share their stars, and the rules
-that keep their glow from turning brown or mossy, in `shaders/night-sky.ts`. The
-colour mood setting reshapes the day's palette and the picture's contrast: dark
-draws the light into the ground's own hue and settles the picture towards the
-app's plain charcoal, and vivid gives the ground a second hue. The middle leaves
-the palette as written. Changing it recolours a running picture without
-restarting it. The style picker in settings shows ready-made pictures instead of
-drawing nine styles live, and fades between dark, middle, and vivid ones to
-follow the setting.
+Each of its styles is a shader that can arrange its picture in several
+compositions. A style can also have a `layer`, a texture that is drawn first and
+that the shader then reads. Layers hold what is costly to work out for every
+pixel: soft shapes at a lower resolution, tables, or the light trails of
+Currents. The local date alone decides the picture: it picks one of the styles
+ticked in settings, then the composition, the palette, and the numbers that vary
+the details, so every tab shows the same one. A style goes through all its
+compositions before repeating one. To add a composition, write a branch for the
+next `C` in the shader and raise the style's number in `COMPOSITION_COUNTS`. It
+runs through `launchScene` as a single scene that follows the display. Its WebGL
+canvas is shown as it is, with the film grain added in the shader, because
+copying every frame to a second canvas costs too much at 120 frames a second.
+Colours come in sets of a deep ground and a contrasting light. Shaders should
+not blend the two over large areas, because the midpoint is a muddy grey. Aurora
+and Nebula share their stars, and the rules that keep their glow from turning
+brown or mossy, in `shaders/night-sky.ts`. The colour mood setting reshapes the
+day's palette and the picture's contrast: dark draws the light into the ground's
+own hue and settles the picture towards the app's plain charcoal, and vivid
+gives the ground a second hue. The middle leaves the palette as written.
+Changing it recolours a running picture without restarting it. The style picker
+in settings shows ready-made pictures instead of drawing nine styles live, and
+fades between dark, middle, and vivid ones to follow the setting.
 
 New installs start with the Clock layout, five days, and daily art, which gives
 way to seasonal scenes on their dates. Existing installs move from tiles to

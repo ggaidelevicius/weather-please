@@ -106,7 +106,7 @@ describe('choosing the composition of the day', () => {
 	it.each(DAILY_ART_IDS)('has a drawing for each one of %s', (id) => {
 		const getShaders = (count: number) =>
 			Array.from({ length: count }, (_, composition) =>
-				getDailyArtShader({ composition, id }),
+				JSON.stringify(getDailyArtShader({ composition, id })),
 			)
 		const shaders = getShaders(COMPOSITION_COUNTS[id])
 		expect(new Set(shaders).size).toBe(COMPOSITION_COUNTS[id])

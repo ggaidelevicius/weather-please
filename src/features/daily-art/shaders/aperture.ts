@@ -1,6 +1,9 @@
+import type { StyleShader } from './style-shader'
+
 // Compositions: 0 is one glowing shape, 1 a door left ajar, 2 a ring of light,
 // 3 light thrown from a window, and 4 one long line.
-export const APERTURE_SHADER = /* glsl */ `
+export const APERTURE_SHADER: StyleShader = {
+	fragment: /* glsl */ `
 float sd(vec2 q, float k) {
 	if (k < .34) return length(q) - .31;
 	if (k < .67) {
@@ -75,4 +78,5 @@ vec3 draw(vec2 p, vec2 u) {
 	if (C == 2) return ring(p, br);
 	return C == 3 ? windowLight(p, br) : longLine(p, br);
 }
-`
+`,
+}

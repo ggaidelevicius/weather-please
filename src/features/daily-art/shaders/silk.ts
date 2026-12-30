@@ -1,6 +1,18 @@
+import type { StyleShader } from './style-shader'
+
+import { getSoftSize } from './style-shader'
+
 // Compositions: 0 hangs in diagonal folds, 1 fans out from beyond a corner, 2 hangs
 // in shallow curves, 3 is seen from close by, and 4 turns around a far corner.
-export const SILK_SHADER = /* glsl */ `
+export const SILK_SHADER: StyleShader = {
+	fragment: /* glsl */ `
+vec3 draw(vec2 p, vec2 u) {
+	return soft().rgb;
+}
+`,
+	// Cloth is soft all over, so the whole picture is a layer.
+	layer: {
+		fragment: /* glsl */ `
 float folds(float x, float w) {
 	return .31 * sin(x * 3.1) + .19 * sin(x * 7.3 + w * 2.) + .035 * sin(x * 17. + w * 3.);
 }
@@ -35,7 +47,8 @@ float ht(vec2 p) {
 	return .5 + folds(l * 1.6 + w * .8, w) * .5;
 }
 
-vec3 draw(vec2 p, vec2 u) {
+vec4 fill() {
+	vec2 p = place();
 	vec2 e = vec2(.004, 0);
 	float h = ht(p), gx = (ht(p + e.xy) - h) / e.x, gy = (ht(p + e.yx) - h) / e.x;
 	float side = C == 0 ? 1. : SIDE;
@@ -47,6 +60,9 @@ vec3 draw(vec2 p, vec2 u) {
 	float w = ss(-.8, .95, p.x * side + p.y * .3);
 	vec3 k = mix(a * .12, b * (C == 0 ? .62 : .68), pow(df, 1.6));
 	k = mix(k, deep(c, .4) * .85, pow(df, 9.) * (C == 0 ? .65 : .36));
-	return k * (.16 + .84 * w) * (.55 + .45 * h) + d * sp * .16 * w;
+	return vec4(k * (.16 + .84 * w) * (.55 + .45 * h) + d * sp * .16 * w, 1);
 }
-`
+`,
+		getSize: getSoftSize,
+	},
+}

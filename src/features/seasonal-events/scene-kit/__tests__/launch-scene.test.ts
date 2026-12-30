@@ -64,17 +64,46 @@ describe('launching a scene', () => {
 		expect(scene.draw).toHaveBeenCalledTimes(drawCount + 6)
 	})
 
-	it('keeps a picture that still stands, but goes on fading in', () => {
-		const { animation, canvas, scene } = launch()
-		const drawCount = scene.draw.mock.calls.length
-		scene.shouldDraw.mockReturnValue(false)
-		animation.runFrame(600)
-		expect(scene.draw).toHaveBeenCalledTimes(drawCount)
-		expect(Number(canvas.style.opacity)).toBeGreaterThan(0)
+	it('can follow the display, and gives way when the page falls behind', () => {
+		const { animation, scene } = launch({ isFollowingDisplay: true })
+		let now = 0
+		const countDraws = ({
+			frames,
+			interval,
+		}: {
+			frames: number
+			interval: number
+		}) => {
+			scene.draw.mockClear()
+			for (let frame = 0; frame < frames; frame += 1) {
+				now += interval
+				animation.runFrame(now)
+			}
+			return scene.draw.mock.calls.length
+		}
+		countDraws({ frames: 48, interval: 8 })
+		expect(countDraws({ frames: 24, interval: 8 })).toBe(24)
+		countDraws({ frames: 24, interval: 12 })
+		expect(countDraws({ frames: 24, interval: 8 })).toBeLessThan(24)
+	})
 
-		scene.shouldDraw.mockReturnValue(true)
-		animation.runFrame(640)
-		expect(scene.draw).toHaveBeenCalledTimes(drawCount + 1)
+	it('shows the canvas of a scene that paints its own', () => {
+		const sceneCanvas = document.createElement('canvas')
+		const { animation, canvas, createScene } = launch({ sceneCanvas })
+		expect(canvas).toBe(sceneCanvas)
+		expect(document.querySelectorAll('canvas')).toHaveLength(1)
+		expect(canvas).toHaveAttribute('aria-hidden', 'true')
+		expect(canvas).toHaveAttribute('data-seasonal-detail-brightness', '0.6')
+		expect(canvas.style.position).toBe('fixed')
+		animation.runSeconds(2)
+		expect(canvas.style.opacity).toBe('1')
+
+		canvas.dispatchEvent(new Event('webglcontextlost'))
+		expect(createScene).toHaveBeenCalledTimes(2)
+		cleanupScene()
+		expect(canvas.isConnected).toBe(false)
+		canvas.dispatchEvent(new Event('webglcontextlost'))
+		expect(createScene).toHaveBeenCalledTimes(2)
 	})
 
 	it('pauses for a hidden tab and continues from the same moment', () => {
@@ -236,21 +265,25 @@ describe('launching a scene', () => {
 const launch = ({
 	build = () => {},
 	container,
+	isFollowingDisplay,
 	isReducedMotion = false,
 	pieces = 1,
+	sceneCanvas,
 }: {
 	build?: () => void
 	container?: HTMLElement
+	isFollowingDisplay?: boolean
 	isReducedMotion?: boolean
 	pieces?: number
+	sceneCanvas?: HTMLCanvasElement
 } = {}) => {
 	const motion = mockMotionPreference(isReducedMotion)
 	const animation = mockAnimationFrames()
 	mockCanvasContext()
 	const scene = {
+		canvas: sceneCanvas,
 		dispose: vi.fn(),
 		draw: vi.fn((_: { time: number }) => {}),
-		shouldDraw: vi.fn((_: { time: number }) => true),
 		step: vi.fn((_: { delta: number; time: number }) => {}),
 	}
 	const createScene = vi.fn<CreateScene>(function* () {
@@ -264,6 +297,7 @@ const launch = ({
 		container,
 		createScene,
 		eventId: SeasonalEventId.Easter,
+		isFollowingDisplay,
 		stillTime: STILL_TIME,
 	})
 	const canvas = document.querySelector<HTMLCanvasElement>(

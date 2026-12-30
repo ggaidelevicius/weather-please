@@ -1,3 +1,6 @@
+import type { ShaderLayer } from '../../seasonal-events/scene-kit/shader'
+import type { StyleShader } from './style-shader'
+
 import { DailyArtId } from '../model/daily-art'
 import { AGATE_SHADER } from './agate'
 import { APERTURE_SHADER } from './aperture'
@@ -9,7 +12,7 @@ import { NEBULA_SHADER } from './nebula'
 import { PAPER_SHADER } from './paper'
 import { SILK_SHADER } from './silk'
 
-const SHADERS: Record<DailyArtId, string> = {
+const SHADERS: Record<DailyArtId, StyleShader> = {
 	[DailyArtId.Agate]: AGATE_SHADER,
 	[DailyArtId.Aperture]: APERTURE_SHADER,
 	[DailyArtId.Aurora]: AURORA_SHADER,
@@ -21,12 +24,31 @@ const SHADERS: Record<DailyArtId, string> = {
 	[DailyArtId.Silk]: SILK_SHADER,
 }
 
-/** The whole fragment shader for one composition of a style. */
+type DailyArtShader = {
+	fragmentSource: string
+	layer?: ShaderLayer
+}
+
+/** The whole shader for one composition of a style. */
 export const getDailyArtShader = ({
 	composition,
 	id,
-}: Readonly<{ composition: number; id: DailyArtId }>): string =>
-	`${SHADER_VERSION}#define C ${composition}\n${SHARED_SHADER}${SHADERS[id]}`
+}: Readonly<{ composition: number; id: DailyArtId }>): DailyArtShader => {
+	const { fragment, layer, shared = '' } = SHADERS[id]
+	const start = `${SHADER_VERSION}#define C ${composition}\n${SHARED_SHADER}`
+
+	return {
+		fragmentSource: `${start}${PICTURE_SHADER}${shared}${fragment}`,
+		layer: layer && {
+			fragmentSource: `${start}${LAYER_SHADER}${shared}${layer.fragment}`,
+			getSize: layer.getSize,
+			strips: layer.strips && {
+				...layer.strips,
+				vertexSource: `${start}${shared}${layer.strips.vertexSource}`,
+			},
+		},
+	}
+}
 
 const SHADER_VERSION = '#version 300 es\n'
 
@@ -43,8 +65,11 @@ uniform vec2 R, J;
 uniform float T, V;
 uniform vec4 s0, s1;
 uniform vec3 a, b, c, d;
-out vec4 o;
 float s[8];
+
+void setSeeds() {
+	s = float[8](s0.x, s0.y, s0.z, s0.w, s1.x, s1.y, s1.z, s1.w);
+}
 
 float h2(vec2 p) {
 	vec3 q = fract(vec3(p.xyx) * .1031);
@@ -88,12 +113,6 @@ float ss(float x, float y, float v) {
 	return smoothstep(x, y, v);
 }
 
-// A one-pixel blend where d crosses zero, so no edge is ever jagged. Noise can
-// jump between two pixels, and the upper limit keeps that from drawing dots.
-float ed(float d) {
-	return smoothstep(-.8, .8, d / clamp(length(vec2(dFdx(d), dFdy(d))), 1e-6, 6. / R.y));
-}
-
 // The smaller of two distances, with a soft join of width k between them.
 float join(float x, float y, float k) {
 	float h = clamp(.5 + .5 * (y - x) / k, 0., 1.);
@@ -115,6 +134,43 @@ vec3 deep(vec3 k, float shade) {
 	return m * pow(k / m, vec3(1. + shade));
 }
 
+`
+
+// Styles that draw a layer first define `fill`, which returns one pixel of it.
+// `place` tells which part of the picture that pixel lies under.
+const LAYER_SHADER = /* glsl */ `
+uniform vec2 L;
+out vec4 o;
+
+vec2 place() {
+	return ((gl_FragCoord.xy / L - .5) * R + J) / R.y;
+}
+
+vec4 fill();
+
+void main() {
+	setSeeds();
+	o = fill();
+}
+`
+
+const PICTURE_SHADER = /* glsl */ `
+uniform sampler2D layer, grain;
+// How strong the film grain is, and how many pixels wide each grain.
+uniform vec2 G;
+out vec4 o;
+
+// Reads a layer that lies under the whole picture.
+vec4 soft() {
+	return texture(layer, gl_FragCoord.xy / R);
+}
+
+// A one-pixel blend where d crosses zero, so no edge is ever jagged. Noise can
+// jump between two pixels, and the upper limit keeps that from drawing dots.
+float ed(float d) {
+	return smoothstep(-.8, .8, d / clamp(length(vec2(dFdx(d), dFdy(d))), 1e-6, 6. / R.y));
+}
+
 // Dims bright areas far more than dark ones, and settles the shadows into the
 // app's plain background, #1a1b1e, which is lighter than most of them.
 vec3 darken(vec3 k) {
@@ -134,7 +190,7 @@ vec3 contrast(vec3 k) {
 vec3 draw(vec2 p, vec2 u);
 
 void main() {
-	s = float[8](s0.x, s0.y, s0.z, s0.w, s1.x, s1.y, s1.z, s1.w);
+	setSeeds();
 	vec2 g = gl_FragCoord.xy + J, u = g / R, p = (g - .5 * R) / R.y;
 	vec3 k = max(draw(p, u), 0.);
 	k = max(mix(vec3(dot(k, vec3(.2126, .7152, .0722))), k, 1.16), 0.);
@@ -144,6 +200,7 @@ void main() {
 	k = pow(k, vec3(1. / 2.2));
 	// Hides the steps between dark shades.
 	k += (h2(gl_FragCoord.xy + 17.) - .5) * .01;
+	if (G.x > 0.) k = mix(clamp(k, 0., 1.), texture(grain, gl_FragCoord.xy / (G.y * 160.)).rgb, G.x);
 	o = vec4(k, 1);
 }
 `

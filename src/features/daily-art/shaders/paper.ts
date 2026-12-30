@@ -1,6 +1,9 @@
+import type { StyleShader } from './style-shader'
+
 // Compositions: 0 is a stack of layers, 1 a canyon cut down through them, 2 a
 // diagonal sweep, 3 several small stacks, and 4 smooth arcs from a corner.
-export const PAPER_SHADER = /* glsl */ `
+export const PAPER_SHADER: StyleShader = {
+	fragment: /* glsl */ `
 // The middle and the steepness of each small stack.
 vec3 stacks[4];
 
@@ -58,4 +61,5 @@ vec3 draw(vec2 p, vec2 u) {
 	}
 	return k;
 }
-`
+`,
+}

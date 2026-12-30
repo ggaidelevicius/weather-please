@@ -20,7 +20,8 @@ export type Star = {
 export const TAU = Math.PI * 2
 
 const GRAIN_SIZE = 160
-const GRAIN_ALPHA = 11
+/** How strongly grain covers a picture, out of 255. */
+export const GRAIN_ALPHA = 11
 
 export function bakeLayer({
 	height,
@@ -132,15 +133,20 @@ export function createGlow(color: string, power = 1): HTMLCanvasElement {
 export function createGrainPattern(
 	context: CanvasRenderingContext2D,
 ): CanvasPattern | null {
+	return context.createPattern(createGrainTile(GRAIN_ALPHA), 'repeat')
+}
+
+/** One repeating square of film grain. */
+export function createGrainTile(alpha = 255): HTMLCanvasElement {
 	const layer = createLayer({ height: GRAIN_SIZE, width: GRAIN_SIZE })
 	const image = layer.context.createImageData(GRAIN_SIZE, GRAIN_SIZE)
 	const random = createRandom(4)
 	for (let index = 0; index < image.data.length; index += 4) {
 		image.data.fill(random() * 255, index, index + 3)
-		image.data[index + 3] = GRAIN_ALPHA
+		image.data[index + 3] = alpha
 	}
 	layer.context.putImageData(image, 0, 0)
-	return context.createPattern(layer.canvas, 'repeat')
+	return layer.canvas
 }
 
 export function createLayer({

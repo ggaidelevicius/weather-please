@@ -1,6 +1,9 @@
+import type { StyleShader } from './style-shader'
+
 // Compositions: 0 is one stone, 1 a close-up of its bands, 2 several small eyes,
 // 3 bands that cross the screen, and 4 an open geode.
-export const AGATE_SHADER = /* glsl */ `
+export const AGATE_SHADER: StyleShader = {
+	fragment: /* glsl */ `
 // Two random numbers for the crystal at q, with a blend one pixel wide where it
 // meets the next crystal.
 vec2 crystal(vec2 q, float pixel) {
@@ -101,4 +104,5 @@ vec3 draw(vec2 p, vec2 u) {
 	k *= .9 + .2 * fb(p * 3. + 3.);
 	return k + a * .04;
 }
-`
+`,
+}
