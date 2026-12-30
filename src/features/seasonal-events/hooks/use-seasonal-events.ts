@@ -9,7 +9,8 @@ import type {
 	SeasonalEventOverride,
 } from '../core/types'
 
-import { getCurrentDate, getCurrentDateTime } from '../../../shared/lib/time'
+import { followClock } from '../../../shared/lib/follow-clock'
+import { getCurrentDate } from '../../../shared/lib/time'
 import {
 	getDailyArt,
 	getDailyArtDay,
@@ -163,29 +164,11 @@ export const useSeasonalEvents = ({
 			return
 		}
 
-		let timeoutId: null | ReturnType<typeof setTimeout> = null
+		const updateDate = () => setDateKey(getCurrentDate().toString())
+		// The day may have changed while nothing was following it.
+		updateDate()
 
-		const scheduleNextTick = () => {
-			const now = getCurrentDateTime()
-			const nextMidnight = now.add({ days: 1 }).startOfDay()
-			const delay = Math.max(
-				nextMidnight.epochMilliseconds - now.epochMilliseconds,
-				0,
-			)
-
-			timeoutId = setTimeout(() => {
-				setDateKey(getCurrentDate().toString())
-				scheduleNextTick()
-			}, delay)
-		}
-
-		scheduleNextTick()
-
-		return () => {
-			if (timeoutId !== null) {
-				clearTimeout(timeoutId)
-			}
-		}
+		return followClock(updateDate)
 	}, [shouldFollowDate])
 
 	useEffect(() => {

@@ -207,6 +207,10 @@ Onboarding also opens on the daily art, which needs no location.
 `useSeasonalEvents` keeps that art up until it knows whether the day has an
 event of its own.
 
+`followClock` tells the background and the clock when to check the time. It
+never waits more than five seconds, because timers stand still while a computer
+sleeps and a single wait until midnight would run hours late.
+
 New Year's Eve and New Year's Day share one scene, driven by the clock and the
 saved location's sunrise and sunset. Its landscape is seeded, so the new canvas
 matches the old one when the event changes at midnight.

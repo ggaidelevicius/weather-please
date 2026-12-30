@@ -61,28 +61,31 @@ afterEach(() => {
 })
 
 describe('seasonal calendar midnight', () => {
-	it.each([
-		['2026-03-08T05:00:00Z', 23],
-		['2026-11-01T04:00:00Z', 25],
-	] as const)(
-		'schedules the next local midnight from %s after %i hours',
-		async (instant, hours) => {
-			vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
-			vi.spyOn(Temporal.Now, 'timeZoneId').mockReturnValue('America/New_York')
-			vi.setSystemTime(Temporal.Instant.from(instant).epochMilliseconds)
-			const schedule = vi.spyOn(globalThis, 'setTimeout')
-			const { unmount } = renderHook(() =>
-				useSeasonalEvents({ isEnabled: true }),
-			)
-			await act(async () => {})
-			expect(schedule).toHaveBeenCalledWith(
-				expect.any(Function),
-				hours * 60 * 60 * 1000,
-			)
-			unmount()
-			expect(vi.getTimerCount()).toBe(0)
-		},
-	)
+	it('changes the background soon after the computer wakes on a new day', async () => {
+		await import('../../core/seasonal-events-module')
+		vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
+		vi.setSystemTime(atLocalTime('2026-12-30T22:00:00'))
+		const { result, unmount } = renderHook(() =>
+			useSeasonalEvents({
+				dailyArt: {
+					dailyArtSelection: [DailyArtId.Silk],
+					dailyArtVividness: 50,
+				},
+				isEnabled: true,
+				seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
+				shouldPreferSeasonalBackgrounds: true,
+			}),
+		)
+		await act(async () => {})
+		expect(result.current).toBe(SEASONAL_BACKGROUND_DAILY_ART)
+
+		// Sleep moves the clock on without running any timers.
+		vi.setSystemTime(atLocalTime('2026-12-31T08:00:00'))
+		await act(async () => vi.advanceTimersByTimeAsync(5_000))
+		expect(result.current).toBe(SeasonalEventId.NewYearsEve)
+		unmount()
+		expect(vi.getTimerCount()).toBe(0)
+	})
 
 	it('changes the calendar at local midnight even when the next day contains a clock change', async () => {
 		await import('../../core/seasonal-events-module')
