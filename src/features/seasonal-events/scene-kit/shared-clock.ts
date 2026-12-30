@@ -5,27 +5,26 @@ import { smoothstep } from './drawing'
 // beyond about a day's worth of seconds.
 const DAY_SECONDS = 86_400
 const DAY_FADE_SECONDS = 1.2
-/** Waking from sleep, or a corrected clock, can move the time by more. */
-const MAX_DRIFT_MS = 100
 
 export type SharedClock = {
-	/** Takes the timestamp of a frame, so that motion stays even. */
-	getSeconds: (frameTime?: number) => number
+	/** Takes how long the scene has been showing, in seconds. */
+	getSeconds: (age: number) => number
 }
 
 /**
- * The Unix time, counted from midnight UTC. Every tab, on every computer, reads
- * the same time from it, so they all show the same moment of a scene.
+ * Starts a scene at the Unix time, counted from midnight UTC, so a new tab shows
+ * the same moment as the one before it. From then on, time only passes while the
+ * scene shows. Browsers show the last picture of a tab for an instant when it is
+ * opened again, so catching up with the other tabs would look like a flash.
  */
 export function createSharedClock(): SharedClock {
-	let offset: null | number = null
+	let start = 0
 	return {
-		getSeconds: (frameTime = performance.now()) => {
-			const latestOffset = getCurrentTimestamp() - performance.now()
-			if (offset === null || Math.abs(latestOffset - offset) > MAX_DRIFT_MS) {
-				offset = latestOffset
-			}
-			return ((offset + frameTime) % (DAY_SECONDS * 1000)) / 1000
+		getSeconds: (age) => {
+			// A tab can load long before it is first shown.
+			if (age === 0)
+				start = (getCurrentTimestamp() % (DAY_SECONDS * 1000)) / 1000
+			return (start + age) % DAY_SECONDS
 		},
 	}
 }

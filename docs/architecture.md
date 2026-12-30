@@ -154,15 +154,17 @@ resolution on slow devices. Scenes `yield` between heavy pieces so that a new
 tab stays responsive, and create WebGL resources after the last `yield`. Their
 randomness is seeded, so resizing keeps the same picture.
 
-Every tab shows the same moment of a background, so switching between tabs
-changes nothing. `scene-kit/shared-clock.ts` reads the Unix time, counted from
+A new tab shows the same moment of a background as the tab before it.
+`scene-kit/shared-clock.ts` starts each scene at the Unix time, counted from
 midnight UTC because shaders lose precision with larger numbers, and the scene
-fades out and in when the count starts over. Scenes move with this `time`. They
-use `age`, how long the tab has shown the scene, only for how they open, such as
-Christmas lights coming on. Earth Day runs on `age` alone, because it starts
-turned towards home, and a scene inside a container starts at zero. A tab that
-was hidden catches up before it draws, and moving parts are stepped into place.
-The random New Year fireworks also differ between tabs.
+fades out and in when the count starts over. From then on, time only passes
+while the tab shows. A tab that is opened again carries on from where it paused,
+because the browser shows its last picture before the page can draw, so catching
+up would look like a flash. Scenes move with this `time`. They use `age`, how
+long the tab has shown the scene, only for how they open, such as Christmas
+lights coming on. Earth Day runs on `age` alone, because it starts turned
+towards home, and a scene inside a container starts at zero. The random New Year
+fireworks also differ between tabs.
 
 The four seasons share one scene, as do the meteor showers. Scenes draw at most
 about 80 times a second, unless they set `isFollowingDisplay`. Those draw at

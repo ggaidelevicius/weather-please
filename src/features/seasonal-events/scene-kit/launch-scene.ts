@@ -34,7 +34,8 @@ type PreparedScene = {
 /**
  * Mounts a scene behind the dashboard, or inside a container, and keeps it
  * running. The scene is prepared in the background, then fades in. Behind the
- * dashboard, every tab shows the same moment. In a container, it starts at zero.
+ * dashboard, it starts at the moment that other tabs show. In a container, it
+ * starts at zero.
  */
 export function launchScene({
 	container,
@@ -109,9 +110,9 @@ export function launchScene({
 		)
 	}
 
-	const getMoment = (frameTime?: number): SceneMoment =>
+	const getMoment = (): SceneMoment =>
 		shouldAnimate
-			? { age: elapsed, time: clock?.getSeconds(frameTime) ?? elapsed }
+			? { age: elapsed, time: clock?.getSeconds(elapsed) ?? elapsed }
 			: { age: stillTime, time: stillTime }
 
 	const drawScene = () => {
@@ -165,13 +166,12 @@ export function launchScene({
 		const scene = result.value
 		prepared?.scene.dispose?.()
 		prepared = { dpr, scene, stage, steppedTime: settledMoment.time }
-		moment = settledMoment
 		if (!scene.canvas) {
 			canvas.width = Math.round(width * dpr)
 			canvas.height = Math.round(height * dpr)
 		}
 		quality.restart()
-		drawScene()
+		advanceScene()
 		if (scene.canvas) showSceneCanvas({ canvas: scene.canvas, scene })
 		syncAnimation()
 	}
@@ -205,20 +205,18 @@ export function launchScene({
 		})
 	}
 
-	/** Moves the scene on to the time of a frame, and draws it. */
-	const advanceScene = (frameTime: number) => {
+	/** Moves the scene on to the present moment, and draws it. */
+	const advanceScene = () => {
 		if (!prepared) return
-		moment = getMoment(frameTime)
+		moment = getMoment()
 		const { scene, steppedTime } = prepared
-		if (scene.step && steppedTime - moment.time > 1) {
+		prepared.steppedTime = moment.time
+		if (scene.step && moment.time < steppedTime) {
 			// The day started over, so its moving parts do too.
-			prepared.steppedTime = moment.time
 			startSetup()
 		} else {
 			const steps = settleScene({ from: steppedTime, moment, scene, stillTime })
 			while (!steps.next().done);
-			// A frame can be stamped slightly earlier than the scene was settled.
-			prepared.steppedTime = Math.max(steppedTime, moment.time)
 		}
 		drawScene()
 	}
@@ -236,7 +234,7 @@ export function launchScene({
 			const delta = Math.min(frameTime / 1000, MAX_DELTA_SECONDS)
 			lastTime = time
 			elapsed += delta
-			advanceScene(time)
+			advanceScene()
 			// A scene that skips refreshes on purpose is not slow.
 			if (quality.reportFrame(pacer ? refreshTime : frameTime)) startSetup()
 		}
@@ -266,10 +264,8 @@ export function launchScene({
 	}
 
 	const handleVisibilityChange = () => {
-		// Other tabs have moved on, so catch up before this one is seen.
-		if (clock && shouldAnimate && !document.hidden) {
-			advanceScene(performance.now())
-		}
+		// A tab that loaded unseen starts at the moment it is first shown.
+		if (elapsed === 0 && !document.hidden) advanceScene()
 		syncAnimation()
 	}
 

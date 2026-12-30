@@ -153,7 +153,7 @@ export async function launchHanukkahGlow(): Promise<() => void> {
 		animationFrameId = null
 		if (!shouldAnimate || document.hidden) return
 		age += Math.min((time - lastTime) / 1000, 0.05)
-		seconds = clock.getSeconds(time)
+		seconds = clock.getSeconds(age)
 		lastTime = time
 		drawScene()
 		animationFrameId = window.requestAnimationFrame((nextTime) =>
@@ -172,6 +172,7 @@ export async function launchHanukkahGlow(): Promise<() => void> {
 		if (!shouldAnimate) {
 			drawScene()
 		} else if (!document.hidden) {
+			seconds = clock.getSeconds(age)
 			const generation = animationGeneration
 			animationFrameId = window.requestAnimationFrame((time) =>
 				renderFrame(time, generation),

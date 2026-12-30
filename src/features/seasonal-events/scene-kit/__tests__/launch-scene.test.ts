@@ -90,10 +90,10 @@ describe('launching a scene', () => {
 		const { animation, canvas, createScene, scene } = launch()
 		animation.runSeconds(3)
 		expect(canvas.style.opacity).toBe('1')
-		animation.runFrame(4_990)
+		animation.runSeconds(1.98)
 		expect(Number(canvas.style.opacity)).toBeLessThan(0.01)
 		expect(createScene).toHaveBeenCalledOnce()
-		animation.runFrame(5_010)
+		animation.runFrame(5_020)
 		expect(createScene).toHaveBeenCalledTimes(2)
 		expect(scene.draw.mock.lastCall?.[0].time).toBeLessThan(0.1)
 		expect(Number(canvas.style.opacity)).toBeLessThan(0.01)
@@ -148,37 +148,40 @@ describe('launching a scene', () => {
 		expect(createScene).toHaveBeenCalledTimes(2)
 	})
 
-	it('pauses for a hidden tab, and catches up as soon as it is shown', () => {
+	it('pauses for a hidden tab and continues from the same moment', () => {
 		const { animation, scene } = launch()
 		animation.runFrame(40)
 		vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
 		document.dispatchEvent(new Event('visibilitychange'))
 		expect(animation.pending.size).toBe(0)
 
-		scene.step.mockClear()
+		const drawCount = scene.draw.mock.calls.length
 		vi.spyOn(performance, 'now').mockReturnValue(60_000)
 		vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
 		document.dispatchEvent(new Event('visibilitychange'))
 		expect(animation.pending.size).toBe(1)
-		expect(scene.draw).toHaveBeenLastCalledWith(
-			expect.objectContaining({ age: 0.04, time: SHARED_START_SECONDS + 60 }),
-		)
-		// Only the latest movement still shows, so the rest is left out.
-		expect(scene.step.mock.calls[0][0].time).toBeCloseTo(
-			SHARED_START_SECONDS + 60 - STILL_TIME,
-			1,
-		)
-
-		// Browsers can stamp a frame with a slightly earlier time.
-		scene.step.mockClear()
-		animation.runFrame(59_995)
-		expect(scene.step).not.toHaveBeenCalled()
+		expect(scene.draw).toHaveBeenCalledTimes(drawCount)
 		animation.runFrame(60_040)
 		expect(scene.step).toHaveBeenLastCalledWith({
 			age: 0.08,
 			delta: expect.closeTo(0.04),
-			time: SHARED_START_SECONDS + 60.04,
+			time: expect.closeTo(SHARED_START_SECONDS + 0.08),
 		})
+	})
+
+	it('starts a tab that loaded unseen at the moment it is shown', () => {
+		vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+		const { animation, scene } = launch()
+		vi.spyOn(performance, 'now').mockReturnValue(60_000)
+		vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
+		document.dispatchEvent(new Event('visibilitychange'))
+		animation.runFrame(60_040)
+		expect(scene.draw).toHaveBeenLastCalledWith(
+			expect.objectContaining({
+				age: 0.04,
+				time: expect.closeTo(SHARED_START_SECONDS + 60.04),
+			}),
+		)
 	})
 
 	it('repaints on request while paused, without moving on', () => {

@@ -162,7 +162,7 @@ function mountTotalSolarEclipse() {
 			lastTime === null ? 0 : Math.max(0, Math.min(50, time - lastTime))
 		lastTime = time
 		age += delta / 1000
-		seconds = clock.getSeconds(time)
+		seconds = clock.getSeconds(age)
 		try {
 			drawScene()
 			animationFrameId = window.requestAnimationFrame((nextTime) =>

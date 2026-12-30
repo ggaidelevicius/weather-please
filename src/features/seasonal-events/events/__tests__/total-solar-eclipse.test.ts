@@ -148,7 +148,7 @@ describe('Total solar eclipse scene', () => {
 		expect(createTotalSolarEclipseArtwork).toHaveBeenCalledOnce()
 	})
 
-	it('freezes for a hidden page, then shows the same moment as any other tab', async () => {
+	it('freezes for a hidden page, then carries on from the same picture', async () => {
 		const scene = await createScene({ isHidden: true })
 		expect(scene.pending.size).toBe(0)
 		scene.setHidden(false)
@@ -166,23 +166,28 @@ describe('Total solar eclipse scene', () => {
 		expect(scene.pending.size).toBe(0)
 		scene.setHidden(false)
 		scene.runFrame(120_000)
-		const resumed = scene.snapshot()
-		expect(resumed).not.toEqual(frozen)
-
-		cleanupEffect()
-		const otherTab = await createScene()
-		for (let frame = 0; frame <= 100; frame += 1) {
-			otherTab.runFrame(115_000 + frame * 50)
-		}
-		expect(otherTab.snapshot()).toEqual(resumed)
+		expect(scene.snapshot()).toEqual(frozen)
+		scene.runFrame(120_020)
+		expect(scene.snapshot()).not.toEqual(frozen)
 	})
 
-	it('fades in no faster after a long gap between frames', async () => {
+	it('shows the same moment as a tab that opened earlier', async () => {
+		const earlier = await createScene()
+		for (let frame = 0; frame <= 200; frame += 1) earlier.runFrame(frame * 50)
+		const expected = earlier.snapshot()
+		cleanupEffect()
+		const later = await createScene()
+		for (let frame = 100; frame <= 200; frame += 1) later.runFrame(frame * 50)
+		expect(later.snapshot()).toEqual(expected)
+	})
+
+	it('limits long frame gaps to the same visual advance as a 50ms frame', async () => {
 		const reference = await createScene()
-		reference.runFrame(119_950)
-		reference.runFrame(120_000)
+		reference.runFrame(0)
+		reference.runFrame(50)
 		const expected = reference.snapshot()
 		cleanupEffect()
+		vi.mocked(performance.now).mockReturnValue(0)
 		const delayed = await createScene()
 		delayed.runFrame(0)
 		delayed.runFrame(120_000)

@@ -24,8 +24,8 @@ export type SceneMoment = {
 	/** How long this tab has shown the scene. Only for how a scene opens. */
 	age: number
 	/**
-	 * The same in every tab, so that switching between them changes nothing. It
-	 * can be any moment of the day when a scene starts.
+	 * Starts at the moment that other tabs show, so that opening a tab changes
+	 * nothing. It can be any moment of the day.
 	 */
 	time: number
 }

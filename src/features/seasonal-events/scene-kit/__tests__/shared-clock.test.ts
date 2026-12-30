@@ -11,25 +11,24 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks())
 
 describe('the clock that tabs share', () => {
-	it('counts seconds from midnight UTC, following the time of each frame', () => {
+	it('starts at the Unix time, counted from midnight UTC', () => {
 		const clock = createSharedClock()
-		expect(clock.getSeconds()).toBe(SHARED_START_SECONDS)
-		expect(clock.getSeconds(250)).toBe(SHARED_START_SECONDS + 0.25)
+		expect(clock.getSeconds(0)).toBe(SHARED_START_SECONDS)
+		expect(clock.getSeconds(0.25)).toBe(SHARED_START_SECONDS + 0.25)
 	})
 
-	it('ignores small differences between clocks, and follows large ones', () => {
+	it('waits for the scene to show, then follows only its age', () => {
 		const clock = createSharedClock()
-		clock.getSeconds()
-		mockUnixTime(SHARED_START_SECONDS + 0.05)
-		expect(clock.getSeconds()).toBe(SHARED_START_SECONDS)
-		// The computer slept, which stops `performance.now` in some browsers.
+		clock.getSeconds(0)
 		mockUnixTime(SHARED_START_SECONDS + 600)
-		expect(clock.getSeconds()).toBe(SHARED_START_SECONDS + 600)
+		expect(clock.getSeconds(0)).toBe(SHARED_START_SECONDS + 600)
+		mockUnixTime(SHARED_START_SECONDS + 9_000)
+		expect(clock.getSeconds(2)).toBe(SHARED_START_SECONDS + 602)
 	})
 
 	it('starts over at midnight UTC, when the scene has faded out', () => {
 		mockUnixTime(86_400 + 3)
-		expect(createSharedClock().getSeconds()).toBe(3)
+		expect(createSharedClock().getSeconds(0)).toBe(3)
 		expect(getDayFade(0)).toBe(0)
 		expect(getDayFade(86_399.99)).toBeLessThan(0.01)
 		expect(getDayFade(3)).toBe(1)

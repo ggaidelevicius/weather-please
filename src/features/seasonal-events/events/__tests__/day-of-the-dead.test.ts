@@ -120,7 +120,7 @@ describe('Day of the Dead scene', () => {
 		expect(scene.createBanners).toHaveBeenCalledOnce()
 	})
 
-	it('waits while the page is hidden, redraws on resize, then shows the same moment as any other tab', async () => {
+	it('waits while the page is hidden, redraws on resize, and resumes without a visual jump', async () => {
 		const scene = await createScene({ isHidden: true })
 		expect(scene.pending.size).toBe(0)
 		scene.setHidden(false)
@@ -143,13 +143,8 @@ describe('Day of the Dead scene', () => {
 		scene.setHidden(false)
 		const afterPause = scene.captureFrame(120_000)
 
-		expect(afterPause).not.toEqual(beforePause)
-		cleanupEffect()
-		const otherTab = await createScene()
-		for (let frame = 0; frame < 100; frame += 1) {
-			otherTab.runFrame(115_000 + frame * 50)
-		}
-		expect(otherTab.captureFrame(120_000)).toEqual(afterPause)
+		expect(afterPause).toEqual(beforePause)
+		expect(scene.captureFrame(120_020)).not.toEqual(afterPause)
 	})
 
 	it('reveals and freezes the scene when reduced motion changes live', async () => {
