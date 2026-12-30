@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -46,63 +46,17 @@ const WINTER_SOLSTICE_DATES_SOUTHERN = new Set([
 	'2043-06-21',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The winter solstice marks the shortest day and longest night of the
-				year, and the turning point toward gradually longer daylight.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				It signals the beginning of winter in the northern hemisphere and the
-				start of summer in the southern hemisphere.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Across many cultures, traditions such as Yule and Saturnalia developed
-				around this moment, gathering warmth, light, and community during the
-				darkest part of the year in the regions where they first formed.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Monuments and ancient sites around the world are aligned to mark the
-				solstice and the return of the Sun’s path.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The day after the solstice is only about a second longer — the shift is
-				imperceptible at first, then gradually accelerates through January and
-				February.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Newgrange, a 5,000-year-old passage tomb in Ireland, was built so
-				precisely that sunlight floods its inner chamber for just seventeen
-				minutes around the winter solstice each year.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`The winter solstice marks the shortest day and longest night of the year, and the turning point toward gradually longer daylight.`,
+	msg`It signals the beginning of winter in the northern hemisphere and the start of summer in the southern hemisphere.`,
+	msg`Across many cultures, traditions such as Yule and Saturnalia developed around this moment, gathering warmth, light, and community during the darkest part of the year in the regions where they first formed.`,
+	msg`Monuments and ancient sites around the world are aligned to mark the solstice and the return of the Sun’s path.`,
+	msg`The day after the solstice is only about a second longer — the shift is imperceptible at first, then gradually accelerates through January and February.`,
+	msg`Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precisely that sunlight floods its inner chamber for just seventeen minutes around the winter solstice each year.`,
+]
 
 export const winterSolsticeEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.WinterSolstice,
 	isActive: isWinterSolstice,
 	run: ({ hemisphere }) =>

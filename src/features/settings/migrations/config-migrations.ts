@@ -1,6 +1,9 @@
 import { isLocationInAustralia } from '../../../shared/lib/location'
 import { getCurrentInstant } from '../../../shared/lib/time'
-import { SEASONAL_EVENT_BACKGROUND_BOOLEAN_SETTINGS } from '../model/boolean-settings'
+import {
+	SEASONAL_EVENT_BACKGROUND_BOOLEAN_SETTINGS,
+	SEASONAL_EVENT_TILE_GLOW_BOOLEAN_SETTINGS,
+} from '../model/boolean-settings'
 import { DashboardLayout } from '../model/dashboard-layout'
 import { SEASONAL_EVENT_TOGGLE_KEY_BY_ID } from '../model/seasonal-event-toggle-map'
 import { TemperatureUnit, UnitSystem } from '../model/unit-system'
@@ -11,7 +14,9 @@ export const CONFIG_MIGRATION_STATE_STORAGE_KEY =
 const UNITS_CONFIG_VERSION = '2026.04.10' as const
 const SEASONAL_BACKGROUNDS_CONFIG_VERSION = '2026.08.12' as const
 
-export const CURRENT_CONFIG_VERSION = '2026.12.25' as const
+const CLOCK_LAYOUT_CONFIG_VERSION = '2026.12.25' as const
+
+export const CURRENT_CONFIG_VERSION = '2026.12.30' as const
 
 export type ConfigMigrationState = {
 	completedMigrationIds: string[]
@@ -42,6 +47,7 @@ type KnownConfigVersion = (typeof KNOWN_CONFIG_VERSIONS)[number]
 const KNOWN_CONFIG_VERSIONS = [
 	UNITS_CONFIG_VERSION,
 	SEASONAL_BACKGROUNDS_CONFIG_VERSION,
+	CLOCK_LAYOUT_CONFIG_VERSION,
 	CURRENT_CONFIG_VERSION,
 ] as const
 
@@ -49,6 +55,7 @@ export const LEGACY_TO_2026_04_10_MIGRATION_ID = 'legacy-to-2026.04.10'
 export const ADD_SEASONAL_EVENT_BACKGROUND_SETTINGS_MIGRATION_ID =
 	'add-seasonal-event-background-settings'
 export const SWITCH_TO_CLOCK_LAYOUT_MIGRATION_ID = 'switch-to-clock-layout'
+export const SPLIT_SEASONAL_TILE_GLOW_MIGRATION_ID = 'split-seasonal-tile-glow'
 
 const isKnownConfigVersion = (value: unknown): value is KnownConfigVersion =>
 	KNOWN_CONFIG_VERSIONS.some((version) => version === value)
@@ -169,6 +176,28 @@ const switchToClockLayoutMigration: ConfigMigration = {
 					status: 'completed',
 				}
 	},
+	toVersion: CLOCK_LAYOUT_CONFIG_VERSION,
+}
+
+/** Carries the one tile glow setting over to every event. */
+const splitSeasonalTileGlowMigration: ConfigMigration = {
+	fromVersion: CLOCK_LAYOUT_CONFIG_VERSION,
+	id: SPLIT_SEASONAL_TILE_GLOW_MIGRATION_ID,
+	migrate: ({ showSeasonalTileGlow, ...input }) =>
+		typeof showSeasonalTileGlow === 'boolean'
+			? {
+					nextConfig: {
+						...input,
+						...Object.fromEntries(
+							SEASONAL_EVENT_TILE_GLOW_BOOLEAN_SETTINGS.map(({ key }) => [
+								key,
+								showSeasonalTileGlow,
+							]),
+						),
+					},
+					status: 'completed',
+				}
+			: { nextConfig: input, status: 'skipped' },
 	toVersion: CURRENT_CONFIG_VERSION,
 }
 
@@ -176,6 +205,7 @@ const CONFIG_MIGRATIONS: ConfigMigration[] = [
 	legacyTo20260410Migration,
 	addSeasonalEventBackgroundSettingsMigration,
 	switchToClockLayoutMigration,
+	splitSeasonalTileGlowMigration,
 ]
 
 type MigrateConfigResult =

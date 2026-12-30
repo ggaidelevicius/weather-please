@@ -5,15 +5,27 @@ import { Trans } from '@lingui/react/macro'
 import type { DailyArtId } from '../../../daily-art/model/daily-art'
 import type { SettingsContentProps } from '../settings-types'
 
+import { getCurrentDate } from '../../../../shared/lib/time'
 import { Select, Slider, Switch } from '../../../../shared/ui/input'
-import { DAILY_ART_IDS } from '../../../daily-art/model/daily-art'
+import {
+	DAILY_ART_IDS,
+	getDailyArt,
+	getDailyArtDay,
+	MAXIMUM_VIVIDNESS,
+	MIDDLE_VIVIDNESS,
+} from '../../../daily-art/model/daily-art'
+import { getDailyArtRecipe } from '../../../daily-art/model/daily-art-recipe'
 import { DailyArtPicker } from '../../../daily-art/ui/daily-art-picker'
 import { UpcomingDailyArt } from '../../../daily-art/ui/upcoming-daily-art'
 import {
 	SEASONAL_BACKGROUND_AUTOMATIC,
 	SEASONAL_BACKGROUND_DAILY_ART,
 } from '../../../seasonal-events/core/types'
-import { SETTINGS_FIELD_LAYOUT, SettingsSubsection } from './section-layout'
+import {
+	SETTINGS_FIELD_LAYOUT,
+	SettingsNote,
+	SettingsSubsection,
+} from './section-layout'
 
 type DailyArtSettingsProps = Readonly<
 	Pick<
@@ -47,14 +59,10 @@ export const DailyArtSettings = ({
 	}
 
 	return (
-		<SettingsSubsection
-			bodyClassName="space-y-4"
-			title={<Trans>Daily art</Trans>}
-		>
+		<SettingsSubsection title={<Trans>Daily art</Trans>}>
 			<Switch
 				checked={isOn}
 				label={<Trans>Show a new background every day</Trans>}
-				layout={SETTINGS_FIELD_LAYOUT}
 				onChange={handleSwitch}
 			/>
 			{isOn ? (
@@ -112,21 +120,23 @@ const DailyArtFields = ({
 				}
 			/>
 			<Slider
+				defaultLabel={<Trans>Default</Trans>}
+				defaultValue={MIDDLE_VIVIDNESS}
 				label={<Trans>Colour mood</Trans>}
-				layout={SETTINGS_FIELD_LAYOUT}
-				max={100}
+				max={MAXIMUM_VIVIDNESS}
 				maxLabel={<Trans>Vivid</Trans>}
 				min={0}
 				minLabel={<Trans>Dark</Trans>}
 				onChange={(value) => handleChange('dailyArtVividness', value)}
 				step={5}
+				track={getColourMoodTrack(input.dailyArtSelection)}
 				value={input.dailyArtVividness}
 			/>
-			<p className="text-sm text-dark-200 opacity-80">
+			<SettingsNote>
 				<Trans>
 					Tick the styles you want to see. At least one always stays on.
 				</Trans>
-			</p>
+			</SettingsNote>
 			<DailyArtPicker
 				chosenIds={input.dailyArtSelection}
 				onToggle={handleToggle}
@@ -134,4 +144,18 @@ const DailyArtFields = ({
 			/>
 		</>
 	)
+}
+
+/** Runs from near black to today's own colours at their most vivid. */
+const getColourMoodTrack = (dailyArtSelection: DailyArtId[]) => {
+	const day = getDailyArtDay(getCurrentDate())
+	const { id } = getDailyArt({ dailyArtSelection, day })
+	const [, ground, light] = getDailyArtRecipe({
+		day,
+		id,
+		vividness: MAXIMUM_VIVIDNESS,
+	}).colors.map(
+		([red, green, blue]) => `color(srgb-linear ${red} ${green} ${blue})`,
+	)
+	return `linear-gradient(to right, var(--color-dark-900), ${ground}, ${light})`
 }

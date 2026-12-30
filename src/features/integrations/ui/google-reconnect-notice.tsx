@@ -22,7 +22,10 @@ export const GoogleReconnectNotice = ({
 
 	return (
 		<aside aria-labelledby={titleId} className="w-83 max-w-full">
-			<div className="overflow-hidden rounded-xl border border-white/10 bg-dark-950/85 text-white shadow-sm backdrop-blur-xl">
+			<div
+				className="overflow-hidden rounded-xl border border-white/10 bg-dark-950/85 text-white shadow-sm backdrop-blur-xl"
+				data-recedes
+			>
 				<div className="flex items-start gap-3 px-3 pt-3 pb-2">
 					<span
 						aria-hidden

@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -46,56 +46,16 @@ const SPRING_EQUINOX_DATES_SOUTHERN = new Set([
 	'2043-09-23',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The spring equinox marks the moment when day and night stand in
-				near-perfect balance.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Ancient observatories carefully tracked this turning point of the year
-				to guide planting cycles, calendars, and seasonal festivals.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Traditions such as Nowruz continue to celebrate themes of renewal on or
-				around the equinox.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				From this point, each day gains a few minutes of light — a shift
-				that&apos;s barely noticeable day to day, but adds up to hours within
-				weeks.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				The old tradition of balancing an egg on its end at the equinox is a
-				myth (you can do it any day of the year), but people keep trying anyway.
-				It&apos;s become its own kind of ritual.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`The spring equinox marks the moment when day and night stand in near-perfect balance.`,
+	msg`Ancient observatories carefully tracked this turning point of the year to guide planting cycles, calendars, and seasonal festivals.`,
+	msg`Traditions such as Nowruz continue to celebrate themes of renewal on or around the equinox.`,
+	msg`From this point, each day gains a few minutes of light — a shift that's barely noticeable day to day, but adds up to hours within weeks.`,
+	msg`The old tradition of balancing an egg on its end at the equinox is a myth (you can do it any day of the year), but people keep trying anyway. It's become its own kind of ritual.`,
+]
 
 export const springEquinoxEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.SpringEquinox,
 	isActive: isSpringEquinox,
 	run: () =>

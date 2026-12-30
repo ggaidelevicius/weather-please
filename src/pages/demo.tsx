@@ -40,6 +40,7 @@ import {
 } from '../features/settings/model/layout-promo'
 import {
 	SEASONAL_EVENT_BACKGROUND_TOGGLE_KEY_BY_ID,
+	SEASONAL_EVENT_TILE_GLOW_TOGGLE_KEY_BY_ID,
 	SEASONAL_EVENT_TOGGLE_KEY_BY_ID,
 } from '../features/settings/model/seasonal-event-toggle-map'
 import { Initialisation } from '../features/settings/ui/initialisation'
@@ -65,7 +66,7 @@ import { useCurrentMinute } from '../shared/hooks/use-current-minute'
 import { Alert } from '../shared/ui/alert'
 import { AlertVariant } from '../shared/ui/alert-variant'
 import { Button } from '../shared/ui/button'
-import { LAYOUT_FADE } from '../shared/ui/layout-fade'
+import { LAYOUT_FADE, VIEW_TRANSITION } from '../shared/ui/layout-fade'
 import { RingLoader } from '../shared/ui/loader'
 import { PromoPill } from '../shared/ui/promo-pill'
 
@@ -215,6 +216,10 @@ const WeatherDashboard = () => {
 	const isSeasonalEventBackgroundEnabled = (eventId: SeasonalEventId) =>
 		input[SEASONAL_EVENT_BACKGROUND_TOGGLE_KEY_BY_ID[eventId]]
 
+	const isSeasonalTileGlowEnabled = (eventId: SeasonalEventId) =>
+		config[SEASONAL_EVENT_TILE_GLOW_TOGGLE_KEY_BY_ID[eventId]] &&
+		!isSoftwareRenderer
+
 	const toggleSeasonalEvent = (eventId: SeasonalEventId, enabled: boolean) => {
 		handleChange(SEASONAL_EVENT_TOGGLE_KEY_BY_ID[eventId], enabled)
 	}
@@ -247,10 +252,8 @@ const WeatherDashboard = () => {
 						delayBaseline={entranceDelay}
 						identifier={config.identifier}
 						index={index}
+						isSeasonalTileGlowEnabled={isSeasonalTileGlowEnabled}
 						key={day.day}
-						showSeasonalTileGlow={
-							config.showSeasonalTileGlow && !isSoftwareRenderer
-						}
 						temperatureUnit={config.temperatureUnit}
 						unitSystem={config.unitSystem}
 					/>
@@ -321,7 +324,7 @@ const WeatherDashboard = () => {
 					<DirectionalView
 						activeViewId={activeAvailableViewId}
 						className={clsx(
-							'z-10 items-center p-6',
+							'items-center p-6',
 							hasEventsBeside
 								? BESIDE_EVENTS_CLASS_NAME
 								: 'flex justify-center',
@@ -354,7 +357,10 @@ const WeatherDashboard = () => {
 							) : (
 								<>
 									{shouldShowInlineError && error && (
-										<div className="col-span-full mx-auto w-full max-w-[74ch]">
+										<div
+											className="col-span-full mx-auto w-full max-w-[74ch]"
+											data-recedes
+										>
 											<Alert
 												icon={IconAlertTriangle}
 												variant={AlertVariant.InfoRed}
@@ -398,12 +404,13 @@ const WeatherDashboard = () => {
 						<motion.div
 							animate={
 								activeAvailableViewId === 'forecast'
-									? { opacity: 1, y: 0 }
-									: { opacity: 0, y: -24 }
+									? { visibility: 'visible', y: 0 }
+									: { transitionEnd: { visibility: 'hidden' }, y: -24 }
 							}
 							aria-hidden={activeAvailableViewId !== 'forecast'}
-							// Like the calendar below, this stays outside the forecast view so
-							// that its opacity hint cannot stop the panels blurring the scene.
+							// Like the calendar below, this stays outside the forecast view, whose
+							// opacity would stop the panels blurring the scene. For the same
+							// reason it only moves here, and each part of a layout fades itself.
 							className={clsx(
 								'pointer-events-none absolute inset-0 will-change-transform',
 								// Caption reaches under the view navigation, which would
@@ -414,13 +421,14 @@ const WeatherDashboard = () => {
 							)}
 							inert={activeAvailableViewId !== 'forecast'}
 							initial={false}
-							transition={{ duration: 0.25, ease: 'easeOut' }}
+							transition={VIEW_TRANSITION}
 						>
 							<ForecastLayoutView
 								accounts={calendarAccounts}
 								days={forecastDays}
 								events={visibleEvents}
 								identifier={config.identifier}
+								isVisible={activeAvailableViewId === 'forecast'}
 								layout={config.dashboardLayout}
 								locale={config.lang}
 								location={
@@ -468,7 +476,6 @@ const WeatherDashboard = () => {
 						? NEXT_24_HOURS_DETAIL_VIEW_IDS.map((viewId) => (
 								<DirectionalView
 									activeViewId={activeAvailableViewId}
-									className="z-0"
 									key={viewId}
 									previousTransitionViewId={previousTransitionViewId}
 									viewId={viewId}

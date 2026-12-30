@@ -25,7 +25,10 @@ export const ReviewPrompt = ({
 		getCurrentTimestamp() - config.installed >= REVIEW_PROMPT_DELAY_MS
 	) {
 		return (
-			<div className="fixed top-6 right-6 z-30 flex flex-col rounded-lg bg-dark-700 p-5 text-white shadow-md">
+			<div
+				className="fixed top-6 right-6 z-30 flex flex-col rounded-lg bg-dark-700 p-5 text-white shadow-md"
+				data-recedes
+			>
 				<p className="mb-2 text-lg font-medium">
 					<Trans>You&apos;ve been using Weather Please for a while</Trans>
 				</p>

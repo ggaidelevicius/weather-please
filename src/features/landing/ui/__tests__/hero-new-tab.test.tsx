@@ -2,18 +2,25 @@ import { act, cleanup, render, screen } from '@testing-library/react'
 import { useReducedMotion } from 'framer-motion'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { CalendarEvent } from '../../../integrations/model/calendar-event'
 import type { ForecastLayoutProps } from '../../../weather/ui/layouts/forecast-layout-types'
 
 import { HERO_TAB_OPEN_DELAY_MS, HeroNewTab } from '../hero-new-tab'
 
-vi.mock('framer-motion', () => ({
+vi.mock('framer-motion', async (importOriginal) => ({
+	...(await importOriginal<typeof import('framer-motion')>()),
 	useReducedMotion: vi.fn(() => false),
 }))
 
-vi.mock('../hero-earth', () => ({ HeroEarth: () => null }))
+vi.mock('../../../integrations/ui/event-agenda', () => ({
+	EventAgenda: ({ events }: Readonly<{ events: CalendarEvent[] }>) =>
+		events.map(({ id, subject }) => <p key={id}>{subject}</p>),
+}))
 
-vi.mock('../../../weather/ui/layouts/soft-edge-forecast', () => ({
-	SoftEdgeForecast: ({
+vi.mock('../hero-background', () => ({ HeroBackground: () => null }))
+
+vi.mock('../../../weather/ui/layouts/clock-forecast', () => ({
+	ClockForecast: ({
 		days,
 		events,
 	}: Pick<ForecastLayoutProps, 'days' | 'events'>) => (
@@ -94,6 +101,7 @@ describe('HeroNewTab', () => {
 		})
 
 		expect(screen.getByRole('img')).toHaveAttribute('data-hero-new-tab', 'open')
-		expect(screen.getByTestId('forecast')).toBeInTheDocument()
+		expect(screen.getByTestId('forecast')).toHaveAttribute('data-events', '4')
+		expect(screen.getByText('Dentist appointment')).toBeInTheDocument()
 	})
 })

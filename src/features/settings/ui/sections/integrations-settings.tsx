@@ -1,11 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { Trans } from '@lingui/react/macro'
-import {
-	IconAlertTriangle,
-	IconInfoCircle,
-	IconShieldCheckFilled,
-} from '@tabler/icons-react'
+import { IconAlertTriangle, IconInfoCircle } from '@tabler/icons-react'
 import { clsx } from 'clsx'
 
 import type {
@@ -27,7 +23,10 @@ import {
 } from '../../../integrations/model/account-category'
 import { CalendarProvider } from '../../../integrations/model/calendar-provider'
 import {
+	SecurelyStored,
 	SETTINGS_FIELD_LAYOUT,
+	SettingsButton,
+	SettingsNote,
 	SettingsSectionLayout,
 	SettingsSubsection,
 } from './section-layout'
@@ -87,7 +86,7 @@ export const CalendarAccountRow = ({
 }>) => (
 	<article
 		aria-labelledby={`calendar-account-${account.accountId}`}
-		className="border-t border-white/6 px-4 py-3.5 first:border-t-0"
+		className="border-t border-white/7 px-3.5 py-3"
 	>
 		<div className="space-y-3">
 			<div className="flex items-center justify-between gap-3">
@@ -106,13 +105,11 @@ export const CalendarAccountRow = ({
 						{account.accountLabel ?? <Trans>Connected account</Trans>}
 					</p>
 				</div>
-				<Button
-					className="shrink-0 justify-center"
+				<SettingsButton
 					onClick={() => calendarConnection.disconnect(account.accountId)}
-					secondary
 				>
 					<Trans>Disconnect</Trans>
-				</Button>
+				</SettingsButton>
 			</div>
 			<div>
 				<Select
@@ -171,30 +168,29 @@ export const CalendarProviderSection = ({
 	return (
 		<section
 			aria-label={CALENDAR_PROVIDER_LABELS[provider]}
-			className="overflow-hidden rounded-xl bg-dark-900/30 ring-1 ring-white/6"
+			className="overflow-hidden rounded-xl bg-white/4 ring-1 ring-white/7 ring-inset"
 		>
-			<div className="flex items-center justify-between gap-3 bg-white/1.5 px-4 py-3">
+			<div className="flex items-center justify-between gap-3 px-3.5 py-3">
 				<h4 className="text-sm font-medium text-white">
 					{CALENDAR_PROVIDER_LABELS[provider]}
 				</h4>
 				{canAddAccount ? (
-					<Button
-						disabled={calendarConnection.isConnecting}
+					<SettingsButton
+						isDisabled={calendarConnection.isConnecting}
 						onClick={() => {
 							void calendarConnection.connect(provider)
 						}}
-						secondary={accounts.length > 0}
 					>
 						{accounts.length > 0 ? (
 							<Trans>Add account</Trans>
 						) : (
 							<Trans>Connect</Trans>
 						)}
-					</Button>
+					</SettingsButton>
 				) : null}
 			</div>
 			{provider === CalendarProvider.Google && isFirefox() ? (
-				<p className="border-t border-white/6 px-4 py-3 text-sm text-dark-100">
+				<p className="border-t border-white/7 px-3.5 py-3 text-sm text-white/82">
 					<Trans>Google Calendar now only works in Chrome.</Trans>
 				</p>
 			) : null}
@@ -221,23 +217,15 @@ export const IntegrationsSettingsSection = ({
 
 	return (
 		<SettingsSectionLayout>
-			<SettingsSubsection
-				bodyClassName="space-y-4"
-				description={
+			<SettingsSubsection>
+				<SettingsNote>
 					<Trans>
 						See upcoming calendar events alongside your forecast. Weather Please
 						connects directly to your calendar provider, and your events never
 						pass through our servers.
 					</Trans>
-				}
-				headerAccessory={
-					<span className="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-blue-600 to-blue-500 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-white shadow-sm">
-						<IconShieldCheckFilled aria-hidden size={14} />
-						<Trans>Securely stored</Trans>
-					</span>
-				}
-				title={<Trans>Calendar</Trans>}
-			>
+				</SettingsNote>
+				<SecurelyStored />
 				{providers.length === 0 ? (
 					<Alert icon={IconInfoCircle} variant={AlertVariant.LightBlue}>
 						<Trans>
@@ -246,7 +234,7 @@ export const IntegrationsSettingsSection = ({
 					</Alert>
 				) : (
 					<>
-						<div className="space-y-3">
+						<div className="space-y-3 pt-1">
 							{providers.map((provider) => (
 								<CalendarProviderSection
 									accounts={calendarConnection.accounts.filter(
@@ -259,16 +247,13 @@ export const IntegrationsSettingsSection = ({
 							))}
 						</div>
 						{calendarConnection.accounts.length > 0 ? (
-							<div className="border-t border-white/6 pt-4">
-								<Switch
-									checked={input.showCalendarEvents}
-									label={<Trans>Show calendar events</Trans>}
-									layout={SETTINGS_FIELD_LAYOUT}
-									onChange={(checked) =>
-										handleChange('showCalendarEvents', checked)
-									}
-								/>
-							</div>
+							<Switch
+								checked={input.showCalendarEvents}
+								label={<Trans>Show calendar events</Trans>}
+								onChange={(checked) =>
+									handleChange('showCalendarEvents', checked)
+								}
+							/>
 						) : null}
 					</>
 				)}

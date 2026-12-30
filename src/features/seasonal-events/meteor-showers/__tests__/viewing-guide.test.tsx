@@ -53,52 +53,50 @@ beforeEach(() => {
 
 describe('MeteorViewingGuide', () => {
 	it('shows the window as local times under the selected night', () => {
-		const { container } = render(<MeteorViewingGuide {...props} />)
+		render(<MeteorViewingGuide {...props} />)
 
 		expect(
 			screen.getByRole('region', { name: 'Viewing from your location' }),
 		).toBeInTheDocument()
 		expect(calculation.getGuide).toHaveBeenCalledWith(props)
-		expect(screen.getByText(/Night of Mon,? 14 Dec/)).toBeInTheDocument()
-		expect(
-			screen.getByTitle('Australian Western Standard Time'),
-		).toHaveTextContent('AWST')
-		expect(container.querySelectorAll('time')).toHaveLength(2)
-		expect(container.querySelector('time:first-of-type')).toHaveAttribute(
-			'datetime',
-			'2026-12-14T15:00:00Z',
-		)
-		expect(container.querySelector('time:first-of-type')).toHaveTextContent(
-			'11:00 pm',
-		)
-		expect(container.querySelector('time:last-of-type')).toHaveAttribute(
-			'datetime',
-			'2026-12-14T17:00:00Z',
-		)
-		expect(container.querySelector('time:last-of-type')).toHaveTextContent(
-			'1:00 am',
-		)
-		expect(screen.getByText('Suggested viewing window')).toBeInTheDocument()
+		expect(screen.getByText(/^11:00\spm – 1:00\sam$/)).toBeInTheDocument()
 		expect(screen.getByText('Face east')).toBeInTheDocument()
 		expect(screen.getByText('42° above the horizon')).toBeInTheDocument()
-		expect(screen.getByText('42% illuminated')).toBeInTheDocument()
+		expect(screen.getByText('42% lit')).toBeInTheDocument()
+	})
+
+	it('writes a window within one day as a range', () => {
+		calculation.getGuide.mockReturnValue({
+			...availableGuide,
+			end: Temporal.Instant.from('2026-12-14T21:50:00Z'),
+			start: Temporal.Instant.from('2026-12-14T19:50:00Z'),
+		})
+		render(<MeteorViewingGuide {...props} />)
+
+		expect(screen.getByText(/^3:50\s–\s5:50\sam$/)).toBeInTheDocument()
+	})
+
+	it('names the time zone only when it is not the one on the clock', () => {
+		const systemTimeZone = vi
+			.spyOn(Temporal.Now, 'timeZoneId')
+			.mockReturnValue('Australia/Perth')
+		const { rerender } = render(<MeteorViewingGuide {...props} />)
+		expect(screen.getByText(/^Night of Mon,? 14 Dec$/)).toBeInTheDocument()
+
+		systemTimeZone.mockReturnValue('Europe/London')
+		rerender(
+			<MeteorViewingGuide {...props} date={props.date.add({ days: 0 })} />,
+		)
 		expect(
-			screen.getByText(
-				/Sky position and Moon illumination shown for 12:00 am\./,
-			),
+			screen.getByText(/^Night of Mon,? 14 Dec \(AWST\)$/),
 		).toBeInTheDocument()
-		expect(
-			screen.getByText(/Meteors can cross any part of the sky/),
-		).toHaveTextContent('look roughly halfway up, away from the Moon')
-		expect(
-			screen.getByText(/not a prediction of meteor activity/),
-		).toHaveTextContent('or cloud cover')
+		systemTimeZone.mockRestore()
 	})
 
 	it.each([
-		['below', 'Below the horizon throughout this window.'],
-		['above', 'Above the horizon throughout this window.'],
-		['mixed', 'Above the horizon for part of this window.'],
+		['below', 'Below the horizon'],
+		['above', 'Up the whole time'],
+		['mixed', 'Up for part of the time'],
 	] as const)(
 		'explains Moon visibility when it is %s',
 		(moonVisibility, text) => {
@@ -145,7 +143,7 @@ describe('MeteorViewingGuide', () => {
 			screen.getByText('Usual peak: around 14 December.'),
 		).toBeInTheDocument()
 		expect(screen.queryByText(/Night of/)).toBeNull()
-		expect(screen.queryByText('Suggested viewing window')).toBeNull()
+		expect(screen.queryByText('When')).toBeNull()
 	})
 
 	it.each([
@@ -160,7 +158,7 @@ describe('MeteorViewingGuide', () => {
 			render(<MeteorViewingGuide {...props} />)
 
 			expect(screen.getByText(text)).toBeInTheDocument()
-			expect(screen.queryByText('Suggested viewing window')).toBeNull()
+			expect(screen.queryByText('When')).toBeNull()
 		},
 	)
 
@@ -189,13 +187,11 @@ describe('MeteorViewingGuide', () => {
 
 	it('formats dates, times and percentages using the active locale', () => {
 		calculation.locale = 'de-DE'
-		const { container } = render(<MeteorViewingGuide {...props} />)
+		render(<MeteorViewingGuide {...props} />)
 
 		expect(screen.getByText(/Night of Mo\.?,? 14\. Dez/)).toBeInTheDocument()
-		expect(container.querySelector('time:first-of-type')).toHaveTextContent(
-			'23:00',
-		)
-		expect(screen.getByText(/42\s% illuminated/)).toBeInTheDocument()
+		expect(screen.getByText(/^23:00/)).toBeInTheDocument()
+		expect(screen.getByText(/42\s% lit/)).toBeInTheDocument()
 	})
 
 	it('does not calculate or render guidance for unrelated seasonal events', () => {

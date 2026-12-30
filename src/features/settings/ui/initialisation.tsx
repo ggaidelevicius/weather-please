@@ -1,14 +1,16 @@
 import type { Dispatch, SetStateAction } from 'react'
 
 import {
+	Button,
 	Description,
 	Dialog,
-	DialogBackdrop,
 	DialogPanel,
 	DialogTitle,
 } from '@headlessui/react'
 import { Trans } from '@lingui/react/macro'
 import { IconAlertTriangle, IconShieldCheckFilled } from '@tabler/icons-react'
+import { clsx } from 'clsx'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Image from 'next/image'
 import { useState } from 'react'
 
@@ -19,11 +21,11 @@ import Favicon from '../../../../public/favicon.png'
 import { AsyncStatus } from '../../../shared/hooks/async-status'
 import { getHttpErrorStatusCode } from '../../../shared/lib/http-error-status'
 import { locales } from '../../../shared/lib/i18n'
-import { Alert } from '../../../shared/ui/alert'
-import { AlertVariant } from '../../../shared/ui/alert-variant'
-import { Button } from '../../../shared/ui/button'
+import { Glass } from '../../../shared/ui/glass'
 import { Select } from '../../../shared/ui/input'
-import { TemperatureUnit, UnitSystem } from '../model/unit-system'
+import { getPanelMovement, PANEL_FADE } from '../../../shared/ui/panel-motion'
+import { SETTINGS_FIELD_LAYOUT } from './sections/section-layout'
+import { UnitFields } from './unit-fields'
 
 enum LocationErrorCode {
 	PermissionDenied = 'permission_denied',
@@ -43,28 +45,6 @@ type LocationError = {
 	httpStatusCode: null | number
 }
 
-const getTemperatureUnitOptions = () => [
-	{
-		label: <Trans>Celsius (°C)</Trans>,
-		value: TemperatureUnit.Celsius,
-	},
-	{
-		label: <Trans>Fahrenheit (°F)</Trans>,
-		value: TemperatureUnit.Fahrenheit,
-	},
-]
-
-const getUnitSystemOptions = () => [
-	{
-		label: <Trans>Metric (km/h, mm)</Trans>,
-		value: UnitSystem.Metric,
-	},
-	{
-		label: <Trans>Imperial (mph, in)</Trans>,
-		value: UnitSystem.Imperial,
-	},
-]
-
 export const Initialisation = ({
 	handleChange,
 	input,
@@ -76,6 +56,7 @@ export const Initialisation = ({
 	)
 	const [locationError, setLocationError] = useState<LocationError | null>(null)
 	const localeKeys = Object.keys(locales) as LocaleKey[]
+	const shouldReduceMotion = useReducedMotion()
 	const isLoading = locationStatus === AsyncStatus.Loading
 
 	const handleClick = () => {
@@ -172,90 +153,116 @@ export const Initialisation = ({
 	}
 
 	return (
-		<Dialog className="relative z-50" onClose={() => {}} open={pending}>
-			<DialogBackdrop
-				className="fixed inset-0 bg-black/60 backdrop-blur-lg transition duration-300 will-change-[backdrop-filter,background-color] data-closed:opacity-0"
-				transition
-			/>{' '}
-			<div className="fixed inset-0 flex w-screen items-center justify-center p-4">
-				<DialogPanel
-					className="m-auto w-full max-w-lg space-y-4 rounded-xl bg-dark-800 p-12 transition duration-400 will-change-[transform,opacity,filter] data-closed:scale-97 data-closed:opacity-0 data-closed:blur-xs"
-					transition
+		<AnimatePresence>
+			{pending ? (
+				<Dialog
+					className="relative z-50"
+					data-glass-dialog
+					onClose={() => {}}
+					open
+					static
 				>
-					{' '}
-					<DialogTitle
-						as="div"
-						className="flex flex-row items-center justify-center gap-5"
-					>
-						<Image
-							alt="Weather Please logo"
-							className="h-16 w-16 select-none"
-							priority
-							quality={100}
-							src={Favicon}
-						/>
-						<h1 className="text-4xl font-bold text-white">
-							Weather <span className="text-[#ea5e57]">Please</span>
-						</h1>
-					</DialogTitle>
-					<Description className="mt-8 mb-1 font-semibold text-white">
-						<Trans>
-							To get started, let&apos;s set your language, units, and location.
-						</Trans>
-					</Description>
-					<p className="text-sm text-dark-100">
-						<Trans>
-							If your browser prompts you for location permissions, please
-							select &quot;allow&quot;.
-						</Trans>
-					</p>
-					<Select
-						label={<Trans>Language</Trans>}
-						onChange={(e) => {
-							handleChange('lang', e.target.value)
-						}}
-						options={localeKeys.map((key) => ({
-							label: locales[key].label,
-							value: key,
-						}))}
-						value={input.lang}
-					/>
-					<Select
-						label={<Trans>Temperature</Trans>}
-						onChange={(e) => {
-							handleChange('temperatureUnit', e.target.value as TemperatureUnit)
-						}}
-						options={getTemperatureUnitOptions()}
-						value={input.temperatureUnit}
-					/>
-					<Select
-						label={<Trans>Other units</Trans>}
-						onChange={(e) => {
-							handleChange('unitSystem', e.target.value as UnitSystem)
-						}}
-						options={getUnitSystemOptions()}
-						value={input.unitSystem}
-					/>
-					<Alert icon={IconShieldCheckFilled}>
-						<Trans>
-							Your location data is securely stored exclusively on your personal
-							device.
-						</Trans>
-					</Alert>
-					{locationError && (
-						<Alert icon={IconAlertTriangle} variant={AlertVariant.InfoRed}>
-							{getErrorInstructions()}
-						</Alert>
-					)}
-					<Button disabled={isLoading} onClick={handleClick}>
-						{locationError ? (
-							<Trans>Try again</Trans>
-						) : (
-							<Trans>Set my location</Trans>
-						)}
-					</Button>
-				</DialogPanel>
-			</div>
-		</Dialog>
+					<div className="fixed inset-0 overflow-y-auto">
+						<div className="flex min-h-full items-center justify-center p-4 sm:p-6">
+							<motion.div
+								{...getPanelMovement({
+									shouldReduceMotion: Boolean(shouldReduceMotion),
+								})}
+								className="w-full max-w-92.5"
+							>
+								<DialogPanel>
+									<Glass className="relative rounded-[22px]" fade={PANEL_FADE}>
+										<motion.div {...PANEL_FADE} className="relative p-6 sm:p-7">
+											<div className="flex items-center justify-center gap-3">
+												<Image
+													alt=""
+													className="size-9 select-none"
+													priority
+													quality={100}
+													src={Favicon}
+												/>
+												<DialogTitle
+													as="h1"
+													className="text-xl font-semibold tracking-[-0.015em] text-white"
+												>
+													Weather Please
+												</DialogTitle>
+											</div>
+											<Description className="mt-4 text-center text-sm/5.5 text-balance text-white/82">
+												<Trans>Set your language, units, and location</Trans>
+											</Description>
+											<div className="mt-6 space-y-2.5">
+												<Select
+													label={<Trans>Language</Trans>}
+													layout={SETTINGS_FIELD_LAYOUT}
+													onChange={(e) => {
+														handleChange('lang', e.target.value)
+													}}
+													options={localeKeys.map((key) => ({
+														label: locales[key].label,
+														value: key,
+													}))}
+													value={input.lang}
+												/>
+												<UnitFields handleChange={handleChange} input={input} />
+											</div>
+											{locationError && (
+												<div
+													className="mt-6 flex gap-2.5 rounded-[14px] bg-black/25 p-3.5 text-sm/5 text-white"
+													role="alert"
+												>
+													<IconAlertTriangle
+														aria-hidden
+														className="mt-px shrink-0 text-red-300"
+														size={18}
+														strokeWidth={1.75}
+													/>
+													<p>{getErrorInstructions()}</p>
+												</div>
+											)}
+											<Button
+												className="relative mt-6 flex min-h-10 w-full cursor-pointer items-center justify-center rounded-xl bg-white px-3 py-2 text-sm font-semibold text-dark-800 transition-colors select-none hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-wait disabled:bg-white/80"
+												disabled={isLoading}
+												onClick={handleClick}
+											>
+												<span className={clsx(isLoading && 'opacity-0')}>
+													{locationError ? (
+														<Trans>Try again</Trans>
+													) : (
+														<Trans>Set my location</Trans>
+													)}
+												</span>
+												{isLoading ? (
+													<span
+														aria-hidden
+														className="absolute size-4.5 animate-spin rounded-full border-2 border-dark-800 border-b-transparent"
+													/>
+												) : null}
+											</Button>
+											<p className="mt-4 text-center text-[13px] leading-4.5 text-balance text-(--muted-text)">
+												<Trans>If your browser asks, choose Allow</Trans>
+											</p>
+										</motion.div>
+										<motion.p
+											{...PANEL_FADE}
+											className="relative border-t border-white/10 px-6 py-3.5 text-center text-xs text-balance text-(--muted-text)"
+										>
+											<IconShieldCheckFilled
+												aria-hidden
+												className="mr-1.5 inline-block align-[-2px]"
+												size={13}
+											/>
+											<Trans>
+												Your location is only stored on your device.
+											</Trans>
+										</motion.p>
+									</Glass>
+								</DialogPanel>
+							</motion.div>
+						</div>
+					</div>
+				</Dialog>
+			) : null}
+		</AnimatePresence>
 	)
 }

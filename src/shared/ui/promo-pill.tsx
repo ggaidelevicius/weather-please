@@ -12,6 +12,7 @@ export const PromoPill = ({
 		animate={{ opacity: 1, y: 0 }}
 		// In front of the forecast text, which it can cover on phones.
 		className="fixed right-6 bottom-16.5 z-32 flex max-w-[calc(100vw-3rem)] items-center gap-1.5 rounded-full border border-white/10 bg-dark-950/78 py-1.5 pr-1.5 pl-3.5 text-xs font-semibold text-white shadow-sm backdrop-blur-md"
+		data-recedes
 		exit={{ opacity: 0, y: 8 }}
 		initial={{ opacity: 0, y: 8 }}
 		transition={{ duration: 0.22 }}

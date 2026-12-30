@@ -45,11 +45,16 @@ await Promise.all(
 				config: { dailyArtSelection: [id], dailyArtVividness: vividness },
 				warm: 1000,
 			})
-			await page.evaluate(() =>
-				[...document.querySelectorAll('button')]
-					.find((button) => button.textContent.trim() === 'Settings')
-					.click(),
-			)
+			for (const name of ['Settings', 'Appearance']) {
+				await page.evaluate(
+					(text) =>
+						[...document.querySelectorAll('button')]
+							.find((button) => button.textContent.trim().startsWith(text))
+							.click(),
+					name,
+				)
+				await page.run(500)
+			}
 			let picture = null
 			for (let i = 0; i < 80 && !picture; i++) {
 				await page.run(100)

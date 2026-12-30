@@ -42,14 +42,18 @@ export const LazyMeteorViewingGuide = (props: ViewingGuideProps) => {
 	if (Guide) return <Guide {...props} />
 
 	return (
-		<div aria-live="polite" className="rounded-xl border border-white/10 p-4">
+		<div
+			aria-live="polite"
+			// As tall as the guide, so that nothing moves when it arrives.
+			className="grid min-h-15.5 content-center text-sm text-(--muted-text)"
+		>
 			{hasFailed ? (
 				<>
 					<p>
 						<Trans>Viewing guidance could not be loaded.</Trans>
 					</p>
 					<button
-						className="mt-2 text-blue-400 underline"
+						className="mt-2 cursor-pointer text-white underline"
 						onClick={handleRetry}
 						type="button"
 					>

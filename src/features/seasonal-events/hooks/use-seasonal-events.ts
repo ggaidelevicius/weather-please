@@ -71,14 +71,22 @@ export const useSeasonalEvents = ({
 	if (!shouldResolveActiveEvent && activeEvent !== undefined) {
 		setActiveEvent(undefined)
 	}
+	// Onboarding opens on the daily art, which needs no location. It then stays up
+	// until the day's event is known, so that the picture never blinks away.
+	const [hasWelcomed, setHasWelcomed] = useState(false)
+	if (isHydrated && !isOnboarded && !hasWelcomed) {
+		setHasWelcomed(true)
+	}
+	const isWelcomeBackground = usesDailyArt && isHydrated && hasWelcomed
 	const hasPermanentBackground =
 		seasonalBackground !== SEASONAL_BACKGROUND_AUTOMATIC
 	const shouldUseSeasonalBackground =
 		isEnabled && (!hasPermanentBackground || shouldPreferSeasonalBackgrounds)
 	const canShowBackground =
-		isHydrated &&
-		isOnboarded &&
-		(!shouldUseSeasonalBackground || activeEvent !== undefined)
+		isWelcomeBackground ||
+		(isHydrated &&
+			isOnboarded &&
+			(!shouldUseSeasonalBackground || activeEvent !== undefined))
 	const fallbackBackground = hasPermanentBackground ? seasonalBackground : null
 	const effectiveActiveEvent: null | SeasonalEffectId = canShowBackground
 		? ((shouldUseSeasonalBackground ? activeEvent : null) ?? fallbackBackground)
@@ -146,7 +154,9 @@ export const useSeasonalEvents = ({
 	])
 
 	const shouldFollowDate =
-		shouldResolveActiveEvent || (usesDailyArt && isHydrated && isOnboarded)
+		shouldResolveActiveEvent ||
+		isWelcomeBackground ||
+		(usesDailyArt && isHydrated && isOnboarded)
 
 	useEffect(() => {
 		if (!shouldFollowDate) {

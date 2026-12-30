@@ -1,6 +1,13 @@
 import type { ComponentProps, ReactNode } from 'react'
 
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import {
+	act,
+	cleanup,
+	fireEvent,
+	render,
+	screen,
+	waitFor,
+} from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 
 import type { SeasonalEvent } from '../../../seasonal-events/core/types'
@@ -26,6 +33,10 @@ vi.mock('../../../seasonal-events/core/seasonal-events-module', async () => {
 	await seasonalModule.ready.promise
 	return { getSeasonalEventForDate: seasonalModule.getSeasonalEventForDate }
 })
+
+vi.mock('@lingui/react', () => ({
+	useLingui: () => ({ i18n: { _: ({ id }: { id: string }) => id } }),
+}))
 
 vi.mock('@lingui/react/macro', () => ({
 	Trans: ({ children }: { children: ReactNode }) => children,
@@ -59,6 +70,7 @@ afterEach(() => {
 
 it('discards pending seasonal details while disabled and keeps the dialog closed when enabled again', async () => {
 	seasonalModule.getSeasonalEventForDate.mockReturnValue({
+		details: [],
 		id: SeasonalEventId.ChristmasDay,
 		isActive: () => true,
 		run: async () => () => {},
@@ -88,6 +100,27 @@ it('discards pending seasonal details while disabled and keeps the dialog closed
 	expect(screen.queryByRole('dialog')).toBeNull()
 })
 
+it('keeps an open event open when it is hidden from the forecast', async () => {
+	seasonalModule.ready.resolve()
+	seasonalModule.getSeasonalEventForDate.mockReturnValue({
+		details: [],
+		id: SeasonalEventId.ChristmasDay,
+		isActive: () => true,
+		run: async () => () => {},
+	})
+	const props = createTileProps()
+	const { rerender } = render(<Tile {...props} />)
+	fireEvent.click(await screen.findByRole('button', { name: 'Christmas Day' }))
+
+	seasonalModule.getSeasonalEventForDate.mockReturnValue(null)
+	rerender(<Tile {...props} enabledSeasonalEvents={new Set()} />)
+
+	await waitFor(() =>
+		expect(screen.queryByRole('button', { name: 'Christmas Day' })).toBeNull(),
+	)
+	expect(screen.getByRole('dialog')).toBeInTheDocument()
+})
+
 it.each([
 	[Hemisphere.Northern, '❄️'],
 	[Hemisphere.Southern, '🌧️'],
@@ -96,6 +129,7 @@ it.each([
 	async (hemisphere, emoji) => {
 		seasonalModule.ready.resolve()
 		seasonalModule.getSeasonalEventForDate.mockReturnValue({
+			details: [],
 			id: SeasonalEventId.WinterSolstice,
 			isActive: () => true,
 			run: async () => () => {},
@@ -185,13 +219,13 @@ const createTileProps = (): ComponentProps<typeof Tile> => ({
 	index: 0,
 	isSeasonalEventBackgroundEnabled: () => true,
 	isSeasonalEventEnabled: () => true,
+	isSeasonalTileGlowEnabled: () => false,
 	max: 25,
 	min: 15,
 	onToggleSeasonalEvent: vi.fn(),
 	onToggleSeasonalEventBackground: vi.fn(),
 	rain: 0,
 	showSeasonalEvents: true,
-	showSeasonalTileGlow: false,
 	temperatureUnit: TemperatureUnit.Celsius,
 	unitSystem: UnitSystem.Metric,
 	uv: 0,

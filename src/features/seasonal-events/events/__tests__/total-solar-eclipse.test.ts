@@ -1,9 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import {
-	setSettingsModalOpenState,
-	SETTINGS_MODAL_STATE_EVENT,
-} from '../../../../shared/lib/settings-modal-state'
 import { launchTotalSolarEclipse } from '../total-solar-eclipse'
 import { createTotalSolarEclipseArtwork } from '../total-solar-eclipse-artwork'
 
@@ -31,13 +27,11 @@ beforeEach(() => {
 	vi.stubGlobal('innerHeight', 768)
 	vi.stubGlobal('devicePixelRatio', 1)
 	vi.mocked(createTotalSolarEclipseArtwork).mockReset()
-	setSettingsModalOpenState(false)
 })
 
 afterEach(() => {
 	cleanupEffect()
 	cleanupEffect = () => {}
-	setSettingsModalOpenState(false)
 	document.body.innerHTML = ''
 	vi.useRealTimers()
 	vi.restoreAllMocks()
@@ -126,7 +120,7 @@ describe('Total solar eclipse scene', () => {
 			scene.runFrame(frame * 50)
 			if (frame % 25 === 0) expectEclipseAlignment(scene.snapshot())
 		}
-		setSettingsModalOpenState(true)
+		scene.setHidden(true)
 		const starsBefore = scene
 			.snapshot()
 			.filter(({ source }) => source === 'star')
@@ -152,36 +146,28 @@ describe('Total solar eclipse scene', () => {
 		expect(createTotalSolarEclipseArtwork).toHaveBeenCalledOnce()
 	})
 
-	it.each(['settings', 'visibility'])(
-		'freezes for %s and resumes with the same visual pose',
-		async (reason) => {
-			setSettingsModalOpenState(reason === 'settings')
-			const scene = await createScene({ isHidden: reason === 'visibility' })
-			const setPaused = (isPaused: boolean) => {
-				if (reason === 'settings') setSettingsModalOpenState(isPaused)
-				else scene.setHidden(isPaused)
-			}
-			expect(scene.pending.size).toBe(0)
-			setPaused(false)
-			for (let frame = 0; frame <= 100; frame += 1) scene.runFrame(frame * 50)
-			const frozen = scene.snapshot()
-			expect(frozen.some(({ alpha }) => alpha > 0)).toBe(true)
-			setPaused(true)
-			const drawCount = scene.context.clearRect.mock.calls.length
-			scene.runFrame(100_000)
-			expect(scene.context.clearRect).toHaveBeenCalledTimes(drawCount)
-			expect(scene.pending.size).toBe(0)
-			window.dispatchEvent(new Event('resize'))
-			expect(scene.context.clearRect).toHaveBeenCalledTimes(drawCount + 1)
-			expect(scene.snapshot()).toEqual(frozen)
-			expect(scene.pending.size).toBe(0)
-			setPaused(false)
-			scene.runFrame(120_000)
-			expect(scene.snapshot()).toEqual(frozen)
-			scene.runFrame(120_020)
-			expect(scene.snapshot()).not.toEqual(frozen)
-		},
-	)
+	it('freezes for a hidden page and resumes with the same visual pose', async () => {
+		const scene = await createScene({ isHidden: true })
+		expect(scene.pending.size).toBe(0)
+		scene.setHidden(false)
+		for (let frame = 0; frame <= 100; frame += 1) scene.runFrame(frame * 50)
+		const frozen = scene.snapshot()
+		expect(frozen.some(({ alpha }) => alpha > 0)).toBe(true)
+		scene.setHidden(true)
+		const drawCount = scene.context.clearRect.mock.calls.length
+		scene.runFrame(100_000)
+		expect(scene.context.clearRect).toHaveBeenCalledTimes(drawCount)
+		expect(scene.pending.size).toBe(0)
+		window.dispatchEvent(new Event('resize'))
+		expect(scene.context.clearRect).toHaveBeenCalledTimes(drawCount + 1)
+		expect(scene.snapshot()).toEqual(frozen)
+		expect(scene.pending.size).toBe(0)
+		scene.setHidden(false)
+		scene.runFrame(120_000)
+		expect(scene.snapshot()).toEqual(frozen)
+		scene.runFrame(120_020)
+		expect(scene.snapshot()).not.toEqual(frozen)
+	})
 
 	it('limits long frame gaps to the same visual advance as a 50ms frame', async () => {
 		const reference = await createScene()
@@ -218,8 +204,8 @@ describe('Total solar eclipse scene', () => {
 	it('ignores stale callbacks after pausing and restarting the animation loop', async () => {
 		const scene = await createScene()
 		const stale = scene.getPendingCallback()
-		setSettingsModalOpenState(true)
-		setSettingsModalOpenState(false)
+		scene.setHidden(true)
+		scene.setHidden(false)
 		const drawCount = scene.context.clearRect.mock.calls.length
 		stale(120_000)
 		expect(scene.context.clearRect).toHaveBeenCalledTimes(drawCount)
@@ -235,8 +221,8 @@ describe('Total solar eclipse scene', () => {
 		const addDocument = vi.spyOn(document, 'addEventListener')
 		const removeDocument = vi.spyOn(document, 'removeEventListener')
 		const scene = await createScene()
-		setSettingsModalOpenState(true)
-		setSettingsModalOpenState(false)
+		scene.setHidden(true)
+		scene.setHidden(false)
 		const stale = scene.getPendingCallback()
 		const drawCount = scene.context.clearRect.mock.calls.length
 		const artwork: ReturnType<typeof createTotalSolarEclipseArtwork> =
@@ -248,8 +234,6 @@ describe('Total solar eclipse scene', () => {
 		cleanupEffect()
 		cleanupEffect()
 		stale(120_000)
-		setSettingsModalOpenState(true)
-		setSettingsModalOpenState(false)
 		scene.setHidden(true)
 		scene.setHidden(false)
 		scene.setReducedMotion(true)
@@ -273,7 +257,7 @@ describe('Total solar eclipse scene', () => {
 			expect(surface.height).toBe(0)
 		}
 		for (const [event, listener] of addWindow.mock.calls) {
-			if (event === 'resize' || event === SETTINGS_MODAL_STATE_EVENT)
+			if (event === 'resize')
 				expect(removeWindow).toHaveBeenCalledWith(event, listener)
 		}
 		for (const [event, listener] of addDocument.mock.calls) {
@@ -304,8 +288,6 @@ describe('Total solar eclipse scene', () => {
 				})
 			vi.advanceTimersByTime(900)
 			const drawCount = scene.context.clearRect.mock.calls.length
-			setSettingsModalOpenState(true)
-			setSettingsModalOpenState(false)
 			scene.setHidden(false)
 			scene.setReducedMotion(true)
 			window.dispatchEvent(new Event('resize'))

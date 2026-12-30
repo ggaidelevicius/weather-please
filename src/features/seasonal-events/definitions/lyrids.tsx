@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -43,60 +43,17 @@ const LYRIDS_PEAK_DATES = new Set([
 	'2043-04-23',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The Lyrids appear each year in late April, with meteors radiating from
-				the constellation Lyra.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				They are typically a gentle shower that rewards patient skywatching.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Historical Chinese records describe displays of Lyrid meteors more than
-				two thousand six hundred years ago.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				The shower originates from Comet Thatcher, which returns to the inner
-				solar system roughly every four hundred and fifteen years.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Chinese records from 687 BC describe &quot;stars falling like rain&quot;
-				— the oldest known account of the Lyrids, and one of the oldest
-				documented meteor observations of any kind.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Comet Thatcher, the shower&apos;s parent body, won&apos;t return to the
-				inner solar system until roughly the year 2283.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`The Lyrids appear each year in late April, with meteors radiating from the constellation Lyra.`,
+	msg`They are typically a gentle shower that rewards patient skywatching.`,
+	msg`Historical Chinese records describe displays of Lyrid meteors more than two thousand six hundred years ago.`,
+	msg`The shower originates from Comet Thatcher, which returns to the inner solar system roughly every four hundred and fifteen years.`,
+	msg`Chinese records from 687 BC describe "stars falling like rain" — the oldest known account of the Lyrids, and one of the oldest documented meteor observations of any kind.`,
+	msg`Comet Thatcher, the shower's parent body, won't return to the inner solar system until roughly the year 2283.`,
+]
 
 export const lyridsEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.Lyrids,
 	isActive: isLyridsPeak,
 	run: () =>

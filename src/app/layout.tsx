@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 }
 
 const RootLayout = ({ children }: Readonly<{ children: ReactNode }>) => (
-	<html className="h-full bg-dark-800 antialiased" lang="en">
+	<html className="h-full bg-dark-950 antialiased" lang="en">
 		<body className="min-h-full overflow-x-clip">
-			<div className="min-h-screen w-full bg-dark-800">
+			<div className="min-h-screen w-full bg-dark-950">
 				<AgentDiscoveryLinks />
 				<SiteHeader />
 				{children}

@@ -23,6 +23,15 @@ const configVersion = readFileSync(
 	join(ROOT, 'src/features/settings/migrations/config-migrations.ts'),
 	'utf8',
 ).match(/CURRENT_CONFIG_VERSION = '(.+?)'/)[1]
+/** Turns tile glow off for every event. */
+export const NO_TILE_GLOW = Object.fromEntries(
+	readFileSync(
+		join(ROOT, 'src/features/settings/model/boolean-settings.ts'),
+		'utf8',
+	)
+		.match(/\w+TileGlow(?=')/g)
+		.map((key) => [key, false]),
+)
 export const SPOOF = {
 	'128 Collins St, Melbourne': '14 Park Street',
 	'Coffee with Alex': 'Coffee with Alex',

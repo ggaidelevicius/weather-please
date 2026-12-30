@@ -1,4 +1,3 @@
-import { createSettingsModalAnimationController } from '../../../shared/lib/settings-modal-animation-controller'
 import { getCanvasDpr, randomInRange } from '../core/utils'
 import { createHanukkahArtwork } from './hanukkah-artwork'
 
@@ -46,7 +45,6 @@ export async function launchHanukkahGlow(): Promise<() => void> {
 		zIndex: '0',
 	})
 	document.body.appendChild(canvas)
-	const animationController = createSettingsModalAnimationController()
 
 	const drawScene = () => {
 		if (!artwork) return
@@ -145,16 +143,13 @@ export async function launchHanukkahGlow(): Promise<() => void> {
 	}
 
 	const renderFrame = (time: number, generation: number) => {
-		// Resumed settings callbacks can outlive their original queued frame ID.
 		if (hasCanceled || generation !== animationGeneration) return
 		animationFrameId = null
 		if (!shouldAnimate || document.hidden) return
-		if (!animationController.isPaused()) {
-			elapsed += Math.min((time - lastTime) / 1000, 0.05)
-			lastTime = time
-			drawScene()
-		}
-		animationFrameId = animationController.requestAnimationFrame((nextTime) =>
+		elapsed += Math.min((time - lastTime) / 1000, 0.05)
+		lastTime = time
+		drawScene()
+		animationFrameId = window.requestAnimationFrame((nextTime) =>
 			renderFrame(nextTime, generation),
 		)
 	}
@@ -162,7 +157,7 @@ export async function launchHanukkahGlow(): Promise<() => void> {
 	const syncAnimation = () => {
 		animationGeneration += 1
 		if (animationFrameId !== null) {
-			animationController.cancelAnimationFrame(animationFrameId)
+			window.cancelAnimationFrame(animationFrameId)
 			animationFrameId = null
 		}
 		shouldAnimate = !motionPreference.matches
@@ -171,7 +166,7 @@ export async function launchHanukkahGlow(): Promise<() => void> {
 			drawScene()
 		} else if (!document.hidden) {
 			const generation = animationGeneration
-			animationFrameId = animationController.requestAnimationFrame((time) =>
+			animationFrameId = window.requestAnimationFrame((time) =>
 				renderFrame(time, generation),
 			)
 		}
@@ -180,9 +175,8 @@ export async function launchHanukkahGlow(): Promise<() => void> {
 	const cleanup = () => {
 		hasCanceled = true
 		if (animationFrameId !== null) {
-			animationController.cancelAnimationFrame(animationFrameId)
+			window.cancelAnimationFrame(animationFrameId)
 		}
-		animationController.dispose()
 		window.removeEventListener('resize', resizeCanvas)
 		document.removeEventListener('visibilitychange', syncAnimation)
 		motionPreference.removeEventListener('change', syncAnimation)

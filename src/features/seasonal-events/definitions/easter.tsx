@@ -1,63 +1,20 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
 import { SeasonalEventId } from '../core/types'
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Easter centres on themes of renewal and, in Christian tradition, the
-				resurrection of Jesus.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				It is a movable feast, its date determined by the cycle of the moon and
-				the arrival of spring in the northern hemisphere.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				From its earliest observances, Christian calendars aligned Easter with
-				the spring season and the full moon following the equinox.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Across many cultures, older symbols of rebirth — such as eggs, blossoms,
-				and new growth — became woven into the celebration.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Sunrise services draw people outdoors before the day has fully started,
-				and egg hunts send children tearing across gardens and parks.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				There&apos;s a reason the holiday lands in spring — it borrows heavily
-				from the season&apos;s own sense of things starting over.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`Easter centres on themes of renewal and, in Christian tradition, the resurrection of Jesus.`,
+	msg`It is a movable feast, its date determined by the cycle of the moon and the arrival of spring in the northern hemisphere.`,
+	msg`From its earliest observances, Christian calendars aligned Easter with the spring season and the full moon following the equinox.`,
+	msg`Across many cultures, older symbols of rebirth — such as eggs, blossoms, and new growth — became woven into the celebration.`,
+	msg`Sunrise services draw people outdoors before the day has fully started, and egg hunts send children tearing across gardens and parks.`,
+	msg`There's a reason the holiday lands in spring — it borrows heavily from the season's own sense of things starting over.`,
+]
 
 export const easterEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.Easter,
 	isActive: isEaster,
 	run: () =>

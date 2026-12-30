@@ -15,7 +15,7 @@ import softEdgeLayout from '../images/layout-soft-edge.webp'
 import tilesLayout from '../images/layout-tiles.webp'
 
 export const LayoutsVisual = () => {
-	const [chosenLayout, setChosenLayout] = useState(DashboardLayout.Clock)
+	const [chosenLayout, setChosenLayout] = useState(DashboardLayout.Caption)
 
 	return (
 		<fieldset className="w-full">

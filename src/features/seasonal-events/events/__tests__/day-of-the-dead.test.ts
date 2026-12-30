@@ -1,9 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import {
-	setSettingsModalOpenState,
-	SETTINGS_MODAL_STATE_EVENT,
-} from '../../../../shared/lib/settings-modal-state'
 import { launchDayOfTheDead } from '../day-of-the-dead'
 import * as artwork from '../day-of-the-dead-artwork'
 import * as banners from '../day-of-the-dead-banners'
@@ -17,13 +13,11 @@ beforeEach(() => {
 	vi.stubGlobal('innerWidth', 1024)
 	vi.stubGlobal('innerHeight', 768)
 	vi.stubGlobal('devicePixelRatio', 1)
-	setSettingsModalOpenState(false)
 })
 
 afterEach(() => {
 	cleanupEffect()
 	cleanupEffect = () => {}
-	setSettingsModalOpenState(false)
 	document.body.innerHTML = ''
 	vi.useRealTimers()
 	vi.restoreAllMocks()
@@ -124,40 +118,32 @@ describe('Day of the Dead scene', () => {
 		expect(scene.createBanners).toHaveBeenCalledOnce()
 	})
 
-	it.each(['visibility', 'settings'])(
-		'waits while %s is paused, redraws on resize, and resumes without a visual jump',
-		async (reason) => {
-			setSettingsModalOpenState(reason === 'settings')
-			const scene = await createScene({ isHidden: reason === 'visibility' })
-			const setPaused = (isPaused: boolean) => {
-				if (reason === 'visibility') scene.setHidden(isPaused)
-				else setSettingsModalOpenState(isPaused)
-			}
-			expect(scene.pending.size).toBe(0)
-			setPaused(false)
-			for (let frame = 0; frame <= 100; frame += 1) {
-				scene.runFrame(frame * 50)
-			}
-			const beforePause = scene.captureFrame(5050)
-			expect(beforePause.images.some(({ alpha }) => alpha > 0)).toBe(true)
-			setPaused(true)
-			const drawCount = scene.context.clearRect.mock.calls.length
-			scene.runFrame(100_000)
-			expect(scene.context.clearRect).toHaveBeenCalledTimes(drawCount)
-			expect(scene.pending.size).toBe(0)
+	it('waits while the page is hidden, redraws on resize, and resumes without a visual jump', async () => {
+		const scene = await createScene({ isHidden: true })
+		expect(scene.pending.size).toBe(0)
+		scene.setHidden(false)
+		for (let frame = 0; frame <= 100; frame += 1) {
+			scene.runFrame(frame * 50)
+		}
+		const beforePause = scene.captureFrame(5050)
+		expect(beforePause.images.some(({ alpha }) => alpha > 0)).toBe(true)
+		scene.setHidden(true)
+		const drawCount = scene.context.clearRect.mock.calls.length
+		scene.runFrame(100_000)
+		expect(scene.context.clearRect).toHaveBeenCalledTimes(drawCount)
+		expect(scene.pending.size).toBe(0)
 
-			scene.clearSnapshot()
-			window.dispatchEvent(new Event('resize'))
-			expect(scene.context.clearRect).toHaveBeenCalledTimes(drawCount + 1)
-			expect(scene.getSnapshot()).toEqual(beforePause)
-			expect(scene.pending.size).toBe(0)
-			setPaused(false)
-			const afterPause = scene.captureFrame(120_000)
+		scene.clearSnapshot()
+		window.dispatchEvent(new Event('resize'))
+		expect(scene.context.clearRect).toHaveBeenCalledTimes(drawCount + 1)
+		expect(scene.getSnapshot()).toEqual(beforePause)
+		expect(scene.pending.size).toBe(0)
+		scene.setHidden(false)
+		const afterPause = scene.captureFrame(120_000)
 
-			expect(afterPause).toEqual(beforePause)
-			expect(scene.captureFrame(120_020)).not.toEqual(afterPause)
-		},
-	)
+		expect(afterPause).toEqual(beforePause)
+		expect(scene.captureFrame(120_020)).not.toEqual(afterPause)
+	})
 
 	it('reveals and freezes the scene when reduced motion changes live', async () => {
 		const scene = await createScene()
@@ -185,8 +171,8 @@ describe('Day of the Dead scene', () => {
 	it('ignores canceled callbacks after pause and resume without creating an extra loop', async () => {
 		const scene = await createScene()
 		const staleCallback = scene.getPendingCallback()
-		setSettingsModalOpenState(true)
-		setSettingsModalOpenState(false)
+		scene.setHidden(true)
+		scene.setHidden(false)
 		const drawCount = scene.context.clearRect.mock.calls.length
 
 		staleCallback(120_000)
@@ -202,16 +188,16 @@ describe('Day of the Dead scene', () => {
 		const removeWindowListener = vi.spyOn(window, 'removeEventListener')
 		const removeDocumentListener = vi.spyOn(document, 'removeEventListener')
 		const scene = await createScene()
-		setSettingsModalOpenState(true)
-		setSettingsModalOpenState(false)
+		scene.setHidden(true)
+		scene.setHidden(false)
 		const staleCallback = scene.getPendingCallback()
 		const drawCount = scene.context.clearRect.mock.calls.length
 
 		cleanupEffect()
 		cleanupEffect()
 		staleCallback(120_000)
-		setSettingsModalOpenState(true)
-		setSettingsModalOpenState(false)
+		scene.setHidden(true)
+		scene.setHidden(false)
 		window.dispatchEvent(new Event('resize'))
 		scene.setHidden(false)
 		scene.setReducedMotion(true)
@@ -223,10 +209,6 @@ describe('Day of the Dead scene', () => {
 		expect(scene.context.clearRect).toHaveBeenCalledTimes(drawCount)
 		expect(removeWindowListener).toHaveBeenCalledWith(
 			'resize',
-			expect.any(Function),
-		)
-		expect(removeWindowListener).toHaveBeenCalledWith(
-			SETTINGS_MODAL_STATE_EVENT,
 			expect.any(Function),
 		)
 		expect(removeDocumentListener).toHaveBeenCalledWith(
@@ -257,7 +239,7 @@ describe('Day of the Dead scene', () => {
 			vi.advanceTimersByTime(900)
 
 			for (const [event, listener] of addWindowListener.mock.calls) {
-				if (event === 'resize' || event === SETTINGS_MODAL_STATE_EVENT) {
+				if (event === 'resize') {
 					expect(removeWindowListener).toHaveBeenCalledWith(event, listener)
 				}
 			}
@@ -274,8 +256,6 @@ describe('Day of the Dead scene', () => {
 				)
 			}
 			const drawCount = scene.context.clearRect.mock.calls.length
-			setSettingsModalOpenState(true)
-			setSettingsModalOpenState(false)
 			window.dispatchEvent(new Event('resize'))
 			scene.setHidden(false)
 			scene.setReducedMotion(true)

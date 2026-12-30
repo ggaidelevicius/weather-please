@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -34,79 +34,19 @@ const TOTAL_LUNAR_ECLIPSE_DATES = new Set([
 	'2043-09-19',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				A total lunar eclipse occurs when the Earth moves directly between the
-				Sun and the Moon, fully shading the lunar surface.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				The event unfolds gradually, often lasting several hours from beginning
-				to end.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Across many cultures, the deep red colour of the eclipsed Moon inspired
-				myths and the name “Blood Moon”.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				While eclipses were once viewed as omens, today they are widely
-				appreciated as shared moments of skywatching and wonder.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Why it turns red</Trans>
-		</h2>
-		<p>
-			<Trans>
-				As sunlight passes through Earth’s atmosphere, the shorter blue
-				wavelengths scatter away while the longer red wavelengths bend toward
-				the Moon.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				This same atmospheric filtering that produces red sunsets gives the Moon
-				its copper and crimson tones during totality.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Unlike a solar eclipse, a lunar eclipse needs no special equipment — you
-				just look up. The whole event unfolds over several hours, visible to
-				anyone on the nightside of Earth.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				The exact shade of red depends on what&apos;s in Earth&apos;s atmosphere
-				at the time. After major volcanic eruptions, the Moon can turn an
-				especially dark, almost brownish red.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`A total lunar eclipse occurs when the Earth moves directly between the Sun and the Moon, fully shading the lunar surface.`,
+	msg`The event unfolds gradually, often lasting several hours from beginning to end.`,
+	msg`Across many cultures, the deep red colour of the eclipsed Moon inspired myths and the name “Blood Moon”.`,
+	msg`While eclipses were once viewed as omens, today they are widely appreciated as shared moments of skywatching and wonder.`,
+	msg`As sunlight passes through Earth’s atmosphere, the shorter blue wavelengths scatter away while the longer red wavelengths bend toward the Moon.`,
+	msg`This same atmospheric filtering that produces red sunsets gives the Moon its copper and crimson tones during totality.`,
+	msg`Unlike a solar eclipse, a lunar eclipse needs no special equipment — you just look up. The whole event unfolds over several hours, visible to anyone on the nightside of Earth.`,
+	msg`The exact shade of red depends on what's in Earth's atmosphere at the time. After major volcanic eruptions, the Moon can turn an especially dark, almost brownish red.`,
+]
 
 export const totalLunarEclipseEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.TotalLunarEclipse,
 	isActive: isTotalLunarEclipse,
 	run: () =>

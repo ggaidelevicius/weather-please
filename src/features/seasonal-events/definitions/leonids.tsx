@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -43,79 +43,19 @@ const LEONIDS_PEAK_DATES = new Set([
 	'2043-11-18',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The Leonids are a November meteor shower, named for their radiant in the
-				constellation Leo.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Most years the display is modest, but the shower is famous for its
-				capacity to produce rare and spectacular surprises.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The Leonids are renowned for historic meteor storms, most notably in
-				1833 and 1966, when observers described the sky as seeming to rain
-				stars.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				These events played an important role in the development of scientific
-				understanding of meteor showers.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Why it can storm</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The Leonids originate from Comet Tempel–Tuttle, and every few decades
-				Earth passes through especially dense streams of its debris.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				When this occurs, meteor rates can rise dramatically for a short period
-				of time.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				In most years, the Leonids produce only 10–15 meteors per hour. But
-				during the 1966 storm, observers reported rates of thousands per minute
-				— so many that some people thought the world was ending.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				The next potential Leonid storm window is in the 2030s, when Earth is
-				expected to pass through a particularly dense ribbon of Tempel–Tuttle
-				debris.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`The Leonids are a November meteor shower, named for their radiant in the constellation Leo.`,
+	msg`Most years the display is modest, but the shower is famous for its capacity to produce rare and spectacular surprises.`,
+	msg`The Leonids are renowned for historic meteor storms, most notably in 1833 and 1966, when observers described the sky as seeming to rain stars.`,
+	msg`These events played an important role in the development of scientific understanding of meteor showers.`,
+	msg`The Leonids originate from Comet Tempel–Tuttle, and every few decades Earth passes through especially dense streams of its debris.`,
+	msg`When this occurs, meteor rates can rise dramatically for a short period of time.`,
+	msg`In most years, the Leonids produce only 10–15 meteors per hour. But during the 1966 storm, observers reported rates of thousands per minute — so many that some people thought the world was ending.`,
+	msg`The next potential Leonid storm window is in the 2030s, when Earth is expected to pass through a particularly dense ribbon of Tempel–Tuttle debris.`,
+]
 
 export const leonidsEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.Leonids,
 	isActive: isLeonidsPeak,
 	run: () =>

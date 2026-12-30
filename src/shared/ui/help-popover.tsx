@@ -43,13 +43,18 @@ export const HelpPopover = ({
 					>
 						<PopoverButton
 							aria-label={label}
-							className="inline-flex size-4 cursor-help items-center justify-center rounded-full border border-blue-400/80 bg-blue-500/15 align-middle text-[0.6125rem] leading-none font-semibold text-blue-300 transition hover:border-blue-300 hover:text-blue-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+							className="inline-flex size-4 cursor-help items-center justify-center rounded-full border border-white/40 align-middle text-[0.6125rem] leading-none font-semibold text-(--muted-text,rgb(255_255_255/0.64)) transition-colors hover:border-white/70 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+							onClick={(event) => {
+								// Hovering has already opened it, so a click must not close it.
+								if (open) event.preventDefault()
+							}}
 							ref={buttonRef}
 						>
 							?
 						</PopoverButton>
 						<PopoverPanel
-							className="absolute top-full left-0 z-10 mt-2 w-64 rounded-lg border border-white/10 bg-dark-900 px-3 py-2 text-sm leading-6 text-white shadow-2xl"
+							anchor={{ gap: 8, padding: 24, to: 'top' }}
+							className="z-60 w-64 rounded-xl bg-dark-900 px-3.5 py-2.5 text-[13px] leading-4.5 text-white shadow-2xl ring-1 ring-white/10 ring-inset"
 							role="tooltip"
 						>
 							{children}

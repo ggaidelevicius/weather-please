@@ -4,11 +4,15 @@ import { existsSync, mkdirSync } from 'node:fs'
 // Run "film.mjs wall 22.1" first, for the wall of backgrounds, and
 // "images.mjs" for the video's thumbnail. Names after the
 // command redo only those pictures.
-import { launch, openApp, ROOT, sharp, WORK } from './app.mjs'
+import { launch, NO_TILE_GLOW, openApp, ROOT, sharp, WORK } from './app.mjs'
 const only = process.argv.slice(2)
 const FOLDER = `${ROOT}/src/features/landing/images`
 const SCENE_ONLY = 'main,main~*{visibility:hidden!important}'
 const NO_ICONS = String.raw`.group\/seasonal{display:none!important}`
+// The blur behind the events has a fixed width, so it would fill half of a window
+// this small. This gives it the share it takes up on a large screen.
+const NARROW_EVENTS_BLUR =
+	':is([class*="edge-start:280px"],[class*="edge-start:calc(280px"]){--edge-size:260px!important;--edge-start:240px!important}'
 const openArt = (id, date) => ({
 	at: `${date}T08:50`,
 	config: {
@@ -18,17 +22,49 @@ const openArt = (id, date) => ({
 	},
 	warm: 6000,
 })
-const LAYOUT_ART = openArt('aurora', '2027-05-06')
+const LAYOUT_ART = openArt('aperture', '2027-01-16')
 const PICTURES = {
-	// The first moment of the background that runs live there, at the size and
-	// for the place that the website shows.
-	hero: {
-		h: 506,
+	// Earth Day, seen from Perth.
+	'alerts-background': {
+		h: 800,
 		o: {
 			at: '2027-04-22T08:50',
 			lat: '-31.95',
 			lon: '115.86',
 			tz: 'Australia/Perth',
+			warm: 1500,
+		},
+	},
+	calendar: {
+		css: NO_ICONS + NARROW_EVENTS_BLUR,
+		h: 800,
+		o: {
+			...openArt('cut-paper', '2027-04-20'),
+			config: {
+				...openArt('cut-paper').config,
+				dashboardLayout: 'clock',
+				showCalendarEvents: true,
+			},
+		},
+	},
+	'detail-background': { h: 800, o: openArt('nebula', '2027-05-11') },
+	// The first moment of the background that runs live there, at the size that
+	// the website shows. The other styles are there to give the day its ribbon.
+	'hero-ink': {
+		h: 506,
+		o: {
+			...openArt('ink-in-water', '2026-12-30'),
+			config: {
+				...openArt('ink-in-water').config,
+				dailyArtSelection: [
+					'agate',
+					'aperture',
+					'aurora',
+					'contours',
+					'ink-in-water',
+					'nebula',
+				],
+			},
 			warm: 1500,
 		},
 		w: 992,
@@ -39,7 +75,7 @@ const PICTURES = {
 		['caption', 'clock', 'dock', 'soft-edge', 'tiles'].map((id) => [
 			`layout-${id}`,
 			{
-				css: NO_ICONS,
+				css: NO_ICONS + NARROW_EVENTS_BLUR,
 				h: 800,
 				o: {
 					...LAYOUT_ART,
@@ -48,7 +84,7 @@ const PICTURES = {
 						dashboardLayout: id,
 						daysToRetrieve: id === 'tiles' ? '3' : '5',
 						showCalendarEvents: id === 'soft-edge',
-						showSeasonalTileGlow: false,
+						...NO_TILE_GLOW,
 					},
 				},
 			},

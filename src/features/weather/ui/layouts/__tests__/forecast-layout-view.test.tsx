@@ -14,6 +14,10 @@ import {
 } from '../../../../settings/model/unit-system'
 import { ForecastLayoutView } from '../forecast-layout-view'
 
+vi.mock('@lingui/react', () => ({
+	useLingui: () => ({ i18n: { _: ({ id }: { id: string }) => id } }),
+}))
+
 vi.mock('@lingui/react/macro', () => ({
 	Trans: ({ children }: { children: ReactNode }) => children,
 }))
@@ -54,6 +58,25 @@ it.each([DashboardLayout.Clock, DashboardLayout.Dock] as const)(
 		expect(screen.getByText('Fri')).toBeInTheDocument()
 		expect(screen.getByText('77°')).toBeInTheDocument()
 		expect(screen.getByText('59°')).toBeInTheDocument()
+	},
+)
+
+it.each([DashboardLayout.Clock, DashboardLayout.Dock] as const)(
+	'never fades the glass of the %s, or anything around it',
+	(layout) => {
+		const { container } = render(
+			<ForecastLayoutView {...createProps()} layout={layout} />,
+		)
+		const glass = container.querySelector('[data-recedes-glass]')
+		expect(glass).not.toBeNull()
+		expect(screen.getByText('Fri').closest('ul')?.style.opacity).not.toBe('')
+		for (
+			let element = glass;
+			element instanceof HTMLElement;
+			element = element.parentElement
+		) {
+			expect(element.style.opacity).toBe('')
+		}
 	},
 )
 
@@ -235,6 +258,7 @@ const createProps = (): Omit<
 	],
 	events: [],
 	identifier: TileIdentifier.Day,
+	isVisible: true,
 	locale: 'en',
 	seasonalDaySettings: {
 		hemisphere: Hemisphere.Northern,

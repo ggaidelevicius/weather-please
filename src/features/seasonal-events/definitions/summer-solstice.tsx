@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -46,56 +46,16 @@ const SUMMER_SOLSTICE_DATES_SOUTHERN = new Set([
 	'2043-12-22',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The summer solstice marks the longest day of the year, when the sun
-				reaches its highest path across the sky.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Ancient monuments such as Stonehenge are aligned with the solstice
-				sunrise, and midsummer festivals across many cultures celebrate light
-				and abundance.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Bonfires, late gatherings, and all-night vigils have long been part of
-				welcoming this turning point of the year.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				On the longest day, twilight stretches out for hours and full darkness
-				may never arrive.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Above the Arctic Circle, the sun doesn&apos;t set at all — it traces a
-				low circle along the horizon and starts climbing again. This is the
-				midnight sun, and it lasts for weeks.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`The summer solstice marks the longest day of the year, when the sun reaches its highest path across the sky.`,
+	msg`Ancient monuments such as Stonehenge are aligned with the solstice sunrise, and midsummer festivals across many cultures celebrate light and abundance.`,
+	msg`Bonfires, late gatherings, and all-night vigils have long been part of welcoming this turning point of the year.`,
+	msg`On the longest day, twilight stretches out for hours and full darkness may never arrive.`,
+	msg`Above the Arctic Circle, the sun doesn't set at all — it traces a low circle along the horizon and starts climbing again. This is the midnight sun, and it lasts for weeks.`,
+]
 
 export const summerSolsticeEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.SummerSolstice,
 	isActive: isSummerSolstice,
 	run: () =>

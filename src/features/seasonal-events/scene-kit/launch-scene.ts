@@ -1,7 +1,6 @@
 import type { SeasonalEffectId } from '../core/types'
 import type { CreateScene, Scene, SceneStage } from './scene'
 
-import { createSettingsModalAnimationController } from '../../../shared/lib/settings-modal-animation-controller'
 import { SEASONAL_EVENT_DETAIL_BRIGHTNESS_ATTRIBUTE } from '../core/effect-blur'
 import { getCanvasDpr } from '../core/utils'
 import { createGrainPattern, smoothstep } from './drawing'
@@ -56,7 +55,6 @@ export function launchScene({
 	if (!context) throw new Error('Unable to create seasonal scene canvas')
 
 	const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
-	const animationController = createSettingsModalAnimationController()
 	const quality = createQualityController()
 	const grain = createGrainPattern(context)
 	let prepared: null | PreparedScene = null
@@ -151,12 +149,12 @@ export function launchScene({
 	}
 
 	const renderFrame = (time: number, generation: number) => {
-		// Settings can resume a queued callback just before visibility changes.
+		// Setup can restart the loop mid-frame, leaving an outdated frame queued.
 		if (hasCanceled || generation !== animationGeneration) return
 		animationFrameId = null
 		if (!shouldAnimate || document.hidden) return
 		const frameTime = time - lastTime
-		if (!animationController.isPaused() && frameTime >= MIN_FRAME_MS) {
+		if (frameTime >= MIN_FRAME_MS) {
 			const delta = Math.min(frameTime / 1000, MAX_DELTA_SECONDS)
 			lastTime = time
 			elapsed += delta
@@ -169,7 +167,7 @@ export function launchScene({
 	}
 
 	const requestFrame = (generation: number) => {
-		animationFrameId = animationController.requestAnimationFrame((time) =>
+		animationFrameId = window.requestAnimationFrame((time) =>
 			renderFrame(time, generation),
 		)
 	}
@@ -177,7 +175,7 @@ export function launchScene({
 	const stopAnimation = () => {
 		animationGeneration += 1
 		if (animationFrameId === null) return
-		animationController.cancelAnimationFrame(animationFrameId)
+		window.cancelAnimationFrame(animationFrameId)
 		animationFrameId = null
 	}
 
@@ -213,7 +211,6 @@ export function launchScene({
 		hasCanceled = true
 		clearTimeout(resizeTimeoutId)
 		stopAnimation()
-		animationController.dispose()
 		viewObserver?.disconnect()
 		window.removeEventListener('resize', handleResize)
 		document.removeEventListener('visibilitychange', syncAnimation)

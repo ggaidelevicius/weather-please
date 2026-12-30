@@ -16,6 +16,7 @@ import {
 	CONFIG_MIGRATION_STATE_STORAGE_KEY,
 	CURRENT_CONFIG_VERSION,
 	LEGACY_TO_2026_04_10_MIGRATION_ID,
+	SPLIT_SEASONAL_TILE_GLOW_MIGRATION_ID,
 	SWITCH_TO_CLOCK_LAYOUT_MIGRATION_ID,
 } from '../../migrations/config-migrations'
 import {
@@ -23,6 +24,7 @@ import {
 	SEASONAL_EVENT_BACKGROUND_BOOLEAN_SETTINGS,
 } from '../../model/boolean-settings'
 import { DashboardLayout } from '../../model/dashboard-layout'
+import { SEASONAL_EVENT_TILE_GLOW_TOGGLE_KEY_BY_ID } from '../../model/seasonal-event-toggle-map'
 import { TileIdentifier } from '../../model/tile-identifier'
 import { TemperatureUnit, UnitSystem } from '../../model/unit-system'
 import { useConfig } from '../use-config'
@@ -112,7 +114,6 @@ const mockValidConfig: Config = {
 	showPrecipitationAlerts: true,
 	showQuadrantidsEvent: true,
 	showSeasonalEvents: true,
-	showSeasonalTileGlow: true,
 	showSpringEquinoxEvent: true,
 	showSummerSolsticeEvent: true,
 	showTotalLunarEclipseEvent: true,
@@ -148,7 +149,7 @@ describe('useConfig - Core Functionality', () => {
 			dailyArtSelection: Object.values(DailyArtId),
 			dailyArtVividness: 50,
 			dashboardLayout: DashboardLayout.Clock,
-			daysToRetrieve: '3',
+			daysToRetrieve: '5',
 			displayedReviewPrompt: false,
 			hemisphereOverride: HEMISPHERE_OVERRIDE_NONE,
 			identifier: TileIdentifier.Day,
@@ -185,7 +186,6 @@ describe('useConfig - Core Functionality', () => {
 			showPrecipitationAlerts: true,
 			showQuadrantidsEvent: true,
 			showSeasonalEvents: true,
-			showSeasonalTileGlow: true,
 			showSpringEquinoxEvent: true,
 			showSummerSolsticeEvent: true,
 			showTotalLunarEclipseEvent: true,
@@ -231,6 +231,7 @@ describe('useConfig - Core Functionality', () => {
 				LEGACY_TO_2026_04_10_MIGRATION_ID,
 				ADD_SEASONAL_EVENT_BACKGROUND_SETTINGS_MIGRATION_ID,
 				SWITCH_TO_CLOCK_LAYOUT_MIGRATION_ID,
+				SPLIT_SEASONAL_TILE_GLOW_MIGRATION_ID,
 			],
 		})
 	})
@@ -337,6 +338,31 @@ describe('useConfig - Core Functionality', () => {
 		await waitFor(() => expect(reloaded.current.isHydrated).toBe(true))
 		expect(reloaded.current.config.dashboardLayout).toBe(DashboardLayout.Tiles)
 	})
+
+	it.each([true, false])(
+		'carries a tile glow setting of %s over to every event',
+		async (showSeasonalTileGlow) => {
+			const tileGlowKeys = Object.values(
+				SEASONAL_EVENT_TILE_GLOW_TOGGLE_KEY_BY_ID,
+			)
+			const previousConfig: Record<string, unknown> = {
+				...mockValidConfig,
+				configVersion: '2026.12.25',
+				showSeasonalTileGlow,
+			}
+			for (const key of tileGlowKeys) delete previousConfig[key]
+			localStorageMock.config = JSON.stringify(previousConfig)
+
+			const { result } = renderHook(() => useConfig())
+
+			await waitFor(() => expect(result.current.isHydrated).toBe(true))
+			expect(tileGlowKeys).toHaveLength(28)
+			expect(tileGlowKeys.map((key) => result.current.config[key])).toEqual(
+				tileGlowKeys.map(() => showSeasonalTileGlow),
+			)
+			expect(result.current.config.dashboardLayout).toBe(DashboardLayout.Tiles)
+		},
+	)
 
 	it('keeps another layout that was already chosen', async () => {
 		localStorageMock.config = JSON.stringify({
@@ -491,6 +517,7 @@ describe('useConfig - Core Functionality', () => {
 			failedMigrationIds: [],
 			skippedMigrationIds: [
 				ADD_SEASONAL_EVENT_BACKGROUND_SETTINGS_MIGRATION_ID,
+				SPLIT_SEASONAL_TILE_GLOW_MIGRATION_ID,
 			],
 		})
 	})

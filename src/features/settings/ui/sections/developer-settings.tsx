@@ -45,10 +45,7 @@ export const DeveloperSettingsSection = ({
 	input,
 }: Pick<SettingsContentProps, 'handleChange' | 'input'>) => (
 	<SettingsSectionLayout>
-		<SettingsSubsection
-			bodyClassName="space-y-4"
-			title={<Trans>Overrides</Trans>}
-		>
+		<SettingsSubsection title={<Trans>Overrides</Trans>}>
 			<Select
 				label={<Trans>Seasonal event override</Trans>}
 				layout={SETTINGS_FIELD_LAYOUT}
@@ -78,7 +75,6 @@ export const DeveloperSettingsSection = ({
 			<Switch
 				checked={input.spoofCalendarEvents}
 				label={<Trans>Spoof upcoming calendar events</Trans>}
-				layout={SETTINGS_FIELD_LAYOUT}
 				onChange={(checked) => handleChange('spoofCalendarEvents', checked)}
 			/>
 		</SettingsSubsection>

@@ -8,6 +8,7 @@ import {
 	fireEvent,
 	render as renderWithoutProvider,
 	screen,
+	waitFor,
 	within,
 } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -34,18 +35,31 @@ import { BOOLEAN_CONFIG_DEFAULTS } from '../../model/boolean-settings'
 import { DashboardLayout } from '../../model/dashboard-layout'
 import { TileIdentifier } from '../../model/tile-identifier'
 import { TemperatureUnit, UnitSystem } from '../../model/unit-system'
-import { GeneralSettingsSection } from '../sections/general-settings'
+import { AppearanceSettingsSection } from '../sections/appearance-settings'
 import { Settings } from '../settings'
 
-vi.mock('@lingui/core/macro', () => ({
-	msg: ([message]: TemplateStringsArray) => ({ id: message, message }),
+vi.mock('../../../location/hooks/use-identified-location', () => ({
+	useIdentifiedLocation: () => ({ label: 'Perth, Australia' }),
 }))
 
 vi.mock('@lingui/react/macro', () => ({
 	Trans: ({ children }: { children: ReactNode }) => children,
 }))
 
-beforeEach(() => i18n.loadAndActivate({ locale: 'en', messages: {} }))
+beforeEach(() => {
+	i18n.loadAndActivate({ locale: 'en', messages: {} })
+	vi.stubGlobal('matchMedia', () =>
+		Object.assign(new EventTarget(), { matches: false }),
+	)
+	vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
+	vi.stubGlobal(
+		'ResizeObserver',
+		class {
+			disconnect() {}
+			observe() {}
+		},
+	)
+})
 
 const render = (ui: ReactNode) =>
 	renderWithoutProvider(ui, {
@@ -76,39 +90,143 @@ const renderSettings = ({
 
 afterEach(() => {
 	vi.unstubAllEnvs()
+	vi.unstubAllGlobals()
 })
 
-describe('Settings modal navigation', () => {
-	it('shows one section at a time and switches content from the left rail', () => {
+const openSettings = () =>
+	fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+
+const openSettingsSection = (name: string) =>
+	fireEvent.click(screen.getByRole('button', { name }))
+
+describe('Settings', () => {
+	it('lists every section with what it is set to', () => {
+		renderSettings({
+			calendarConnection: createCalendarConnection({
+				accounts: [createCalendarAccount()],
+			}),
+			input: { ...createConfig(), showEasterEvent: false },
+		})
+		openSettings()
+
+		for (const [name, description] of [
+			['Appearance', 'Tiles, Automatic (seasonal)'],
+			['Weather', '3 days, °C, Perth, Australia'],
+			['Seasonal events', /^Showing 27 of 28$/],
+			['Calendar', 'Microsoft Outlook'],
+			['About and language', 'English'],
+		] as const) {
+			expect(
+				screen.getByRole('button', { description, name }),
+			).toBeInTheDocument()
+		}
+	})
+
+	it('steps into a section and back, taking the keyboard along', async () => {
 		renderSettings()
-
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
-
-		expect(screen.getByLabelText('Language')).toBeInTheDocument()
+		openSettings()
 		expect(screen.queryByLabelText('Latitude')).not.toBeInTheDocument()
-		expect(screen.queryByText(/Leave a review/i)).not.toBeInTheDocument()
 
-		fireEvent.click(screen.getByRole('button', { name: 'Weather' }))
-
+		openSettingsSection('Weather')
 		expect(screen.getByLabelText('Latitude')).toBeInTheDocument()
-		expect(screen.queryByLabelText('Language')).not.toBeInTheDocument()
+		expect(screen.getByRole('button', { name: 'Back' })).toHaveFocus()
+		await waitFor(() =>
+			expect(
+				screen.queryByRole('button', { name: 'Appearance' }),
+			).not.toBeInTheDocument(),
+		)
 
-		fireEvent.click(screen.getByRole('button', { name: 'About' }))
+		fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+		expect(screen.getByRole('button', { name: 'Weather' })).toHaveFocus()
+		await waitFor(() =>
+			expect(screen.queryByLabelText('Latitude')).not.toBeInTheDocument(),
+		)
 
+		openSettingsSection('About and language')
+		expect(screen.getByLabelText('Language')).toBeInTheDocument()
 		expect(
-			screen.getByRole('link', { name: /Leave a review/i }),
+			screen.getByRole('link', { name: 'Leave a review' }),
 		).toHaveAttribute(
 			'href',
 			'https://chromewebstore.google.com/detail/weather-please/pgpheojdhgdjjahjpacijmgenmegnchn/reviews',
 		)
+	})
+
+	it('closes, and starts from the list the next time', async () => {
+		renderSettings()
+		openSettings()
+		openSettingsSection('Weather')
+		fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+		await waitFor(() =>
+			expect(screen.queryByRole('dialog')).not.toBeInTheDocument(),
+		)
+
+		openSettings()
+		expect(
+			screen.getByRole('button', { name: 'Appearance' }),
+		).toBeInTheDocument()
 		expect(screen.queryByLabelText('Latitude')).not.toBeInTheDocument()
-		expect(screen.queryByLabelText('Language')).not.toBeInTheDocument()
+	})
+
+	it('sets tile glow per event, and only while the event is shown', () => {
+		const handleChange = vi.fn()
+		renderSettings({
+			handleChange,
+			input: { ...createConfig(), showEasterEvent: false },
+		})
+		openSettings()
+		openSettingsSection('Seasonal events')
+		const getSwitch = (event: string, name: string) =>
+			within(screen.getByRole('group', { name: event })).getByRole('switch', {
+				name,
+			})
+
+		fireEvent.click(getSwitch('Christmas Day', 'Tile glow'))
+		expect(handleChange).toHaveBeenLastCalledWith(
+			'showChristmasEventTileGlow',
+			false,
+		)
+		expect(getSwitch('Easter', 'Tile glow')).toBeDisabled()
+		expect(getSwitch('Easter', 'Background')).toBeDisabled()
+		expect(getSwitch('Easter', 'Show this event')).toBeEnabled()
+	})
+
+	it('offers tile glow only for the layout that has tiles', () => {
+		renderSettings({
+			input: { ...createConfig(), dashboardLayout: DashboardLayout.Clock },
+		})
+		openSettings()
+		openSettingsSection('Seasonal events')
+
+		expect(screen.queryByText('Tile glow')).not.toBeInTheDocument()
+		expect(
+			screen.getAllByRole('switch', { name: 'Background' }).length,
+		).toBeGreaterThan(0)
+	})
+
+	it('steps through the days to forecast, from one to nine', () => {
+		const handleChange = vi.fn()
+		renderSettings({
+			handleChange,
+			input: { ...createConfig(), daysToRetrieve: '9' },
+		})
+		openSettings()
+		openSettingsSection('Weather')
+
+		expect(screen.getByRole('button', { name: 'More days' })).toBeDisabled()
+		fireEvent.click(screen.getByRole('button', { name: 'Fewer days' }))
+		expect(handleChange).toHaveBeenLastCalledWith('daysToRetrieve', '8')
+		fireEvent.click(screen.getByRole('radio', { name: '°F' }))
+		expect(handleChange).toHaveBeenLastCalledWith(
+			'temperatureUnit',
+			TemperatureUnit.Fahrenheit,
+		)
 	})
 
 	it('only shows the developer section in development mode', () => {
 		renderSettings()
 
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+		openSettings()
 
 		expect(
 			screen.queryByRole('button', { name: 'Developer' }),
@@ -118,7 +236,7 @@ describe('Settings modal navigation', () => {
 		vi.stubEnv('NODE_ENV', 'development')
 		renderSettings()
 
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+		openSettings()
 
 		expect(
 			screen.getByRole('button', { name: 'Developer' }),
@@ -131,8 +249,8 @@ describe('Settings modal navigation', () => {
 
 		renderSettings({ handleChange })
 
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
-		fireEvent.click(screen.getByRole('button', { name: 'Developer' }))
+		openSettings()
+		openSettingsSection('Developer')
 		fireEvent.change(screen.getByLabelText('Seasonal event override'), {
 			target: { value: SeasonalEventId.ChristmasDay },
 		})
@@ -151,8 +269,8 @@ describe('Settings modal navigation', () => {
 				handleChange,
 				input: { ...createConfig(), seasonalEventOverride },
 			})
-			fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
-			fireEvent.click(screen.getByRole('button', { name: 'Developer' }))
+			openSettings()
+			openSettingsSection('Developer')
 		}
 
 		openDeveloperSettings(SeasonalEventId.SummerSolstice)
@@ -170,7 +288,7 @@ describe('Settings modal navigation', () => {
 		)
 	})
 
-	it('keeps background styles in General and event controls in Seasonal events', () => {
+	it('keeps background styles in Appearance and event controls in Seasonal events', () => {
 		const handleChange = vi.fn()
 
 		renderSettings({
@@ -178,7 +296,8 @@ describe('Settings modal navigation', () => {
 			input: { ...createConfig(), seasonalBackground: SeasonalEventId.Holi },
 		})
 
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+		openSettings()
+		openSettingsSection('Appearance')
 		expect(screen.getByLabelText('Background style')).toHaveValue(
 			SeasonalEventId.Holi,
 		)
@@ -186,18 +305,21 @@ describe('Settings modal navigation', () => {
 			screen.getByLabelText('Switch to seasonal backgrounds'),
 		).toBeInTheDocument()
 
-		fireEvent.click(screen.getByRole('button', { name: 'Seasonal events' }))
-		expect(screen.queryByLabelText('Background style')).not.toBeInTheDocument()
-		expect(
-			screen.queryByLabelText('Switch to seasonal backgrounds'),
-		).not.toBeInTheDocument()
+		fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+		openSettingsSection('Seasonal events')
 		expect(screen.getByLabelText('Show seasonal events')).toBeInTheDocument()
 		const christmasSettings = screen.getByRole('group', {
 			name: 'Christmas Day',
 		})
 
-		fireEvent.click(within(christmasSettings).getByLabelText('Background'))
-		fireEvent.click(within(christmasSettings).getByLabelText('Show this event'))
+		fireEvent.click(
+			within(christmasSettings).getByRole('switch', { name: 'Background' }),
+		)
+		fireEvent.click(
+			within(christmasSettings).getByRole('switch', {
+				name: 'Show this event',
+			}),
+		)
 
 		expect(handleChange).toHaveBeenCalledWith(
 			'showChristmasEventBackground',
@@ -206,11 +328,12 @@ describe('Settings modal navigation', () => {
 		expect(handleChange).toHaveBeenCalledWith('showChristmasEvent', false)
 	})
 
-	it('offers automatic and every seasonal effect alphabetically as background styles in General', () => {
+	it('offers automatic and every seasonal effect alphabetically as background styles in Appearance', () => {
 		const handleChange = vi.fn()
 		renderSettings({ handleChange })
 
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+		openSettings()
+		openSettingsSection('Appearance')
 		const backgroundStyle = screen.getByLabelText('Background style')
 		const options = within(backgroundStyle).getAllByRole('option')
 		const expectedValues = [
@@ -247,14 +370,13 @@ describe('Settings modal navigation', () => {
 			handleChange,
 			hasSoftwareRenderer: false,
 			input: createConfig(),
-			localeKeys: ['en' as const],
 		}
-		const { rerender } = render(<GeneralSettingsSection {...props} />)
+		const { rerender } = render(<AppearanceSettingsSection {...props} />)
 		const switchLabel = 'Switch to seasonal backgrounds'
 
 		expect(screen.queryByLabelText(switchLabel)).not.toBeInTheDocument()
 		rerender(
-			<GeneralSettingsSection
+			<AppearanceSettingsSection
 				{...props}
 				input={{ ...props.input, seasonalBackground: SeasonalEventId.Holi }}
 			/>,
@@ -273,7 +395,7 @@ describe('Settings modal navigation', () => {
 		)
 
 		rerender(
-			<GeneralSettingsSection
+			<AppearanceSettingsSection
 				{...props}
 				input={{
 					...props.input,
@@ -289,21 +411,20 @@ describe('Settings modal navigation', () => {
 			false,
 		)
 
-		rerender(<GeneralSettingsSection {...props} />)
+		rerender(<AppearanceSettingsSection {...props} />)
 		expect(screen.queryByLabelText(switchLabel)).not.toBeInTheDocument()
 	})
 
 	it('lists layouts alphabetically in whichever language is shown', () => {
 		const getLayouts = () =>
-			within(screen.getByLabelText('Layout'))
-				.getAllByRole('option')
-				.map((option) => option.textContent)
+			within(screen.getByRole('group', { name: 'Layout' }))
+				.getAllByRole('radio')
+				.map((radio) => radio.closest('label')?.textContent)
 		render(
-			<GeneralSettingsSection
+			<AppearanceSettingsSection
 				handleChange={vi.fn()}
 				hasSoftwareRenderer={true}
 				input={createConfig()}
-				localeKeys={['en']}
 			/>,
 		)
 		expect(getLayouts()).toEqual([
@@ -335,9 +456,8 @@ describe('Settings modal navigation', () => {
 			handleChange,
 			hasSoftwareRenderer: true,
 			input: createConfig(),
-			localeKeys: ['en' as const],
 		}
-		const { rerender } = render(<GeneralSettingsSection {...props} />)
+		const { rerender } = render(<AppearanceSettingsSection {...props} />)
 		const switchLabel = 'Show a new background every day'
 
 		expect(screen.getByLabelText(switchLabel)).not.toBeChecked()
@@ -356,7 +476,7 @@ describe('Settings modal navigation', () => {
 		)
 
 		rerender(
-			<GeneralSettingsSection
+			<AppearanceSettingsSection
 				{...props}
 				input={{
 					...props.input,
@@ -382,9 +502,8 @@ describe('Settings modal navigation', () => {
 				...createConfig(),
 				seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
 			},
-			localeKeys: ['en' as const],
 		}
-		const { rerender } = render(<GeneralSettingsSection {...props} />)
+		const { rerender } = render(<AppearanceSettingsSection {...props} />)
 		const styles = screen.getAllByRole('checkbox', {
 			name: /^(?!Show a new background)/,
 		})
@@ -392,7 +511,7 @@ describe('Settings modal navigation', () => {
 		for (const style of styles) expect(style).toBeChecked()
 
 		rerender(
-			<GeneralSettingsSection
+			<AppearanceSettingsSection
 				{...props}
 				input={{ ...props.input, dailyArtSelection: [DailyArtId.Silk] }}
 			/>,
@@ -420,14 +539,13 @@ describe('Settings modal navigation', () => {
 	it('scales daily art from dark to vivid', () => {
 		const handleChange = vi.fn()
 		render(
-			<GeneralSettingsSection
+			<AppearanceSettingsSection
 				handleChange={handleChange}
 				hasSoftwareRenderer={true}
 				input={{
 					...createConfig(),
 					seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
 				}}
-				localeKeys={['en']}
 			/>,
 		)
 
@@ -445,10 +563,9 @@ describe('Settings modal navigation', () => {
 				...createConfig(),
 				seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
 			},
-			localeKeys: ['en' as const],
 		}
 		const { container, rerender } = render(
-			<GeneralSettingsSection {...props} />,
+			<AppearanceSettingsSection {...props} />,
 		)
 		const getSilkPictures = () =>
 			[...container.querySelectorAll('img')]
@@ -466,7 +583,7 @@ describe('Settings modal navigation', () => {
 			[100, ['vivid', '1']],
 		] as const) {
 			rerender(
-				<GeneralSettingsSection
+				<AppearanceSettingsSection
 					{...props}
 					input={{ ...props.input, dailyArtVividness }}
 				/>,
@@ -478,14 +595,13 @@ describe('Settings modal navigation', () => {
 	it('chooses between daily art and the seasonal scene on seasonal dates', () => {
 		const handleChange = vi.fn()
 		render(
-			<GeneralSettingsSection
+			<AppearanceSettingsSection
 				handleChange={handleChange}
 				hasSoftwareRenderer={true}
 				input={{
 					...createConfig(),
 					seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
 				}}
-				localeKeys={['en']}
 			/>,
 		)
 
@@ -498,7 +614,7 @@ describe('Settings modal navigation', () => {
 		)
 	})
 
-	it('keeps General background controls available when seasonal events are disabled', () => {
+	it('keeps background controls available when seasonal events are disabled', () => {
 		const handleChange = vi.fn()
 		renderSettings({
 			handleChange,
@@ -509,7 +625,8 @@ describe('Settings modal navigation', () => {
 			},
 		})
 
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+		openSettings()
+		openSettingsSection('Appearance')
 		const backgroundStyle = screen.getByLabelText('Background style')
 
 		expect(backgroundStyle).toHaveValue(SeasonalEventId.Holi)
@@ -529,21 +646,20 @@ describe('Settings modal navigation', () => {
 		)
 	})
 
-	it('explains unavailable fixed backgrounds in General when hardware acceleration is disabled', () => {
+	it('explains unavailable fixed backgrounds in Appearance when hardware acceleration is disabled', () => {
 		const props = {
 			handleChange: vi.fn(),
 			hasSoftwareRenderer: true,
 			input: { ...createConfig(), showSeasonalEvents: false },
-			localeKeys: ['en' as const],
 		}
-		const { rerender } = render(<GeneralSettingsSection {...props} />)
+		const { rerender } = render(<AppearanceSettingsSection {...props} />)
 
 		expect(
 			screen.queryByText(/using a software renderer/),
 		).not.toBeInTheDocument()
 
 		rerender(
-			<GeneralSettingsSection
+			<AppearanceSettingsSection
 				{...props}
 				input={{ ...props.input, seasonalBackground: SeasonalEventId.Holi }}
 			/>,
@@ -552,7 +668,7 @@ describe('Settings modal navigation', () => {
 		expect(screen.getByText(/using a software renderer/)).toBeInTheDocument()
 
 		rerender(
-			<GeneralSettingsSection
+			<AppearanceSettingsSection
 				{...props}
 				input={{ ...props.input, showSeasonalEvents: true }}
 			/>,
@@ -571,8 +687,8 @@ describe('Settings modal navigation', () => {
 
 		renderSettings({ calendarConnection })
 
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
-		fireEvent.click(screen.getByRole('button', { name: 'Integrations' }))
+		openSettings()
+		openSettingsSection('Calendar')
 
 		expect(screen.getByText('Google Calendar')).toBeInTheDocument()
 		expect(screen.getByText('Microsoft Outlook')).toBeInTheDocument()
@@ -594,8 +710,8 @@ describe('Settings modal navigation', () => {
 			}),
 		})
 
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
-		fireEvent.click(screen.getByRole('button', { name: 'Integrations' }))
+		openSettings()
+		openSettingsSection('Calendar')
 
 		const google = within(
 			screen.getByRole('region', { name: 'Google Calendar' }),
@@ -605,7 +721,8 @@ describe('Settings modal navigation', () => {
 		).toBeInTheDocument()
 		expect(google.queryByRole('button')).not.toBeInTheDocument()
 
-		fireEvent.click(screen.getByRole('button', { name: 'About' }))
+		fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+		openSettingsSection('About and language')
 
 		expect(
 			screen.getByRole('link', { name: /Leave a review/i }),
@@ -637,8 +754,8 @@ describe('Settings modal navigation', () => {
 
 		renderSettings({ calendarConnection })
 
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
-		fireEvent.click(screen.getByRole('button', { name: 'Integrations' }))
+		openSettings()
+		openSettingsSection('Calendar')
 
 		expect(screen.getByText('gus@gmail.com')).toBeInTheDocument()
 		expect(screen.getByText('gus@work.example')).toBeInTheDocument()
@@ -694,8 +811,8 @@ describe('Settings modal navigation', () => {
 		})
 
 		renderSettings({ calendarConnection })
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
-		fireEvent.click(screen.getByRole('button', { name: 'Integrations' }))
+		openSettings()
+		openSettingsSection('Calendar')
 
 		expect(
 			screen.queryByRole('button', { name: 'Reconnect' }),
@@ -718,8 +835,8 @@ describe('Settings modal navigation', () => {
 
 		renderSettings({ calendarConnection })
 
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
-		fireEvent.click(screen.getByRole('button', { name: 'Integrations' }))
+		openSettings()
+		openSettingsSection('Calendar')
 
 		fireEvent.click(screen.getByRole('button', { name: 'Reconnect' }))
 
@@ -735,7 +852,7 @@ describe('Settings modal navigation', () => {
 
 		expect(onOpen).not.toHaveBeenCalled()
 
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+		openSettings()
 
 		expect(onOpen).toHaveBeenCalledOnce()
 	})
@@ -743,8 +860,8 @@ describe('Settings modal navigation', () => {
 	it('shows the CAMS explainer in a help popover', () => {
 		renderSettings()
 
-		fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
-		fireEvent.click(screen.getByRole('button', { name: 'Weather' }))
+		openSettings()
+		openSettingsSection('Weather')
 
 		expect(
 			screen.queryByText(/reported UV index is consistently lower/i),

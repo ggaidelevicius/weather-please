@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -26,78 +26,19 @@ const DIWALI_DATES = new Set([
 	'2043-11-01',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Diwali is the festival of lights, celebrating renewal, hope, and the
-				enduring triumph of light over darkness.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				It is observed by millions across India and by communities around the
-				world.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				For many Hindus, the festival marks the return of Rama, Sita, Lakshmana,
-				and Hanuman to Ayodhya after their long exile.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Other traditions honour Lakshmi, the goddess of prosperity and fortune,
-				while Jain and Sikh communities observe Diwali through their own sacred
-				histories.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Symbols and rituals</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Diyas and candles glow along doorways and windows, while rangoli
-				patterns bloom across thresholds in colour and light.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Families exchange sweets and gifts, clean and decorate their homes, and
-				offer prayers for health, prosperity, and a bright year ahead.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Seen from above, cities during Diwali are transformed — rooftops,
-				balconies, and streets are outlined in light, and the effect is visible
-				from space in satellite imagery.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				The festival is also one of the biggest shopping seasons in India, with
-				markets staying open late and fireworks continuing well past midnight.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`Diwali is the festival of lights, celebrating renewal, hope, and the enduring triumph of light over darkness.`,
+	msg`It is observed by millions across India and by communities around the world.`,
+	msg`For many Hindus, the festival marks the return of Rama, Sita, Lakshmana, and Hanuman to Ayodhya after their long exile.`,
+	msg`Other traditions honour Lakshmi, the goddess of prosperity and fortune, while Jain and Sikh communities observe Diwali through their own sacred histories.`,
+	msg`Diyas and candles glow along doorways and windows, while rangoli patterns bloom across thresholds in colour and light.`,
+	msg`Families exchange sweets and gifts, clean and decorate their homes, and offer prayers for health, prosperity, and a bright year ahead.`,
+	msg`Seen from above, cities during Diwali are transformed — rooftops, balconies, and streets are outlined in light, and the effect is visible from space in satellite imagery.`,
+	msg`The festival is also one of the biggest shopping seasons in India, with markets staying open late and fireworks continuing well past midnight.`,
+]
 
 export const diwaliEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.Diwali,
 	isActive: isDiwali,
 	run: () =>

@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { setSettingsModalOpenState } from '../../../../shared/lib/settings-modal-state'
 import { launchHanukkahGlow } from '../hanukkah'
 
 let cleanupEffect = () => {}
@@ -24,13 +23,11 @@ beforeEach(() => {
 			roundRect() {}
 		},
 	)
-	setSettingsModalOpenState(false)
 })
 
 afterEach(() => {
 	cleanupEffect()
 	cleanupEffect = () => {}
-	setSettingsModalOpenState(false)
 	document.body.innerHTML = ''
 	document.head.innerHTML = ''
 	vi.restoreAllMocks()
@@ -108,26 +105,6 @@ describe('Hanukkah scene', () => {
 		expect(context.clearRect).toHaveBeenCalledTimes(initialDrawCount + 1)
 	})
 
-	it('pauses for settings that are already open and when settings reopen', async () => {
-		mockMotionPreference(false)
-		const animation = mockAnimationFrames()
-		const context = mockCanvasContext()
-		setSettingsModalOpenState(true)
-		cleanupEffect = await launchHanukkahGlow()
-		const initialDrawCount = context.clearRect.mock.calls.length
-		expect(animation.pending.size).toBe(0)
-
-		setSettingsModalOpenState(false)
-		animation.runFrame(20)
-		expect(context.clearRect).toHaveBeenCalledTimes(initialDrawCount + 1)
-		setSettingsModalOpenState(true)
-		animation.runFrame(40)
-		expect(animation.pending.size).toBe(0)
-		expect(context.clearRect).toHaveBeenCalledTimes(initialDrawCount + 1)
-		setSettingsModalOpenState(false)
-		expect(animation.pending.size).toBe(1)
-	})
-
 	it('switches between animated and static scenes when motion preferences change', async () => {
 		const motion = mockMotionPreference(false)
 		const animation = mockAnimationFrames()
@@ -147,14 +124,12 @@ describe('Hanukkah scene', () => {
 	})
 
 	it.each(['visibility', 'motion'])(
-		'keeps one animation loop when %s changes immediately after settings close',
+		'keeps one animation loop when %s changes and changes back',
 		async (change) => {
 			const motion = mockMotionPreference(false)
 			const animation = mockAnimationFrames()
 			mockCanvasContext()
-			setSettingsModalOpenState(true)
 			cleanupEffect = await launchHanukkahGlow()
-			setSettingsModalOpenState(false)
 
 			if (change === 'visibility') {
 				vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
@@ -203,29 +178,6 @@ describe('Hanukkah scene', () => {
 		expect(context.clearRect).toHaveBeenCalledTimes(initialDrawCount)
 		expect(animation.pending.size).toBe(0)
 	})
-
-	it.each([false, true])(
-		'discards settings callbacks after cleanup (already resumed: %s)',
-		async (hasResumed) => {
-			mockMotionPreference(false)
-			const animation = mockAnimationFrames()
-			const context = mockCanvasContext()
-			setSettingsModalOpenState(true)
-			cleanupEffect = await launchHanukkahGlow()
-			const initialDrawCount = context.clearRect.mock.calls.length
-			if (hasResumed) {
-				setSettingsModalOpenState(false)
-			}
-
-			cleanupEffect()
-			setSettingsModalOpenState(false)
-			animation.runFrame(20)
-
-			expect(context.clearRect).toHaveBeenCalledTimes(initialDrawCount)
-			expect(animation.pending.size).toBe(0)
-			expect(document.querySelector('[data-hanukkah]')).toBeNull()
-		},
-	)
 
 	it('leaves only one scene and one animation loop when restarted after cleanup', async () => {
 		mockMotionPreference(false)

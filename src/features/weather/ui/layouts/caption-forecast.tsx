@@ -5,7 +5,6 @@ import { useState } from 'react'
 
 import type { ForecastLayoutProps } from './forecast-layout-types'
 
-import { LAYOUT_FADE } from '../../../../shared/ui/layout-fade'
 import { UnitSystem } from '../../../settings/model/unit-system'
 import { convertWind } from '../../model/detail-formatting'
 import { getConditionLabel } from '../weather-descriptions'
@@ -17,6 +16,7 @@ import {
 
 export const CaptionForecast = ({
 	days,
+	fade,
 	identifier,
 	locale,
 	location,
@@ -45,7 +45,7 @@ export const CaptionForecast = ({
 	)
 
 	return (
-		<motion.div {...LAYOUT_FADE} className="absolute inset-0 overflow-hidden">
+		<motion.div {...fade} className="absolute inset-0 overflow-hidden">
 			<div className="absolute bottom-0 left-0 w-140 max-w-full px-6 pb-6 text-[15px] leading-5.75 text-white">
 				<ul className="mb-1.5 flex flex-wrap items-center gap-x-4.5">
 					{days.map(({ day }) => {
@@ -116,6 +116,7 @@ export const CaptionShadow = () => (
 	<div
 		aria-hidden
 		className="absolute bottom-0 left-0 h-80 w-216"
+		data-recedes
 		style={{ backgroundImage: SHADOW_GRADIENT }}
 	/>
 )

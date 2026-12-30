@@ -75,7 +75,7 @@ export const createDefaultConfig = (): Config => ({
 	dailyArtSelection: Object.values(DailyArtId),
 	dailyArtVividness: MIDDLE_VIVIDNESS,
 	dashboardLayout: DashboardLayout.Clock,
-	daysToRetrieve: '3',
+	daysToRetrieve: '5',
 	identifier: TileIdentifier.Day,
 	installed: getCurrentTimestamp(),
 	temperatureUnit: TemperatureUnit.Celsius,
@@ -89,10 +89,11 @@ export const hasValidCoordinates = ({
 	LATITUDE_PATTERN.test(lat) && LONGITUDE_PATTERN.test(lon)
 
 /**
- * What people had before these settings existed. These new defaults only reach
- * new installs, so an update never changes someone's background.
+ * What people had before these defaults changed. The new ones only reach new
+ * installs, so an update never changes someone's dashboard.
  */
 const EXISTING_INSTALL_DEFAULTS = {
+	daysToRetrieve: '3',
 	seasonalBackground: SEASONAL_BACKGROUND_AUTOMATIC,
 	shouldPreferSeasonalBackgrounds: false,
 } as const satisfies Partial<Config>

@@ -33,7 +33,7 @@ export const DailyArtPicker = ({
 		<legend className="sr-only">
 			<Trans>Art styles</Trans>
 		</legend>
-		<div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+		<div className="grid grid-cols-3 gap-2.5">
 			{DAILY_ART_IDS.map((id) => {
 				const isChosen = chosenIds.includes(id)
 				return (
@@ -48,30 +48,28 @@ export const DailyArtPicker = ({
 						/>
 						<span
 							className={clsx(
-								'relative block aspect-8/5 overflow-hidden rounded-lg bg-dark-700 outline-2 outline-offset-2 transition-opacity peer-focus-visible:outline-blue-500',
-								isChosen
-									? 'outline-white/80'
-									: 'opacity-55 outline-transparent group-hover:opacity-90',
+								'relative block aspect-8/5 overflow-hidden rounded-[9px] bg-dark-700 outline-2 outline-offset-2 outline-transparent transition-opacity peer-focus-visible:outline-white',
+								!isChosen && 'opacity-45 group-hover:opacity-80',
 							)}
 						>
 							<DailyArtPicture id={id} vividness={vividness} />
 							<span
 								className={clsx(
-									'absolute top-1.5 right-1.5 grid size-5 place-items-center rounded-md',
+									'absolute top-1.5 right-1.5 grid size-4.5 place-items-center rounded-full',
 									isChosen
 										? 'bg-white text-dark-900'
-										: 'border-2 border-white/80 bg-black/30',
+										: 'border-[1.5px] border-white/80 bg-black/30',
 								)}
 							>
 								{isChosen ? (
-									<IconCheck aria-hidden="true" className="size-3.5" />
+									<IconCheck aria-hidden="true" className="size-3" />
 								) : null}
 							</span>
 						</span>
 						<span
 							className={clsx(
-								'mt-2 block text-sm',
-								isChosen ? 'text-white' : 'text-dark-200',
+								'mt-1.5 block text-[13px] leading-4.5 transition-colors',
+								isChosen ? 'text-white' : 'text-white/64',
 							)}
 						>
 							{DAILY_ART_LABELS[id]}

@@ -947,6 +947,34 @@ describe('daily art', () => {
 		dailyArtVividness: 50,
 	}
 
+	it('welcomes new people with the art, and keeps it up once they are set up', async () => {
+		vi.setSystemTime(atLocalTime('2026-12-28T12:00:00'))
+		const dispose = vi.fn()
+		effects.launchDailyArt.mockReturnValue({ dispose, setVividness: vi.fn() })
+		const { rerender, result, unmount } = renderHook(
+			({ isOnboarded }) =>
+				useSeasonalEvents({
+					dailyArt,
+					isEnabled: true,
+					isOnboarded,
+					seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
+					shouldPreferSeasonalBackgrounds: true,
+				}),
+			{ initialProps: { isOnboarded: false } },
+		)
+		await waitFor(() => expect(effects.launchDailyArt).toHaveBeenCalledOnce())
+
+		rerender({ isOnboarded: true })
+		expect(result.current).toBe(SEASONAL_BACKGROUND_DAILY_ART)
+		await act(async () => {
+			await vi.dynamicImportSettled()
+		})
+		expect(result.current).toBe(SEASONAL_BACKGROUND_DAILY_ART)
+		expect(effects.launchDailyArt).toHaveBeenCalledOnce()
+		expect(dispose).not.toHaveBeenCalled()
+		unmount()
+	})
+
 	it('draws the chosen style and removes it when the style changes', async () => {
 		const cleanup = vi.fn()
 		effects.launchDailyArt.mockReturnValue({

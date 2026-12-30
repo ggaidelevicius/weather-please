@@ -1,7 +1,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 
 // Films the app for the video: node scripts/promo/shots.mjs [shot ...]
-import { launch, openApp, WORK } from './app.mjs'
+import { launch, NO_TILE_GLOW, openApp, WORK } from './app.mjs'
 import { ART_WEEK, CUE, FLIGHT, LENGTH, WALL } from './cues.js'
 import { swoop } from './ease.js'
 const only = process.argv.slice(2)
@@ -53,7 +53,7 @@ const layoutShots = LAYOUTS.map((id, i) => [
 				dashboardLayout: id,
 				daysToRetrieve: id === 'tiles' ? '3' : '5',
 				showCalendarEvents: id === 'soft-edge',
-				showSeasonalTileGlow: false,
+				...NO_TILE_GLOW,
 			},
 			warm: 9000,
 		},

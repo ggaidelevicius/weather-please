@@ -20,14 +20,20 @@ export type DailyArtBackground = {
 	setVividness: (vividness: number) => void
 }
 
-/** Shows the day's picture behind the dashboard. */
+/** Shows the day's picture behind the dashboard, or inside a container. */
 export const launchDailyArt = ({
 	art,
+	container,
 	vividness: initialVividness,
-}: Readonly<{ art: DailyArt; vividness: number }>): DailyArtBackground => {
+}: Readonly<{
+	art: DailyArt
+	container?: HTMLElement
+	vividness: number
+}>): DailyArtBackground => {
 	let vividness = initialVividness
 	let redraw = () => {}
 	const dispose = launchScene({
+		container,
 		createScene: ({ requestRedraw, stage }) => {
 			redraw = requestRedraw
 			return createDailyArtScene({

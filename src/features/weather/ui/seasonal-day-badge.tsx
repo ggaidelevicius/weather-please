@@ -1,8 +1,8 @@
-import type { ReactElement } from 'react'
+import type { I18n } from '@lingui/core'
+import type { ReactElement, ReactNode } from 'react'
 
-import { Switch as HeadlessSwitch } from '@headlessui/react'
+import { useLingui } from '@lingui/react'
 import { Trans } from '@lingui/react/macro'
-import { IconPhoto, IconPower } from '@tabler/icons-react'
 import { useEffect, useState } from 'react'
 
 import type {
@@ -11,6 +11,7 @@ import type {
 } from '../../seasonal-events/core/types'
 
 import { getDateTime } from '../../../shared/lib/time'
+import { Switch } from '../../../shared/ui/input'
 import { SeasonalEventModal } from '../../../shared/ui/seasonal-event-modal'
 import { Tooltip } from '../../../shared/ui/tooltip'
 import { Hemisphere, SeasonalEventId } from '../../seasonal-events/core/types'
@@ -40,9 +41,11 @@ type SeasonalDayBadgeProps = Pick<
 	| 'observingLocation'
 	| 'onToggleSeasonalEvent'
 	| 'onToggleSeasonalEventBackground'
+	| 'showSeasonalEvents'
 > & {
+	className?: string
 	date: Temporal.PlainDate
-	event: SeasonalEvent
+	event: null | SeasonalEvent
 }
 
 type UseSeasonalDayParams = Pick<
@@ -116,6 +119,7 @@ export const useSeasonalDay = ({
 }
 
 export const SeasonalDayBadge = ({
+	className,
 	date,
 	event,
 	hemisphere,
@@ -124,70 +128,108 @@ export const SeasonalDayBadge = ({
 	observingLocation,
 	onToggleSeasonalEvent,
 	onToggleSeasonalEventBackground,
+	showSeasonalEvents,
 }: Readonly<SeasonalDayBadgeProps>) => {
-	const [isEventOpen, setIsEventOpen] = useState(false)
-	const EventDetails = event.details ?? DefaultSeasonalEventDetails
+	const { i18n } = useLingui()
+	// Kept apart from the day's event, so that hiding the event from its own details
+	// leaves them open to change it back.
+	const [openEvent, setOpenEvent] = useState<null | SeasonalEvent>(null)
+	if (!showSeasonalEvents && openEvent) {
+		setOpenEvent(null)
+	}
 
 	return (
 		<>
-			<Tooltip
-				className="group/seasonal relative"
-				label={renderSeasonalLabel(event.id)}
-			>
-				<button
-					aria-expanded={isEventOpen}
-					aria-haspopup="dialog"
-					className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-dark-800/80 text-sm text-white/90 shadow-sm ring-1 ring-white/10 backdrop-blur-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
-					onClick={() => setIsEventOpen(true)}
-					type="button"
-				>
-					{/* Apple's emoji font pads small sizes on the right, so this draws the
-					emoji large and scales it down to keep it centred. */}
-					<span
-						aria-hidden="true"
-						className="scale-50 text-[28px] leading-none"
+			{event ? (
+				<div className={className}>
+					<Tooltip
+						className="group/seasonal relative"
+						label={renderSeasonalLabel(event.id)}
 					>
-						{getSeasonalEmoji({ eventId: event.id, hemisphere })}
-					</span>
-					<span className="sr-only">{renderSeasonalLabel(event.id)}</span>
-				</button>
-			</Tooltip>
+						<button
+							aria-expanded={openEvent !== null}
+							aria-haspopup="dialog"
+							className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-dark-800/80 text-sm text-white/90 shadow-sm ring-1 ring-white/10 backdrop-blur-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+							onClick={() => setOpenEvent(event)}
+							type="button"
+						>
+							{/* Apple's emoji font pads small sizes on the right, so this
+							draws the emoji large and scales it down to keep it centred. */}
+							<span
+								aria-hidden="true"
+								className="scale-50 text-[28px] leading-none"
+							>
+								{getSeasonalEmoji({ eventId: event.id, hemisphere })}
+							</span>
+							<span className="sr-only">{renderSeasonalLabel(event.id)}</span>
+						</button>
+					</Tooltip>
+				</div>
+			) : null}
 			<SeasonalEventModal
 				footerActions={
-					<div className="flex items-center gap-4">
-						<FooterSwitch
-							icon={<IconPower size={17} />}
-							isEnabled={isSeasonalEventEnabled(event.id)}
-							label={<Trans>Show this event</Trans>}
-							onToggle={(enabled) => onToggleSeasonalEvent(event.id, enabled)}
-						/>
-						<FooterSwitch
-							icon={<IconPhoto size={17} />}
-							isEnabled={isSeasonalEventBackgroundEnabled(event.id)}
-							label={<Trans>Background</Trans>}
-							onToggle={(enabled) =>
-								onToggleSeasonalEventBackground(event.id, enabled)
-							}
-						/>
-					</div>
+					openEvent ? (
+						<>
+							<Switch
+								checked={isSeasonalEventEnabled(openEvent.id)}
+								label={<Trans>Show this event</Trans>}
+								onChange={(enabled) =>
+									onToggleSeasonalEvent(openEvent.id, enabled)
+								}
+							/>
+							<Switch
+								checked={isSeasonalEventBackgroundEnabled(openEvent.id)}
+								isDisabled={!isSeasonalEventEnabled(openEvent.id)}
+								label={<Trans>Background</Trans>}
+								onChange={(enabled) =>
+									onToggleSeasonalEventBackground(openEvent.id, enabled)
+								}
+							/>
+						</>
+					) : null
 				}
-				isOpen={isEventOpen}
-				onClose={() => setIsEventOpen(false)}
-				title={renderSeasonalLabel(event.id)}
+				isOpen={openEvent !== null}
+				onClose={() => setOpenEvent(null)}
+				thoughts={openEvent ? getThoughts({ event: openEvent, i18n }) : []}
+				title={openEvent ? renderSeasonalLabel(openEvent.id) : null}
 			>
-				{getMeteorShower(event.id) && (
+				{openEvent && getMeteorShower(openEvent.id) ? (
 					<LazyMeteorViewingGuide
 						date={date}
-						eventId={event.id}
+						eventId={openEvent.id}
 						latitude={observingLocation?.latitude ?? Number.NaN}
 						longitude={observingLocation?.longitude ?? Number.NaN}
 					/>
-				)}
-				<EventDetails />
+				) : null}
 			</SeasonalEventModal>
 		</>
 	)
 }
+
+const getThoughts = ({
+	event,
+	i18n,
+}: Readonly<{ event: SeasonalEvent; i18n: I18n }>): ReactNode[] => [
+	...event.details.map((detail) => i18n._(detail)),
+	...(getMeteorShower(event.id) ? [METEOR_VIEWING_ADVICE] : []),
+]
+
+const METEOR_VIEWING_ADVICE = (
+	<>
+		<p>
+			<Trans>
+				Meteors can cross any part of the sky. Look roughly halfway up, away
+				from the Moon, with a wide, open view.
+			</Trans>
+		</p>
+		<p className="mx-auto mt-4 max-w-120 text-[13px]/[1.55] font-normal tracking-normal text-(--muted-text)">
+			<Trans>
+				Viewing times are an estimate near the usual peak, not a forecast. Check
+				for cloud, and choose a dark spot away from lights.
+			</Trans>
+		</p>
+	</>
+)
 
 type SeasonalEventsModule =
 	typeof import('../../seasonal-events/core/seasonal-events-module')
@@ -279,35 +321,3 @@ const getSeasonalEmoji = ({
 
 const renderSeasonalLabel = (eventId: SeasonalEventId) =>
 	SEASONAL_LABEL_BY_EVENT[eventId]
-
-const DefaultSeasonalEventDetails = () => (
-	<p>Details for this event are coming soon.</p>
-)
-
-interface FooterSwitchProps {
-	icon: ReactElement
-	isEnabled: boolean
-	label: ReactElement
-	onToggle: (enabled: boolean) => void
-}
-
-const FooterSwitch = ({
-	icon,
-	isEnabled,
-	label,
-	onToggle,
-}: Readonly<FooterSwitchProps>) => (
-	<Tooltip className="flex items-center gap-1.5" label={label}>
-		<span aria-hidden className="text-dark-300">
-			{icon}
-		</span>
-		<HeadlessSwitch
-			checked={isEnabled}
-			className="group inline-flex h-5 w-9 items-center rounded-full bg-dark-500/80 transition-[background-color] select-none focus:outline-2 focus:outline-offset-2 focus:outline-blue-500 data-checked:bg-blue-600/85"
-			onChange={onToggle}
-		>
-			<span className="sr-only">{label}</span>
-			<span className="size-3 translate-x-1 rounded-full bg-white transition group-data-checked:translate-x-5" />
-		</HeadlessSwitch>
-	</Tooltip>
-)

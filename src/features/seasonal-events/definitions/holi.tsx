@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -26,77 +26,19 @@ const HOLI_DATES = new Set([
 	'2043-03-26',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Holi is a joyful festival of colour, celebrated with laughter, music,
-				and shared community.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				It is closely associated with the arrival of spring in much of the world
-				where the tradition first formed.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Stories surrounding Holi vary by region, including the tale of Prahlad
-				and Holika, which speaks to the triumph of devotion and good over harm.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Another widely told story celebrates Krishna, whose playful exchanges of
-				colour are said to have inspired the festival’s most famous custom.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Symbols and rituals</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The night before Holi features Holika Dahan, a ceremonial bonfire that
-				symbolises the passing of winter and the renewal of life.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				On the following day, coloured powders fill the air as people cross
-				social boundaries in a shared expression of joy.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Within minutes of stepping outside, everyone looks the same — drenched
-				head to toe in colour, impossible to tell apart.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				By midday, the streets, the walls, and every surface in sight are
-				stained in layers of pink, green, yellow, and blue. It takes days to
-				wash out.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`Holi is a joyful festival of colour, celebrated with laughter, music, and shared community.`,
+	msg`It is closely associated with the arrival of spring in much of the world where the tradition first formed.`,
+	msg`Stories surrounding Holi vary by region, including the tale of Prahlad and Holika, which speaks to the triumph of devotion and good over harm.`,
+	msg`Another widely told story celebrates Krishna, whose playful exchanges of colour are said to have inspired the festival’s most famous custom.`,
+	msg`The night before Holi features Holika Dahan, a ceremonial bonfire that symbolises the passing of winter and the renewal of life.`,
+	msg`On the following day, coloured powders fill the air as people cross social boundaries in a shared expression of joy.`,
+	msg`Within minutes of stepping outside, everyone looks the same — drenched head to toe in colour, impossible to tell apart.`,
+	msg`By midday, the streets, the walls, and every surface in sight are stained in layers of pink, green, yellow, and blue. It takes days to wash out.`,
+]
 
 export const holiEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.Holi,
 	isActive: isHoli,
 	run: () =>

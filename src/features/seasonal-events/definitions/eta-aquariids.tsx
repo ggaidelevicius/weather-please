@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -43,61 +43,17 @@ const ETA_AQUARIIDS_PEAK_DATES = new Set([
 	'2043-05-06',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The Eta Aquariids are a major meteor shower formed from the debris of
-				Halley’s Comet.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				They peak in early May and are especially well seen from the southern
-				hemisphere, though northern skies still catch their share of streaks.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Halley’s Comet itself returns roughly every seventy-six years, but the
-				stream of dust it leaves behind crosses Earth’s path each year.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				The shower’s radiant lies near the constellation Aquarius, rising before
-				dawn when viewing conditions are at their best.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The Eta Aquariids and the Orionids are sibling showers — both are born
-				from Halley&apos;s Comet, but Earth crosses different parts of the
-				debris trail six months apart.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				At 66 km/s, these are among the fastest meteors you&apos;ll see. Their
-				trails can persist for several seconds after the meteor itself is gone.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`The Eta Aquariids are a major meteor shower formed from the debris of Halley’s Comet.`,
+	msg`They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks.`,
+	msg`Halley’s Comet itself returns roughly every seventy-six years, but the stream of dust it leaves behind crosses Earth’s path each year.`,
+	msg`The shower’s radiant lies near the constellation Aquarius, rising before dawn when viewing conditions are at their best.`,
+	msg`The Eta Aquariids and the Orionids are sibling showers — both are born from Halley's Comet, but Earth crosses different parts of the debris trail six months apart.`,
+	msg`At 66 km/s, these are among the fastest meteors you'll see. Their trails can persist for several seconds after the meteor itself is gone.`,
+]
 
 export const etaAquariidsEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.EtaAquariids,
 	isActive: isEtaAquariidsPeak,
 	run: () =>

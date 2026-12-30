@@ -11,6 +11,33 @@ html[data-weather-please-app] body {
 	overscroll-behavior: none;
 }
 
+/* The dashboard fades away while an event's details are open. Each part fades
+   itself, because a fade on a parent would stop glass and soft edges blurring the
+   background. The transition only exists while the details do, so that it never
+   interferes with a part's own entrance. */
+html:has([data-event-view='open']) [data-recedes] {
+	opacity: 0 !important;
+	transition: opacity 0.22s ease-out !important;
+}
+html:has([data-event-view='closing']) [data-recedes] {
+	transition: opacity 0.35s ease-out 0.1s !important;
+}
+
+/* Glass loses its blur instead, as a fade would show the sharp background through
+   it. Only a registered property can transition. */
+@property --glass-presence {
+	inherits: true;
+	initial-value: 1;
+	syntax: '<number>';
+}
+html:has([data-event-view='open']) [data-recedes-glass] {
+	--glass-presence: 0 !important;
+	transition: --glass-presence 0.22s ease-in-out !important;
+}
+html:has([data-event-view='closing']) [data-recedes-glass] {
+	transition: --glass-presence 0.35s ease-out 0.1s !important;
+}
+
 /* Read class names from src only. The extension builds in a Git-ignored folder,
    where Tailwind would otherwise read all of node_modules too. */
 @import 'tailwindcss' source('..');

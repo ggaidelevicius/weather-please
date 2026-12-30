@@ -3,12 +3,11 @@ import { motion } from 'framer-motion'
 
 import type { ForecastLayoutProps } from './forecast-layout-types'
 
-import { LAYOUT_FADE } from '../../../../shared/ui/layout-fade'
+import { Glass } from '../../../../shared/ui/glass'
 import { WeatherGlyph } from '../weather-glyph'
 import {
 	BESIDE_EVENTS_CLASS_NAME,
 	ForecastDayBadge,
-	ForecastSurface,
 	ForecastTemperatures,
 	SwappingForecastDayName,
 } from './forecast-day-parts'
@@ -16,6 +15,7 @@ import {
 export const DockForecast = ({
 	days,
 	events,
+	fade,
 	identifier,
 	locale,
 	seasonalDaySettings,
@@ -32,10 +32,9 @@ export const DockForecast = ({
 				: ['flex justify-center', getCornerClearance(days.length)],
 		)}
 	>
-		<div className="pointer-events-auto relative">
-			<ForecastSurface className="rounded-[18px]" />
+		<Glass className="pointer-events-auto relative rounded-[18px]" fade={fade}>
 			<motion.ul
-				{...LAYOUT_FADE}
+				{...fade}
 				className={clsx(
 					'grid gap-y-5.5 px-2 py-2.25 text-[13.5px] leading-4.5 text-white select-none',
 					getColumns(days.length),
@@ -76,7 +75,7 @@ export const DockForecast = ({
 					</li>
 				))}
 			</motion.ul>
-		</div>
+		</Glass>
 	</div>
 )
 

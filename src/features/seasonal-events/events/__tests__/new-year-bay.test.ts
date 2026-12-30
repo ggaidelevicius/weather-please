@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { setSettingsModalOpenState } from '../../../../shared/lib/settings-modal-state'
 import { SeasonalEventId } from '../../core/types'
 import { launchNewYearBay } from '../new-year-bay'
 import * as fireworks from '../new-year-bay-fireworks'
@@ -14,13 +13,11 @@ beforeEach(() => {
 	vi.stubGlobal('innerWidth', 1024)
 	vi.stubGlobal('innerHeight', 768)
 	vi.stubGlobal('devicePixelRatio', 1)
-	setSettingsModalOpenState(false)
 })
 
 afterEach(() => {
 	cleanupEffect()
 	cleanupEffect = () => {}
-	setSettingsModalOpenState(false)
 	document.body.innerHTML = ''
 	document.head.innerHTML = ''
 	vi.restoreAllMocks()
@@ -106,19 +103,6 @@ describe('New Year bay', () => {
 		expect(animation.pending.size).toBe(0)
 		vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
 		document.dispatchEvent(new Event('visibilitychange'))
-		expect(animation.pending.size).toBe(1)
-	})
-
-	it('pauses while settings are open and keeps one loop afterwards', async () => {
-		setSettingsModalOpenState(true)
-		const { animation, context } = await launch({ at: '2027-01-01T14:00' })
-		const drawCount = context.drawImage.mock.calls.length
-		expect(animation.pending.size).toBe(0)
-
-		setSettingsModalOpenState(false)
-		document.dispatchEvent(new Event('visibilitychange'))
-		animation.runFrame(40)
-		expect(context.drawImage.mock.calls.length).toBeGreaterThan(drawCount)
 		expect(animation.pending.size).toBe(1)
 	})
 

@@ -98,7 +98,7 @@ export const exerciseDashboard = async (page: Page) => {
 	).toBeVisible()
 	await page.getByRole('button', { exact: true, name: 'Settings' }).click()
 	await page.getByRole('button', { exact: true, name: 'Weather' }).click()
-	await page.getByLabel('Number of days to forecast').selectOption('4')
+	await page.getByRole('button', { name: 'More days' }).click()
 	await page.keyboard.press('Escape')
 	await expect(page.getByRole('dialog')).toHaveCount(0)
 	await page.reload()
@@ -107,7 +107,11 @@ export const exerciseDashboard = async (page: Page) => {
 	).toHaveCount(0)
 	await page.getByRole('button', { exact: true, name: 'Settings' }).click()
 	await page.getByRole('button', { exact: true, name: 'Weather' }).click()
-	await expect(page.getByLabel('Number of days to forecast')).toHaveValue('4')
+	await expect(
+		page
+			.getByRole('group', { name: 'Number of days to forecast' })
+			.getByRole('status'),
+	).toHaveText('6')
 	await page.keyboard.press('Escape')
 	await expect(page.getByRole('dialog')).toHaveCount(0)
 	await page.getByRole('main').hover()

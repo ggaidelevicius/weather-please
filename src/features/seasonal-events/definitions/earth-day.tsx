@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -25,76 +25,19 @@ const EARTH_DAY_DATES = new Set([
 	'2043-04-22',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Earth Day invites a pause to notice the planet that sustains us, and to
-				consider how we care for it.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				It stands as both a celebration of the natural world and a call to
-				responsible action.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The first Earth Day, held in 1970, grew out of environmental activism
-				and nationwide teach-ins across the United States.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				It has since become a global observance, often drawing attention to
-				local ecosystems, conservation efforts, and environmental challenges.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Ways to observe</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Community cleanups, tree planting, and habitat restoration are among the
-				most common activities.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Even small choices — repairing, reusing, conserving, or simply walking a
-				familiar trail — reflect its underlying spirit.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The math is oddly encouraging — the trees planted on Earth Day since
-				1970 now number in the billions.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Most environmental gains start small and local: a restored wetland, a
-				cleaner stretch of river, a species given just enough room to recover.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`Earth Day invites a pause to notice the planet that sustains us, and to consider how we care for it.`,
+	msg`It stands as both a celebration of the natural world and a call to responsible action.`,
+	msg`The first Earth Day, held in 1970, grew out of environmental activism and nationwide teach-ins across the United States.`,
+	msg`It has since become a global observance, often drawing attention to local ecosystems, conservation efforts, and environmental challenges.`,
+	msg`Community cleanups, tree planting, and habitat restoration are among the most common activities.`,
+	msg`Even small choices — repairing, reusing, conserving, or simply walking a familiar trail — reflect its underlying spirit.`,
+	msg`The math is oddly encouraging — the trees planted on Earth Day since 1970 now number in the billions.`,
+	msg`Most environmental gains start small and local: a restored wetland, a cleaner stretch of river, a species given just enough room to recover.`,
+]
 
 export const earthDayEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.EarthDay,
 	isActive: isEarthDay,
 	run: ({ location }) =>

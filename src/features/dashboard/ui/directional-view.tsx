@@ -10,6 +10,10 @@ import { getViewRelativePosition } from '../model/view-navigation'
 
 const VIEW_TRANSITION_DISTANCE = 120
 
+// The clock, the dock, and the calendar sit at 10 beside the forecast view. Detail
+// views go above them, so that their glass never covers or blurs a detail view.
+const DETAIL_VIEW_LAYER = 10
+
 // Any transformTemplate keeps framer-motion from composing y and scale into a
 // shared WAAPI transform animation. When an incoming view's off-screen
 // reposition finished just as it started entering, that path briefly fell back
@@ -23,7 +27,7 @@ const keepMainThreadTransform = (
 type DirectionalViewProps = {
 	activeViewId: ForecastViewId
 	children: ReactNode
-	className: string
+	className?: string
 	previousTransitionViewId: ForecastViewId | null
 	viewId: ForecastViewId
 }
@@ -31,7 +35,7 @@ type DirectionalViewProps = {
 export const DirectionalView = ({
 	activeViewId,
 	children,
-	className,
+	className = '',
 	previousTransitionViewId,
 	viewId,
 }: Readonly<DirectionalViewProps>) => {
@@ -88,7 +92,8 @@ export const DirectionalView = ({
 			onAnimationComplete={handleAnimationComplete}
 			style={{
 				pointerEvents: isActive ? 'auto' : 'none',
-				zIndex: isActive ? 2 : 1,
+				zIndex:
+					(viewId === 'forecast' ? 0 : DETAIL_VIEW_LAYER) + (isActive ? 2 : 1),
 			}}
 			transformTemplate={keepMainThreadTransform}
 			transition={{ damping: 32, stiffness: 280, type: 'spring' }}

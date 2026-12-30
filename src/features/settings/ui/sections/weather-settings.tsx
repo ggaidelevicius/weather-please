@@ -1,16 +1,19 @@
 import { Trans } from '@lingui/react/macro'
-import { IconShieldCheckFilled } from '@tabler/icons-react'
 
 import type { SettingsContentProps, SwitchDefinition } from '../settings-types'
 
 import { HelpPopover } from '../../../../shared/ui/help-popover'
-import { Input, Select, Switch } from '../../../../shared/ui/input'
+import { Input, Segments, Stepper, Switch } from '../../../../shared/ui/input'
 import { TileIdentifier } from '../../model/tile-identifier'
+import { UnitFields } from '../unit-fields'
 import {
+	SecurelyStored,
 	SETTINGS_FIELD_LAYOUT,
 	SettingsSectionLayout,
 	SettingsSubsection,
 } from './section-layout'
+
+const MAXIMUM_DAYS = 9
 
 export const ALERT_DETAIL_SWITCHES = [
 	{ key: 'useCompactAlerts', label: <Trans>Compact weather alerts</Trans> },
@@ -32,13 +35,7 @@ export const WeatherSettingsSection = ({
 }: Pick<SettingsContentProps, 'handleChange' | 'input'>) => (
 	<SettingsSectionLayout>
 		<SettingsSubsection
-			bodyClassName="space-y-4"
-			headerAccessory={
-				<span className="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-blue-600 to-blue-500 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-white shadow-sm">
-					<IconShieldCheckFilled aria-hidden size={14} />
-					<Trans>Securely stored</Trans>
-				</span>
-			}
+			headerAccessory={<SecurelyStored />}
 			title={<Trans>Location</Trans>}
 		>
 			<Input
@@ -64,49 +61,31 @@ export const WeatherSettingsSection = ({
 			<Switch
 				checked={input.periodicLocationUpdate}
 				label={<Trans>Periodically update location automatically</Trans>}
-				layout={SETTINGS_FIELD_LAYOUT}
 				onChange={(checked) => handleChange('periodicLocationUpdate', checked)}
 			/>
 		</SettingsSubsection>
-		<SettingsSubsection
-			bodyClassName="space-y-4"
-			title={<Trans>Forecast</Trans>}
-		>
-			<Select
+		<SettingsSubsection title={<Trans>Forecast</Trans>}>
+			<Stepper
+				decreaseLabel={<Trans>Fewer days</Trans>}
+				increaseLabel={<Trans>More days</Trans>}
 				label={<Trans>Number of days to forecast</Trans>}
-				layout={SETTINGS_FIELD_LAYOUT}
-				onChange={(e) => {
-					handleChange('daysToRetrieve', e.target.value)
-				}}
-				options={Array.from({ length: 9 }, (_, i) => ({
-					label: (i + 1).toString(),
-					value: (i + 1).toString(),
-				}))}
-				value={input.daysToRetrieve}
+				max={MAXIMUM_DAYS}
+				min={1}
+				onChange={(days) => handleChange('daysToRetrieve', String(days))}
+				value={Number(input.daysToRetrieve)}
 			/>
-			<Select
+			<Segments
 				label={<Trans>Identifier</Trans>}
-				layout={SETTINGS_FIELD_LAYOUT}
-				onChange={(e) => {
-					handleChange('identifier', e.target.value as TileIdentifier)
-				}}
+				onChange={(identifier) => handleChange('identifier', identifier)}
 				options={[
-					{
-						label: <Trans>Day</Trans>,
-						value: TileIdentifier.Day,
-					},
-					{
-						label: <Trans>Date</Trans>,
-						value: TileIdentifier.Date,
-					},
+					{ label: <Trans>Day</Trans>, value: TileIdentifier.Day },
+					{ label: <Trans>Date</Trans>, value: TileIdentifier.Date },
 				]}
 				value={input.identifier}
 			/>
+			<UnitFields handleChange={handleChange} input={input} />
 		</SettingsSubsection>
-		<SettingsSubsection
-			bodyClassName="space-y-4"
-			title={<Trans>Data & alerts</Trans>}
-		>
+		<SettingsSubsection title={<Trans>Data & alerts</Trans>}>
 			<Switch
 				checked={input.useAirQualityUvOverride}
 				label={<Trans>Use Global Chemistry Models (CAMS)</Trans>}
@@ -118,30 +97,25 @@ export const WeatherSettingsSection = ({
 						</Trans>
 					</HelpPopover>
 				}
-				layout={SETTINGS_FIELD_LAYOUT}
 				onChange={(checked) => handleChange('useAirQualityUvOverride', checked)}
 			/>
 			<Switch
 				checked={input.showAlerts}
 				label={<Trans>Show weather alerts</Trans>}
-				layout={SETTINGS_FIELD_LAYOUT}
 				onChange={(checked) => handleChange('showAlerts', checked)}
 			/>
-			{input.showAlerts ? (
-				<div className="space-y-4">
-					{ALERT_DETAIL_SWITCHES.map((switchDefinition) => (
+			{input.showAlerts
+				? ALERT_DETAIL_SWITCHES.map((switchDefinition) => (
 						<Switch
 							checked={input[switchDefinition.key]}
 							key={switchDefinition.key}
 							label={switchDefinition.label}
-							layout={SETTINGS_FIELD_LAYOUT}
 							onChange={(checked) =>
 								handleChange(switchDefinition.key, checked)
 							}
 						/>
-					))}
-				</div>
-			) : null}
+					))
+				: null}
 		</SettingsSubsection>
 	</SettingsSectionLayout>
 )

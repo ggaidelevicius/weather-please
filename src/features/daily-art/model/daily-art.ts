@@ -27,6 +27,7 @@ export type DailyArtSettings = {
 
 /** Shows the colours just as each style defines them. */
 export const MIDDLE_VIVIDNESS = 50
+export const MAXIMUM_VIVIDNESS = 100
 
 export const DAILY_ART_IDS = Object.values(DailyArtId)
 

@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0} tarp <0/>"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:300
+#: src/features/weather/ui/tile.tsx:298
 msgid "{0} km/h"
 msgstr "{0} km/val"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:302
+#: src/features/weather/ui/tile.tsx:300
 msgid "{0} mph"
 msgstr "{0} mpv"
 
@@ -101,7 +101,7 @@ msgstr "{0}, aukščiausia temperatūra {highTemperature}, žemiausia {lowTemper
 msgid "{0}% at <0/>"
 msgstr "{0}%, <0/>"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:164
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:142
 msgid "{altitude}° above the horizon"
 msgstr "{altitude}° virš horizonto"
 
@@ -117,31 +117,35 @@ msgstr "{hours} val. {minutes} min."
 msgid "{minutes}m"
 msgstr "{minutes} min."
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:175
-msgid "{moonBrightness} illuminated"
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:151
+msgid "{moonBrightness} lit"
 msgstr "Apšviesta {moonBrightness}"
 
-#: src/features/weather/ui/weather-alert.tsx:309
+#: src/shared/ui/seasonal-event-modal.tsx:217
+msgid "{number} of {count}"
+msgstr "{number} iš {count}"
+
+#: src/features/weather/ui/weather-alert.tsx:330
 msgid "{precipitationInches} inches of precipitation expected over the next {durationHours} hours"
 msgstr "Per artimiausias {durationHours} val. prognozuojama {precipitationInches} col. kritulių."
 
-#: src/features/weather/ui/weather-alert.tsx:297
+#: src/features/weather/ui/weather-alert.tsx:318
 msgid "{precipitationInches} inches of precipitation expected over the next 24 hours"
 msgstr "Per artimiausias 24 val. prognozuojama {precipitationInches} col. kritulių."
 
-#: src/features/weather/ui/weather-alert.tsx:289
+#: src/features/weather/ui/weather-alert.tsx:310
 msgid "{precipitationInches} inches of precipitation expected over the next hour"
 msgstr "Per artimiausią valandą prognozuojama {precipitationInches} col. kritulių."
 
-#: src/features/weather/ui/weather-alert.tsx:281
+#: src/features/weather/ui/weather-alert.tsx:302
 msgid "{precipitationMm}mm of precipitation expected over the next {durationHours} hours"
 msgstr "Per artimiausias {durationHours} val. prognozuojama {precipitationMm} mm kritulių."
 
-#: src/features/weather/ui/weather-alert.tsx:270
+#: src/features/weather/ui/weather-alert.tsx:291
 msgid "{precipitationMm}mm of precipitation expected over the next 24 hours"
 msgstr "Per artimiausias 24 val. prognozuojama {precipitationMm} mm kritulių."
 
-#: src/features/weather/ui/weather-alert.tsx:263
+#: src/features/weather/ui/weather-alert.tsx:284
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "Per artimiausią valandą prognozuojama {precipitationMm} mm kritulių."
 
@@ -153,87 +157,63 @@ msgstr "Kritulių tikimybė {rainChance} %, vėjas {windSpeed} km/val."
 msgid "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
 msgstr "Kritulių tikimybė {rainChance} %, vėjas {windSpeed} mpv."
 
-#: src/features/settings/ui/initialisation.tsx:133
+#: src/features/settings/ui/initialisation.tsx:114
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
 msgstr "<0>Prieiga prie vietos uždrausta.</0> Patikrinkite naršyklės nustatymus ir leiskite šiai svetainei pasiekti jūsų vietą, tada bandykite dar kartą."
 
-#: src/features/settings/ui/initialisation.tsx:125
+#: src/features/settings/ui/initialisation.tsx:106
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>Prieiga prie vietos uždrausta.</0> Spustelėkite vietos piktogramą adreso juostoje ir pasirinkite \"visada leisti pasiekti jūsų vietą\". Tada spustelėkite mygtuką žemiau ir bandykite dar kartą."
 
-#: src/features/settings/ui/sections/about-settings.tsx:38
-msgid "🌟 Leave a review"
-msgstr "🌟 Palikite atsiliepimą"
-
-#: src/features/settings/ui/sections/about-settings.tsx:46
-msgid "🐛 Report a bug"
-msgstr "🐛 Pranešti apie klaidą"
-
-#: src/features/settings/ui/sections/about-settings.tsx:89
-msgid "🔒 Privacy policy"
-msgstr "🔒 Privatumo politika"
-
-#: src/features/seasonal-events/definitions/perseids.tsx:91
+#: src/features/seasonal-events/definitions/perseids.tsx:51
 msgid "A comfortable chair or blanket is more useful than a telescope, as meteors can appear anywhere overhead."
 msgstr "Patogi kėdė ar antklodė pravers labiau nei teleskopas, nes meteorai gali pasirodyti bet kur virš galvos."
 
-#: src/features/seasonal-events/definitions/autumn-equinox.tsx:78
-msgid "A time of turning"
-msgstr "Virsmų metas"
-
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:43
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:38
 msgid "A total lunar eclipse occurs when the Earth moves directly between the Sun and the Moon, fully shading the lunar surface."
 msgstr "Visiškas Mėnulio užtemimas įvyksta, kai Žemė atsiduria tiesiai tarp Saulės ir Mėnulio ir visiškai užtemdo Mėnulio paviršių."
 
-#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:31
+#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:26
 msgid "A total solar eclipse occurs when the Moon moves directly in front of the Sun, briefly transforming daylight into twilight."
 msgstr "Visiškas Saulės užtemimas įvyksta, kai Mėnulis praeina tiesiai prieš Saulę ir akimirkai paverčia dienos šviesą prieblanda."
 
-#: src/features/settings/ui/settings.tsx:61
-msgid "About"
-msgstr "Apie"
+#: src/features/settings/ui/settings.tsx:58
+msgid "About and language"
+msgstr "Apie ir kalba"
 
-#: src/features/seasonal-events/definitions/summer-solstice.tsx:88
+#: src/features/seasonal-events/definitions/summer-solstice.tsx:54
 msgid "Above the Arctic Circle, the sun doesn't set at all — it traces a low circle along the horizon and starts climbing again. This is the midnight sun, and it lasts for weeks."
 msgstr "Virš Arktinio rato saulė visai nenusileidžia – ji aprašo žemą ratą palei horizontą ir vėl pradeda kilti. Tai vidurnakčio saulė, ir ji trunka savaites."
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:222
-msgid "Above the horizon for part of this window."
-msgstr "Dalį šio laikotarpio yra virš horizonto."
-
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:218
-msgid "Above the horizon throughout this window."
-msgstr "Visą šį laikotarpį yra virš horizonto."
-
-#: src/features/seasonal-events/definitions/hanukkah.tsx:56
+#: src/features/seasonal-events/definitions/hanukkah.tsx:33
 msgid "According to tradition, a small supply of oil, meant for one day, lasted eight."
 msgstr "Pasak tradicijos, nedidelis aliejaus kiekis, skirtas vienai dienai, išsilaikė aštuonias."
 
-#: src/features/seasonal-events/definitions/christmas.tsx:41
+#: src/features/seasonal-events/definitions/christmas.tsx:15
 msgid "Across centuries and cultures, distinctive local practices emerged — from midnight services and carolling to bustling festive markets and public celebrations."
 msgstr "Per šimtmečius ir kultūras susiformavo savitos vietinės tradicijos — nuo vidurnakčio pamaldų ir giedojimo iki šurmuliuojančių šventinių turgų ir viešų švenčių."
 
-#: src/features/seasonal-events/definitions/autumn-equinox.tsx:65
+#: src/features/seasonal-events/definitions/autumn-equinox.tsx:51
 msgid "Across many ancient cultures, this point in the year was closely tied to harvest celebrations, gratitude, and preparation for winter."
 msgstr "Daugelio senovės kultūrų kalendoriuose šis metų taškas buvo glaudžiai susijęs su derliaus šventėmis, dėkingumu ir pasiruošimu žiemai."
 
-#: src/features/seasonal-events/definitions/easter.tsx:35
+#: src/features/seasonal-events/definitions/easter.tsx:11
 msgid "Across many cultures, older symbols of rebirth — such as eggs, blossoms, and new growth — became woven into the celebration."
 msgstr "Daugelyje kultūrų į šventę įsipynė senesni atgimimo simboliai — kiaušiniai, žiedai ir naujas augimas."
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:59
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:40
 msgid "Across many cultures, the deep red colour of the eclipsed Moon inspired myths and the name “Blood Moon”."
 msgstr "Daugelyje kultūrų gilus raudonas užtemdyto Mėnulio atspalvis įkvėpė mitus ir pavadinimą „Kraujo Mėnulis“."
 
-#: src/features/seasonal-events/definitions/winter-solstice.tsx:71
+#: src/features/seasonal-events/definitions/winter-solstice.tsx:52
 msgid "Across many cultures, traditions such as Yule and Saturnalia developed around this moment, gathering warmth, light, and community during the darkest part of the year in the regions where they first formed."
 msgstr "Daugelio kultūrų tradicijos, tokios kaip Jule ir Saturnalia, susiformavo aplink šį momentą, telkdamos šilumą ir bendrystę tamsiausiu metų laikotarpiu regionuose, kuriuose jos atsirado."
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:59
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:35
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "Labdara, dalijimasis maistu ir rūpestis šeima, kaimynais bei stokojančiais sudaro šventės šerdį."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:189
+#: src/features/settings/ui/sections/integrations-settings.tsx:185
 msgid "Add account"
 msgstr "Pridėti paskyrą"
 
@@ -258,23 +238,23 @@ msgstr "Oro kokybė nepasiekiama"
 msgid "All day"
 msgstr "Visa diena"
 
-#: src/features/seasonal-events/definitions/perseids.tsx:85
+#: src/features/seasonal-events/definitions/perseids.tsx:50
 msgid "Allow your eyes about twenty minutes to adjust, turn away from city lights, and let the wide sky do the work."
 msgstr "Leiskite akims apie dvidešimt minučių prisitaikyti, nusisukite nuo miesto šviesų ir leiskite plačiam dangui atlikti savo darbą."
 
-#: src/features/seasonal-events/definitions/new-years.tsx:23
+#: src/features/seasonal-events/definitions/new-years.tsx:13
 msgid "Although many cultures follow different calendars and celebrate the new year at other times, January 1 remains a widely recognised global marker."
 msgstr "Nors daugelis kultūrų vadovaujasi skirtingais kalendoriais ir naujuosius sutinka kitu metu, sausio 1-oji išlieka plačiai atpažįstamu pasauliniu orientyru."
 
-#: src/features/seasonal-events/definitions/quadrantids.tsx:74
+#: src/features/seasonal-events/definitions/quadrantids.tsx:50
 msgid "Although the radiant now lies within the constellation Boötes, the older name preserves a small piece of astronomical history."
 msgstr "Nors spinduliavimo taškas dabar yra Jaučiaganio (Boötes) žvaigždyne, senasis pavadinimas išsaugo mažą astronomijos istorijos dalį."
 
-#: src/features/seasonal-events/definitions/summer-solstice.tsx:65
+#: src/features/seasonal-events/definitions/summer-solstice.tsx:51
 msgid "Ancient monuments such as Stonehenge are aligned with the solstice sunrise, and midsummer festivals across many cultures celebrate light and abundance."
 msgstr "Senoviniai paminklai, tokie kaip Stounhendžas, orientuoti į saulėgrįžos saulėtekį, o vidurvasario šventės daugelyje kultūrų mini šviesą ir gausą."
 
-#: src/features/seasonal-events/definitions/spring-equinox.tsx:65
+#: src/features/seasonal-events/definitions/spring-equinox.tsx:51
 msgid "Ancient observatories carefully tracked this turning point of the year to guide planting cycles, calendars, and seasonal festivals."
 msgstr "Senovės observatorijos kruopščiai sekė šį metų lūžį, kad galėtų derinti sėjos ciklus, kalendorius ir sezonines šventes."
 
@@ -282,11 +262,11 @@ msgstr "Senovės observatorijos kruopščiai sekė šį metų lūžį, kad galė
 msgid "and"
 msgstr "ir"
 
-#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:69
+#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:31
 msgid "Animals can grow quiet, while the horizon glows like a complete circle of sunset."
 msgstr "Gyvūnai gali nurimti, o horizontas švyti tarsi ištisas saulėlydžio žiedas."
 
-#: src/features/seasonal-events/definitions/holi.tsx:57
+#: src/features/seasonal-events/definitions/holi.tsx:33
 msgid "Another widely told story celebrates Krishna, whose playful exchanges of colour are said to have inspired the festival’s most famous custom."
 msgstr "Kita plačiai pasakojama istorija mini Krišną, kurio žaismingi spalvų mainai, sakoma, įkvėpė garsiausią šventės paprotį."
 
@@ -294,11 +274,11 @@ msgstr "Kita plačiai pasakojama istorija mini Krišną, kurio žaismingi spalv�
 msgid "Aperture"
 msgstr "Šviesos anga"
 
-#: src/features/settings/ui/sections/general-settings.tsx:93
+#: src/features/settings/ui/settings.tsx:38
 msgid "Appearance"
 msgstr "Išvaizda"
 
-#: src/features/weather/ui/tile.tsx:86
+#: src/features/weather/ui/tile.tsx:87
 msgid "April"
 msgstr "Balandis"
 
@@ -314,27 +294,27 @@ msgstr "AQI matuojamas 0–500 skalėje. Mažesni skaičiai reiškia švaresnį 
 msgid "Art styles"
 msgstr "Meno stiliai"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:75
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:42
 msgid "As sunlight passes through Earth’s atmosphere, the shorter blue wavelengths scatter away while the longer red wavelengths bend toward the Moon."
 msgstr "Saulės šviesai keliaujant per Žemės atmosferą, trumpesnės mėlynos bangos išsisklaido, o ilgesnės raudonos bangos lūžta Mėnulio link."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:82
+#: src/features/settings/ui/sections/seasonal-settings.tsx:93
 msgid "Astronomy"
 msgstr "Astronomija"
 
-#: src/features/seasonal-events/definitions/eta-aquariids.tsx:91
+#: src/features/seasonal-events/definitions/eta-aquariids.tsx:52
 msgid "At 66 km/s, these are among the fastest meteors you'll see. Their trails can persist for several seconds after the meteor itself is gone."
 msgstr "66 km/s greičiu tai yra vieni greičiausių meteorų, kuriuos galite pamatyti. Jų pėdsakai gali išlikti kelias sekundes po to, kai pats meteoras išnyksta."
 
-#: src/features/seasonal-events/definitions/new-years.tsx:57
+#: src/features/seasonal-events/definitions/new-years.tsx:17
 msgid "At each boundary, fireworks go up, bells ring, and strangers count down together. The same moment of anticipation, repeated twenty-four times."
 msgstr "Kiekvienoje riboje kyla fejerverkai, skamba varpai ir nepažįstami žmonės kartu skaičiuoja atgal. Ta pati laukimo akimirka, pakartota dvidešimt keturis kartus."
 
-#: src/features/settings/ui/sections/about-settings.tsx:58
+#: src/features/settings/ui/sections/about-settings.tsx:83
 msgid "Attributions"
 msgstr "Priskyrimai"
 
-#: src/features/weather/ui/tile.tsx:90
+#: src/features/weather/ui/tile.tsx:91
 msgid "August"
 msgstr "Rugpjūtis"
 
@@ -342,12 +322,13 @@ msgstr "Rugpjūtis"
 msgid "Aurora"
 msgstr "Pašvaistė"
 
-#: src/features/settings/ui/sections/general-settings.tsx:69
+#: src/features/settings/ui/sections/appearance-settings.tsx:32
+#: src/features/settings/ui/settings-home.tsx:134
 msgid "Automatic (seasonal)"
 msgstr "Automatinis (sezoninis)"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:26
-#: src/features/weather/ui/seasonal-day-badge.tsx:238
+#: src/features/settings/ui/sections/seasonal-settings.tsx:37
+#: src/features/weather/ui/seasonal-day-badge.tsx:280
 msgid "Autumn Equinox"
 msgstr "Rudens lygiadienis"
 
@@ -355,73 +336,73 @@ msgstr "Rudens lygiadienis"
 msgid "Average wind"
 msgstr "Vidutinis vėjas"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:171
-#: src/features/weather/ui/seasonal-day-badge.tsx:167
+#: src/shared/ui/glass-panel.tsx:183
+msgid "Back"
+msgstr "Atgal"
+
+#: src/features/settings/ui/sections/seasonal-settings.tsx:158
+#: src/features/settings/ui/sections/seasonal-settings.tsx:230
+#: src/features/weather/ui/seasonal-day-badge.tsx:183
 msgid "Background"
 msgstr "Fonas"
 
-#: src/features/settings/ui/sections/general-settings.tsx:122
+#: src/features/settings/ui/sections/appearance-settings.tsx:86
 msgid "Background style"
 msgstr "Fono stilius"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:56
+#: src/features/seasonal-events/definitions/black-hole.tsx:32
 msgid "Because gravity bends light paths, parts of the disk appear warped and wrapped above and below the black hole."
 msgstr "Kadangi gravitacija lenkia šviesos kelius, disko dalys atrodo iškraipytos ir susuktos virš ir po juodąja skyle."
 
-#: src/features/seasonal-events/definitions/geminids.tsx:74
+#: src/features/seasonal-events/definitions/geminids.tsx:50
 msgid "Because it behaves like both an asteroid and a comet, it is sometimes described as a “rock comet”."
 msgstr "Kadangi jis elgiasi ir kaip asteroidas, ir kaip kometa, kartais jis vadinamas „uolų kometa“."
 
-#: src/features/seasonal-events/definitions/new-years-eve.tsx:27
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:13
 msgid "Bells, bonfires, and fireworks have long marked the turn of the year. In many traditions, the noise was meant to chase away bad luck before the new year began."
 msgstr "Varpai, laužai ir fejerverkai nuo seno žymi metų virsmą. Daugelyje tradicijų triukšmas turėjo nuvyti nesėkmes prieš prasidedant naujiems metams."
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:220
-msgid "Below the horizon throughout this window."
-msgstr "Visą šį laikotarpį yra žemiau horizonto."
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:173
+msgid "Below the horizon"
+msgstr "Žemiau horizonto"
 
-#: src/features/seasonal-events/definitions/summer-solstice.tsx:72
+#: src/features/seasonal-events/definitions/summer-solstice.tsx:52
 msgid "Bonfires, late gatherings, and all-night vigils have long been part of welcoming this turning point of the year."
 msgstr "Laužai, vėlyvi susibūrimai ir visą naktį trunkantys budėjimai nuo seno yra šio metų lūžio sutikimo dalis."
 
-#: src/features/seasonal-events/definitions/holi.tsx:89
+#: src/features/seasonal-events/definitions/holi.tsx:37
 msgid "By midday, the streets, the walls, and every surface in sight are stained in layers of pink, green, yellow, and blue. It takes days to wash out."
 msgstr "Vidurdienį gatvės, sienos ir kiekvienas matomas paviršius nuspalvintas rožinės, žalios, geltonos ir mėlynos spalvų sluoksniais. Nuplaunama kelias dienas."
 
-#: src/features/seasonal-events/definitions/valentines.tsx:39
+#: src/features/seasonal-events/definitions/valentines.tsx:15
 msgid "By the eighteenth century, handwritten notes and printed cards had helped turn the day into a ritual of letters and messages."
 msgstr "Iki XVIII amžiaus ranka rašyti laiškeliai ir spausdintos atvirutės padėjo paversti dieną laiškų ir žinučių ritualu."
 
-#: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:61
+#: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:65
 msgid "Calculating local viewing times…"
 msgstr "Skaičiuojamas vietinis stebėjimo laikas…"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:239
+#: src/features/settings/ui/settings.tsx:53
 msgid "Calendar"
 msgstr "Kalendorius"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:243
+#: src/features/settings/ui/sections/integrations-settings.tsx:231
 msgid "Calendar connections aren't available in this build."
 msgstr "Šioje versijoje kalendoriaus ryšiai nepasiekiami."
 
-#: src/features/settings/ui/sections/general-settings.tsx:52
+#: src/features/settings/ui/sections/layout-picker.tsx:12
 msgid "Caption"
 msgstr "Aprašas"
 
-#: src/features/seasonal-events/definitions/halloween.tsx:49
+#: src/features/seasonal-events/definitions/halloween.tsx:16
 msgid "Carved pumpkins, sweets, and playful scares echo much older customs of lanterns, bonfires, and protective charms."
 msgstr "Išskaptuoti moliūgai, saldumynai ir žaismingos baimės aidi daug senesnius žibintų, laužų ir apsauginių talismanų papročius."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:119
+#: src/features/settings/ui/sections/integrations-settings.tsx:116
 msgid "Category"
 msgstr "Kategorija"
 
-#: src/features/settings/ui/initialisation.tsx:48
-#: src/features/settings/ui/sections/general-settings.tsx:31
-msgid "Celsius (°C)"
-msgstr "Celsijaus (°C)"
-
-#: src/features/seasonal-events/definitions/valentines.tsx:72
+#: src/features/seasonal-events/definitions/valentines.tsx:19
 msgid "Centuries later, people still reach for pen and paper when a text won't do."
 msgstr "Šimtmečiais vėliau žmonės vis dar siekia rašiklio ir popieriaus, kai žinutė nepakankamai išreiškia jausmus."
 
@@ -429,16 +410,16 @@ msgstr "Šimtmečiais vėliau žmonės vis dar siekia rašiklio ir popieriaus, k
 msgid "Chance"
 msgstr "Tikimybė"
 
-#: src/features/seasonal-events/definitions/lyrids.tsx:83
+#: src/features/seasonal-events/definitions/lyrids.tsx:51
 msgid "Chinese records from 687 BC describe \"stars falling like rain\" — the oldest known account of the Lyrids, and one of the oldest documented meteor observations of any kind."
 msgstr "Kinijos kronikose iš 687 m. pr. Kr. aprašoma, kaip „žvaigždės krenta lyg lietus\" – tai seniausias žinomas Lyrų meteorų liūties aprašymas ir vienas seniausių dokumentuotų meteorų stebėjimų apskritai."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:27
-#: src/features/weather/ui/seasonal-day-badge.tsx:239
+#: src/features/settings/ui/sections/seasonal-settings.tsx:38
+#: src/features/weather/ui/seasonal-day-badge.tsx:281
 msgid "Christmas Day"
 msgstr "Kalėdos"
 
-#: src/features/seasonal-events/definitions/christmas.tsx:17
+#: src/features/seasonal-events/definitions/christmas.tsx:12
 msgid "Christmas Day marks the celebration of the birth of Jesus, and for many people it has also become a broader season of generosity, reflection, and togetherness."
 msgstr "Kalėdų diena mini Jėzaus gimimą, o daugeliui ji tapo ir platesniu dosnumo, apmąstymų bei bendrystės laikotarpiu."
 
@@ -450,27 +431,28 @@ msgstr "giedras dangus"
 msgid "Clearest hour"
 msgstr "Aiškiausia valanda"
 
-#: src/features/settings/ui/sections/general-settings.tsx:53
+#: src/features/settings/ui/sections/layout-picker.tsx:13
 msgid "Clock"
 msgstr "Laikrodis"
 
-#: src/shared/ui/seasonal-event-modal.tsx:54
+#: src/shared/ui/glass-panel.tsx:118
+#: src/shared/ui/seasonal-event-modal.tsx:163
 msgid "Close"
 msgstr "Uždaryti"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:115
+#: src/features/settings/ui/sections/daily-art-settings.tsx:125
 msgid "Colour mood"
 msgstr "Spalvų nuotaika"
 
-#: src/features/seasonal-events/definitions/lyrids.tsx:90
+#: src/features/seasonal-events/definitions/lyrids.tsx:52
 msgid "Comet Thatcher, the shower's parent body, won't return to the inner solar system until roughly the year 2283."
 msgstr "Kometa Thatcher, liūties motininis kūnas, į vidinę Saulės sistemą grįš ne anksčiau kaip maždaug 2283 metais."
 
-#: src/features/seasonal-events/definitions/earth-day.tsx:66
+#: src/features/seasonal-events/definitions/earth-day.tsx:33
 msgid "Community cleanups, tree planting, and habitat restoration are among the most common activities."
 msgstr "Bendruomenės talkos, medžių sodinimas ir buveinių atkūrimas — vienos dažniausių veiklų."
 
-#: src/features/settings/ui/sections/weather-settings.tsx:16
+#: src/features/settings/ui/sections/weather-settings.tsx:19
 msgid "Compact weather alerts"
 msgstr "Kompaktiški orų įspėjimai"
 
@@ -482,15 +464,15 @@ msgstr "sąlygos"
 msgid "Conditions"
 msgstr "Sąlygos"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:191
+#: src/features/settings/ui/sections/integrations-settings.tsx:187
 msgid "Connect"
 msgstr "Prijungti"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:106
+#: src/features/settings/ui/sections/integrations-settings.tsx:105
 msgid "Connected account"
 msgstr "Prijungta paskyra"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:75
+#: src/features/integrations/ui/google-reconnect-notice.tsx:78
 msgid "Connecting…"
 msgstr "Jungiama…"
 
@@ -498,7 +480,7 @@ msgstr "Jungiama…"
 msgid "Contours"
 msgstr "Aukščių linijos"
 
-#: src/features/seasonal-events/definitions/halloween.tsx:55
+#: src/features/seasonal-events/definitions/halloween.tsx:17
 msgid "Costumes may be heroic, humorous, or unsettling, allowing people to step briefly into different roles."
 msgstr "Kostiumai gali būti herojiški, juokingi ar šiurpūs — leidžiantys trumpam įkūnyti kitas roles."
 
@@ -514,42 +496,47 @@ msgstr "Srovės"
 msgid "Cut paper"
 msgstr "Popieriaus karpiniai"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:52
+#: src/features/settings/ui/sections/daily-art-settings.tsx:62
+#: src/features/settings/ui/settings-home.tsx:132
 msgid "Daily art"
 msgstr "Dienos menas"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:120
+#: src/features/settings/ui/sections/daily-art-settings.tsx:129
 msgid "Dark"
 msgstr "Tamsios"
 
-#: src/features/settings/ui/sections/weather-settings.tsx:108
+#: src/features/settings/ui/sections/weather-settings.tsx:88
 msgid "Data & alerts"
 msgstr "Duomenys ir įspėjimai"
 
-#: src/features/settings/ui/sections/weather-settings.tsx:99
+#: src/features/settings/ui/sections/weather-settings.tsx:82
 msgid "Date"
 msgstr "Data"
 
-#: src/features/settings/ui/sections/weather-settings.tsx:95
+#: src/features/settings/ui/sections/weather-settings.tsx:81
 msgid "Day"
 msgstr "Diena"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:28
-#: src/features/weather/ui/seasonal-day-badge.tsx:240
+#: src/features/settings/ui/sections/seasonal-settings.tsx:39
+#: src/features/weather/ui/seasonal-day-badge.tsx:282
 msgid "Day of the Dead"
 msgstr "Mirusiųjų diena"
 
-#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:17
+#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:12
 msgid "Day of the Dead is a celebration of life, memory, and the enduring bond between the living and those who have passed."
 msgstr "Mirusiųjų diena yra gyvenimo, atminties ir neišnykstančio ryšio tarp gyvųjų ir išėjusiųjų šventė."
 
-#: src/features/weather/ui/tile.tsx:94
+#: src/features/weather/ui/tile.tsx:95
 msgid "December"
 msgstr "Gruodis"
 
-#: src/features/seasonal-events/definitions/christmas.tsx:59
+#: src/features/seasonal-events/definitions/christmas.tsx:17
 msgid "Decorated trees, stockings, gift-giving, and shared meals now connect people across many climates and continents in a sense of home and continuity."
 msgstr "Puošti medžiai, kojinės, dovanų dalijimasis ir bendri valgiai dabar jungia žmones įvairiuose klimatuose ir žemynuose per namų ir tęstinumo jausmą."
+
+#: src/features/settings/ui/sections/daily-art-settings.tsx:123
+msgid "Default"
+msgstr "Numatytoji"
 
 #: src/features/weather/ui/weather-descriptions.tsx:59
 msgid "dense drizzle"
@@ -567,7 +554,7 @@ msgstr "nusėdęs rimo rūkas"
 msgid "Depth"
 msgstr "Gylis"
 
-#: src/features/settings/ui/settings.tsx:66
+#: src/features/settings/ui/settings.tsx:63
 msgid "Developer"
 msgstr "Kūrėjas"
 
@@ -575,29 +562,25 @@ msgstr "Kūrėjas"
 msgid "Direct sunlight is making it feel warmer than the measured temperature right now."
 msgstr "Tiesioginė saulės šviesa dabar verčia jaustis šilčiau, nei rodo išmatuota temperatūra."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:114
+#: src/features/settings/ui/sections/integrations-settings.tsx:111
 msgid "Disconnect"
 msgstr "Atjungti"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:60
-#: src/shared/ui/promo-pill.tsx:27
+#: src/features/integrations/ui/google-reconnect-notice.tsx:63
+#: src/shared/ui/promo-pill.tsx:28
 msgid "Dismiss"
 msgstr "Atmesti"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:126
-msgid "Display"
-msgstr "Rodymas"
-
-#: src/features/settings/ui/sections/seasonal-settings.tsx:29
-#: src/features/weather/ui/seasonal-day-badge.tsx:241
+#: src/features/settings/ui/sections/seasonal-settings.tsx:40
+#: src/features/weather/ui/seasonal-day-badge.tsx:283
 msgid "Diwali"
 msgstr "Diwali"
 
-#: src/features/seasonal-events/definitions/diwali.tsx:35
+#: src/features/seasonal-events/definitions/diwali.tsx:30
 msgid "Diwali is the festival of lights, celebrating renewal, hope, and the enduring triumph of light over darkness."
 msgstr "Diwali — šviesų festivalis, švenčiantis atsinaujinimą, viltį ir nuolatinę šviesos pergalę prieš tamsą."
 
-#: src/features/seasonal-events/definitions/diwali.tsx:68
+#: src/features/seasonal-events/definitions/diwali.tsx:34
 msgid "Diyas and candles glow along doorways and windows, while rangoli patterns bloom across thresholds in colour and light."
 msgstr "Dijos ir žvakės švyti prie durų ir langų, o rangoli raštai pražysta slenksčiuose spalva ir šviesa."
 
@@ -605,197 +588,188 @@ msgstr "Dijos ir žvakės švyti prie durų ir langų, o rangoli raštai pražys
 msgid "Do not fill this field if you are human"
 msgstr "Jei esate žmogus, neįveskite duomenų į šį laukel"
 
-#: src/features/settings/ui/sections/general-settings.tsx:54
+#: src/features/settings/ui/sections/layout-picker.tsx:14
 msgid "Dock"
 msgstr "Apatinė juosta"
 
-#: src/features/seasonal-events/definitions/lunar-new-year.tsx:89
+#: src/features/seasonal-events/definitions/lunar-new-year.tsx:36
 msgid "Dragon and lion dances wind through streets packed with spectators, firecrackers, and the smell of street food — a finale that can last well past midnight."
 msgstr "Drakono ir liūto šokiai vingiuoja gatvėmis, pilnomis žiūrovų, petardų ir gatvinio maisto kvapo – finalas, galintis tęstis gerokai po vidurnakčio."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:89
+#: src/features/seasonal-events/definitions/hanukkah.tsx:37
 msgid "Dreidel, often dismissed as a children's game, was historically used as a cover for Torah study during periods when it was outlawed. Each Hebrew letter on its sides forms an acronym: \"A great miracle happened there.\""
 msgstr "Dreidelis, dažnai laikomas vaikų žaidimu, istoriškai buvo naudojamas kaip priedanga Toros studijoms laikotarpiais, kai tai buvo uždrausta. Kiekviena hebrajų raidė jo šonuose sudaro akronimą: \"Ten įvyko didis stebuklas.\""
 
-#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:79
+#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:32
 msgid "During totality, the Sun’s corona — normally invisible — appears as a shimmering halo of white light. Bright stars and planets become visible in the middle of the day."
 msgstr "Visiško užtemimo metu Saulės vainikiška atmosfera – paprastai nematoma – pasirodo kaip mirgantis baltos šviesos aureolas. Ryškios žvaigždės ir planetos tampa matomos vidury dienos."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:40
+#: src/features/seasonal-events/definitions/hanukkah.tsx:31
 msgid "Each evening, another candle is added to the menorah, gradually building the display of light."
 msgstr "Kiekvieną vakarą prie menoros pridedama po žvakę, pamažu kuriant vis ryškesnį šviesos vaizdą."
 
-#: src/features/seasonal-events/definitions/orionids.tsx:84
+#: src/features/seasonal-events/definitions/orionids.tsx:51
 msgid "Each Orionid meteor is a tiny grain of dust shed by Halley's Comet — the same object that people have been watching and recording since at least 240 BC."
 msgstr "Kiekvienas Orionidų meteoras yra mažyčias dulkių grūdelis, kurį paleido Halėjaus kometa – tas pats objektas, kurį žmonės stebi ir fiksuoja bent nuo 240 m. pr. Kr."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:30
-#: src/features/weather/ui/seasonal-day-badge.tsx:242
+#: src/features/settings/ui/sections/seasonal-settings.tsx:41
+#: src/features/weather/ui/seasonal-day-badge.tsx:284
 msgid "Earth Day"
 msgstr "Žemės diena"
 
-#: src/features/seasonal-events/definitions/earth-day.tsx:34
+#: src/features/seasonal-events/definitions/earth-day.tsx:29
 msgid "Earth Day invites a pause to notice the planet that sustains us, and to consider how we care for it."
 msgstr "Žemės diena kviečia stabtelėti, pastebėti planetą, kuri mus išlaiko, ir pagalvoti, kaip ja rūpinamės."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:31
-#: src/features/weather/ui/seasonal-day-badge.tsx:243
+#: src/features/settings/ui/sections/seasonal-settings.tsx:42
+#: src/features/weather/ui/seasonal-day-badge.tsx:285
 msgid "Easter"
 msgstr "Velykos"
 
-#: src/features/seasonal-events/definitions/easter.tsx:13
+#: src/features/seasonal-events/definitions/easter.tsx:8
 msgid "Easter centres on themes of renewal and, in Christian tradition, the resurrection of Jesus."
 msgstr "Velykos remiasi atsinaujinimo temomis ir, krikščioniškoje tradicijoje, Jėzaus prisikėlimu."
 
-#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:86
+#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:33
 msgid "Eclipse glasses are essential during all partial phases. Only during the brief seconds of total coverage is it safe to look with the naked eye."
 msgstr "Užtemimo akiniai yra būtini visų dalinių fazių metu. Tik trumpas visiško uždengimo sekundes saugu žiūrėti plika akimi."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:32
-#: src/features/weather/ui/seasonal-day-badge.tsx:244
+#: src/features/settings/ui/sections/seasonal-settings.tsx:43
+#: src/features/weather/ui/seasonal-day-badge.tsx:286
 msgid "Eid al-Adha"
 msgstr "Eid al-Adha"
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:37
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:32
 msgid "Eid al-Adha is one of the most important festivals in Islam, closely linked to the season of the Hajj pilgrimage."
 msgstr "Eid al-Adha yra viena svarbiausių islamo švenčių, glaudžiai susijusi su Hadžo piligrimystės sezonu."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:33
-#: src/features/weather/ui/seasonal-day-badge.tsx:245
+#: src/features/settings/ui/sections/seasonal-settings.tsx:44
+#: src/features/weather/ui/seasonal-day-badge.tsx:287
 msgid "Eid al-Fitr"
 msgstr "Eid al-Fitr"
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:37
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:32
 msgid "Eid al-Fitr marks the end of Ramadan, celebrating renewal, gratitude, and the strength of shared community."
 msgstr "Eid al-Fitr žymi Ramadano pabaigą ir švenčia atsinaujinimą, dėkingumą bei bendruomenės stiprybę."
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:199
-msgid "Estimates near the usual peak, not a prediction of meteor activity or cloud cover. Check the local forecast and choose a dark spot away from lights."
-msgstr "Tai įverčiai netoli įprasto srauto maksimumo, o ne meteorų aktyvumo ar debesuotumo prognozė. Patikrinkite vietinę orų prognozę ir pasirinkite tamsią vietą atokiau nuo šviesų."
-
-#: src/features/settings/ui/sections/seasonal-settings.tsx:34
+#: src/features/settings/ui/sections/seasonal-settings.tsx:45
 msgid "Eta Aquariids meteor shower"
 msgstr "Eta Akvaridų meteorų lietus"
 
-#: src/features/weather/ui/seasonal-day-badge.tsx:246
+#: src/features/weather/ui/seasonal-day-badge.tsx:288
 msgid "Eta Aquariids Meteor Shower"
 msgstr "Eta Akvaridų meteorų lietus"
 
-#: src/features/seasonal-events/definitions/earth-day.tsx:72
+#: src/features/seasonal-events/definitions/earth-day.tsx:34
 msgid "Even small choices — repairing, reusing, conserving, or simply walking a familiar trail — reflect its underlying spirit."
 msgstr "Net ir mažos pasirinktos kryptys — taisyti, pakartotinai naudoti, taupyti ar tiesiog eiti pažįstamu taku — atspindi jos vidinę dvasią."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:35
-#: src/features/weather/ui/seasonal-day-badge.tsx:247
+#: src/features/settings/ui/sections/seasonal-settings.tsx:46
+#: src/features/weather/ui/seasonal-day-badge.tsx:289
 msgid "Event Horizon Day"
 msgstr "Įvykių horizonto diena"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:34
+#: src/features/seasonal-events/definitions/black-hole.tsx:29
 msgid "Event Horizon Day highlights the first direct image of a black hole, captured in 2019 by the Event Horizon Telescope collaboration."
 msgstr "Įvykių horizonto diena išryškina pirmąjį tiesioginį juodosios skylės vaizdą, užfiksuotą 2019 metais Event Horizon Telescope bendradarbiavimo projekto."
 
-#: src/features/seasonal-events/definitions/christmas.tsx:52
+#: src/features/seasonal-events/definitions/christmas.tsx:16
 msgid "Evergreens, candles, bells, and stars echo a shared theme drawn from those early traditions: light enduring through the darkest part of the year in the cultures where the holiday first formed."
 msgstr "Eglės šakos, žvakės, varpeliai ir žvaigždės atkartoja bendrą temą, susiformavusią tamsiausiu metų laiku kultūrose, kuriose šventė atsirado."
 
-#: src/features/weather/ui/weather-alert.tsx:230
+#: src/features/weather/ui/weather-alert.tsx:251
 msgid "Extreme UV for the next {durationOfExtremeUv} hours"
 msgstr "Ekstremalus UV per ateinančias {durationOfExtremeUv} valandas"
 
-#: src/features/weather/ui/weather-alert.tsx:234
+#: src/features/weather/ui/weather-alert.tsx:255
 msgid "Extreme UV for the next hour"
 msgstr "Ekstremalus UV kitai valandai"
 
-#: src/features/weather/ui/weather-alert.tsx:221
+#: src/features/weather/ui/weather-alert.tsx:242
 msgid "Extreme UV starting in {timeUntilExtremeUv} hours"
 msgstr "Ekstremalus UV spinduliavimas prasideda po {timeUntilExtremeUv} valandų"
 
-#: src/features/weather/ui/weather-alert.tsx:219
+#: src/features/weather/ui/weather-alert.tsx:240
 msgid "Extreme UV starting in 1 hour"
 msgstr "Ekstremalus UV spinduliavimas prasideda po 1 valandos"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:234
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:187
 msgid "Face east"
 msgstr "Žiūrėkite į rytus"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:230
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:183
 msgid "Face north"
 msgstr "Žiūrėkite į šiaurę"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:232
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:185
 msgid "Face north-east"
 msgstr "Žiūrėkite į šiaurės rytus"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:244
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:197
 msgid "Face north-west"
 msgstr "Žiūrėkite į šiaurės vakarus"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:238
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:191
 msgid "Face south"
 msgstr "Žiūrėkite į pietus"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:236
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:189
 msgid "Face south-east"
 msgstr "Žiūrėkite į pietryčius"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:240
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:193
 msgid "Face south-west"
 msgstr "Žiūrėkite į pietvakarius"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:242
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:195
 msgid "Face west"
 msgstr "Žiūrėkite į vakarus"
 
-#: src/features/settings/ui/initialisation.tsx:52
-#: src/features/settings/ui/sections/general-settings.tsx:35
-msgid "Fahrenheit (°F)"
-msgstr "Farenheito (°F)"
-
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:59
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:35
 msgid "Families and friends gather, visit neighbours, exchange gifts, and greet one another with wishes of peace."
 msgstr "Šeimos ir draugai susirenka, aplanko kaimynus, keičiasi dovanomis ir sveikina vieni kitus taikos linkėjimais."
 
-#: src/features/seasonal-events/definitions/diwali.tsx:74
+#: src/features/seasonal-events/definitions/diwali.tsx:35
 msgid "Families exchange sweets and gifts, clean and decorate their homes, and offer prayers for health, prosperity, and a bright year ahead."
 msgstr "Šeimos keičiasi saldumynais ir dovanomis, tvarko ir puošia namus, taip pat meldžiasi sveikatos, gerovės ir šviesių ateinančių metų."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:66
+#: src/features/seasonal-events/definitions/hanukkah.tsx:34
 msgid "Families gather to light the menorah, sing songs, and play games such as dreidel."
 msgstr "Šeimos susirenka uždegti menoros, dainuoti ir žaisti, pavyzdžiui, dreidelį."
 
-#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:66
+#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:18
 msgid "Families spend the night in cemeteries, cleaning graves, laying marigold paths, and sharing meals beside the headstones. It's social, warm, and often funny — people tell stories and play music until morning."
 msgstr "Šeimos praleidžia naktį kapinėse, valydamos kapus, tiesdamos aksamitžolių kelius ir dalydamosi valgiu prie antkapių. Tai socialiai, šilta ir dažnai linksma – žmonės pasakoja istorijas ir groja muziką iki ryto."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:56
+#: src/features/settings/ui/sections/integrations-settings.tsx:55
 msgid "Family"
 msgstr "Šeima"
 
-#: src/features/weather/ui/tile.tsx:84
+#: src/features/weather/ui/tile.tsx:85
 msgid "February"
 msgstr "Vasaris"
-
-#: src/features/settings/ui/sections/about-settings.tsx:30
-msgid "Feedback"
-msgstr "Atsiliepimas"
 
 #: src/features/weather/ui/details/temperature-detail.tsx:57
 msgid "Feels like now"
 msgstr "Dabar jaučiasi"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:57
+#: src/features/settings/ui/sections/weather-settings.tsx:69
+msgid "Fewer days"
+msgstr "Mažiau dienų"
+
+#: src/features/settings/ui/sections/integrations-settings.tsx:56
 msgid "Finance"
 msgstr "Finansai"
 
-#: src/features/seasonal-events/definitions/geminids.tsx:84
+#: src/features/seasonal-events/definitions/geminids.tsx:51
 msgid "Find a wide view of the sky, allow your eyes time to adjust, and settle in — the display often strengthens after midnight."
 msgstr "Raskite plačią dangaus panoramą, leiskite akims prisitaikyti ir patogiai įsitaisykite — pasirodymas dažnai sustiprėja po vidurnakčio."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:72
+#: src/features/seasonal-events/definitions/hanukkah.tsx:35
 msgid "Foods fried in oil, including latkes and sufganiyot, reflect the central symbol of the story."
 msgstr "Aliejuje kepti patiekalai, įskaitant latkes ir sufganiyot, primena pagrindinį šios istorijos simbolį."
 
-#: src/features/seasonal-events/definitions/diwali.tsx:51
+#: src/features/seasonal-events/definitions/diwali.tsx:32
 msgid "For many Hindus, the festival marks the return of Rama, Sita, Lakshmana, and Hanuman to Ayodhya after their long exile."
 msgstr "Daugeliui hinduistų ši šventė mini Ramos, Sitos, Lakšmanos ir Hanumano sugrįžimą į Ajodhją po ilgos tremties."
 
@@ -803,11 +777,11 @@ msgstr "Daugeliui hinduistų ši šventė mini Ramos, Sitos, Lakšmanos ir Hanum
 msgid "forecast"
 msgstr "prognozė"
 
-#: src/features/settings/ui/sections/weather-settings.tsx:73
+#: src/features/settings/ui/sections/weather-settings.tsx:67
 msgid "Forecast"
 msgstr "Orų prognozė"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:58
+#: src/features/settings/ui/sections/integrations-settings.tsx:57
 msgid "Freelance"
 msgstr "Laisvai samdomas darbas"
 
@@ -815,11 +789,11 @@ msgstr "Laisvai samdomas darbas"
 msgid "Fri {hour}"
 msgstr "Pn {hour}"
 
-#: src/features/weather/ui/tile.tsx:78
+#: src/features/weather/ui/tile.tsx:79
 msgid "Friday"
 msgstr "Penktadienis"
 
-#: src/features/seasonal-events/definitions/easter.tsx:29
+#: src/features/seasonal-events/definitions/easter.tsx:10
 msgid "From its earliest observances, Christian calendars aligned Easter with the spring season and the full moon following the equinox."
 msgstr "Nuo pat ankstyviausių minėjimų krikščioniški kalendoriai derino Velykas su pavasariu ir pilnatimi po lygiadienio."
 
@@ -827,43 +801,39 @@ msgstr "Nuo pat ankstyviausių minėjimų krikščioniški kalendoriai derino Ve
 msgid "From location"
 msgstr "Pagal vietą"
 
-#: src/features/seasonal-events/definitions/spring-equinox.tsx:81
+#: src/features/seasonal-events/definitions/spring-equinox.tsx:53
 msgid "From this point, each day gains a few minutes of light — a shift that's barely noticeable day to day, but adds up to hours within weeks."
 msgstr "Nuo šio momento kiekvieną dieną daugėja kelios minutės šviesos – pokytis, beveik nepastebimas diena iš dienos, tačiau per savaites susikaupia į valandas."
 
-#: src/features/seasonal-events/definitions/geminids.tsx:100
+#: src/features/seasonal-events/definitions/geminids.tsx:53
 msgid "Geminid meteors move slower than most showers, which is part of what makes them so striking — they linger long enough to actually follow with your eyes."
 msgstr "Dvynių meteorų liūties meteorai juda lėčiau nei dauguma kitų liūčių – tai iš dalies ir daro juos tokius įspūdingus: jie užtrunka pakankamai ilgai, kad galėtum iš tikrųjų sekti akimis."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:36
+#: src/features/settings/ui/sections/seasonal-settings.tsx:47
 msgid "Geminids meteor shower"
 msgstr "Geminidų meteorų lietus"
 
-#: src/features/weather/ui/seasonal-day-badge.tsx:248
+#: src/features/weather/ui/seasonal-day-badge.tsx:290
 msgid "Geminids Meteor Shower"
 msgstr "Geminidų meteorų lietus"
 
-#: src/features/settings/ui/settings.tsx:41
-msgid "General"
-msgstr "Bendras"
-
-#: src/features/weather/ui/weather-alert.tsx:342
+#: src/features/weather/ui/weather-alert.tsx:363
 msgid "Generally strong wind for the next {durationOfStrongWind} hours"
 msgstr "Paprastai stiprus vėjas kitas {durationOfStrongWind} valandas"
 
-#: src/features/weather/ui/weather-alert.tsx:348
+#: src/features/weather/ui/weather-alert.tsx:369
 msgid "Generally strong wind for the next 24 hours"
 msgstr "Paprastai stiprus vėjas kitas 24 valandas"
 
-#: src/features/weather/ui/weather-alert.tsx:351
+#: src/features/weather/ui/weather-alert.tsx:372
 msgid "Generally strong wind for the next hour"
 msgstr "Paprastai stiprus vėjas kitą valandą"
 
-#: src/features/weather/ui/weather-alert.tsx:334
+#: src/features/weather/ui/weather-alert.tsx:355
 msgid "Generally strong wind starting in {timeUntilStrongWind} hours"
 msgstr "Paprastai stiprus vėjas prasideda po {timeUntilStrongWind} valandų"
 
-#: src/features/weather/ui/weather-alert.tsx:332
+#: src/features/weather/ui/weather-alert.tsx:353
 msgid "Generally strong wind starting in 1 hour"
 msgstr "Paprastai stiprus vėjas prasideda po 1 valandos"
 
@@ -871,43 +841,12 @@ msgstr "Paprastai stiprus vėjas prasideda po 1 valandos"
 msgid "Good"
 msgstr "Gera"
 
-#: src/features/seasonal-events/definitions/autumn-equinox.tsx:89
-#: src/features/seasonal-events/definitions/black-hole.tsx:80
-#: src/features/seasonal-events/definitions/christmas.tsx:67
-#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:63
-#: src/features/seasonal-events/definitions/diwali.tsx:81
-#: src/features/seasonal-events/definitions/earth-day.tsx:79
-#: src/features/seasonal-events/definitions/easter.tsx:42
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:66
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:66
-#: src/features/seasonal-events/definitions/eta-aquariids.tsx:81
-#: src/features/seasonal-events/definitions/geminids.tsx:97
-#: src/features/seasonal-events/definitions/halloween.tsx:62
-#: src/features/seasonal-events/definitions/hanukkah.tsx:79
-#: src/features/seasonal-events/definitions/holi.tsx:80
-#: src/features/seasonal-events/definitions/leonids.tsx:98
-#: src/features/seasonal-events/definitions/lunar-new-year.tsx:80
-#: src/features/seasonal-events/definitions/lyrids.tsx:80
-#: src/features/seasonal-events/definitions/new-years-eve.tsx:41
-#: src/features/seasonal-events/definitions/new-years.tsx:48
-#: src/features/seasonal-events/definitions/orionids.tsx:81
-#: src/features/seasonal-events/definitions/perseids.tsx:98
-#: src/features/seasonal-events/definitions/quadrantids.tsx:97
-#: src/features/seasonal-events/definitions/spring-equinox.tsx:78
-#: src/features/seasonal-events/definitions/summer-solstice.tsx:79
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:89
-#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:76
-#: src/features/seasonal-events/definitions/valentines.tsx:62
-#: src/features/seasonal-events/definitions/winter-solstice.tsx:85
-msgid "Good to know"
-msgstr "Naudinga žinoti"
-
-#: src/features/integrations/ui/google-reconnect-notice.tsx:35
+#: src/features/integrations/ui/google-reconnect-notice.tsx:38
 msgid "Google Calendar is disconnected"
 msgstr "„Google“ kalendorius atjungtas"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:44
-#: src/features/settings/ui/sections/integrations-settings.tsx:198
+#: src/features/integrations/ui/google-reconnect-notice.tsx:47
+#: src/features/settings/ui/sections/integrations-settings.tsx:194
 msgid "Google Calendar now only works in Chrome."
 msgstr "„Google“ kalendorius dabar veikia tik naršyklėje „Chrome“."
 
@@ -915,25 +854,25 @@ msgstr "„Google“ kalendorius dabar veikia tik naršyklėje „Chrome“."
 msgid "Gust"
 msgstr "Gūsis"
 
-#: src/features/seasonal-events/definitions/eta-aquariids.tsx:68
+#: src/features/seasonal-events/definitions/eta-aquariids.tsx:49
 msgid "Halley’s Comet itself returns roughly every seventy-six years, but the stream of dust it leaves behind crosses Earth’s path each year."
 msgstr "Pati Halio kometa sugrįžta maždaug kas septyniasdešimt šešerius metus, tačiau jos paliekamas dulkių srautas kasmet kerta Žemės kelią."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:37
-#: src/features/weather/ui/seasonal-day-badge.tsx:249
+#: src/features/settings/ui/sections/seasonal-settings.tsx:48
+#: src/features/weather/ui/seasonal-day-badge.tsx:291
 msgid "Halloween"
 msgstr "Helovinas"
 
-#: src/features/seasonal-events/definitions/halloween.tsx:17
+#: src/features/seasonal-events/definitions/halloween.tsx:12
 msgid "Halloween is a night shaped by costumes, stories, and a playful sense of unease."
 msgstr "Helovinas — naktis, kurią formuoja kostiumai, istorijos ir žaismingas nejaukumas."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:38
-#: src/features/weather/ui/seasonal-day-badge.tsx:250
+#: src/features/settings/ui/sections/seasonal-settings.tsx:49
+#: src/features/weather/ui/seasonal-day-badge.tsx:292
 msgid "Hanukkah"
 msgstr "Chanuka"
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:35
+#: src/features/seasonal-events/definitions/hanukkah.tsx:30
 msgid "Hanukkah is a Jewish festival of lights, observed over eight nights."
 msgstr "Hanuka — žydų šviesų šventė, švenčiama aštuonias naktis."
 
@@ -941,7 +880,7 @@ msgstr "Hanuka — žydų šviesų šventė, švenčiama aštuonias naktis."
 msgid "Hazardous"
 msgstr "Pavojinga"
 
-#: src/features/seasonal-events/definitions/valentines.tsx:49
+#: src/features/seasonal-events/definitions/valentines.tsx:16
 msgid "Hearts, roses, and red ribbons became familiar symbols of devotion, warmth, and connection."
 msgstr "Širdys, rožės ir raudonos juostelės tapo pažįstamais atsidavimo, šilumos ir ryšio simboliais."
 
@@ -965,57 +904,28 @@ msgstr "stiprus sniego lietus"
 msgid "heavy snowfall"
 msgstr "stiprus sniegas"
 
-#: src/features/settings/ui/sections/developer-settings.tsx:66
+#: src/features/settings/ui/sections/developer-settings.tsx:63
 msgid "Hemisphere"
 msgstr "Pusrutulis"
 
-#: src/features/seasonal-events/definitions/lyrids.tsx:67
+#: src/features/seasonal-events/definitions/lyrids.tsx:49
 msgid "Historical Chinese records describe displays of Lyrid meteors more than two thousand six hundred years ago."
 msgstr "Kinų istoriniai šaltiniai aprašo Lyridų meteorų pasirodymus prieš daugiau nei du tūkstančius šešis šimtus metų."
 
-#: src/features/seasonal-events/definitions/perseids.tsx:75
+#: src/features/seasonal-events/definitions/perseids.tsx:49
 msgid "Historical records of the Perseids extend back nearly two thousand years, making them one of the longest observed meteor showers."
 msgstr "Istoriniai Perseidų stebėjimų įrašai siekia beveik du tūkstančius metų, todėl tai vienas ilgiausiai stebėtų meteorų lietų."
 
-#: src/features/seasonal-events/definitions/autumn-equinox.tsx:62
-#: src/features/seasonal-events/definitions/christmas.tsx:31
-#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:30
-#: src/features/seasonal-events/definitions/diwali.tsx:48
-#: src/features/seasonal-events/definitions/earth-day.tsx:47
-#: src/features/seasonal-events/definitions/easter.tsx:26
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:50
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:50
-#: src/features/seasonal-events/definitions/eta-aquariids.tsx:65
-#: src/features/seasonal-events/definitions/geminids.tsx:65
-#: src/features/seasonal-events/definitions/halloween.tsx:29
-#: src/features/seasonal-events/definitions/hanukkah.tsx:47
-#: src/features/seasonal-events/definitions/holi.tsx:48
-#: src/features/seasonal-events/definitions/leonids.tsx:65
-#: src/features/seasonal-events/definitions/lyrids.tsx:64
-#: src/features/seasonal-events/definitions/new-years-eve.tsx:24
-#: src/features/seasonal-events/definitions/new-years.tsx:31
-#: src/features/seasonal-events/definitions/orionids.tsx:65
-#: src/features/seasonal-events/definitions/perseids.tsx:65
-#: src/features/seasonal-events/definitions/quadrantids.tsx:65
-#: src/features/seasonal-events/definitions/spring-equinox.tsx:62
-#: src/features/seasonal-events/definitions/summer-solstice.tsx:62
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:56
-#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:44
-#: src/features/seasonal-events/definitions/valentines.tsx:30
-#: src/features/seasonal-events/definitions/winter-solstice.tsx:68
-msgid "History and meaning"
-msgstr "Istorija ir prasmė"
-
-#: src/features/settings/ui/sections/seasonal-settings.tsx:39
-#: src/features/weather/ui/seasonal-day-badge.tsx:251
+#: src/features/settings/ui/sections/seasonal-settings.tsx:50
+#: src/features/weather/ui/seasonal-day-badge.tsx:293
 msgid "Holi"
 msgstr "Holi"
 
-#: src/features/seasonal-events/definitions/holi.tsx:35
+#: src/features/seasonal-events/definitions/holi.tsx:30
 msgid "Holi is a joyful festival of colour, celebrated with laughter, music, and shared community."
 msgstr "Holi — džiaugsminga spalvų šventė, švenčiama su juoku, muzika ir bendryste."
 
-#: src/features/seasonal-events/definitions/lunar-new-year.tsx:57
+#: src/features/seasonal-events/definitions/lunar-new-year.tsx:32
 msgid "Homes are carefully cleaned and decorated to clear away old luck and welcome prosperity for the year ahead."
 msgstr "Namai kruopščiai valomi ir puošiami, kad būtų „nušluota“ sena sėkmė ir pasitikta gerovė ateinantiems metams."
 
@@ -1027,32 +937,27 @@ msgstr "Drėgnas oras ir tiesioginė saulės šviesa dabar verčia jaustis šil�
 msgid "Humid air is making it feel warmer than the measured temperature right now."
 msgstr "Drėgnas oras dabar verčia jaustis šilčiau, nei rodo išmatuota temperatūra."
 
-#: src/features/settings/ui/sections/weather-settings.tsx:88
+#: src/features/settings/ui/sections/weather-settings.tsx:78
 msgid "Identifier"
 msgstr "Identifikatorius"
 
-#: src/features/settings/ui/initialisation.tsx:207
-msgid "If your browser prompts you for location permissions, please select \"allow\"."
-msgstr "Jei jūsų naršyklė prašo jūsų vietos leidimų, pasirinkite \"leisti\"."
+#: src/features/settings/ui/initialisation.tsx:243
+msgid "If your browser asks, choose Allow"
+msgstr "Jei naršyklė paklaus, pasirinkite \"Leisti\""
 
-#: src/features/settings/ui/initialisation.tsx:63
-#: src/features/settings/ui/sections/general-settings.tsx:46
-msgid "Imperial (mph, in)"
-msgstr "Imperinė (mph, in)"
-
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:76
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:37
 msgid "In many communities, everyone wears new clothes, children receive money or gifts, and doors stay open all day for visitors."
 msgstr "Daugelyje bendruomenių visi dėvi naujus drabužius, vaikai gauna pinigų ar dovanų, o durys visą dieną lieka atviros lankytojams."
 
-#: src/features/seasonal-events/definitions/autumn-equinox.tsx:81
+#: src/features/seasonal-events/definitions/autumn-equinox.tsx:53
 msgid "In many traditions, the equinox is not only about what has been gathered, but about what lies ahead — a pause to take stock before the quieter months arrive."
 msgstr "Daugelyje tradicijų lygiadienis yra ne tik apie tai, kas surinkta, bet ir apie tai, kas laukia — pauzė įvertinti situaciją prieš ateinant ramesniems mėnesiams."
 
-#: src/features/seasonal-events/definitions/leonids.tsx:101
+#: src/features/seasonal-events/definitions/leonids.tsx:53
 msgid "In most years, the Leonids produce only 10–15 meteors per hour. But during the 1966 storm, observers reported rates of thousands per minute — so many that some people thought the world was ending."
 msgstr "Daugelyje metų Liūto meteorų liūtis sukuria tik 10–15 meteorų per valandą. Tačiau per 1966 m. audrą stebėtojai pranešė apie tūkstančius per minutę – tiek daug, kad kai kurie manė, jog ateina pasaulio pabaiga."
 
-#: src/features/seasonal-events/definitions/new-years-eve.tsx:34
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:14
 msgid "In Spain, people eat twelve grapes at midnight, one for each chime of the clock. In Japan, temple bells ring 108 times."
 msgstr "Ispanijoje vidurnaktį suvalgoma dvylika vynuogių, po vieną su kiekvienu laikrodžio dūžiu. Japonijoje šventyklų varpai skamba 108 kartus."
 
@@ -1060,129 +965,119 @@ msgstr "Ispanijoje vidurnaktį suvalgoma dvylika vynuogių, po vieną su kiekvie
 msgid "Ink in water"
 msgstr "Rašalas vandenyje"
 
-#: src/features/settings/ui/settings.tsx:56
-msgid "Integrations"
-msgstr "Integracijos"
-
+#: src/shared/ui/input.tsx:147
 #: src/shared/ui/input.tsx:199
-#: src/shared/ui/input.tsx:268
 msgid "Invalid value. Settings will not save until this is valid."
 msgstr "Neteisinga reikšmė. Nustatymai nebus išsaugoti, kol tai nebus tinkama."
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:73
+#: src/features/seasonal-events/definitions/black-hole.tsx:34
 msgid "It also opened a new era of black-hole imaging, with continued work on sharper reconstructions and time-varying dynamics."
 msgstr "Tai taip pat atvėrė naują juodųjų skylių vaizdavimo erą, tęsiant darbą ties ryškresnėmis rekonstrukcijomis ir laike kintančia dinamika."
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:43
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:33
 msgid "It begins with the sighting of the new moon, followed by a special morning prayer."
 msgstr "Viskas prasideda pasirodžius jaunam mėnuliui, po kurio vyksta speciali rytinė malda."
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:43
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:33
 msgid "It centres on devotion, sacrifice, and the responsibility of generosity toward others."
 msgstr "Šventė sutelkta į atsidavimą, auką ir dosnumo kitiems atsakomybę."
 
-#: src/features/seasonal-events/definitions/autumn-equinox.tsx:71
+#: src/features/seasonal-events/definitions/autumn-equinox.tsx:52
 msgid "It has often been observed alongside lunar cycles, communal feasts, and rituals honouring both abundance and change."
 msgstr "Ji dažnai buvo stebima kartu su Mėnulio ciklais, bendruomeniniais vaišių susibūrimais ir ritualais, pagerbiančiais ir gausą, ir kaitą."
 
-#: src/features/seasonal-events/definitions/earth-day.tsx:56
+#: src/features/seasonal-events/definitions/earth-day.tsx:32
 msgid "It has since become a global observance, often drawing attention to local ecosystems, conservation efforts, and environmental challenges."
 msgstr "Nuo tada ji tapo pasauliniu minėjimu, dažnai atkreipiančiu dėmesį į vietines ekosistemas, gamtosaugos pastangas ir aplinkos iššūkius."
 
-#: src/features/seasonal-events/definitions/halloween.tsx:23
+#: src/features/seasonal-events/definitions/halloween.tsx:13
 msgid "It invites friendly fear, shared laughter, and a little mischief."
 msgstr "Ji kviečia į draugišką baimę, bendrą juoką ir šiek tiek išdaigų."
 
-#: src/features/seasonal-events/definitions/easter.tsx:19
+#: src/features/seasonal-events/definitions/easter.tsx:9
 msgid "It is a movable feast, its date determined by the cycle of the moon and the arrival of spring in the northern hemisphere."
 msgstr "Tai kilnojama šventė: jos data nustatoma pagal Mėnulio ciklą ir pavasario atėjimą šiaurės pusrutulyje."
 
-#: src/features/seasonal-events/definitions/holi.tsx:41
+#: src/features/seasonal-events/definitions/holi.tsx:31
 msgid "It is closely associated with the arrival of spring in much of the world where the tradition first formed."
 msgstr "Ji glaudžiai siejama su pavasario atėjimu daugelyje regionų, kuriuose ši tradicija susiformavo."
 
-#: src/features/seasonal-events/definitions/lunar-new-year.tsx:40
+#: src/features/seasonal-events/definitions/lunar-new-year.tsx:30
 msgid "It is marked by family reunions, travel, and the renewal of long-held bonds."
 msgstr "Tai pažymima šeimos susitikimais, kelionėmis ir senų ryšių atnaujinimu."
 
-#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:40
+#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:15
 msgid "It is observed across November 1 and 2, with the first day often honouring children and the second devoted to adults."
 msgstr "Ji minima lapkričio 1 ir 2 dienomis: pirmoji dažnai skiriama vaikams, o antroji — suaugusiesiems."
 
-#: src/features/seasonal-events/definitions/christmas.tsx:24
+#: src/features/seasonal-events/definitions/christmas.tsx:13
 msgid "It is observed around the world in both deeply religious and entirely secular ways, often blending the two."
 msgstr "Ji švenčiama visame pasaulyje ir giliai religiniu, ir visiškai pasaulietiniu būdu, dažnai derinant abu."
 
-#: src/features/seasonal-events/definitions/diwali.tsx:41
+#: src/features/seasonal-events/definitions/diwali.tsx:31
 msgid "It is observed by millions across India and by communities around the world."
 msgstr "Ją mini milijonai Indijoje ir bendruomenės visame pasaulyje."
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:40
+#: src/features/seasonal-events/definitions/black-hole.tsx:30
 msgid "It represents a major milestone in astronomy, combining global cooperation, radio interferometry, and years of data processing."
 msgstr "Tai reiškia svarbų astronomijos pasiekimą, sujungiantį globalų bendradarbiavimą, radijo interferometriją ir daugiamečio duomenų apdorojimo rezultatus."
 
-#: src/features/seasonal-events/definitions/winter-solstice.tsx:61
+#: src/features/seasonal-events/definitions/winter-solstice.tsx:51
 msgid "It signals the beginning of winter in the northern hemisphere and the start of summer in the southern hemisphere."
 msgstr "Ji žymi žiemos pradžią šiaurės pusrutulyje ir vasaros pradžią pietų pusrutulyje."
 
-#: src/features/seasonal-events/definitions/earth-day.tsx:40
+#: src/features/seasonal-events/definitions/earth-day.tsx:30
 msgid "It stands as both a celebration of the natural world and a call to responsible action."
 msgstr "Tai ir gamtos pasaulio šventė, ir kvietimas atsakingai veikti."
 
-#: src/features/seasonal-events/definitions/valentines.tsx:23
+#: src/features/seasonal-events/definitions/valentines.tsx:13
 msgid "It's often less about grand gestures and more about letting someone know they're on your mind."
 msgstr "Dažnai tai mažiau susiję su didingais gestais ir labiau – su tuo, kad praneši žmogui, jog galvoji apie jį."
 
-#: src/features/seasonal-events/definitions/halloween.tsx:65
+#: src/features/seasonal-events/definitions/halloween.tsx:18
 msgid "Jack-o'-lanterns were originally carved from turnips in Ireland and Scotland — the pumpkin version is a North American adaptation, chosen because pumpkins were bigger and easier to hollow out."
 msgstr "Žibintai iš moliūgų iš pradžių buvo drožiami iš ropių Airijoje ir Škotijoje – moliūgo versija yra Šiaurės Amerikos adaptacija, pasirinkta dėl to, kad moliūgai buvo didesni ir lengviau ištuštinami."
 
-#: src/features/weather/ui/tile.tsx:83
+#: src/features/weather/ui/tile.tsx:84
 msgid "January"
 msgstr "Sausis"
 
-#: src/features/weather/ui/tile.tsx:89
+#: src/features/weather/ui/tile.tsx:90
 msgid "July"
 msgstr "Liepa"
 
-#: src/features/weather/ui/tile.tsx:88
+#: src/features/weather/ui/tile.tsx:89
 msgid "June"
 msgstr "Birželis"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:104
+#: src/features/settings/ui/sections/daily-art-settings.tsx:112
 msgid "Keep the daily art"
 msgstr "Palikti dienos meną"
 
-#: src/features/settings/ui/initialisation.tsx:213
-#: src/features/settings/ui/sections/general-settings.tsx:158
+#: src/features/settings/ui/initialisation.tsx:196
+#: src/features/settings/ui/sections/about-settings.tsx:48
 msgid "Language"
 msgstr "Kalba"
 
-#: src/features/settings/ui/sections/weather-settings.tsx:45
+#: src/features/settings/ui/sections/weather-settings.tsx:42
 msgid "Latitude"
 msgstr "Platuma"
 
-#: src/features/settings/ui/sections/general-settings.tsx:96
+#: src/features/settings/ui/sections/appearance-settings.tsx:50
+#: src/features/settings/ui/sections/layout-picker.tsx:34
 msgid "Layout"
 msgstr "Išdėstymas"
 
-#: src/features/settings/ui/review-prompt.tsx:45
+#: src/features/settings/ui/review-prompt.tsx:48
+#: src/features/settings/ui/sections/about-settings.tsx:64
 msgid "Leave a review"
 msgstr "Palikite atsiliepimą"
 
-#: src/features/settings/ui/sections/about-settings.tsx:82
-msgid "Legal"
-msgstr "Teisinis"
-
-#: src/features/seasonal-events/definitions/lunar-new-year.tsx:47
-msgid "Legends and customs"
-msgstr "Legendos ir papročiai"
-
-#: src/features/settings/ui/sections/seasonal-settings.tsx:40
+#: src/features/settings/ui/sections/seasonal-settings.tsx:51
 msgid "Leonids meteor shower"
 msgstr "Leonidų meteorų lietus"
 
-#: src/features/weather/ui/seasonal-day-badge.tsx:252
+#: src/features/weather/ui/seasonal-day-badge.tsx:294
 msgid "Leonids Meteor Shower"
 msgstr "Leonidų meteorų lietus"
 
@@ -1198,11 +1093,11 @@ msgstr "lengva šlapdriba"
 msgid "light freezing rain"
 msgstr "lengvas įšaldymas lietus"
 
-#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:63
+#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:30
 msgid "Light shifts to a silvery tone, shadows sharpen, and temperatures may drop noticeably within minutes."
 msgstr "Šviesa tampa sidabriška, šešėliai paaštrėja, o temperatūra per kelias minutes gali pastebimai nukristi."
 
-#: src/features/weather/ui/weather-alert.tsx:199
+#: src/features/weather/ui/weather-alert.tsx:220
 msgid "Live data is temporarily unavailable. Showing your last saved forecast instead."
 msgstr "Tiesioginiai duomenys laikinai nepasiekiami. Vietoje jų rodoma paskutinė išsaugota prognozė."
 
@@ -1214,17 +1109,13 @@ msgstr "Vietinis žemėlapis"
 msgid "Local viewing guidance appears near this shower’s usual peak."
 msgstr "Vietinės stebėjimo rekomendacijos rodomos artėjant įprastam šio srauto maksimumui."
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:281
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:251
 msgid "Local viewing guidance isn’t available for this location. Check that your selected weather location is correct."
 msgstr "Šiai vietovei stebėjimo rekomendacijų nėra. Patikrinkite, ar pasirinkote tinkamą orų prognozės vietą."
 
-#: src/features/settings/ui/sections/general-settings.tsx:155
-msgid "Locale"
-msgstr "Lokalė"
-
 #: src/features/location/ui/identified-location-indicator.tsx:71
-#: src/features/location/ui/identified-location-indicator.tsx:115
-#: src/features/settings/ui/sections/weather-settings.tsx:42
+#: src/features/location/ui/identified-location-indicator.tsx:116
+#: src/features/settings/ui/sections/weather-settings.tsx:39
 msgid "Location"
 msgstr "Vieta"
 
@@ -1232,27 +1123,27 @@ msgstr "Vieta"
 msgid "Location name unavailable"
 msgstr "Vietos pavadinimas nepasiekiamas"
 
-#: src/features/settings/ui/sections/weather-settings.tsx:54
+#: src/features/settings/ui/sections/weather-settings.tsx:51
 msgid "Longitude"
 msgstr "Ilguma"
 
-#: src/features/weather/ui/weather-alert.tsx:423
+#: src/features/weather/ui/weather-alert.tsx:444
 msgid "Low visibility for the next {durationOfLowVisibility} hours"
 msgstr "Prastas matomumas ateinančias {durationOfLowVisibility} valandas"
 
-#: src/features/weather/ui/weather-alert.tsx:432
+#: src/features/weather/ui/weather-alert.tsx:453
 msgid "Low visibility for the next 24 hours"
 msgstr "Prastas matomumas ateinančias 24 valandų"
 
-#: src/features/weather/ui/weather-alert.tsx:435
+#: src/features/weather/ui/weather-alert.tsx:456
 msgid "Low visibility for the next hour"
 msgstr "Prastas matomumas kitą valandą"
 
-#: src/features/weather/ui/weather-alert.tsx:412
+#: src/features/weather/ui/weather-alert.tsx:433
 msgid "Low visibility starting in {timeUntilLowVisibility} hours"
 msgstr "Prastas matomumas po {timeUntilLowVisibility} valandų"
 
-#: src/features/weather/ui/weather-alert.tsx:410
+#: src/features/weather/ui/weather-alert.tsx:431
 msgid "Low visibility starting in 1 hour"
 msgstr "Prastas matomumas po 1 valandos"
 
@@ -1260,20 +1151,20 @@ msgstr "Prastas matomumas po 1 valandos"
 msgid "Lowest visibility"
 msgstr "Mažiausias matomumas"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:41
-#: src/features/weather/ui/seasonal-day-badge.tsx:253
+#: src/features/settings/ui/sections/seasonal-settings.tsx:52
+#: src/features/weather/ui/seasonal-day-badge.tsx:295
 msgid "Lunar New Year"
 msgstr "Mėnulio Naujieji metai"
 
-#: src/features/seasonal-events/definitions/lunar-new-year.tsx:34
+#: src/features/seasonal-events/definitions/lunar-new-year.tsx:29
 msgid "Lunar New Year begins with the first new moon of the lunar calendar and unfolds across a festival season lasting up to fifteen days."
 msgstr "Mėnulio Naujieji metai prasideda pirmąja Mėnulio kalendoriaus jaunatimi ir tęsiasi iki penkiolikos dienų trunkančiu švenčių sezonu."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:42
+#: src/features/settings/ui/sections/seasonal-settings.tsx:53
 msgid "Lyrids meteor shower"
 msgstr "Lyridų meteorų lietus"
 
-#: src/features/weather/ui/seasonal-day-badge.tsx:254
+#: src/features/weather/ui/seasonal-day-badge.tsx:296
 msgid "Lyrids Meteor Shower"
 msgstr "Lyridų meteorų lietus"
 
@@ -1294,28 +1185,27 @@ msgstr "Žemėlapis"
 msgid "Map data unavailable"
 msgstr "Žemėlapio duomenys nepasiekiami"
 
-#: src/features/weather/ui/tile.tsx:85
+#: src/features/weather/ui/tile.tsx:86
 msgid "March"
 msgstr "Kovas"
 
-#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:50
+#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:16
 msgid "Marigolds, papel picado, sugar skulls, candles, and favourite foods form a visual language of welcome and connection."
 msgstr "Medetkos, papel picado, cukrinės kaukolės, žvakės ir mėgstami patiekalai sudaro vizualią pasitikimo ir ryšio kalbą."
 
-#: src/features/weather/ui/tile.tsx:87
+#: src/features/weather/ui/tile.tsx:88
 msgid "May"
 msgstr "Gegužė"
 
-#: src/features/seasonal-events/definitions/autumn-equinox.tsx:99
+#: src/features/seasonal-events/definitions/autumn-equinox.tsx:55
 msgid "Meanwhile, billions of birds are mid-migration, navigating by stars, magnetic fields, and landmarks passed down through generations."
 msgstr "Tuo metu milijardai paukščių yra migracijos viduryje, orientuojasi pagal žvaigždes, magnetinius laukus ir iš kartos į kartą perduodamus orientyrus."
 
-#: src/features/settings/ui/initialisation.tsx:59
-#: src/features/settings/ui/sections/general-settings.tsx:42
-msgid "Metric (km/h, mm)"
-msgstr "Metrinė (km/h, mm)"
+#: src/features/weather/ui/seasonal-day-badge.tsx:220
+msgid "Meteors can cross any part of the sky. Look roughly halfway up, away from the Moon, with a wide, open view."
+msgstr "Meteorai gali skrieti bet kurioje dangaus dalyje. Žiūrėkite maždaug į vidurį tarp horizonto ir zenito, toliau nuo Mėnulio, kur platus ir atviras vaizdas."
 
-#: src/features/seasonal-events/definitions/new-years-eve.tsx:44
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:15
 msgid "Midnight reaches Kiribati’s Line Islands first. American Samoa waits another 25 hours."
 msgstr "Vidurnaktis pirmiausia ateina į Kiribačio Laino salas. Amerikos Samoa laukia dar 25 valandas."
 
@@ -1343,23 +1233,27 @@ msgstr "vidutinis sniegas"
 msgid "Mon {hour}"
 msgstr "Pr {hour}"
 
-#: src/features/weather/ui/tile.tsx:74
+#: src/features/weather/ui/tile.tsx:75
 msgid "Monday"
 msgstr "Pirmadienis"
 
-#: src/features/seasonal-events/definitions/winter-solstice.tsx:78
+#: src/features/seasonal-events/definitions/winter-solstice.tsx:53
 msgid "Monuments and ancient sites around the world are aligned to mark the solstice and the return of the Sun’s path."
 msgstr "Pasaulyje yra paminklų ir senovinių vietų, išrikiuotų taip, kad žymėtų saulėgrįžą ir Saulės kelio sugrįžimą."
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:173
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:149
 msgid "Moonlight"
 msgstr "Mėnulio šviesa"
 
-#: src/features/seasonal-events/definitions/earth-day.tsx:88
+#: src/features/settings/ui/sections/weather-settings.tsx:70
+msgid "More days"
+msgstr "Daugiau dienų"
+
+#: src/features/seasonal-events/definitions/earth-day.tsx:36
 msgid "Most environmental gains start small and local: a restored wetland, a cleaner stretch of river, a species given just enough room to recover."
 msgstr "Dauguma aplinkosaugos laimėjimų prasideda mažai ir vietiškai: atgaivintas pelkynas, švariesnis upės ruožas, rūšis, kuriai suteikta pakankamai erdvės atsikurti."
 
-#: src/features/seasonal-events/definitions/leonids.tsx:58
+#: src/features/seasonal-events/definitions/leonids.tsx:48
 msgid "Most years the display is modest, but the shower is famous for its capacity to produce rare and spectacular surprises."
 msgstr "Dažniausiai pasirodymas būna kuklus, tačiau šis lietus garsėja gebėjimu kartais pateikti retų ir įspūdingų staigmenų."
 
@@ -1367,31 +1261,35 @@ msgstr "Dažniausiai pasirodymas būna kuklus, tačiau šis lietus garsėja geb�
 msgid "Nebula"
 msgstr "Ūkas"
 
-#: src/features/settings/ui/review-prompt.tsx:56
+#: src/features/settings/ui/review-prompt.tsx:59
 msgid "Never show this again"
 msgstr "Daugiau niekada nerodyti"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:43
-#: src/features/weather/ui/seasonal-day-badge.tsx:255
+#: src/features/settings/ui/sections/seasonal-settings.tsx:54
+#: src/features/weather/ui/seasonal-day-badge.tsx:297
 msgid "New Year's Day"
 msgstr "Naujųjų metų diena"
 
-#: src/features/seasonal-events/definitions/new-years.tsx:17
+#: src/features/seasonal-events/definitions/new-years.tsx:12
 msgid "New Year’s Day serves as the calendar’s reset, marked by the first sunrise of the year and a shared moment of looking forward."
 msgstr "Naujųjų metų diena yra kalendoriaus „nulis“, pažymimas pirmuoju metų saulėtekiu ir bendru žvilgsniu į priekį."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:44
-#: src/features/weather/ui/seasonal-day-badge.tsx:256
+#: src/features/settings/ui/sections/seasonal-settings.tsx:55
+#: src/features/weather/ui/seasonal-day-badge.tsx:298
 msgid "New Year's Eve"
 msgstr "Naujųjų metų išvakarės"
 
-#: src/features/seasonal-events/definitions/new-years-eve.tsx:17
+#: src/features/seasonal-events/definitions/new-years-eve.tsx:12
 msgid "New Year’s Eve is the last evening of the calendar year, spent waiting for midnight with friends, family, or a good view of the sky."
 msgstr "Naujųjų metų išvakarės – paskutinis kalendorinių metų vakaras, kai vidurnakčio laukiama su draugais, šeima arba gražiu dangaus vaizdu."
 
-#: src/features/seasonal-events/definitions/winter-solstice.tsx:95
+#: src/features/seasonal-events/definitions/winter-solstice.tsx:55
 msgid "Newgrange, a 5,000-year-old passage tomb in Ireland, was built so precisely that sunlight floods its inner chamber for just seventeen minutes around the winter solstice each year."
 msgstr "Newgrange, 5 000 metų senumo koridorinė kapavietė Airijoje, buvo pastatyta taip tiksliai, kad kasmet per žiemos saulėgrąžą saulės šviesa apšviečia vidinę kamerą tik septyniolika minučių."
+
+#: src/shared/ui/seasonal-event-modal.tsx:146
+msgid "Next"
+msgstr "Kitas"
 
 #: src/features/weather/ui/details/air-quality-detail.tsx:67
 #: src/features/weather/ui/details/conditions-detail.tsx:57
@@ -1414,7 +1312,7 @@ msgstr "Kitas saulėtekis"
 msgid "Next sunset"
 msgstr "Kitas saulėlydis"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:147
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:136
 msgid "Night of {nightLabel}"
 msgstr "Naktis: {nightLabel}"
 
@@ -1426,7 +1324,7 @@ msgstr "Matuojamų kritulių nesitikima"
 msgid "No precipitation expected"
 msgstr "Kritulių nesitikima"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:264
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:234
 msgid "No useful local viewing window was found for this night."
 msgstr "Šią naktį šioje vietovėje tinkamo laiko stebėti meteorus nerasta."
 
@@ -1438,11 +1336,15 @@ msgstr "Nėra"
 msgid "Northern"
 msgstr "Šiaurės"
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:60
+#: src/features/settings/ui/settings-home.tsx:184
+msgid "Not connected"
+msgstr "Neprijungta"
+
+#: src/features/integrations/ui/google-reconnect-notice.tsx:63
 msgid "Not now"
 msgstr "Ne dabar"
 
-#: src/features/weather/ui/tile.tsx:93
+#: src/features/weather/ui/tile.tsx:94
 msgid "November"
 msgstr "Lapkritis"
 
@@ -1450,27 +1352,31 @@ msgstr "Lapkritis"
 msgid "Now"
 msgstr "Dabar"
 
-#: src/features/settings/ui/sections/weather-settings.tsx:76
+#: src/features/settings/ui/sections/weather-settings.tsx:71
 msgid "Number of days to forecast"
 msgstr "Prognozuojamų dienų skaičius"
 
-#: src/features/weather/ui/tile.tsx:92
+#: src/features/weather/ui/tile.tsx:93
 msgid "October"
 msgstr "Spalis"
 
-#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:56
+#: src/features/settings/ui/settings-home.tsx:160
+msgid "Off"
+msgstr "Išjungta"
+
+#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:17
 msgid "Ofrendas commonly include water, salt, and cherished photographs, creating a space where memory feels both intimate and shared."
 msgstr "Ofrendas dažnai apima vandenį, druską ir brangias nuotraukas, sukurdamos erdvę, kurioje atmintis atrodo ir artima, ir bendra."
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:90
+#: src/features/settings/ui/sections/daily-art-settings.tsx:98
 msgid "On seasonal dates"
 msgstr "Sezoninėmis dienomis"
 
-#: src/features/seasonal-events/definitions/holi.tsx:73
+#: src/features/seasonal-events/definitions/holi.tsx:35
 msgid "On the following day, coloured powders fill the air as people cross social boundaries in a shared expression of joy."
 msgstr "Kitą dieną spalvoti milteliai užpildo orą, o žmonės peržengia socialines ribas bendrame džiaugsmo pliūpsnyje."
 
-#: src/features/seasonal-events/definitions/summer-solstice.tsx:82
+#: src/features/seasonal-events/definitions/summer-solstice.tsx:53
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "Ilgiausioje dienoje sutemos tęsiasi valandas, o visiška tamsa gali taip ir neateiti."
 
@@ -1478,32 +1384,31 @@ msgstr "Ilgiausioje dienoje sutemos tęsiasi valandas, o visiška tamsa gali tai
 msgid "Open in calendar"
 msgstr "Atidaryti kalendoriuje"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:45
+#: src/features/settings/ui/sections/seasonal-settings.tsx:56
 msgid "Orionids meteor shower"
 msgstr "Orionidų meteorų lietus"
 
-#: src/features/weather/ui/seasonal-day-badge.tsx:257
+#: src/features/weather/ui/seasonal-day-badge.tsx:299
 msgid "Orionids Meteor Shower"
 msgstr "Orionidų meteorų lietus"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:107
+#: src/features/settings/ui/sections/seasonal-settings.tsx:118
 msgid "Other holidays"
 msgstr "Kitos šventės"
 
-#: src/features/seasonal-events/definitions/diwali.tsx:57
+#: src/features/seasonal-events/definitions/diwali.tsx:33
 msgid "Other traditions honour Lakshmi, the goddess of prosperity and fortune, while Jain and Sikh communities observe Diwali through their own sacred histories."
 msgstr "Kitos tradicijos pagerbia Lakšmę, gerovės ir sėkmės deivę, o džainų ir sikhų bendruomenės Diwali mini per savo šventąsias istorijas."
 
-#: src/features/settings/ui/initialisation.tsx:232
-#: src/features/settings/ui/sections/general-settings.tsx:179
+#: src/features/settings/ui/unit-fields.tsx:23
 msgid "Other units"
 msgstr "Kiti vienetai"
 
-#: src/features/seasonal-events/definitions/new-years.tsx:41
+#: src/features/seasonal-events/definitions/new-years.tsx:15
 msgid "Over centuries of calendar reform, January 1 gradually became established as the start of the year for much of the world."
 msgstr "Per šimtmečius vykusias kalendoriaus reformas sausio 1-oji pamažu tapo metų pradžia didžiajai pasaulio daliai."
 
-#: src/features/seasonal-events/definitions/halloween.tsx:39
+#: src/features/seasonal-events/definitions/halloween.tsx:15
 msgid "Over time it evolved into a community tradition of visiting, disguises, and shared treats."
 msgstr "Laikui bėgant tai virto bendruomenine tradicija lankytis vieniems pas kitus, persirenginėti ir dalytis vaišėmis."
 
@@ -1511,40 +1416,10 @@ msgstr "Laikui bėgant tai virto bendruomenine tradicija lankytis vieniems pas k
 msgid "overcast"
 msgstr "apsiniaukę"
 
-#: src/features/settings/ui/sections/developer-settings.tsx:50
+#: src/features/settings/ui/sections/developer-settings.tsx:48
+#: src/features/settings/ui/settings-home.tsx:50
 msgid "Overrides"
 msgstr "Perrašymai"
-
-#: src/features/seasonal-events/definitions/autumn-equinox.tsx:52
-#: src/features/seasonal-events/definitions/black-hole.tsx:31
-#: src/features/seasonal-events/definitions/christmas.tsx:14
-#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:14
-#: src/features/seasonal-events/definitions/diwali.tsx:32
-#: src/features/seasonal-events/definitions/earth-day.tsx:31
-#: src/features/seasonal-events/definitions/easter.tsx:10
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:34
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:34
-#: src/features/seasonal-events/definitions/eta-aquariids.tsx:49
-#: src/features/seasonal-events/definitions/geminids.tsx:49
-#: src/features/seasonal-events/definitions/halloween.tsx:14
-#: src/features/seasonal-events/definitions/hanukkah.tsx:32
-#: src/features/seasonal-events/definitions/holi.tsx:32
-#: src/features/seasonal-events/definitions/leonids.tsx:49
-#: src/features/seasonal-events/definitions/lunar-new-year.tsx:31
-#: src/features/seasonal-events/definitions/lyrids.tsx:49
-#: src/features/seasonal-events/definitions/new-years-eve.tsx:14
-#: src/features/seasonal-events/definitions/new-years.tsx:14
-#: src/features/seasonal-events/definitions/orionids.tsx:49
-#: src/features/seasonal-events/definitions/perseids.tsx:48
-#: src/features/seasonal-events/definitions/quadrantids.tsx:49
-#: src/features/seasonal-events/definitions/spring-equinox.tsx:52
-#: src/features/seasonal-events/definitions/summer-solstice.tsx:52
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:40
-#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:28
-#: src/features/seasonal-events/definitions/valentines.tsx:14
-#: src/features/seasonal-events/definitions/winter-solstice.tsx:52
-msgid "Overview"
-msgstr "Apžvalga"
 
 #: src/features/weather/ui/weather-descriptions.tsx:53
 msgid "partly cloudy"
@@ -1575,23 +1450,23 @@ msgstr "Didžiausias UV"
 msgid "Peak wind"
 msgstr "Stipriausias vėjas"
 
-#: src/features/settings/ui/sections/weather-settings.tsx:66
+#: src/features/settings/ui/sections/weather-settings.tsx:63
 msgid "Periodically update location automatically"
 msgstr "Automatiškai periodiškai atnaujinti vietą"
 
-#: src/features/seasonal-events/definitions/perseids.tsx:101
+#: src/features/seasonal-events/definitions/perseids.tsx:52
 msgid "Perseid meteors enter the atmosphere at roughly 60 km/s — fast enough that the larger ones compress the air ahead of them into a bright, explosive fireball."
 msgstr "Persėjų meteorų liūties meteorai į atmosferą įsiveržia maždaug 60 km/s greičiu – pakankamai greitai, kad didesni suspaudžia prieš juos esantį orą į ryškų, sprogstantį ugnies rutulį."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:46
+#: src/features/settings/ui/sections/seasonal-settings.tsx:57
 msgid "Perseids meteor shower"
 msgstr "Perseidų meteorų lietus"
 
-#: src/features/weather/ui/seasonal-day-badge.tsx:258
+#: src/features/weather/ui/seasonal-day-badge.tsx:300
 msgid "Perseids Meteor Shower"
 msgstr "Perseidų meteorų lietus"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:59
+#: src/features/settings/ui/sections/integrations-settings.tsx:58
 msgid "Personal"
 msgstr "Asmeniniai"
 
@@ -1622,45 +1497,50 @@ msgstr "Kritulių tikimybė"
 msgid "Precipitation includes rain and snow."
 msgstr "Krituliai apima lietų ir sniegą."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:47
+#: src/shared/ui/seasonal-event-modal.tsx:131
+msgid "Previous"
+msgstr "Ankstesnis"
+
+#: src/features/settings/ui/sections/about-settings.tsx:73
+msgid "Privacy policy"
+msgstr "Privatumo politika"
+
+#: src/features/settings/ui/sections/seasonal-settings.tsx:58
 msgid "Quadrantids meteor shower"
 msgstr "Kvadrantidų meteorų lietus"
 
-#: src/features/weather/ui/seasonal-day-badge.tsx:259
+#: src/features/weather/ui/seasonal-day-badge.tsx:301
 msgid "Quadrantids Meteor Shower"
 msgstr "Kvadrantidų meteorų lietus"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:166
-msgid "Radiant position"
-msgstr "Radianto padėtis"
-
-#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:23
+#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:13
 msgid "Rather than a solemn farewell, it treats remembrance as something vibrant, communal, and alive."
 msgstr "Vietoje liūdno atsisveikinimo ji traktuoja prisiminimą kaip gyvą, bendruomenišką ir spalvingą dalyką."
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:80
-#: src/features/settings/ui/sections/integrations-settings.tsx:149
+#: src/features/integrations/ui/google-reconnect-notice.tsx:83
+#: src/features/settings/ui/sections/integrations-settings.tsx:146
 msgid "Reconnect"
 msgstr "Prijungti iš naujo"
 
-#: src/features/seasonal-events/definitions/lunar-new-year.tsx:67
+#: src/features/seasonal-events/definitions/lunar-new-year.tsx:33
 msgid "Red envelopes, tangerines, and calligraphy couplets express wishes for abundance, happiness, and fresh beginnings."
 msgstr "Raudoni vokai, mandarinai ir kaligrafijos poros išreiškia linkėjimus gausai, laimei ir naujoms pradžioms."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:96
+#: src/features/settings/ui/sections/seasonal-settings.tsx:107
 msgid "Religious & cultural"
 msgstr "Religiniai ir kultūriniai"
 
 #: src/app/bug/page.tsx:58
+#: src/features/settings/ui/sections/about-settings.tsx:70
 msgid "Report a bug"
 msgstr "Pranešti apie klaidą"
 
-#: src/pages/demo.tsx:351
-#: src/pages/demo.tsx:365
+#: src/pages/demo.tsx:354
+#: src/pages/demo.tsx:371
 msgid "Retry"
 msgstr "Bandyti dar kartą"
 
-#: src/features/settings/ui/sections/about-settings.tsx:22
+#: src/features/settings/ui/sections/about-settings.tsx:36
 msgid "Reverse geocoding by OpenStreetMap contributors"
 msgstr "Atvirkštinis geokodavimas, atliktas OpenStreetMap bendraautorių"
 
@@ -1669,105 +1549,109 @@ msgid "Sat {hour}"
 msgstr "Št {hour}"
 
 #: src/features/landing/ui/__tests__/landing-i18n-provider.test.tsx:92
-#: src/features/weather/ui/tile.tsx:79
+#: src/features/weather/ui/tile.tsx:80
 msgid "Saturday"
 msgstr "Šeštadienis"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:60
+#: src/features/settings/ui/sections/integrations-settings.tsx:59
 msgid "School"
 msgstr "Mokykla"
 
-#: src/features/settings/ui/sections/general-settings.tsx:108
-#: src/features/settings/ui/sections/seasonal-settings.tsx:136
+#: src/features/settings/ui/sections/appearance-settings.tsx:72
+#: src/features/settings/ui/sections/seasonal-settings.tsx:145
 msgid "Seasonal effects are disabled because your browser appears to be using a software renderer. Enable hardware acceleration to see these effects."
 msgstr "Sezoniniai efektai išjungti, nes jūsų naršyklė, panašu, naudoja programinį vaizdavimo variklį. Įjunkite aparatinį spartinimą, kad matytumėte šiuos efektus."
 
-#: src/features/settings/ui/sections/developer-settings.tsx:53
+#: src/features/settings/ui/sections/developer-settings.tsx:50
 msgid "Seasonal event override"
 msgstr "Sezoninio įvykio perrašymas"
 
-#: src/features/settings/ui/settings.tsx:51
+#: src/features/settings/ui/settings.tsx:48
 msgid "Seasonal events"
 msgstr "Sezoniniai renginiai"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:66
+#: src/features/settings/ui/sections/seasonal-settings.tsx:77
 msgid "Seasons & nature"
 msgstr "Metų laikai ir gamta"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:236
-#: src/features/settings/ui/sections/weather-settings.tsx:39
+#: src/features/settings/ui/sections/section-layout.tsx:44
 msgid "Securely stored"
 msgstr "Saugiai saugoma"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:227
+#: src/features/settings/ui/sections/integrations-settings.tsx:222
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "Matykite būsimus kalendoriaus įvykius šalia prognozės. „Weather Please“ tiesiogiai jungiasi prie kalendoriaus teikėjo, o įvykiai niekada neperduodami per mūsų serverius."
 
-#: src/features/seasonal-events/definitions/diwali.tsx:84
+#: src/features/seasonal-events/definitions/diwali.tsx:36
 msgid "Seen from above, cities during Diwali are transformed — rooftops, balconies, and streets are outlined in light, and the effect is visible from space in satellite imagery."
 msgstr "Iš viršaus žiūrint, Diwali šventės metu miestai virsta neatpažįstami – stogai, balkonai ir gatvės apvedžiotos šviesomis, o efektas matomas iš kosmoso palydovinėse nuotraukose."
 
-#: src/features/weather/ui/tile.tsx:91
+#: src/features/weather/ui/tile.tsx:92
 msgid "September"
 msgstr "Rugsėjis"
 
-#: src/features/settings/ui/initialisation.tsx:254
+#: src/features/settings/ui/initialisation.tsx:232
 msgid "Set my location"
 msgstr "Nustatyti mano vietą"
 
-#: src/features/settings/ui/settings.tsx:123
-#: src/features/settings/ui/settings.tsx:142
+#: src/features/settings/ui/initialisation.tsx:192
+msgid "Set your language, units, and location"
+msgstr "Nustatykite kalbą, vienetus ir vietą"
+
+#: src/features/settings/ui/settings.tsx:107
+#: src/features/settings/ui/settings.tsx:117
 msgid "Settings"
 msgstr "Nustatymai"
 
-#: src/features/seasonal-events/definitions/valentines.tsx:55
+#: src/features/seasonal-events/definitions/valentines.tsx:17
 msgid "Shared sweets, flowers, and small gifts keep the celebration intimate and personal."
 msgstr "Dalijimasis saldumynais, gėlėmis ir mažomis dovanomis išlaiko šventę jaukią ir asmenišką."
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:56
+#: src/features/settings/ui/sections/daily-art-settings.tsx:65
 msgid "Show a new background every day"
 msgstr "Rodyti naują foną kasdien"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:265
+#: src/features/settings/ui/sections/integrations-settings.tsx:252
 msgid "Show calendar events"
 msgstr "Rodyti kalendoriaus įvykius"
 
-#: src/features/settings/ui/sections/weather-settings.tsx:17
+#: src/features/settings/ui/sections/weather-settings.tsx:20
 msgid "Show extreme UV alerts"
 msgstr "Rodyti ekstremalių UV spinduliavimo įspėjimus"
 
-#: src/features/settings/ui/sections/weather-settings.tsx:20
+#: src/features/settings/ui/sections/weather-settings.tsx:23
 msgid "Show high precipitation alerts"
 msgstr "Rodyti didelio kritulio įspėjimus"
 
-#: src/features/settings/ui/sections/weather-settings.tsx:25
+#: src/features/settings/ui/sections/weather-settings.tsx:28
 msgid "Show low visibility alerts"
 msgstr "Rodyti prasto matomumo įspėjimus"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:130
+#: src/features/settings/ui/sections/seasonal-settings.tsx:138
 msgid "Show seasonal events"
 msgstr "Rodyti sezoninius įvykius"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:146
-msgid "Show seasonal tile glow"
-msgstr "Rodyti sezoninį plytelių švytėjimą"
-
-#: src/features/settings/ui/sections/weather-settings.tsx:22
+#: src/features/settings/ui/sections/weather-settings.tsx:25
 msgid "Show strong wind alerts"
 msgstr "Rodyti stipraus vėjo įspėjimus"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:100
+#: src/features/settings/ui/sections/daily-art-settings.tsx:108
 msgid "Show the seasonal scene"
 msgstr "Rodyti sezoninę sceną"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:182
-#: src/features/weather/ui/seasonal-day-badge.tsx:161
+#: src/features/settings/ui/sections/seasonal-settings.tsx:168
+#: src/features/settings/ui/sections/seasonal-settings.tsx:249
+#: src/features/weather/ui/seasonal-day-badge.tsx:175
 msgid "Show this event"
 msgstr "Rodyti šį renginį"
 
-#: src/features/settings/ui/sections/weather-settings.tsx:126
+#: src/features/settings/ui/sections/weather-settings.tsx:104
 msgid "Show weather alerts"
 msgstr "Rodyti oro sąlygų įspėjimus"
+
+#: src/features/settings/ui/settings-home.tsx:167
+msgid "Showing {shown} of {total}"
+msgstr "Rodoma {shown} iš {total}"
 
 #: src/features/dashboard/ui/weather-errors.tsx:21
 msgid "Showing cached weather data. Retry to refresh the latest forecast."
@@ -1776,15 +1660,6 @@ msgstr "Rodomi talpyklos orų duomenys. Bandykite dar kartą, kad atnaujintumėt
 #: src/features/daily-art/ui/daily-art-picker.tsx:19
 msgid "Silk"
 msgstr "Šilkas"
-
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:204
-msgid "Sky position and Moon illumination shown for {referenceLabel}."
-msgstr "Padėtis danguje ir Mėnulio apšvietimas nurodyti šiam laikui: {referenceLabel}."
-
-#: src/features/seasonal-events/definitions/geminids.tsx:81
-#: src/features/seasonal-events/definitions/perseids.tsx:82
-msgid "Skywatching tips"
-msgstr "Dangaus stebėjimo patarimai"
 
 #: src/features/weather/ui/weather-descriptions.tsx:62
 msgid "slight rain"
@@ -1806,19 +1681,19 @@ msgstr "nedidelis sniegas"
 msgid "snow grains"
 msgstr "sniego grūdeliai"
 
-#: src/features/settings/ui/sections/general-settings.tsx:55
+#: src/features/settings/ui/sections/layout-picker.tsx:15
 msgid "Soft edge"
 msgstr "Švelnus kraštas"
 
-#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:47
+#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:28
 msgid "Solar eclipses have been recorded for thousands of years, inspiring awe, uncertainty, and careful study."
 msgstr "Saulės užtemimai fiksuojami tūkstančius metų, keldami nuostabą, nerimą ir skatindami kruopščius tyrimus."
 
-#: src/features/seasonal-events/definitions/geminids.tsx:107
+#: src/features/seasonal-events/definitions/geminids.tsx:54
 msgid "Some appear white, others yellow or blue-green. The colour depends on the mineral composition of each grain of dust as it burns up."
 msgstr "Kai kurie atrodo balti, kiti – geltoni ar mėlsvai žali. Spalva priklauso nuo kiekvieno dulkių grūdelio mineralinės sudėties jam degant."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:42
+#: src/features/settings/ui/sections/integrations-settings.tsx:41
 msgid "Some calendar events couldn't be loaded. Please try again in a moment."
 msgstr "Kai kurių kalendoriaus įvykių įkelti nepavyko. Netrukus bandykite dar kartą."
 
@@ -1826,36 +1701,36 @@ msgstr "Kai kurių kalendoriaus įvykių įkelti nepavyko. Netrukus bandykite da
 msgid "Southern"
 msgstr "Pietų"
 
-#: src/features/settings/ui/sections/developer-settings.tsx:80
+#: src/features/settings/ui/sections/developer-settings.tsx:77
 msgid "Spoof upcoming calendar events"
 msgstr "Imituoti būsimus kalendoriaus įvykius"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:48
-#: src/features/weather/ui/seasonal-day-badge.tsx:260
+#: src/features/settings/ui/sections/seasonal-settings.tsx:59
+#: src/features/weather/ui/seasonal-day-badge.tsx:302
 msgid "Spring Equinox"
 msgstr "Pavasario lygiadienis"
 
-#: src/features/seasonal-events/definitions/holi.tsx:51
+#: src/features/seasonal-events/definitions/holi.tsx:32
 msgid "Stories surrounding Holi vary by region, including the tale of Prahlad and Holika, which speaks to the triumph of devotion and good over harm."
 msgstr "Pasakojimai apie Holi skiriasi pagal regioną, įskaitant Prahlado ir Holikos istoriją, kalbančią apie ištikimybės ir gėrio pergalę prieš žalą."
 
-#: src/features/weather/ui/weather-alert.tsx:381
+#: src/features/weather/ui/weather-alert.tsx:402
 msgid "Strong wind gusts for the next {durationOfStrongWind} hours"
 msgstr "Stiprūs vėjo gūsiai kitas {durationOfStrongWind} valandas"
 
-#: src/features/weather/ui/weather-alert.tsx:387
+#: src/features/weather/ui/weather-alert.tsx:408
 msgid "Strong wind gusts for the next 24 hours"
 msgstr "Stiprūs vėjo gūsiai kitas 24 valandas"
 
-#: src/features/weather/ui/weather-alert.tsx:390
+#: src/features/weather/ui/weather-alert.tsx:411
 msgid "Strong wind gusts for the next hour"
 msgstr "Stiprūs vėjo gūsiai kitą valandą"
 
-#: src/features/weather/ui/weather-alert.tsx:373
+#: src/features/weather/ui/weather-alert.tsx:394
 msgid "Strong wind gusts starting in {timeUntilStrongWind} hours"
 msgstr "Stiprūs vėjo gūsiai prasidės už {timeUntilStrongWind} valandų"
 
-#: src/features/weather/ui/weather-alert.tsx:371
+#: src/features/weather/ui/weather-alert.tsx:392
 msgid "Strong wind gusts starting in 1 hour"
 msgstr "Stiprūs vėjo gūsiai prasidės po 1 valandos"
 
@@ -1863,12 +1738,8 @@ msgstr "Stiprūs vėjo gūsiai prasidės po 1 valandos"
 msgid "Submit"
 msgstr "Pateikti"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:155
-msgid "Suggested viewing window"
-msgstr "Siūlomas stebėjimo laikas"
-
-#: src/features/settings/ui/sections/seasonal-settings.tsx:49
-#: src/features/weather/ui/seasonal-day-badge.tsx:261
+#: src/features/settings/ui/sections/seasonal-settings.tsx:60
+#: src/features/weather/ui/seasonal-day-badge.tsx:303
 msgid "Summer Solstice"
 msgstr "Vasaros saulėgrįža"
 
@@ -1884,40 +1755,23 @@ msgstr "Saulė"
 msgid "Sun {hour}"
 msgstr "Sk {hour}"
 
-#: src/features/weather/ui/tile.tsx:73
+#: src/features/weather/ui/tile.tsx:74
 msgid "Sunday"
 msgstr "Sekmadienis"
 
-#: src/features/seasonal-events/definitions/easter.tsx:45
+#: src/features/seasonal-events/definitions/easter.tsx:12
 msgid "Sunrise services draw people outdoors before the day has fully started, and egg hunts send children tearing across gardens and parks."
 msgstr "Saulėtekio pamaldos išveda žmones laukan dar prieš prasidedant dienai, o kiaušinių paieška priverčia vaikus bėgioti po sodus ir parkus."
 
-#: src/features/settings/ui/sections/general-settings.tsx:137
+#: src/features/settings/ui/sections/appearance-settings.tsx:101
 msgid "Switch to seasonal backgrounds"
 msgstr "Perjungti į sezoninius fonus"
-
-#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:47
-msgid "Symbols and offerings"
-msgstr "Simboliai ir aukos"
-
-#: src/features/seasonal-events/definitions/christmas.tsx:49
-#: src/features/seasonal-events/definitions/diwali.tsx:65
-#: src/features/seasonal-events/definitions/halloween.tsx:46
-#: src/features/seasonal-events/definitions/holi.tsx:64
-#: src/features/seasonal-events/definitions/valentines.tsx:46
-msgid "Symbols and rituals"
-msgstr "Simboliai ir ritualai"
-
-#: src/features/seasonal-events/definitions/lunar-new-year.tsx:64
-msgid "Symbols of luck"
-msgstr "Sėkmės simboliai"
 
 #: src/features/dashboard/ui/view-indicator.tsx:43
 msgid "temperature"
 msgstr "temperatūra"
 
-#: src/features/settings/ui/initialisation.tsx:224
-#: src/features/settings/ui/sections/general-settings.tsx:170
+#: src/features/settings/ui/unit-fields.tsx:14
 #: src/features/weather/ui/details/temperature-detail.tsx:62
 #: src/features/weather/ui/details/temperature-detail.tsx:78
 msgid "Temperature"
@@ -1927,39 +1781,39 @@ msgstr "Temperatūra"
 msgid "Temperature now"
 msgstr "Temperatūra dabar"
 
-#: src/features/seasonal-events/definitions/autumn-equinox.tsx:55
+#: src/features/seasonal-events/definitions/autumn-equinox.tsx:50
 msgid "The autumn equinox marks a moment of near-perfect balance, when day and night stand equal before the long shift toward darker evenings."
 msgstr "Rudens lygiadienis žymi beveik tobulos pusiausvyros akimirką, kai diena ir naktis susilygina prieš ilgą slinktį į tamsesnius vakarus."
 
-#: src/features/seasonal-events/definitions/halloween.tsx:32
+#: src/features/seasonal-events/definitions/halloween.tsx:14
 msgid "The celebration grew from the ancient festival of Samhain and the later observance of All Hallows’ Eve, blending seasonal rites with remembrance of the dead."
 msgstr "Šventė kilo iš senovės Samhaino ir vėlesnių Visų Šventųjų išvakarų, sujungdama sezonines apeigas su mirusiųjų atminimu."
 
-#: src/features/seasonal-events/definitions/autumn-equinox.tsx:92
+#: src/features/seasonal-events/definitions/autumn-equinox.tsx:54
 msgid "The colour change in autumn leaves isn’t new pigment appearing — it’s the green chlorophyll withdrawing, revealing yellows and oranges that were there all along."
 msgstr "Rudens lapų spalvos pasikeitimas nėra naujo pigmento atsiradimas – tai žaliojo chlorofilo atsitraukimas, atskleidžiantis geltonus ir oranžinius atspalvius, kurie visą laiką ten buvo."
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:50
+#: src/features/seasonal-events/definitions/black-hole.tsx:31
 msgid "The dark center is the event horizon silhouette, while the bright ring is light from superheated material in the accretion flow around it."
 msgstr "Tamsus centras yra įvykių horizonto siluetas, o ryški žiedas – šviesa iš perkaitusios medžiagos akrecijos sraute aplink jį."
 
-#: src/features/seasonal-events/definitions/winter-solstice.tsx:88
+#: src/features/seasonal-events/definitions/winter-solstice.tsx:54
 msgid "The day after the solstice is only about a second longer — the shift is imperceptible at first, then gradually accelerates through January and February."
 msgstr "Diena po saulėgrąžos yra tik maždaug sekundę ilgesnė – pokytis iš pradžių beveik nepastebimas, o vėliau sausio ir vasario mėnesiais palaipsniui spartėja."
 
-#: src/features/seasonal-events/definitions/eta-aquariids.tsx:84
+#: src/features/seasonal-events/definitions/eta-aquariids.tsx:51
 msgid "The Eta Aquariids and the Orionids are sibling showers — both are born from Halley's Comet, but Earth crosses different parts of the debris trail six months apart."
 msgstr "Eta Akvaridai ir Orionidai yra seseriški meteorų liūčiai – abu gimsta iš Halėjaus kometos, tačiau Žemė kerta skirtingas šiukšlių tako dalis šešių mėnesių intervalu."
 
-#: src/features/seasonal-events/definitions/eta-aquariids.tsx:52
+#: src/features/seasonal-events/definitions/eta-aquariids.tsx:47
 msgid "The Eta Aquariids are a major meteor shower formed from the debris of Halley’s Comet."
 msgstr "Eta Akvaridai — didelis meteorų lietus, susidaręs iš Halio kometos nuolaužų."
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:49
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:39
 msgid "The event unfolds gradually, often lasting several hours from beginning to end."
 msgstr "Šis reiškinys vystosi pamažu ir dažnai trunka kelias valandas nuo pradžios iki pabaigos."
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:99
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:45
 msgid "The exact shade of red depends on what's in Earth's atmosphere at the time. After major volcanic eruptions, the Moon can turn an especially dark, almost brownish red."
 msgstr "Tikslus raudonos spalvos atspalvis priklauso nuo to, kas tuo metu yra Žemės atmosferoje. Po didelių ugnikalnių išsiveržimų Mėnulis gali tapti ypač tamsiai, beveik rudai raudonas."
 
@@ -1968,67 +1822,67 @@ msgstr "Tikslus raudonos spalvos atspalvis priklauso nuo to, kas tuo metu yra Ž
 msgid "The expected type of weather is {0}."
 msgstr "Numatomas orų tipas yra"
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:50
+#: src/features/seasonal-events/definitions/hanukkah.tsx:32
 msgid "The festival commemorates the rededication of the Second Temple in Jerusalem."
 msgstr "Šventė mini Antrosios šventyklos Jeruzalėje pašventinimą iš naujo."
 
-#: src/features/seasonal-events/definitions/diwali.tsx:91
+#: src/features/seasonal-events/definitions/diwali.tsx:37
 msgid "The festival is also one of the biggest shopping seasons in India, with markets staying open late and fireworks continuing well past midnight."
 msgstr "Šventė taip pat yra vienas didžiausių apsipirkimo sezonų Indijoje – turgūs dirba iki vėlai, o fejerverkai tęsiasi gerokai po vidurnakčio."
 
-#: src/features/seasonal-events/definitions/earth-day.tsx:50
+#: src/features/seasonal-events/definitions/earth-day.tsx:31
 msgid "The first Earth Day, held in 1970, grew out of environmental activism and nationwide teach-ins across the United States."
 msgstr "Pirmoji Žemės diena, surengta 1970 m., kilo iš aplinkosaugos aktyvizmo ir visos šalies „teach-in“ renginių Jungtinėse Valstijose."
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:69
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:36
 msgid "The first meal of Eid, eaten after a month of fasting, carries a significance that's hard to overstate — it's often dates and something sweet, shared before the morning prayer."
 msgstr "Pirmasis Eid maistas, valgomas po mėnesio pasninko, turi reikšmę, kurią sunku pervertinti – tai dažnai datulės ir kažkas saldaus, pasidalijama prieš rytinę maldą."
 
-#: src/features/seasonal-events/definitions/geminids.tsx:52
+#: src/features/seasonal-events/definitions/geminids.tsx:47
 msgid "The Geminids are one of the strongest and most reliable meteor showers of the year, appearing each December with frequent, bright meteors."
 msgstr "Geminidai — vienas stipriausių ir patikimiausių meteorų lietų, pasirodantis kiekvieną gruodį su dažnais ryškiais meteorais."
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:53
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:34
 msgid "The holiday commemorates the story of Ibrahim and his willingness to sacrifice in obedience to God."
 msgstr "Šventė mini Ibrahimo istoriją ir jo pasiryžimą aukoti paklusnumo Dievui vardan."
 
-#: src/features/seasonal-events/definitions/valentines.tsx:33
+#: src/features/seasonal-events/definitions/valentines.tsx:14
 msgid "The holiday draws on legends of Saint Valentine and the traditions of medieval courtly love."
 msgstr "Šventė remiasi šv. Valentino legendomis ir viduramžių riteriškos meilės tradicijomis."
 
-#: src/features/seasonal-events/definitions/christmas.tsx:34
+#: src/features/seasonal-events/definitions/christmas.tsx:14
 msgid "The holiday we recognise today grew from early Christian tradition, layered over much older European midwinter customs tied to light, renewal, and community."
 msgstr "Kalėdų šventė, kurią pažįstame šiandien, kilo iš ankstyvosios krikščioniškos tradicijos, persidengusios su daug senesniais Europos viduržiemio papročiais, susijusiais su šviesa, atsinaujinimu ir bendruomene."
 
-#: src/features/seasonal-events/definitions/leonids.tsx:52
+#: src/features/seasonal-events/definitions/leonids.tsx:47
 msgid "The Leonids are a November meteor shower, named for their radiant in the constellation Leo."
 msgstr "Leonidai — lapkričio meteorų lietus, pavadintas pagal spinduliavimo tašką Liūto žvaigždyne."
 
-#: src/features/seasonal-events/definitions/leonids.tsx:68
+#: src/features/seasonal-events/definitions/leonids.tsx:49
 msgid "The Leonids are renowned for historic meteor storms, most notably in 1833 and 1966, when observers described the sky as seeming to rain stars."
 msgstr "Leonidai garsėja istorinėmis meteorų audromis, ypač 1833 ir 1966 metais, kai stebėtojai aprašė dangų tarsi lyjantį žvaigždėmis."
 
-#: src/features/seasonal-events/definitions/leonids.tsx:85
+#: src/features/seasonal-events/definitions/leonids.tsx:51
 msgid "The Leonids originate from Comet Tempel–Tuttle, and every few decades Earth passes through especially dense streams of its debris."
 msgstr "Leonidai kilę iš Tempel–Tuttle kometos, o kas kelis dešimtmečius Žemė praeina per ypač tankius jos nuolaužų srautus."
 
-#: src/features/settings/ui/initialisation.tsx:157
+#: src/features/settings/ui/initialisation.tsx:138
 msgid "The location request timed out - this looks like a service issue rather than a problem on your end. Please try again in a moment."
 msgstr "Vietos užklausa baigėsi skirtasis laikas. Tai atrodo kaip paslaugos problema, o ne jūsų įrenginio problema. Bandykite dar kartą po akimirkos."
 
-#: src/features/settings/ui/initialisation.tsx:165
+#: src/features/settings/ui/initialisation.tsx:146
 msgid "The location request timed out. Please check your internet connection and try again."
 msgstr "Vietos užklausos laikas baigėsi. Patikrinkite interneto ryšį ir bandykite dar kartą."
 
-#: src/features/seasonal-events/definitions/lyrids.tsx:52
+#: src/features/seasonal-events/definitions/lyrids.tsx:47
 msgid "The Lyrids appear each year in late April, with meteors radiating from the constellation Lyra."
 msgstr "Lyridai pasirodo kasmet balandžio pabaigoje, o jų meteorai sklinda iš Liros žvaigždyno."
 
-#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:73
+#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:19
 msgid "The marigold paths (cempasúchil) aren't just decorative. Their strong scent is believed to guide the dead back to the living world for the night."
 msgstr "Aksamitžolių takai (cempasúchil) nėra vien dekoratyvūs. Tikima, kad jų stiprus kvapas veda mirusiuosius atgal į gyvųjų pasaulį nakčiai."
 
-#: src/features/seasonal-events/definitions/earth-day.tsx:82
+#: src/features/seasonal-events/definitions/earth-day.tsx:35
 msgid "The math is oddly encouraging — the trees planted on Earth Day since 1970 now number in the billions."
 msgstr "Skaičiai keistai drąsina – nuo 1970 m. per Žemės dieną pasodinti medžiai dabar skaičiuojami milijardais."
 
@@ -2043,29 +1897,29 @@ msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "Aukščiausia temperatūra bus {0} laipsniai pagal Farenheitą."
 
 #. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:294
+#: src/features/weather/ui/tile.tsx:292
 msgid "The maximum UV index will be {0}."
 msgstr "Didžiausias UV indeksas bus {0}."
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:307
+#: src/features/weather/ui/tile.tsx:305
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "Didžiausias vėjo greitis bus {0} kilometrai per valandą."
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:313
+#: src/features/weather/ui/tile.tsx:311
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "Didžiausias vėjo greitis bus {0} mylios per valandą"
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:69
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:36
 msgid "The meat from the sacrifice is traditionally divided into three equal parts: one for the family, one for friends and neighbours, and one for those in need."
 msgstr "Aukos mėsa tradiciškai padalijama į tris lygias dalis: viena – šeimai, viena – draugams ir kaimynams, viena – stokojantiems."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:82
+#: src/features/seasonal-events/definitions/hanukkah.tsx:36
 msgid "The menorah is placed in a window or doorway so the light faces outward — the tradition is specifically about making the flames visible to passersby."
 msgstr "Menora statoma lange ar durų angoje taip, kad šviesa būtų nukreipta į išorę – tradicija yra konkrečiai apie tai, kad liepsnos būtų matomos praeiviams."
 
-#: src/features/seasonal-events/definitions/orionids.tsx:91
+#: src/features/seasonal-events/definitions/orionids.tsx:52
 msgid "The meteors enter the atmosphere at about 66 km/s, among the fastest of any annual shower, which is why they often leave persistent glowing trails."
 msgstr "Meteorai į atmosferą įsiveržia maždaug 66 km/s greičiu – tai viena greičiausių iš visų metinių liūčių, todėl jie dažnai palieka ilgai trunkančius švytinčius pėdsakus."
 
@@ -2079,188 +1933,184 @@ msgstr "Minimali temperatūra bus {0} laipsniai Celsijaus."
 msgid "The minimum temperature will be {0} degrees fahrenheit."
 msgstr "Minimali temperatūra bus {0} laipsniai pagal Farenheitą."
 
-#: src/features/seasonal-events/definitions/new-years.tsx:34
+#: src/features/seasonal-events/definitions/new-years.tsx:14
 msgid "The month of January is named after Janus, the Roman god of doorways and beginnings, traditionally depicted as facing both the past and the future."
 msgstr "Sausio mėnuo pavadintas Januso, romėnų durų ir pradžių dievo, vardu; jis tradiciškai vaizduojamas žvelgiantis ir į praeitį, ir į ateitį."
 
-#: src/features/seasonal-events/definitions/new-years.tsx:51
+#: src/features/seasonal-events/definitions/new-years.tsx:16
 msgid "The new year doesn't arrive all at once — it rolls across the planet over the course of a full day, time zone by time zone."
 msgstr "Naujieji metai ateina ne iš karto – jie rieda per planetą ištisą dieną, laiko juostą po laiko juostos."
 
-#: src/features/seasonal-events/definitions/leonids.tsx:108
+#: src/features/seasonal-events/definitions/leonids.tsx:54
 msgid "The next potential Leonid storm window is in the 2030s, when Earth is expected to pass through a particularly dense ribbon of Tempel–Tuttle debris."
 msgstr "Kitas galimas Liūto meteorų liūties audros langas – 2030-ieji metai, kai tikimasi, kad Žemė praeis pro ypač tankią Tempel–Tuttle šiukšlių juostelę."
 
-#: src/features/seasonal-events/definitions/holi.tsx:67
+#: src/features/seasonal-events/definitions/holi.tsx:34
 msgid "The night before Holi features Holika Dahan, a ceremonial bonfire that symbolises the passing of winter and the renewal of life."
 msgstr "Naktį prieš Holi vyksta Holika Dahan — ritualinis laužas, simbolizuojantis žiemos pabaigą ir gyvybės atsinaujinimą."
 
-#: src/features/seasonal-events/definitions/perseids.tsx:108
+#: src/features/seasonal-events/definitions/perseids.tsx:53
 msgid "The number of meteors you see depends on your location, the darkness and clarity of the sky, and the shower's activity that year. A high radiant and a dark sky usually offer better viewing."
 msgstr "Matomų meteorų skaičius priklauso nuo jūsų vietos, dangaus tamsumo ir giedrumo bei srauto aktyvumo tais metais. Aukštai esantis radiantas ir tamsus dangus paprastai sudaro geresnes stebėjimo sąlygas."
 
-#: src/features/seasonal-events/definitions/spring-equinox.tsx:88
+#: src/features/seasonal-events/definitions/spring-equinox.tsx:54
 msgid "The old tradition of balancing an egg on its end at the equinox is a myth (you can do it any day of the year), but people keep trying anyway. It's become its own kind of ritual."
 msgstr "Senoji tradicija laikyti kiaušinį stačiai per lygiadienį yra mitas (tai galima padaryti bet kurią metų dieną), tačiau žmonės vis tiek bando. Tai tapo savotiška apeiga."
 
-#: src/features/seasonal-events/definitions/valentines.tsx:65
+#: src/features/seasonal-events/definitions/valentines.tsx:18
 msgid "The oldest known Valentine is a fifteenth-century poem, written from a cell in the Tower of London — a love letter composed under the worst possible circumstances."
 msgstr "Seniausias žinomas valentinas yra XV amžiaus eilėraštis, parašytas Londono Tауэр kameroje – meilės laiškas, sukurtas pačiomis blogiausiomis aplinkybėmis."
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:83
+#: src/features/seasonal-events/definitions/black-hole.tsx:35
 msgid "The original image was not a conventional photograph. It was computed from synchronized radio data recorded by observatories around Earth."
 msgstr "Originalus vaizdas nebuvo įprastinė fotografija. Jis buvo apskaičiuotas iš sinchronizuotų radijo duomenų, užfiksuotų observatorijų visame pasaulyje."
 
-#: src/features/seasonal-events/definitions/orionids.tsx:52
+#: src/features/seasonal-events/definitions/orionids.tsx:47
 msgid "The Orionids are an annual meteor shower formed from debris left by Halley’s Comet, reaching their peak in October."
 msgstr "Orionidai — kasmetinis meteorų lietus iš Halio kometos paliktų nuolaužų, pasiekiantis piką spalį."
 
-#: src/features/seasonal-events/definitions/orionids.tsx:68
+#: src/features/seasonal-events/definitions/orionids.tsx:49
 msgid "The Orionids are visible from both hemispheres and are known for producing bright, fast-moving meteors."
 msgstr "Orionidai matomi abiejuose pusrutuliuose ir garsėja ryškiais, greitais meteorais."
 
-#: src/features/seasonal-events/definitions/perseids.tsx:51
+#: src/features/seasonal-events/definitions/perseids.tsx:46
 msgid "The Perseids are a bright annual meteor shower formed from debris left by Comet Swift–Tuttle."
 msgstr "Perseidai — ryškus kasmetinis meteorų lietus, susidaręs iš Swift–Tuttle kometos paliktų nuolaužų."
 
-#: src/features/seasonal-events/definitions/perseids.tsx:68
+#: src/features/seasonal-events/definitions/perseids.tsx:48
 msgid "The Perseids are sometimes known as the Tears of Saint Lawrence, as their peak often falls near the feast day of Saint Lawrence in mid-August."
 msgstr "Perseidai kartais vadinami šv. Lauryno ašaromis, nes jų pikas dažnai sutampa su šv. Lauryno diena rugpjūčio viduryje."
 
-#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:37
+#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:27
 msgid "The phase of totality is short and can only be seen from a narrow path across the Earth’s surface."
 msgstr "Visiškumo fazė trumpa ir matoma tik siaurame kelyje Žemės paviršiumi."
 
-#: src/features/seasonal-events/definitions/quadrantids.tsx:106
+#: src/features/seasonal-events/definitions/quadrantids.tsx:54
 msgid "The Quadrantid peak is one of the narrowest of any major shower, sometimes lasting only six hours. Catching it is partly a matter of luck and geography."
 msgstr "Kvadrantidų pikas yra vienas siauriausių iš visų pagrindinių liūčių – kartais trunkantis vos šešias valandas. Jį pagauti iš dalies yra sėkmės ir geografijos klausimas."
 
-#: src/features/seasonal-events/definitions/quadrantids.tsx:52
+#: src/features/seasonal-events/definitions/quadrantids.tsx:47
 msgid "The Quadrantids are a meteor shower that peaks in early January and is known for being brief yet often intense."
 msgstr "Kvadrantidai — meteorų lietus, kurio pikas būna sausio pradžioje; jis trumpas, bet dažnai intensyvus."
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:192
-msgid "The radiant is where the trails appear to come from. Meteors can cross any part of the sky: look roughly halfway up, away from the Moon, with a wide, unobstructed view."
-msgstr "Radiantas – taškas, iš kurio, regis, sklinda meteorų pėdsakai. Meteorai gali praskrieti bet kurioje dangaus dalyje: žiūrėkite maždaug pusiaukelėje tarp horizonto ir zenito, toliau nuo Mėnulio, ir pasirinkite vietą, iš kurios plačiai matyti neužstotas dangus."
-
-#: src/features/seasonal-events/definitions/lunar-new-year.tsx:83
+#: src/features/seasonal-events/definitions/lunar-new-year.tsx:35
 msgid "The season builds toward the Lantern Festival on the fifteenth night, when thousands of lanterns are released into the sky."
 msgstr "Sezonas kyla link Žibintų šventės penkioliktą naktį, kai tūkstančiai žibintų išleidžiami į dangų."
 
-#: src/features/seasonal-events/definitions/lyrids.tsx:73
+#: src/features/seasonal-events/definitions/lyrids.tsx:50
 msgid "The shower originates from Comet Thatcher, which returns to the inner solar system roughly every four hundred and fifteen years."
 msgstr "Lietaus šaltinis — Tečerio kometa, kuri į vidinę Saulės sistemą sugrįžta maždaug kas keturis šimtus penkiolika metų."
 
-#: src/features/seasonal-events/definitions/quadrantids.tsx:68
+#: src/features/seasonal-events/definitions/quadrantids.tsx:49
 msgid "The shower takes its name from Quadrans Muralis, a former constellation that no longer appears on modern star charts."
 msgstr "Lietus pavadintas pagal Quadrans Muralis — buvusį žvaigždyną, kuris nebėra naudojamas šiuolaikiniuose dangaus žemėlapiuose."
 
-#: src/features/seasonal-events/definitions/eta-aquariids.tsx:74
+#: src/features/seasonal-events/definitions/eta-aquariids.tsx:50
 msgid "The shower’s radiant lies near the constellation Aquarius, rising before dawn when viewing conditions are at their best."
 msgstr "Jo spinduliavimo taškas yra netoli Vandenio žvaigždyno ir pakyla prieš aušrą, kai stebėjimo sąlygos būna geriausios."
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:255
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:225
 msgid "The sky stays too bright for a useful viewing window at this location on this night."
 msgstr "Šią naktį šioje vietovėje dangus išlieka per šviesus, kad būtų tinkamas metas stebėti meteorus."
 
-#: src/features/seasonal-events/definitions/spring-equinox.tsx:55
+#: src/features/seasonal-events/definitions/spring-equinox.tsx:50
 msgid "The spring equinox marks the moment when day and night stand in near-perfect balance."
 msgstr "Pavasario lygiadienis žymi akimirką, kai diena ir naktis yra beveik tobuloje pusiausvyroje."
 
-#: src/features/seasonal-events/definitions/quadrantids.tsx:84
+#: src/features/seasonal-events/definitions/quadrantids.tsx:51
 msgid "The stream of debris that creates the Quadrantids is unusually narrow, so Earth passes through it quickly."
 msgstr "Nuolaužų srautas, kuriantis Kvadrantidus, yra neįprastai siauras, todėl Žemė jį kerta greitai."
 
-#: src/features/seasonal-events/definitions/summer-solstice.tsx:55
+#: src/features/seasonal-events/definitions/summer-solstice.tsx:50
 msgid "The summer solstice marks the longest day of the year, when the sun reaches its highest path across the sky."
 msgstr "Vasaros saulėgrįža — ilgiausia metų diena, kai saulė pakyla aukščiausiu keliu danguje."
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:89
+#: src/features/seasonal-events/definitions/black-hole.tsx:36
 msgid "The target was M87*, a black hole with a mass of billions of Suns, located about 55 million light-years away."
 msgstr "Taikinys buvo M87*, juodoji skylė, kurios masė lygi milijardams Saulių, esanti maždaug 55 milijonų šviesmečių atstumu."
 
-#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:33
+#: src/features/seasonal-events/definitions/day-of-the-dead.tsx:14
 msgid "The tradition grows from Indigenous Mexican beliefs about death and the afterlife, later blending with Catholic observances of All Saints’ and All Souls’ Days."
 msgstr "Tradicija kyla iš Meksikos vietinių tautų tikėjimų apie mirtį ir pomirtinį gyvenimą, vėliau susipindama su katalikiškomis Visų Šventųjų ir Vėlinių dienomis."
 
-#: src/features/seasonal-events/definitions/christmas.tsx:70
+#: src/features/seasonal-events/definitions/christmas.tsx:18
 msgid "The tradition of a decorated Christmas tree only became widespread in the English-speaking world after an 1848 illustration of Queen Victoria and Prince Albert’s tree was published — and went viral, by Victorian standards."
 msgstr "Puoštos Kalėdų eglutės tradicija angliškai kalbančiame pasaulyje plačiai paplito tik po to, kai 1848 m. buvo paskelbta karalienės Viktorijos ir princo Alberto eglutės iliustracija – ir ji virto virusiniu turiniu pagal viktorianiškas normas."
 
-#: src/features/seasonal-events/definitions/halloween.tsx:72
+#: src/features/seasonal-events/definitions/halloween.tsx:19
 msgid "The tradition of trick-or-treating in its modern form only became widespread in the 1950s, though the custom of going door to door in disguise is centuries older."
 msgstr "Modernioje formoje „saldainiai arba pokštas\" tradicija plačiai paplito tik XX a. šeštajame dešimtmetyje, nors paprotys persirengus eiti iš durų į duris yra šimtmečiais senesnis."
 
-#: src/features/seasonal-events/definitions/winter-solstice.tsx:55
+#: src/features/seasonal-events/definitions/winter-solstice.tsx:50
 msgid "The winter solstice marks the shortest day and longest night of the year, and the turning point toward gradually longer daylight."
 msgstr "Žiemos saulėgrįža žymi trumpiausią dieną ir ilgiausią naktį metuose — tai lūžis link pamažu ilgėjančios dienos šviesos."
 
-#: src/features/seasonal-events/definitions/lunar-new-year.tsx:73
+#: src/features/seasonal-events/definitions/lunar-new-year.tsx:34
 msgid "The zodiac animal associated with the year is believed to shape its character and fortunes."
 msgstr "Manoma, kad su metais siejamas zodiako gyvūnas formuoja jų pobūdį ir sėkmę."
 
-#: src/features/seasonal-events/definitions/quadrantids.tsx:100
+#: src/features/seasonal-events/definitions/quadrantids.tsx:53
 msgid "Their likely parent body, asteroid 2003 EH1, may be a dead comet — one that exhausted its volatile ices and now orbits as a dark, quiet rock."
 msgstr "Tikėtinas jų motininis kūnas, asteroidas 2003 EH1, gali būti mirusi kometa – tokia, kuri išnaudojo savo lakiuosius ledus ir dabar skrieja kaip tamsus, tylus akmuo."
 
-#: src/features/seasonal-events/definitions/orionids.tsx:58
+#: src/features/seasonal-events/definitions/orionids.tsx:48
 msgid "Their meteors appear to radiate from the region near the constellation Orion, a figure long woven into myth and storytelling."
 msgstr "Meteorai, regis, sklinda iš srities netoli Oriono žvaigždyno — figūros, seniai įaustos į mitus ir pasakojimus."
 
-#: src/features/seasonal-events/definitions/orionids.tsx:74
+#: src/features/seasonal-events/definitions/orionids.tsx:50
 msgid "Their peak often coincides with long, dark viewing hours, when observing conditions are especially favourable."
 msgstr "Jų pikas dažnai sutampa su ilgomis, tamsiomis stebėjimo valandomis, kai sąlygos būna ypač palankios."
 
-#: src/features/seasonal-events/definitions/perseids.tsx:57
+#: src/features/seasonal-events/definitions/perseids.tsx:47
 msgid "Their radiant lies in the constellation Perseus. The shower is best placed in the northern hemisphere, with visibility decreasing farther south."
 msgstr "Jų radiantas yra Persėjo žvaigždyne. Šį srautą palankiausia stebėti šiaurės pusrutulyje, o kuo toliau į pietus, tuo matomumas prastesnis."
 
 #. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:327
+#: src/features/weather/ui/tile.tsx:325
 msgid "There is a {0}% chance of precipitation."
 msgstr "Yra {0}% kritulių tikimybė."
 
-#: src/features/seasonal-events/definitions/easter.tsx:51
+#: src/features/seasonal-events/definitions/easter.tsx:13
 msgid "There's a reason the holiday lands in spring — it borrows heavily from the season's own sense of things starting over."
 msgstr "Yra priežastis, kodėl ši šventė tenka pavasariui – ji stipriai remiasi paties sezono pojūčiu, kai viskas prasideda iš naujo."
 
-#: src/features/seasonal-events/definitions/leonids.tsx:75
+#: src/features/seasonal-events/definitions/leonids.tsx:50
 msgid "These events played an important role in the development of scientific understanding of meteor showers."
 msgstr "Šie reiškiniai atliko svarbų vaidmenį kuriant mokslinį meteorų lietų supratimą."
 
-#: src/features/seasonal-events/definitions/geminids.tsx:58
+#: src/features/seasonal-events/definitions/geminids.tsx:48
 msgid "They are especially known for their steady rates and vivid, often colourful trails."
 msgstr "Jie ypač žinomi dėl pastovių srautų ir ryškių, dažnai spalvingų pėdsakų."
 
-#: src/features/seasonal-events/definitions/lyrids.tsx:58
+#: src/features/seasonal-events/definitions/lyrids.tsx:48
 msgid "They are typically a gentle shower that rewards patient skywatching."
 msgstr "Paprastai tai švelnus lietus, apdovanojantis kantrų dangaus stebėtoją."
 
-#: src/features/seasonal-events/definitions/eta-aquariids.tsx:58
+#: src/features/seasonal-events/definitions/eta-aquariids.tsx:48
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "Jų pikas būna gegužės pradžioje ir ypač gerai matomas pietų pusrutulyje, nors šiauriniai dangūs taip pat pagauna savo dalį šviesių brūkšnių."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:138
+#: src/features/settings/ui/sections/integrations-settings.tsx:135
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "Šios paskyros prisijungimas baigė galioti. Prijunkite iš naujo."
 
-#: src/features/seasonal-events/definitions/quadrantids.tsx:90
+#: src/features/seasonal-events/definitions/quadrantids.tsx:52
 msgid "This makes the period of strongest activity short, but it can be especially spectacular."
 msgstr "Dėl to stipriausio aktyvumo laikotarpis trumpas, tačiau jis gali būti ypač įspūdingas."
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:66
+#: src/features/seasonal-events/definitions/black-hole.tsx:33
 msgid "This observation gave direct visual evidence of extreme spacetime curvature near a supermassive black hole and strongly matched the predictions of general relativity."
 msgstr "Šis stebėjimas pateikė tiesioginių vizualinių įrodymų apie kraštutinį erdvėlaikio kreivumą šalia supermasyviąją juodosios skylės ir tvirtai atitiko bendrojo reliatyvumo teorijos prognozes."
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:82
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:43
 msgid "This same atmospheric filtering that produces red sunsets gives the Moon its copper and crimson tones during totality."
 msgstr "Tas pats atmosferos „filtravimas“, kuris sukuria raudonus saulėlydžius, suteikia Mėnuliui vario ir tamsiai raudonus atspalvius visiškumo metu."
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:272
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:242
 msgid "This shower’s radiant stays too low while your sky is dark for a useful viewing window on this night."
 msgstr "Šią naktį, kai dangus tamsus, šio srauto radiantas lieka per žemai, kad stebėjimo sąlygos būtų palankios."
 
-#: src/features/seasonal-events/definitions/eid-al-adha.tsx:76
+#: src/features/seasonal-events/definitions/eid-al-adha.tsx:37
 msgid "This three-way split is central to the holiday's meaning — the act of giving is built directly into the ritual itself."
 msgstr "Šis trijų dalių padalijimas yra esminis šventės prasmei – dovanojimai tiesiogiai įterptas į patį ritualą."
 
@@ -2280,43 +2130,44 @@ msgstr "perkūnija su stipria kruša"
 msgid "thunderstorm with slight hail"
 msgstr "perkūnija su nedidele kruša"
 
-#: src/features/weather/ui/tile.tsx:77
+#: src/features/weather/ui/tile.tsx:78
 msgid "Thursday"
 msgstr "Ketvirtadienis"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:126
+#: src/features/settings/ui/sections/daily-art-settings.tsx:136
 msgid "Tick the styles you want to see. At least one always stays on."
 msgstr "Pažymėkite stilius, kuriuos norite matyti. Bent vienas visada lieka įjungtas."
 
-#: src/features/settings/ui/sections/general-settings.tsx:56
+#: src/features/settings/ui/sections/seasonal-settings.tsx:163
+#: src/features/settings/ui/sections/seasonal-settings.tsx:240
+msgid "Tile glow"
+msgstr "Plytelių švytėjimas"
+
+#: src/features/settings/ui/sections/layout-picker.tsx:16
 msgid "Tiles"
 msgstr "Kortelės"
 
-#: src/features/settings/ui/initialisation.tsx:202
-msgid "To get started, let's set your language, units, and location."
-msgstr "Norėdami pradėti, nustatykime jūsų kalbą, vienetus ir vietą."
-
-#: src/features/daily-art/ui/upcoming-daily-art.tsx:34
+#: src/features/daily-art/ui/upcoming-daily-art.tsx:33
 msgid "Today"
 msgstr "Šiandien"
 
-#: src/features/seasonal-events/definitions/christmas.tsx:78
+#: src/features/seasonal-events/definitions/christmas.tsx:19
 msgid "Today, an estimated 350 million real Christmas trees are grown across Europe alone, most of them farmed specifically for the season."
 msgstr "Šiandien vien Europoje auginami apie 350 milijonų tikrų Kalėdų eglučių, dauguma jų – specialiai šiam sezonui."
 
-#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:53
+#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:29
 msgid "Today, many people travel great distances to stand within the path of totality."
 msgstr "Šiandien daugelis žmonių keliauja didelius atstumus, kad atsidurtų visiškumo kelyje."
 
-#: src/features/daily-art/ui/upcoming-daily-art.tsx:36
+#: src/features/daily-art/ui/upcoming-daily-art.tsx:35
 msgid "Tomorrow"
 msgstr "Rytoj"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:50
+#: src/features/settings/ui/sections/seasonal-settings.tsx:61
 msgid "Total lunar eclipse"
 msgstr "Visiškas Mėnulio užtemimas"
 
-#: src/features/weather/ui/seasonal-day-badge.tsx:262
+#: src/features/weather/ui/seasonal-day-badge.tsx:304
 msgid "Total Lunar Eclipse"
 msgstr "Visiškas Mėnulio užtemimas"
 
@@ -2325,29 +2176,25 @@ msgstr "Visiškas Mėnulio užtemimas"
 msgid "Total precipitation"
 msgstr "Visi krituliai"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:51
+#: src/features/settings/ui/sections/seasonal-settings.tsx:62
 msgid "Total solar eclipse"
 msgstr "Visiškas Saulės užtemimas"
 
-#: src/features/weather/ui/seasonal-day-badge.tsx:263
+#: src/features/weather/ui/seasonal-day-badge.tsx:305
 msgid "Total Solar Eclipse"
 msgstr "Visiškas Saulės užtemimas"
 
-#: src/features/seasonal-events/definitions/lunar-new-year.tsx:50
+#: src/features/seasonal-events/definitions/lunar-new-year.tsx:31
 msgid "Traditional stories of the monster Nian are said to have inspired the use of loud sounds, firecrackers, and the colour red as symbols of protection and good fortune."
 msgstr "Pasakojama, kad tradicinės istorijos apie monstrą Nian įkvėpė fejerverkus, triukšmą ir raudoną spalvą kaip apsaugos ir sėkmės simbolius."
 
-#: src/features/seasonal-events/definitions/hanukkah.tsx:63
-msgid "Traditions"
-msgstr "Tradicijos"
-
-#: src/features/seasonal-events/definitions/spring-equinox.tsx:71
+#: src/features/seasonal-events/definitions/spring-equinox.tsx:52
 msgid "Traditions such as Nowruz continue to celebrate themes of renewal on or around the equinox."
 msgstr "Tradicijos, tokios kaip Nowruz, ir šiandien mini atsinaujinimo temas lygiadienio metu ar netoli jo."
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:78
-#: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:56
-#: src/features/settings/ui/initialisation.tsx:252
+#: src/features/integrations/ui/google-reconnect-notice.tsx:81
+#: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:60
+#: src/features/settings/ui/initialisation.tsx:230
 msgid "Try again"
 msgstr "Bandykite dar kartą"
 
@@ -2355,19 +2202,15 @@ msgstr "Bandykite dar kartą"
 msgid "Tue {hour}"
 msgstr "An {hour}"
 
-#: src/features/weather/ui/tile.tsx:75
+#: src/features/weather/ui/tile.tsx:76
 msgid "Tuesday"
 msgstr "Antradienis"
 
-#: src/features/settings/ui/sections/weather-settings.tsx:115
+#: src/features/settings/ui/sections/weather-settings.tsx:94
 msgid "Turn this on if Weather Please's reported UV index is consistently lower than local sources."
 msgstr "Įjunkite šią parinktį, jei „Weather Please“ pateikiamas UV indeksas nuolat yra mažesnis nei vietinių šaltinių."
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:180
-msgid "Twilight"
-msgstr "Prieblanda"
-
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:183
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:156
 msgid "Twilight overlaps this window, so fainter meteors may be harder to see."
 msgstr "Dalį šio laikotarpio vyrauja prieblanda, todėl silpnesnius meteorus gali būti sunkiau įžiūrėti."
 
@@ -2392,11 +2235,11 @@ msgstr "Kenksminga jautrioms grupėms"
 msgid "unknown conditions"
 msgstr "nežinomos sąlygos"
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:92
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:44
 msgid "Unlike a solar eclipse, a lunar eclipse needs no special equipment — you just look up. The whole event unfolds over several hours, visible to anyone on the nightside of Earth."
 msgstr "Skirtingai nuo saulės užtemimo, mėnulio užtemimui nereikia jokios specialios įrangos – tiesiog žiūrėk aukštyn. Visas įvykis vyksta kelias valandas ir matomas bet kam, esančiam nakties pusėje Žemėje."
 
-#: src/features/seasonal-events/definitions/geminids.tsx:68
+#: src/features/seasonal-events/definitions/geminids.tsx:49
 msgid "Unlike most meteor showers, the Geminids originate from the asteroid 3200 Phaethon rather than a comet."
 msgstr "Skirtingai nei dauguma meteorų lietų, Geminidai kyla iš asteroido 3200 Phaethon, o ne iš kometos."
 
@@ -2404,15 +2247,23 @@ msgstr "Skirtingai nei dauguma meteorų lietų, Geminidai kyla iš asteroido 320
 msgid "Untitled event"
 msgstr "Įvykis be pavadinimo"
 
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:175
+msgid "Up for part of the time"
+msgstr "Matomas dalį laiko"
+
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:171
+msgid "Up the whole time"
+msgstr "Matomas visą laiką"
+
 #: src/features/integrations/ui/event-agenda.tsx:26
 msgid "Upcoming calendar events"
 msgstr "Būsimi kalendoriaus įvykiai"
 
-#: src/features/settings/ui/sections/general-settings.tsx:144
+#: src/features/settings/ui/sections/appearance-settings.tsx:107
 msgid "Use enabled seasonal backgrounds on their dates, then return to your chosen style. Turn this off to always use your chosen background."
 msgstr "Atitinkamomis dienomis naudokite įjungtus sezoninius fonus, tada grįžkite prie pasirinkto stiliaus. Išjunkite šią parinktį, jei norite visada naudoti pasirinktą foną."
 
-#: src/features/settings/ui/sections/weather-settings.tsx:112
+#: src/features/settings/ui/sections/weather-settings.tsx:91
 msgid "Use Global Chemistry Models (CAMS)"
 msgstr "Naudoti pasaulinius chemijos modelius (CAMS)"
 
@@ -2424,12 +2275,12 @@ msgstr "Įprastas maksimumas: apie {peakLabel}."
 msgid "UV"
 msgstr "UV"
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:52
-#: src/features/weather/ui/seasonal-day-badge.tsx:264
+#: src/features/settings/ui/sections/seasonal-settings.tsx:63
+#: src/features/weather/ui/seasonal-day-badge.tsx:306
 msgid "Valentine's Day"
 msgstr "Valentino diena"
 
-#: src/features/seasonal-events/definitions/valentines.tsx:17
+#: src/features/seasonal-events/definitions/valentines.tsx:12
 msgid "Valentine’s Day celebrates affection in many forms, from romantic love to friendship and quiet acts of care."
 msgstr "Valentino diena švenčia įvairias meilės formas — nuo romantikos iki draugystės ir tylių rūpesčio gestų."
 
@@ -2437,13 +2288,17 @@ msgstr "Valentino diena švenčia įvairias meilės formas — nuo romantikos ik
 msgid "Very unhealthy"
 msgstr "Labai kenksminga"
 
-#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:69
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:51
 msgid "Viewing from your location"
 msgstr "Stebėjimas iš jūsų vietos"
 
-#: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:49
+#: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:53
 msgid "Viewing guidance could not be loaded."
 msgstr "Nepavyko įkelti stebėjimo rekomendacijų."
+
+#: src/features/weather/ui/seasonal-day-badge.tsx:226
+msgid "Viewing times are an estimate near the usual peak, not a forecast. Check for cloud, and choose a dark spot away from lights."
+msgstr "Laikas yra apytikslis, artimas įprastam pikui, o ne prognozė. Patikrinkite debesuotumą ir pasirinkite tamsią vietą toliau nuo šviesų."
 
 #: src/features/weather/ui/weather-descriptions.tsx:73
 msgid "violent rain showers"
@@ -2453,7 +2308,7 @@ msgstr "smarkus lietus"
 msgid "Visibility"
 msgstr "Matomumas"
 
-#: src/features/settings/ui/sections/daily-art-settings.tsx:118
+#: src/features/settings/ui/sections/daily-art-settings.tsx:127
 msgid "Vivid"
 msgstr "Ryškios"
 
@@ -2461,15 +2316,11 @@ msgstr "Ryškios"
 msgid "Waiting for map data"
 msgstr "Laukiama žemėlapio duomenų"
 
-#: src/features/seasonal-events/definitions/earth-day.tsx:63
-msgid "Ways to observe"
-msgstr "Stebėjimo būdai"
-
-#: src/features/settings/ui/sections/integrations-settings.tsx:37
+#: src/features/settings/ui/sections/integrations-settings.tsx:36
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "Nepavyko prijungti kalendoriaus paskyros. Bandykite dar kartą."
 
-#: src/features/settings/ui/initialisation.tsx:141
+#: src/features/settings/ui/initialisation.tsx:122
 msgid "We couldn't reach the location service right now - this isn't an issue with your device. Please try again in a moment."
 msgstr "Šiuo metu nepavyko prisijungti prie vietos paslaugos. Tai nėra jūsų įrenginio problema. Bandykite dar kartą po akimirkos."
 
@@ -2477,19 +2328,19 @@ msgstr "Šiuo metu nepavyko prisijungti prie vietos paslaugos. Tai nėra jūsų 
 msgid "We couldn't reach the weather service. Please check your internet connection and try again."
 msgstr "Nepavyko pasiekti orų tarnybos. Patikrinkite interneto ryšį ir bandykite dar kartą."
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:49
+#: src/features/integrations/ui/google-reconnect-notice.tsx:52
 msgid "We couldn’t reconnect your calendar."
 msgstr "Nepavyko iš naujo prijungti jūsų kalendoriaus."
 
-#: src/features/integrations/ui/google-reconnect-notice.tsx:39
+#: src/features/integrations/ui/google-reconnect-notice.tsx:42
 msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
 msgstr "„Google“ prisijungimą perkėlėme į „Chrome“ – taip saugiau. Prijunkite iš naujo vieną kartą, kad vėl matytumėte įvykius."
 
-#: src/features/settings/ui/settings.tsx:46
+#: src/features/settings/ui/settings.tsx:43
 msgid "Weather"
 msgstr "Oras"
 
-#: src/features/settings/ui/sections/about-settings.tsx:18
+#: src/features/settings/ui/sections/about-settings.tsx:32
 msgid "Weather data by Open-Meteo"
 msgstr "Oro sąlygų duomenys iš Open-Meteo"
 
@@ -2509,7 +2360,7 @@ msgstr "Orų duomenų nepavyko įkelti dėl paslaugos problemos — rodomi talpy
 msgid "Weather data couldn't be loaded for this location. Please check your location settings and try again."
 msgstr "Nepavyko įkelti orų duomenų šiai vietai. Patikrinkite vietos nustatymus ir bandykite dar kartą."
 
-#: src/features/settings/ui/sections/about-settings.tsx:61
+#: src/features/settings/ui/sections/about-settings.tsx:85
 msgid "Weather Please uses the following third-party data sources and location services."
 msgstr "Weather Please naudoja šiuos trečiųjų šalių duomenų šaltinius ir vietos paslaugas."
 
@@ -2517,49 +2368,33 @@ msgstr "Weather Please naudoja šiuos trečiųjų šalių duomenų šaltinius ir
 msgid "Wed {hour}"
 msgstr "Tr {hour}"
 
-#: src/features/weather/ui/tile.tsx:76
+#: src/features/weather/ui/tile.tsx:77
 msgid "Wednesday"
 msgstr "Trečiadienis"
 
-#: src/features/seasonal-events/definitions/total-solar-eclipse.tsx:60
-msgid "What it feels like"
-msgstr "Ką tai primena"
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:137
+msgid "When"
+msgstr "Kada"
 
-#: src/features/seasonal-events/definitions/black-hole.tsx:47
-msgid "What you are seeing"
-msgstr "Ką jūs matote"
-
-#: src/features/seasonal-events/definitions/quadrantids.tsx:58
+#: src/features/seasonal-events/definitions/quadrantids.tsx:48
 msgid "When conditions are favourable, they produce sharp, fast-moving meteors in high numbers."
 msgstr "Kai sąlygos palankios, jie sukuria daug aštrių, greitai judančių meteorų."
 
-#: src/features/seasonal-events/definitions/leonids.tsx:91
+#: src/features/seasonal-events/definitions/leonids.tsx:52
 msgid "When this occurs, meteor rates can rise dramatically for a short period of time."
 msgstr "Kai taip nutinka, meteorų skaičius trumpam gali smarkiai išaugti."
 
-#: src/features/seasonal-events/definitions/geminids.tsx:90
+#: src/features/seasonal-events/meteor-showers/viewing-guide.tsx:143
+msgid "Where"
+msgstr "Kur"
+
+#: src/features/seasonal-events/definitions/geminids.tsx:52
 msgid "Whether your night air is warm or cool, a comfortable place to sit or lie back makes the experience far more enjoyable."
 msgstr "Nesvarbu, ar nakties oras šiltas, ar vėsus, patogi vieta atsisėsti ar atsigulti paverčia patirtį kur kas malonesne."
 
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:65
+#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:41
 msgid "While eclipses were once viewed as omens, today they are widely appreciated as shared moments of skywatching and wonder."
 msgstr "Nors užtemimai kadaise buvo laikomi ženklais, šiandien jie plačiai vertinami kaip bendri dangaus stebėjimo ir nuostabos momentai."
-
-#: src/features/seasonal-events/definitions/leonids.tsx:82
-msgid "Why it can storm"
-msgstr "Kodėl gali kilti audra"
-
-#: src/features/seasonal-events/definitions/black-hole.tsx:63
-msgid "Why it matters"
-msgstr "Kodėl tai svarbu"
-
-#: src/features/seasonal-events/definitions/total-lunar-eclipse.tsx:72
-msgid "Why it turns red"
-msgstr "Kodėl jis parausta"
-
-#: src/features/seasonal-events/definitions/quadrantids.tsx:81
-msgid "Why the peak is brief"
-msgstr "Kodėl pikas trumpas"
 
 #: src/features/dashboard/ui/view-indicator.tsx:44
 msgid "wind"
@@ -2575,24 +2410,24 @@ msgstr "Vėjas"
 msgid "Wind is making it feel cooler than the measured temperature right now."
 msgstr "Vėjas dabar verčia jaustis vėsiau, nei rodo išmatuota temperatūra."
 
-#: src/features/settings/ui/sections/seasonal-settings.tsx:53
-#: src/features/weather/ui/seasonal-day-badge.tsx:265
+#: src/features/settings/ui/sections/seasonal-settings.tsx:64
+#: src/features/weather/ui/seasonal-day-badge.tsx:307
 msgid "Winter Solstice"
 msgstr "Žiemos saulėgrįža"
 
-#: src/features/seasonal-events/definitions/holi.tsx:83
+#: src/features/seasonal-events/definitions/holi.tsx:36
 msgid "Within minutes of stepping outside, everyone looks the same — drenched head to toe in colour, impossible to tell apart."
 msgstr "Per kelias minutes po išėjimo į lauką visi atrodo vienodai – nuo galvos iki kojų persmelkti spalvų, neįmanoma atskirti."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:61
+#: src/features/settings/ui/sections/integrations-settings.tsx:60
 msgid "Work"
 msgstr "Darbas"
 
-#: src/features/settings/ui/review-prompt.tsx:33
+#: src/features/settings/ui/review-prompt.tsx:36
 msgid "Would you like to leave a review?"
 msgstr "Norėtumėte palikti atsiliepimą?"
 
-#: src/features/settings/ui/review-prompt.tsx:30
+#: src/features/settings/ui/review-prompt.tsx:33
 msgid "You've been using Weather Please for a while"
 msgstr "Jūs naudojatės „Weather Please“ jau kurį laiką"
 
@@ -2600,22 +2435,22 @@ msgstr "Jūs naudojatės „Weather Please“ jau kurį laiką"
 msgid "Your email (optional)"
 msgstr "Jūsų el. paštas (pasirinktinai)"
 
-#: src/features/settings/ui/initialisation.tsx:240
-msgid "Your location data is securely stored exclusively on your personal device."
-msgstr "Jūsų vietos duomenys saugiai ir išskirtinai saugomi jūsų asmeniniame įrenginyje."
-
-#: src/features/settings/ui/initialisation.tsx:149
+#: src/features/settings/ui/initialisation.tsx:130
 msgid "Your location is currently unavailable. Please check that location services are enabled on your device and try again."
 msgstr "Jūsų vieta šiuo metu nepasiekiama. Patikrinkite, ar įrenginyje įjungtos vietos paslaugos, ir bandykite dar kartą."
+
+#: src/features/settings/ui/initialisation.tsx:255
+msgid "Your location is only stored on your device."
+msgstr "Jūsų vieta saugoma tik jūsų įrenginyje."
 
 #: src/app/bug/page.tsx:66
 msgid "Your message"
 msgstr "Jūsų žinutė"
 
-#: src/pages/demo.tsx:520
+#: src/pages/demo.tsx:527
 msgid "Your new tab has a new look. Change it in settings"
 msgstr "Jūsų naujas skirtukas atrodo naujai. Pakeiskite išvaizdą nustatymuose"
 
-#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:53
+#: src/features/seasonal-events/definitions/eid-al-fitr.tsx:34
 msgid "Zakat al-Fitr, a form of charitable giving, is a central obligation of the day, ensuring that all can take part in the celebration."
 msgstr "Zakat al-Fitr, labdaros forma, yra svarbi pareiga ir esminė dienos dalis, užtikrinanti, kad visi galėtų dalyvauti šventėje."

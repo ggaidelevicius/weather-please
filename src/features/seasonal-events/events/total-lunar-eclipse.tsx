@@ -1,7 +1,3 @@
-import {
-	isSettingsModalOpen,
-	onSettingsModalStateChange,
-} from '../../../shared/lib/settings-modal-state'
 import { getCanvasDpr, randomInRange } from '../core/utils'
 import { createTotalLunarEclipseArtwork } from './total-lunar-eclipse-artwork'
 
@@ -62,7 +58,6 @@ function mountTotalLunarEclipse() {
 	let animationFrameId: null | number = null
 	let animationGeneration = 0
 	let hasCanceled = false
-	let unsubscribeSettings = () => {}
 
 	canvas.dataset.totalLunarEclipse = 'true'
 	canvas.setAttribute('aria-hidden', 'true')
@@ -169,8 +164,7 @@ function mountTotalLunarEclipse() {
 		context.setTransform(dpr, 0, 0, dpr, 0, 0)
 		drawScene()
 	}
-	const canAnimate = () =>
-		!motionPreference.matches && !document.hidden && !isSettingsModalOpen()
+	const canAnimate = () => !motionPreference.matches && !document.hidden
 	const renderFrame = (time: number, generation: number) => {
 		if (hasCanceled || generation !== animationGeneration) return
 		animationFrameId = null
@@ -223,7 +217,6 @@ function mountTotalLunarEclipse() {
 		hasCanceled = true
 		if (animationFrameId !== null) window.cancelAnimationFrame(animationFrameId)
 		animationFrameId = null
-		unsubscribeSettings()
 		window.removeEventListener('resize', handleResize)
 		document.removeEventListener('visibilitychange', handleAnimationChange)
 		motionPreference.removeEventListener('change', handleAnimationChange)
@@ -252,7 +245,6 @@ function mountTotalLunarEclipse() {
 		window.addEventListener('resize', handleResize)
 		document.addEventListener('visibilitychange', handleAnimationChange)
 		motionPreference.addEventListener('change', handleAnimationChange)
-		unsubscribeSettings = onSettingsModalStateChange(handleAnimationChange)
 		syncAnimation()
 	} catch (error) {
 		cleanup()

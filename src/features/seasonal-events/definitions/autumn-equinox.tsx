@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -46,66 +46,17 @@ const AUTUMN_EQUINOX_DATES_SOUTHERN = new Set([
 	'2043-03-20',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The autumn equinox marks a moment of near-perfect balance, when day and
-				night stand equal before the long shift toward darker evenings.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Across many ancient cultures, this point in the year was closely tied to
-				harvest celebrations, gratitude, and preparation for winter.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				It has often been observed alongside lunar cycles, communal feasts, and
-				rituals honouring both abundance and change.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>A time of turning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				In many traditions, the equinox is not only about what has been
-				gathered, but about what lies ahead — a pause to take stock before the
-				quieter months arrive.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The colour change in autumn leaves isn’t new pigment appearing — it’s
-				the green chlorophyll withdrawing, revealing yellows and oranges that
-				were there all along.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Meanwhile, billions of birds are mid-migration, navigating by stars,
-				magnetic fields, and landmarks passed down through generations.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`The autumn equinox marks a moment of near-perfect balance, when day and night stand equal before the long shift toward darker evenings.`,
+	msg`Across many ancient cultures, this point in the year was closely tied to harvest celebrations, gratitude, and preparation for winter.`,
+	msg`It has often been observed alongside lunar cycles, communal feasts, and rituals honouring both abundance and change.`,
+	msg`In many traditions, the equinox is not only about what has been gathered, but about what lies ahead — a pause to take stock before the quieter months arrive.`,
+	msg`The colour change in autumn leaves isn’t new pigment appearing — it’s the green chlorophyll withdrawing, revealing yellows and oranges that were there all along.`,
+	msg`Meanwhile, billions of birds are mid-migration, navigating by stars, magnetic fields, and landmarks passed down through generations.`,
+]
 
 export const autumnEquinoxEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.AutumnEquinox,
 	isActive: isAutumnEquinox,
 	run: () =>

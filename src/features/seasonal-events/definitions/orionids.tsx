@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -43,62 +43,17 @@ const ORIONIDS_PEAK_DATES = new Set([
 	'2043-10-22',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The Orionids are an annual meteor shower formed from debris left by
-				Halley’s Comet, reaching their peak in October.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Their meteors appear to radiate from the region near the constellation
-				Orion, a figure long woven into myth and storytelling.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The Orionids are visible from both hemispheres and are known for
-				producing bright, fast-moving meteors.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Their peak often coincides with long, dark viewing hours, when observing
-				conditions are especially favourable.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Each Orionid meteor is a tiny grain of dust shed by Halley&apos;s Comet
-				— the same object that people have been watching and recording since at
-				least 240 BC.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				The meteors enter the atmosphere at about 66 km/s, among the fastest of
-				any annual shower, which is why they often leave persistent glowing
-				trails.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`The Orionids are an annual meteor shower formed from debris left by Halley’s Comet, reaching their peak in October.`,
+	msg`Their meteors appear to radiate from the region near the constellation Orion, a figure long woven into myth and storytelling.`,
+	msg`The Orionids are visible from both hemispheres and are known for producing bright, fast-moving meteors.`,
+	msg`Their peak often coincides with long, dark viewing hours, when observing conditions are especially favourable.`,
+	msg`Each Orionid meteor is a tiny grain of dust shed by Halley's Comet — the same object that people have been watching and recording since at least 240 BC.`,
+	msg`The meteors enter the atmosphere at about 66 km/s, among the fastest of any annual shower, which is why they often leave persistent glowing trails.`,
+]
 
 export const orionidsEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.Orionids,
 	isActive: isOrionidsPeak,
 	run: () =>

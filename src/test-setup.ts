@@ -9,5 +9,10 @@ Object.defineProperty(Temporal.Now, 'instant', {
 	writable: true,
 })
 
+// Lingui compiles this macro away, but tests run without its compiler.
+vi.mock('@lingui/core/macro', () => ({
+	msg: ([message]: TemplateStringsArray) => ({ id: message, message }),
+}))
+
 // Mock CSS imports
 vi.mock('./styles/tailwind.css', () => ({}))

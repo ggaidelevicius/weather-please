@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { SeasonalEvent } from '../../core/types'
 
-import { setSettingsModalOpenState } from '../../../../shared/lib/settings-modal-state'
 import { Hemisphere, SeasonalEventId } from '../../core/types'
 import { autumnEquinoxEvent } from '../../definitions/autumn-equinox'
 import { christmasEvent } from '../../definitions/christmas'
@@ -67,7 +66,6 @@ beforeEach(() => {
 		configurable: true,
 		value: () => Promise.resolve(),
 	})
-	setSettingsModalOpenState(false)
 	mockMotionPreference()
 })
 

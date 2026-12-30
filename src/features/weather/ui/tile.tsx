@@ -11,6 +11,7 @@ import {
 import Image from 'next/image'
 import { useEffect } from 'react'
 
+import type { SeasonalEventId } from '../../seasonal-events/core/types'
 import type { SeasonalDaySettings } from './seasonal-day-badge'
 
 import { getDateTime } from '../../../shared/lib/time'
@@ -100,10 +101,10 @@ type TileProps = SeasonalDaySettings & {
 	description: number
 	identifier: TileIdentifier
 	index: number
+	isSeasonalTileGlowEnabled: (eventId: SeasonalEventId) => boolean
 	max: number
 	min: number
 	rain: number
-	showSeasonalTileGlow: boolean
 	temperatureUnit: TemperatureUnit
 	timeZone?: string
 	unitSystem: UnitSystem
@@ -121,6 +122,7 @@ export const Tile = ({
 	index,
 	isSeasonalEventBackgroundEnabled,
 	isSeasonalEventEnabled,
+	isSeasonalTileGlowEnabled,
 	max,
 	min,
 	observingLocation,
@@ -129,7 +131,6 @@ export const Tile = ({
 	rain,
 	seasonalEventOverride,
 	showSeasonalEvents,
-	showSeasonalTileGlow,
 	temperatureUnit,
 	timeZone,
 	unitSystem,
@@ -165,7 +166,7 @@ export const Tile = ({
 	})
 
 	const seasonalAccent =
-		showSeasonalTileGlow && seasonalEvent
+		seasonalEvent && isSeasonalTileGlowEnabled(seasonalEvent.id)
 			? ((hemisphere === Hemisphere.Southern
 					? seasonalEvent.southernTileAccent
 					: null) ??
@@ -201,6 +202,7 @@ export const Tile = ({
 				},
 			}}
 			className="group relative isolate h-full will-change-[transform,opacity]"
+			data-recedes
 			exit={{ opacity: 0, scale: 0.95 }}
 			initial={{ opacity: 0, scale: 0.95 }}
 		>
@@ -219,22 +221,18 @@ export const Tile = ({
 				</>
 			)}
 			<div className="relative z-10 flex h-full flex-col rounded-2xl border border-white/3 bg-[#24252b] p-5.5 shadow-md select-none">
-				{seasonalEvent && (
-					<div className="absolute top-3 right-3 z-10">
-						<SeasonalDayBadge
-							date={tileDate}
-							event={seasonalEvent}
-							hemisphere={hemisphere}
-							isSeasonalEventBackgroundEnabled={
-								isSeasonalEventBackgroundEnabled
-							}
-							isSeasonalEventEnabled={isSeasonalEventEnabled}
-							observingLocation={observingLocation}
-							onToggleSeasonalEvent={onToggleSeasonalEvent}
-							onToggleSeasonalEventBackground={onToggleSeasonalEventBackground}
-						/>
-					</div>
-				)}
+				<SeasonalDayBadge
+					className="absolute top-3 right-3 z-10"
+					date={tileDate}
+					event={seasonalEvent}
+					hemisphere={hemisphere}
+					isSeasonalEventBackgroundEnabled={isSeasonalEventBackgroundEnabled}
+					isSeasonalEventEnabled={isSeasonalEventEnabled}
+					observingLocation={observingLocation}
+					onToggleSeasonalEvent={onToggleSeasonalEvent}
+					onToggleSeasonalEventBackground={onToggleSeasonalEventBackground}
+					showSeasonalEvents={showSeasonalEvents}
+				/>
 				<span className="origin-left scale-100 text-2xl font-bold text-white opacity-100 transition-[scale,opacity] delay-150 duration-300 will-change-[opacity,scale] group-hover:scale-95 group-hover:opacity-0">
 					{displayedIdentifier}
 				</span>

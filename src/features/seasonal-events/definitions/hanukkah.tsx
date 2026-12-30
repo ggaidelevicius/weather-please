@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -26,78 +26,19 @@ const HANUKKAH_START_DATES = new Set([
 	'2043-12-26',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Hanukkah is a Jewish festival of lights, observed over eight nights.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Each evening, another candle is added to the menorah, gradually building
-				the display of light.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The festival commemorates the rededication of the Second Temple in
-				Jerusalem.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				According to tradition, a small supply of oil, meant for one day, lasted
-				eight.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Traditions</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Families gather to light the menorah, sing songs, and play games such as
-				dreidel.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Foods fried in oil, including latkes and sufganiyot, reflect the central
-				symbol of the story.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The menorah is placed in a window or doorway so the light faces outward
-				— the tradition is specifically about making the flames visible to
-				passersby.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Dreidel, often dismissed as a children&apos;s game, was historically
-				used as a cover for Torah study during periods when it was outlawed.
-				Each Hebrew letter on its sides forms an acronym: &quot;A great miracle
-				happened there.&quot;
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`Hanukkah is a Jewish festival of lights, observed over eight nights.`,
+	msg`Each evening, another candle is added to the menorah, gradually building the display of light.`,
+	msg`The festival commemorates the rededication of the Second Temple in Jerusalem.`,
+	msg`According to tradition, a small supply of oil, meant for one day, lasted eight.`,
+	msg`Families gather to light the menorah, sing songs, and play games such as dreidel.`,
+	msg`Foods fried in oil, including latkes and sufganiyot, reflect the central symbol of the story.`,
+	msg`The menorah is placed in a window or doorway so the light faces outward — the tradition is specifically about making the flames visible to passersby.`,
+	msg`Dreidel, often dismissed as a children's game, was historically used as a cover for Torah study during periods when it was outlawed. Each Hebrew letter on its sides forms an acronym: "A great miracle happened there."`,
+]
 
 export const hanukkahEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.Hanukkah,
 	isActive: isHanukkah,
 	run: () =>

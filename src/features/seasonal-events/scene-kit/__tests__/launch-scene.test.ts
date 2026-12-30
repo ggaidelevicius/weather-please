@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { CreateScene } from '../scene'
 
-import { setSettingsModalOpenState } from '../../../../shared/lib/settings-modal-state'
 import { SeasonalEventId } from '../../core/types'
 import { launchScene } from '../launch-scene'
 import {
@@ -22,13 +21,11 @@ beforeEach(() => {
 	vi.stubGlobal('innerWidth', 1280)
 	vi.stubGlobal('innerHeight', 764)
 	vi.stubGlobal('devicePixelRatio', 1)
-	setSettingsModalOpenState(false)
 })
 
 afterEach(() => {
 	cleanupScene()
 	cleanupScene = () => {}
-	setSettingsModalOpenState(false)
 	document.body.innerHTML = ''
 	document.head.innerHTML = ''
 	vi.restoreAllMocks()
@@ -95,19 +92,8 @@ describe('launching a scene', () => {
 		expect(scene.step).toHaveBeenLastCalledWith({ delta: 0.04, time: 0.08 })
 	})
 
-	it('pauses while settings are open and keeps one loop afterwards', () => {
-		setSettingsModalOpenState(true)
-		const { animation, scene } = launch()
-		const drawCount = scene.draw.mock.calls.length
-		expect(animation.pending.size).toBe(0)
-		setSettingsModalOpenState(false)
-		animation.runFrame(40)
-		expect(scene.draw).toHaveBeenCalledTimes(drawCount + 1)
-		expect(animation.pending.size).toBe(1)
-	})
-
 	it('repaints on request while paused, without moving on', () => {
-		setSettingsModalOpenState(true)
+		vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
 		const { animation, createScene, scene } = launch()
 		const drawCount = scene.draw.mock.calls.length
 		createScene.mock.lastCall?.[0].requestRedraw()

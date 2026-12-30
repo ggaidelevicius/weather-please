@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -43,77 +43,19 @@ const GEMINIDS_PEAK_DATES = new Set([
 	'2043-12-14',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The Geminids are one of the strongest and most reliable meteor showers
-				of the year, appearing each December with frequent, bright meteors.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				They are especially known for their steady rates and vivid, often
-				colourful trails.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>History and meaning</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Unlike most meteor showers, the Geminids originate from the asteroid
-				3200 Phaethon rather than a comet.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Because it behaves like both an asteroid and a comet, it is sometimes
-				described as a “rock comet”.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Skywatching tips</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Find a wide view of the sky, allow your eyes time to adjust, and settle
-				in — the display often strengthens after midnight.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Whether your night air is warm or cool, a comfortable place to sit or
-				lie back makes the experience far more enjoyable.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Geminid meteors move slower than most showers, which is part of what
-				makes them so striking — they linger long enough to actually follow with
-				your eyes.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Some appear white, others yellow or blue-green. The colour depends on
-				the mineral composition of each grain of dust as it burns up.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`The Geminids are one of the strongest and most reliable meteor showers of the year, appearing each December with frequent, bright meteors.`,
+	msg`They are especially known for their steady rates and vivid, often colourful trails.`,
+	msg`Unlike most meteor showers, the Geminids originate from the asteroid 3200 Phaethon rather than a comet.`,
+	msg`Because it behaves like both an asteroid and a comet, it is sometimes described as a “rock comet”.`,
+	msg`Find a wide view of the sky, allow your eyes time to adjust, and settle in — the display often strengthens after midnight.`,
+	msg`Whether your night air is warm or cool, a comfortable place to sit or lie back makes the experience far more enjoyable.`,
+	msg`Geminid meteors move slower than most showers, which is part of what makes them so striking — they linger long enough to actually follow with your eyes.`,
+	msg`Some appear white, others yellow or blue-green. The colour depends on the mineral composition of each grain of dust as it burns up.`,
+]
 
 export const geminidsEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.Geminids,
 	isActive: isGeminidsPeak,
 	run: () =>

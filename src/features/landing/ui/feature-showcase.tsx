@@ -17,17 +17,18 @@ import Link from 'next/link'
 
 import type { HeroHourlyForecast } from '../model/hero-forecast'
 import type { FeatureSceneId } from '../model/landing-copy'
+import type { Light } from './picture-light'
 
-import {
-	CALENDAR_ACCOUNT_CATEGORY_STYLES,
-	CalendarAccountCategory,
-} from '../../integrations/model/account-category'
+import alertsBackground from '../images/alerts-background.webp'
+import calendarPicture from '../images/calendar.webp'
 import occasionsPicture from '../images/occasions.webp'
 import { FEATURE_SCENE_COPY } from '../model/landing-copy'
+import { ArtFrame } from './art-frame'
 import { DailyArtVisual } from './daily-art-visual'
 import { GoogleApiDisclosure } from './google-api-disclosure'
 import { HourlyDetailVisual } from './hourly-detail-visual'
 import { LayoutsVisual } from './layouts-visual'
+import { PictureLight } from './picture-light'
 import { PrivacyVisual } from './privacy-visual'
 
 export const FeatureShowcase = ({
@@ -55,6 +56,7 @@ type Scene = {
 	icon: typeof IconLock
 	id: FeatureSceneId
 	label: string
+	light?: Light
 	renderVisual?: (props: Readonly<{ hourly: HeroHourlyForecast }>) => ReactNode
 	title: string
 }
@@ -79,8 +81,16 @@ const ShowcaseScene = ({
 		<div className={clsx('relative z-10', isFlipped && 'lg:order-2')}>
 			<SceneText scene={scene} />
 		</div>
-		<div className="flex min-h-0 items-center justify-center overflow-hidden">
-			{visual}
+		<div className="relative min-w-0">
+			{scene.light ? (
+				<PictureLight
+					className="-inset-x-[30%] -inset-y-[45%] lg:-inset-x-[42%] lg:-inset-y-[55%]"
+					light={scene.light}
+				/>
+			) : null}
+			<div className="flex min-h-0 items-center justify-center overflow-hidden">
+				{visual}
+			</div>
 		</div>
 	</section>
 )
@@ -122,60 +132,12 @@ const SceneText = ({ scene }: Readonly<{ scene: Scene }>) => (
 	</>
 )
 
-const SAMPLE_CALENDAR_ACCOUNTS = [
-	{
-		category: CalendarAccountCategory.Personal,
-		email: 'sam@example.com',
-		label: 'Personal',
-		provider: 'Google',
-	},
-	{
-		category: CalendarAccountCategory.Work,
-		email: 'sam@company.example',
-		label: 'Work',
-		provider: 'Microsoft',
-	},
-	{
-		category: CalendarAccountCategory.School,
-		email: 'sam@university.example',
-		label: 'School',
-		provider: 'Google',
-	},
-] as const
-
 const CalendarVisual = () => (
-	<div
-		aria-hidden
-		className="w-full max-w-md rounded-2xl bg-dark-900 p-1.5 shadow-md ring-1 ring-white/8"
-	>
-		{SAMPLE_CALENDAR_ACCOUNTS.map((account) => (
-			<div
-				className="grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-3 border-t border-white/5 p-2.5 first:border-t-0"
-				key={account.email}
-			>
-				<span className="flex size-9 items-center justify-center rounded-lg bg-dark-700 text-sm font-bold text-dark-100">
-					{account.provider[0]}
-				</span>
-				<span className="min-w-0">
-					<span className="block text-sm font-medium text-white">
-						{account.provider}
-					</span>
-					<span className="block truncate text-xs text-dark-300">
-						{account.email}
-					</span>
-				</span>
-				<span className="inline-flex items-center gap-1.5 rounded-full bg-white/6 px-2.5 py-1 text-xs text-dark-100">
-					<span
-						className={clsx(
-							'size-1.5 rounded-full',
-							CALENDAR_ACCOUNT_CATEGORY_STYLES[account.category].dotClassName,
-						)}
-					/>
-					{account.label}
-				</span>
-			</div>
-		))}
-	</div>
+	<ArtFrame
+		alt="A new tab with calendar events for today and tomorrow beside the forecast"
+		className="aspect-8/5"
+		picture={calendarPicture}
+	/>
 )
 
 // Matches the app's alert pills, which sit in the top corner of the new tab.
@@ -198,44 +160,59 @@ const SAMPLE_ALERTS = [
 ] as const
 
 const AlertsVisual = () => (
-	<div
-		aria-hidden
-		className="flex w-fit max-w-full flex-col items-start gap-2 rounded-3xl bg-dark-900 p-6 ring-1 ring-white/6 sm:p-7"
-	>
-		{SAMPLE_ALERTS.map((alert) => (
-			<div
-				className={clsx(
-					'flex h-11 max-w-full items-center overflow-hidden rounded-md pr-4 text-sm font-medium text-white shadow-sm',
-					alert.isWarning ? 'bg-red-500/95' : 'bg-blue-500/95',
-				)}
-				key={alert.text}
-			>
-				<span className="flex size-11 shrink-0 items-center justify-center">
-					<alert.icon size={24} strokeWidth={1.5} />
-				</span>
-				<span className="truncate">{alert.text}</span>
-			</div>
-		))}
-	</div>
+	<ArtFrame className="aspect-8/5 p-3 sm:p-6" picture={alertsBackground}>
+		<div aria-hidden className="flex max-w-full flex-col items-start gap-2">
+			{SAMPLE_ALERTS.map((alert) => (
+				<div
+					className={clsx(
+						'flex h-11 max-w-full items-center overflow-hidden rounded-md pr-4 text-sm font-medium text-white shadow-sm',
+						alert.isWarning ? 'bg-red-500/95' : 'bg-blue-500/95',
+					)}
+					key={alert.text}
+				>
+					<span className="flex size-11 shrink-0 items-center justify-center">
+						<alert.icon size={24} strokeWidth={1.5} />
+					</span>
+					<span className="truncate">{alert.text}</span>
+				</div>
+			))}
+		</div>
+	</ArtFrame>
 )
 
+// Each light is the cool colour of its picture, because the warm ones turn
+// brown over the dark page.
 const SCENE_PRESENTATION = {
-	alerts: { icon: IconBell, renderVisual: () => <AlertsVisual /> },
-	art: { icon: IconPalette, renderVisual: () => <DailyArtVisual /> },
-	calendar: { icon: IconCalendarEvent, renderVisual: () => <CalendarVisual /> },
+	alerts: {
+		icon: IconBell,
+		light: { color: '36 72 128', strength: 0.31 },
+		renderVisual: () => <AlertsVisual />,
+	},
+	art: {
+		icon: IconPalette,
+		light: { color: '74 52 138', strength: 0.31 },
+		renderVisual: () => <DailyArtVisual />,
+	},
+	calendar: {
+		icon: IconCalendarEvent,
+		light: { color: '84 56 146', strength: 0.32 },
+		renderVisual: () => <CalendarVisual />,
+	},
 	detail: {
 		icon: IconClock,
+		light: { color: '58 54 142', strength: 0.32 },
 		renderVisual: ({ hourly }) => <HourlyDetailVisual hourly={hourly} />,
 	},
 	layouts: {
 		icon: IconLayoutDashboard,
+		light: { color: '12 92 92', strength: 0.33 },
 		renderVisual: () => <LayoutsVisual />,
 	},
 	occasions: { icon: IconSparkles },
 	privacy: { icon: IconLock, renderVisual: () => <PrivacyVisual /> },
 } as const satisfies Record<
 	FeatureSceneId,
-	Pick<Scene, 'icon' | 'renderVisual'>
+	Pick<Scene, 'icon' | 'light' | 'renderVisual'>
 >
 
 const SCENES: readonly Scene[] = FEATURE_SCENE_COPY.map((copy) => ({

@@ -16,19 +16,19 @@ export const UpcomingDailyArt = ({
 	const today = getCurrentDate()
 
 	return (
-		<ul className="grid grid-cols-3 gap-3">
+		<ul className="grid grid-cols-3 gap-2.5">
 			{UPCOMING_DAYS.map((offset) => {
 				const date = today.add({ days: offset })
 				const art = getDailyArt({ ...settings, day: getDailyArtDay(date) })
 				return (
 					<li key={offset}>
-						<span className="block aspect-8/5 overflow-hidden rounded-lg bg-dark-700">
+						<span className="block aspect-8/5 overflow-hidden rounded-[9px] bg-dark-700">
 							<DailyArtPreview
 								{...art}
 								vividness={settings.dailyArtVividness}
 							/>
 						</span>
-						<span className="mt-2 block text-sm text-dark-200 first-letter:uppercase">
+						<span className="mt-1.5 block text-[13px] leading-4.5 text-white/64 first-letter:uppercase">
 							{offset === 0 ? (
 								<Trans>Today</Trans>
 							) : offset === 1 ? (

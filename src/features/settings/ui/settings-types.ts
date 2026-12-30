@@ -38,8 +38,8 @@ export type SettingsSectionDefinition = {
 
 export type SettingsSectionId =
 	| 'about'
+	| 'appearance'
 	| 'developer'
-	| 'general'
 	| 'integrations'
 	| 'seasonal'
 	| 'weather'

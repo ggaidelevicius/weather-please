@@ -7,7 +7,6 @@ import { useCurrentMinute } from '../../../../shared/hooks/use-current-minute'
 import { getDateTime } from '../../../../shared/lib/time'
 import { BlurredMargin } from '../../../../shared/ui/blurred-margin'
 import { ContainedScroller } from '../../../../shared/ui/contained-scroller'
-import { LAYOUT_FADE } from '../../../../shared/ui/layout-fade'
 import { EventAgenda } from '../../../integrations/ui/event-agenda'
 import { WeatherGlyph } from '../weather-glyph'
 import {
@@ -20,6 +19,7 @@ export const SoftEdgeForecast = ({
 	accounts,
 	days,
 	events,
+	fade,
 	identifier,
 	locale,
 	location,
@@ -31,7 +31,7 @@ export const SoftEdgeForecast = ({
 
 	return (
 		<motion.div
-			{...LAYOUT_FADE}
+			{...fade}
 			className={clsx(
 				// The padding is the same on every side. The top also clears the weather
 				// alerts in the corner whenever there are any.

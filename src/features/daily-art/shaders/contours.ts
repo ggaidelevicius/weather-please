@@ -13,7 +13,10 @@ float ld(vec2 p) {
 	}
 	if (C == 3) {
 		vec2 z = rot((s[2] - .5) * 2.2) * p;
-		return .55 + z.y * .5 + (f3(z * vec2(.75, .5) + s[0] * 60. + t) - .5) * .62 + (f3(z * vec2(1.1, 2.6) + s[3] * 60.) - .5) * .1;
+		float g = .55 + z.y * .5 + (no(z * vec2(.8, .5) + s[0] * 60.) - .5) * .5 + (no(z * vec2(1.3, .9) + s[3] * 60.) - .5) * .14;
+		// Gathers the lines into bundles. Wavy lines at even distances seem to ripple,
+		// even when nothing moves.
+		return g + .029 * sin(g * 24. + s[1] * 6.283 + (no(z * vec2(.9, .4) + s[4] * 60.) - .5) * 3.);
 	}
 	vec2 q = vec2(f3(o * .8 + t), f3(o * .8 + 9. - t));
 	float h = f3(o * 1.15 + q * 1.1);
@@ -22,12 +25,20 @@ float ld(vec2 p) {
 	return h;
 }
 
+// The light that travels along the side-by-side lines, which hold still. They all
+// brighten together, because separate lights would make them seem to ripple.
+float gleam(vec2 p) {
+	vec2 z = rot((s[2] - .5) * 2.2) * p;
+	float run = z.x + z.y * .4 + (no(z * 1.3 + s[4] * 50.) - .5) * .5;
+	return mix(.5, 2.3, pow(.5 + .5 * cos((run - (T - 60.) * .028) * 4.6 + s[5] * 6.283), 3.));
+}
+
 vec3 draw(vec2 p, vec2 u) {
 	float h = ld(p);
 	vec2 e = vec2(.005, 0);
 	vec2 g = vec2(ld(p + e.xy) - h, ld(p + e.yx) - h) / e.x;
 	float gm = length(g) + .0001;
-	float n = C == 1 ? 34. : C == 2 ? 54. : C == 3 ? 52. : (26. + s[1] * 10.) * (C == 4 ? .72 : 1.);
+	float n = C == 1 ? 34. : C == 2 ? 54. : C == 3 ? 30. : (26. + s[1] * 10.) * (C == 4 ? .72 : 1.);
 	float v = h * n;
 	float px = (C == 2 ? 1.8 : 1.) / R.y;
 	float ds = abs(fract(v + .5) - .5) / (gm * n);
@@ -48,8 +59,9 @@ vec3 draw(vec2 p, vec2 u) {
 	vec3 k = mix(a * .12, b * .26, ss(.3, .75, h) * w) * (.45 + .75 * lit);
 	vec3 lc = mix(b, c, ss(.32, .62, h));
 	lc = mix(lc, d, ss(.6, .82, h) * .7);
-	k *= .8;
-	k += lc * ln * mix(.2, .62, mj) * (.16 + .84 * w) * (.4 + .8 * lit);
+	float shine = C == 3 ? gleam(p) : 1.;
+	k *= .8 * (.75 + .25 * shine);
+	k += lc * ln * shine * mix(.2, .62, mj) * (.16 + .84 * w) * (.4 + .8 * lit);
 	return k;
 }
 `

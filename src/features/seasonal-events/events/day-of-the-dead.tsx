@@ -1,7 +1,3 @@
-import {
-	isSettingsModalOpen,
-	onSettingsModalStateChange,
-} from '../../../shared/lib/settings-modal-state'
 import { getCanvasDpr, randomInRange } from '../core/utils'
 import { createDayOfTheDeadArtwork } from './day-of-the-dead-artwork'
 import { createDayOfTheDeadBanners } from './day-of-the-dead-banners'
@@ -80,7 +76,6 @@ function mountDayOfTheDead() {
 	let animationFrameId: null | number = null
 	let animationGeneration = 0
 	let hasCanceled = false
-	let unsubscribeSettings = () => {}
 
 	canvas.dataset.dayOfTheDead = 'true'
 	canvas.setAttribute('aria-hidden', 'true')
@@ -322,8 +317,7 @@ function mountDayOfTheDead() {
 		context.setTransform(dpr, 0, 0, dpr, 0, 0)
 		drawScene()
 	}
-	const canAnimate = () =>
-		!motionPreference.matches && !document.hidden && !isSettingsModalOpen()
+	const canAnimate = () => !motionPreference.matches && !document.hidden
 	const renderFrame = (time: number, generation: number) => {
 		if (hasCanceled || generation !== animationGeneration) return
 		animationFrameId = null
@@ -362,7 +356,6 @@ function mountDayOfTheDead() {
 			window.cancelAnimationFrame(animationFrameId)
 			animationFrameId = null
 		}
-		unsubscribeSettings()
 		window.removeEventListener('resize', resizeScene)
 		document.removeEventListener('visibilitychange', syncAnimation)
 		motionPreference.removeEventListener('change', syncAnimation)
@@ -375,7 +368,6 @@ function mountDayOfTheDead() {
 		window.addEventListener('resize', resizeScene)
 		document.addEventListener('visibilitychange', syncAnimation)
 		motionPreference.addEventListener('change', syncAnimation)
-		unsubscribeSettings = onSettingsModalStateChange(syncAnimation)
 		syncAnimation()
 	} catch (error) {
 		cleanup()

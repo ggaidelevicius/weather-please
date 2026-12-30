@@ -54,7 +54,8 @@ export type SeasonalEffectId =
 	| typeof SEASONAL_BACKGROUND_DAILY_ART
 
 export type SeasonalEvent = {
-	details?: SeasonalEventDetails
+	/** What to know about the event, as thoughts that are shown one at a time. */
+	details: readonly MessageDescriptor[]
 	id: SeasonalEventId
 	isActive: (context: SeasonalEventContext) => boolean
 	run: (context: SeasonalEventRunContext) => Promise<() => void>
@@ -63,14 +64,12 @@ export type SeasonalEvent = {
 	tileAccent?: SeasonalEventTileAccent
 }
 
-import type { ReactElement } from 'react'
+import type { MessageDescriptor } from '@lingui/core'
 
 export type SeasonalEventContext = {
 	date: Temporal.PlainDate
 	hemisphere: Hemisphere
 }
-
-export type SeasonalEventDetails = () => ReactElement
 
 export type SeasonalEventLocation = {
 	latitude: number

@@ -502,6 +502,7 @@ export const WeatherAlert = ({
 						'fixed top-0 left-0 z-31 flex w-auto max-w-full flex-col items-start gap-2 px-6 pt-6',
 						shouldUseRow && 'lg:flex-row',
 					)}
+					data-recedes
 					data-weather-alerts="compact"
 					exit={{ opacity: 0, scale: 0.95 }}
 					initial={{ opacity: 0 }}
@@ -531,6 +532,7 @@ export const WeatherAlert = ({
 				}}
 				aria-live="assertive"
 				className="fixed top-0 left-0 z-31 flex w-full flex-col"
+				data-recedes
 				data-weather-alerts
 				exit={{ opacity: 0, scale: 0.95 }}
 				initial={{ opacity: 0 }}

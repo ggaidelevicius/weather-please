@@ -137,6 +137,7 @@ export const IconButton = ({
 				'flex size-7.5 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-dark-950/78 text-blue-300 shadow-sm backdrop-blur-md transition-colors select-none after:absolute after:-inset-2 hover:bg-dark-950/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500',
 				className,
 			)}
+			data-recedes
 			onClick={onClick}
 		>
 			<Icon aria-hidden size={14} strokeWidth={2} />

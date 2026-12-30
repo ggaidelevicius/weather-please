@@ -119,6 +119,16 @@ describe('DirectionalView activity', () => {
 	})
 })
 
+describe('DirectionalView stacking', () => {
+	it.each(['temperature', 'forecast'] as const)(
+		'keeps a detail view above the glass beside the forecast while %s is active',
+		(activeViewId) => {
+			renderPanel(activeViewId, null)
+			expect(motionRenders.at(-1)?.style?.zIndex).toBeGreaterThan(10)
+		},
+	)
+})
+
 describe('DirectionalView transform', () => {
 	// framer-motion only skips its shared WAAPI transform animation, which
 	// briefly showed stale positions, when a transformTemplate is present.

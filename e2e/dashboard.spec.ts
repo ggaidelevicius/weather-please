@@ -43,9 +43,7 @@ test('extension hydrates under MV3 and supports the dashboard flow', async () =>
 		await page.waitForURL('chrome-extension://**/index.html')
 		await exerciseDashboard(page)
 		await page.getByRole('button', { exact: true, name: 'Settings' }).click()
-		await page
-			.getByRole('button', { exact: true, name: 'Integrations' })
-			.click()
+		await page.getByRole('button', { exact: true, name: 'Calendar' }).click()
 		const manifest = z
 			.object({
 				oauth2: z.object({ client_id: z.string().min(1) }).optional(),
@@ -64,7 +62,7 @@ test('extension hydrates under MV3 and supports the dashboard flow', async () =>
 			await expect(page.getByRole('dialog')).toHaveCount(0)
 			const notice = page
 				.getByRole('complementary')
-				.filter({ hasText: 'Google Calendar now uses' })
+				.filter({ hasText: 'Google Calendar is disconnected' })
 			await expect(notice).toHaveCount(0)
 			await page.evaluate(() => {
 				localStorage.setItem(
@@ -89,13 +87,11 @@ test('extension hydrates under MV3 and supports the dashboard flow', async () =>
 			await expect(
 				notice.getByRole('button', { name: 'Reconnect' }),
 			).toBeVisible()
-			await notice.getByRole('button', { name: 'Dismiss' }).click()
+			await notice.getByRole('button', { name: 'Not now' }).click()
 			await expect(notice).toHaveCount(0)
 			await page.reload()
 			await page.getByRole('button', { exact: true, name: 'Settings' }).click()
-			await page
-				.getByRole('button', { exact: true, name: 'Integrations' })
-				.click()
+			await page.getByRole('button', { exact: true, name: 'Calendar' }).click()
 			await expect(
 				google.getByRole('button', { name: 'Reconnect' }),
 			).toBeVisible()

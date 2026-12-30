@@ -99,6 +99,7 @@ export const IdentifiedLocationIndicator = ({
 				aria-expanded={isExpanded}
 				aria-labelledby={buttonLabelId}
 				className="flex h-7.5 w-fit max-w-[calc(100vw-6rem)] cursor-pointer items-center rounded-full border border-white/10 bg-dark-950/78 py-1.5 text-left text-xs font-medium text-white shadow-sm backdrop-blur-md transition-colors hover:bg-dark-950/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+				data-recedes
 				initial={false}
 				onClick={handleToggle}
 				title={`${lat}, ${lon}`}

@@ -1,8 +1,21 @@
+import type { Icon } from '@tabler/icons-react'
 import type { ReactNode } from 'react'
 
+import { Switch as HeadlessSwitch } from '@headlessui/react'
 import { Trans } from '@lingui/react/macro'
-import { IconAlertTriangle } from '@tabler/icons-react'
+import {
+	IconAlertTriangle,
+	IconCalendarEvent,
+	IconCalendarOff,
+	IconPhoto,
+	IconPhotoOff,
+	IconSparkles2,
+	IconSparkles2Off,
+} from '@tabler/icons-react'
+import { clsx } from 'clsx'
+import { useId } from 'react'
 
+import type { Config } from '../../model/config'
 import type {
 	SeasonalEventSection,
 	SettingsContentProps,
@@ -12,15 +25,13 @@ import { Alert } from '../../../../shared/ui/alert'
 import { AlertVariant } from '../../../../shared/ui/alert-variant'
 import { Switch } from '../../../../shared/ui/input'
 import { SeasonalEventId } from '../../../seasonal-events/core/types'
+import { DashboardLayout } from '../../model/dashboard-layout'
 import {
 	SEASONAL_EVENT_BACKGROUND_TOGGLE_KEY_BY_ID,
+	SEASONAL_EVENT_TILE_GLOW_TOGGLE_KEY_BY_ID,
 	SEASONAL_EVENT_TOGGLE_KEY_BY_ID,
 } from '../../model/seasonal-event-toggle-map'
-import {
-	SETTINGS_FIELD_LAYOUT,
-	SettingsSectionLayout,
-	SettingsSubsection,
-} from './section-layout'
+import { SettingsSectionLayout, SettingsSubsection } from './section-layout'
 
 export const SEASONAL_EVENT_OPTION_LABELS = {
 	[SeasonalEventId.AutumnEquinox]: <Trans>Autumn Equinox</Trans>,
@@ -121,77 +132,153 @@ export const SeasonalSettingsSection = ({
 	'handleChange' | 'hasSoftwareRenderer' | 'input'
 >) => (
 	<SettingsSectionLayout>
-		<SettingsSubsection
-			bodyClassName="space-y-4"
-			title={<Trans>Display</Trans>}
-		>
+		<SettingsSubsection>
 			<Switch
 				checked={input.showSeasonalEvents}
 				label={<Trans>Show seasonal events</Trans>}
-				layout={SETTINGS_FIELD_LAYOUT}
 				onChange={(checked) => handleChange('showSeasonalEvents', checked)}
 			/>
-			{input.showSeasonalEvents && hasSoftwareRenderer ? (
-				<Alert icon={IconAlertTriangle} variant={AlertVariant.InfoRed}>
-					<Trans>
-						Seasonal effects are disabled because your browser appears to be
-						using a software renderer. Enable hardware acceleration to see these
-						effects.
-					</Trans>
-				</Alert>
-			) : null}
 			{input.showSeasonalEvents ? (
-				<Switch
-					checked={input.showSeasonalTileGlow}
-					label={<Trans>Show seasonal tile glow</Trans>}
-					layout={SETTINGS_FIELD_LAYOUT}
-					onChange={(checked) => handleChange('showSeasonalTileGlow', checked)}
-				/>
+				<>
+					{hasSoftwareRenderer ? (
+						<Alert icon={IconAlertTriangle} variant={AlertVariant.InfoRed}>
+							<Trans>
+								Seasonal effects are disabled because your browser appears to be
+								using a software renderer. Enable hardware acceleration to see
+								these effects.
+							</Trans>
+						</Alert>
+					) : null}
+					<p
+						aria-hidden
+						className="flex flex-wrap gap-x-3.5 gap-y-1 pt-2 text-[13px] text-(--muted-text)"
+					>
+						<span className="flex items-center gap-1.5">
+							<IconPhoto size={16} strokeWidth={1.75} />
+							<Trans>Background</Trans>
+						</span>
+						{hasTiles(input) ? (
+							<span className="flex items-center gap-1.5">
+								<IconSparkles2 size={16} strokeWidth={1.75} />
+								<Trans>Tile glow</Trans>
+							</span>
+						) : null}
+						<span className="flex items-center gap-1.5">
+							<IconCalendarEvent size={16} strokeWidth={1.75} />
+							<Trans>Show this event</Trans>
+						</span>
+					</p>
+				</>
 			) : null}
 		</SettingsSubsection>
 		{input.showSeasonalEvents
 			? SEASONAL_EVENT_SECTIONS.map((section) => (
-					<SettingsSubsection
-						bodyClassName="space-y-4"
-						key={section.id}
-						title={section.title}
-					>
-						{section.eventIds.map((eventId) => (
-							<fieldset
-								className="space-y-3 rounded-xl border border-white/5 bg-white/2 px-3.5 pt-1.5 pb-3.5"
-								key={eventId}
-							>
-								<legend className="px-1 text-sm font-medium text-white">
-									{SEASONAL_EVENT_OPTION_LABELS[eventId]}
-								</legend>
-								<Switch
-									checked={
-										input[SEASONAL_EVENT_BACKGROUND_TOGGLE_KEY_BY_ID[eventId]]
-									}
-									label={<Trans>Background</Trans>}
-									layout={SETTINGS_FIELD_LAYOUT}
-									onChange={(checked) =>
-										handleChange(
-											SEASONAL_EVENT_BACKGROUND_TOGGLE_KEY_BY_ID[eventId],
-											checked,
-										)
-									}
+					<SettingsSubsection key={section.id} title={section.title}>
+						<ul>
+							{section.eventIds.map((eventId) => (
+								<SeasonalEventRow
+									eventId={eventId}
+									handleChange={handleChange}
+									input={input}
+									key={eventId}
 								/>
-								<Switch
-									checked={input[SEASONAL_EVENT_TOGGLE_KEY_BY_ID[eventId]]}
-									label={<Trans>Show this event</Trans>}
-									layout={SETTINGS_FIELD_LAYOUT}
-									onChange={(checked) =>
-										handleChange(
-											SEASONAL_EVENT_TOGGLE_KEY_BY_ID[eventId],
-											checked,
-										)
-									}
-								/>
-							</fieldset>
-						))}
+							))}
+						</ul>
 					</SettingsSubsection>
 				))
 			: null}
 	</SettingsSectionLayout>
 )
+
+// The glow surrounds a day's tile, so no other layout can show it.
+const hasTiles = ({ dashboardLayout }: Readonly<Config>) =>
+	dashboardLayout === DashboardLayout.Tiles
+
+const SeasonalEventRow = ({
+	eventId,
+	handleChange,
+	input,
+}: Pick<SettingsContentProps, 'handleChange' | 'input'> & {
+	eventId: SeasonalEventId
+}) => {
+	const labelId = useId()
+	const backgroundKey = SEASONAL_EVENT_BACKGROUND_TOGGLE_KEY_BY_ID[eventId]
+	const eventKey = SEASONAL_EVENT_TOGGLE_KEY_BY_ID[eventId]
+	const tileGlowKey = SEASONAL_EVENT_TILE_GLOW_TOGGLE_KEY_BY_ID[eventId]
+	const isEventShown = input[eventKey]
+
+	return (
+		<li>
+			<div
+				aria-labelledby={labelId}
+				className={clsx(
+					'-mr-2 flex min-h-9 items-center text-sm transition-colors',
+					isEventShown ? 'text-white/82' : 'text-white/35',
+				)}
+				role="group"
+			>
+				<span className="flex-1" id={labelId}>
+					{SEASONAL_EVENT_OPTION_LABELS[eventId]}
+				</span>
+				<IconSwitch
+					checked={input[backgroundKey]}
+					icon={IconPhoto}
+					isDisabled={!isEventShown}
+					offIcon={IconPhotoOff}
+					onChange={(checked) => handleChange(backgroundKey, checked)}
+				>
+					<Trans>Background</Trans>
+				</IconSwitch>
+				{hasTiles(input) ? (
+					<IconSwitch
+						checked={input[tileGlowKey]}
+						icon={IconSparkles2}
+						isDisabled={!isEventShown}
+						offIcon={IconSparkles2Off}
+						onChange={(checked) => handleChange(tileGlowKey, checked)}
+					>
+						<Trans>Tile glow</Trans>
+					</IconSwitch>
+				) : null}
+				<IconSwitch
+					checked={isEventShown}
+					icon={IconCalendarEvent}
+					offIcon={IconCalendarOff}
+					onChange={(checked) => handleChange(eventKey, checked)}
+				>
+					<Trans>Show this event</Trans>
+				</IconSwitch>
+			</div>
+		</li>
+	)
+}
+
+const IconSwitch = ({
+	checked,
+	children,
+	icon,
+	isDisabled = false,
+	offIcon,
+	onChange,
+}: Readonly<{
+	checked: boolean
+	children: ReactNode
+	icon: Icon
+	isDisabled?: boolean
+	offIcon: Icon
+	onChange: (checked: boolean) => void
+}>) => {
+	const StateIcon = checked ? icon : offIcon
+
+	return (
+		<HeadlessSwitch
+			checked={checked}
+			className="grid size-9 cursor-pointer place-items-center rounded-[10px] text-white/35 transition-colors hover:bg-white/8 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white data-checked:text-white data-disabled:cursor-default data-disabled:bg-transparent data-disabled:text-white/20"
+			disabled={isDisabled}
+			onChange={onChange}
+		>
+			<StateIcon aria-hidden size={18} strokeWidth={1.75} />
+			<span className="sr-only">{children}</span>
+		</HeadlessSwitch>
+	)
+}

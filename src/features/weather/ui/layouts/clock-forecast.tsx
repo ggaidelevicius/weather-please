@@ -5,12 +5,11 @@ import type { ForecastLayoutProps } from './forecast-layout-types'
 
 import { useCurrentMinute } from '../../../../shared/hooks/use-current-minute'
 import { getDateTime } from '../../../../shared/lib/time'
-import { LAYOUT_FADE } from '../../../../shared/ui/layout-fade'
+import { Glass } from '../../../../shared/ui/glass'
 import { WeatherGlyph } from '../weather-glyph'
 import {
 	BESIDE_EVENTS_CLASS_NAME,
 	ForecastDayBadge,
-	ForecastSurface,
 	ForecastTemperatures,
 	SwappingForecastDayName,
 } from './forecast-day-parts'
@@ -18,6 +17,7 @@ import {
 export const ClockForecast = ({
 	days,
 	events,
+	fade,
 	identifier,
 	locale,
 	seasonalDaySettings,
@@ -34,10 +34,12 @@ export const ClockForecast = ({
 					: 'flex justify-center',
 			)}
 		>
-			<div className="pointer-events-auto relative flex flex-col items-center gap-8 px-4 py-4.5 text-sm leading-4.75 text-white select-none lg:flex-row lg:gap-0 lg:pr-3 lg:pl-7">
-				<ForecastSurface className="rounded-[22px]" />
+			<Glass
+				className="pointer-events-auto relative flex flex-col items-center gap-8 rounded-[22px] px-4 py-4.5 text-sm leading-4.75 text-white select-none lg:flex-row lg:gap-0 lg:pr-3 lg:pl-7"
+				fade={fade}
+			>
 				<motion.div
-					{...LAYOUT_FADE}
+					{...fade}
 					className="relative border-white/8 max-lg:text-center lg:border-r lg:pr-7"
 				>
 					<time
@@ -49,7 +51,7 @@ export const ClockForecast = ({
 							minute: '2-digit',
 						})}
 					</time>
-					<p className="whitespace-nowrap text-white/64">
+					<p className="whitespace-nowrap text-(--muted-text)">
 						{now.toLocaleString(locale, {
 							day: 'numeric',
 							month: 'long',
@@ -58,7 +60,7 @@ export const ClockForecast = ({
 					</p>
 				</motion.div>
 				<motion.ul
-					{...LAYOUT_FADE}
+					{...fade}
 					className="flex flex-wrap justify-center gap-y-8 lg:pl-3"
 				>
 					{days.map((day) => (
@@ -88,7 +90,7 @@ export const ClockForecast = ({
 						</li>
 					))}
 				</motion.ul>
-			</div>
+			</Glass>
 		</div>
 	)
 }

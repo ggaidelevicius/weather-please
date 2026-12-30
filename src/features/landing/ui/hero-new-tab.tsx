@@ -5,25 +5,27 @@ import type { ReactNode } from 'react'
 import {
 	IconArrowLeft,
 	IconArrowRight,
-	IconMapPin,
 	IconPlus,
 	IconPuzzle,
 	IconReload,
 } from '@tabler/icons-react'
 import { clsx } from 'clsx'
-import { useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Suspense, useEffect, useState } from 'react'
 
 import type { Data } from '../../weather/model/types'
 
+import { useCurrentMinute } from '../../../shared/hooks/use-current-minute'
 import { useTemporal } from '../../../shared/hooks/use-temporal'
 import { getCurrentDateTime } from '../../../shared/lib/time'
+import { LAYOUT_FADE } from '../../../shared/ui/layout-fade'
 import { createSpoofedCalendarData } from '../../integrations/model/spoofed-calendar'
+import { EventAgenda } from '../../integrations/ui/event-agenda'
 import { Hemisphere } from '../../seasonal-events/core/types'
 import { TileIdentifier } from '../../settings/model/tile-identifier'
 import { TemperatureUnit, UnitSystem } from '../../settings/model/unit-system'
-import { SoftEdgeForecast } from '../../weather/ui/layouts/soft-edge-forecast'
-import { HeroEarth } from './hero-earth'
+import { ClockForecast } from '../../weather/ui/layouts/clock-forecast'
+import { HeroBackground } from './hero-background'
 import { LandingI18nProvider } from './landing-i18n-provider'
 import { SiteLogo } from './site-logo'
 
@@ -55,7 +57,7 @@ export const HeroNewTab = ({ forecast }: Readonly<{ forecast: Data }>) => {
 	return (
 		<LandingI18nProvider>
 			<div
-				aria-label="Weather Please open in a new browser tab, showing a five-day forecast and upcoming calendar events over the turning Earth at sunrise"
+				aria-label="Weather Please open in a new browser tab, showing the time, a five-day forecast, and upcoming calendar events over ink drifting in water"
 				className="@container relative mx-auto mt-14 hidden h-(--hero-frame-height) w-[calc(100%-6rem)] max-w-248 rounded-t-2xl border border-b-0 border-white/8 bg-dark-800 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)] [--hero-frame-height:35rem] [--hero-scale:tan(atan2(100cqw,1600px))] lg:block"
 				data-hero-new-tab={scene}
 				role="img"
@@ -63,8 +65,11 @@ export const HeroNewTab = ({ forecast }: Readonly<{ forecast: Data }>) => {
 				{/* Kept out of the rounded layer below, because Chrome ignores the masks
 			    on the blur inside rounded corners. The top is the height of the
 			    browser's toolbars. */}
-				<div className="absolute inset-x-0 top-[calc(5.375rem*var(--hero-scale))] bottom-0 isolate overflow-hidden [--edge-scale:var(--hero-scale)]">
-					<HeroEarth isOpen={isOpen} />
+				<div
+					className="absolute inset-x-0 top-[calc(5.375rem*var(--hero-scale))] bottom-0 isolate overflow-hidden"
+					data-glass-background
+				>
+					<HeroBackground isOpen={isOpen} />
 				</div>
 				{/* Laid out at a 1600px desktop size and scaled to fit, so the
 			    layout matches the app. */}
@@ -128,13 +133,6 @@ export const HeroNewTab = ({ forecast }: Readonly<{ forecast: Data }>) => {
 	)
 }
 
-const HERO_EVENT_IDS = new Set([
-	'spoof-coffee',
-	'spoof-dentist',
-	'spoof-one-on-one',
-	'spoof-standup',
-])
-
 const SEASONAL_DAY_SETTINGS = {
 	hemisphere: Hemisphere.Southern,
 	isSeasonalEventBackgroundEnabled: () => false,
@@ -144,6 +142,13 @@ const SEASONAL_DAY_SETTINGS = {
 	showSeasonalEvents: false,
 }
 
+const HERO_EVENT_IDS = new Set([
+	'spoof-coffee',
+	'spoof-dentist',
+	'spoof-one-on-one',
+	'spoof-standup',
+])
+
 // The page still works without this sample, so it is left out if the browser
 // cannot show dates.
 const HeroDashboardWhenReady = ({ forecast }: Readonly<{ forecast: Data }>) =>
@@ -152,10 +157,12 @@ const HeroDashboardWhenReady = ({ forecast }: Readonly<{ forecast: Data }>) =>
 const HeroDashboard = ({ forecast }: Readonly<{ forecast: Data }>) => {
 	const [{ accounts, events }] = useState(createSpoofedCalendarData)
 	const [today] = useState(getCurrentDateTime)
+	const now = useCurrentMinute()
+	const heroEvents = events.filter(({ id }) => HERO_EVENT_IDS.has(id))
 
 	return (
 		<div className="absolute inset-0">
-			<SoftEdgeForecast
+			<ClockForecast
 				accounts={accounts}
 				// The forecast is for Perth, so its days start at Perth's midnight.
 				// Counting from the visitor's own date keeps the day names right.
@@ -163,24 +170,27 @@ const HeroDashboard = ({ forecast }: Readonly<{ forecast: Data }>) => {
 					...day,
 					day: today.add({ days: index }).startOfDay().epochMilliseconds / 1000,
 				}))}
-				events={events.filter(({ id }) => HERO_EVENT_IDS.has(id))}
+				events={heroEvents}
+				fade={LAYOUT_FADE}
 				identifier={TileIdentifier.Day}
 				locale="en"
-				location={
-					<p className="flex items-center gap-1.25 text-xs text-(--location-text)">
-						<IconMapPin
-							aria-hidden
-							className="shrink-0"
-							size={11}
-							strokeWidth={2}
-						/>
-						Perth, Western Australia
-					</p>
-				}
 				seasonalDaySettings={SEASONAL_DAY_SETTINGS}
 				temperatureUnit={TemperatureUnit.Celsius}
 				unitSystem={UnitSystem.Metric}
 			/>
+			{/* Lined up with the app's own events. Their soft edge is in the
+		    background, because rounded corners would break its blur. */}
+			<motion.div
+				{...LAYOUT_FADE}
+				className="absolute inset-y-0 right-0 w-76 px-6 pt-6 text-sm leading-4.75 text-white/94 [--muted-text:rgb(255_255_255/0.84)]"
+			>
+				<EventAgenda
+					accounts={accounts}
+					events={heroEvents}
+					locale="en"
+					now={now}
+				/>
+			</motion.div>
 		</div>
 	)
 }

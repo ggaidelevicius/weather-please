@@ -11,11 +11,13 @@ the footer, global styles, and analytics across the website, including the bug
 form. The form keeps a failed submission editable and confirms a successful
 submission. Marketing copy renders on the server, with client boundaries around
 interactive demonstrations and their English translation providers. The hero
-shows the app's own Soft edge layout with a live forecast over the Earth Day
-scene, which runs live once the example tab opens and pauses out of view. Phones
-hide the hero, show the video's thumbnail in its place, and never load the
-scene. Nothing loads from YouTube until someone opens the video. The other
-sections show pictures of the app.
+shows the app's own Clock layout with a live forecast over a piece of daily art,
+which runs live once the example tab opens and pauses out of view. The glass
+measures any background inside an element marked `data-glass-background`, as it
+does the dashboard's. Phones hide the hero, show the video's thumbnail in its
+place, and never load the art. Nothing loads from YouTube until someone opens
+the video. The other sections show pictures of the app, and `PictureLight`
+spreads a faint light from each one onto the page.
 
 The website uses Cache Components to retain the hero forecast's conditional
 refresh policy: one hour for live weather and five minutes for sample data.
@@ -94,14 +96,34 @@ occurrences of recurring events.
 
 Weather detail views, reusable charts, and map canvases have separate UI
 modules. Chart geometry and map projection/interpolation live in the weather
-model and can be tested without mounting the dashboard. Settings sections are
-separate components under `features/settings/ui/sections`.
+model and can be tested without mounting the dashboard. Settings float over the
+dashboard without dimming it, so each change shows as it is made. The first page
+lists every section with its current values. Each section is a separate
+component under `features/settings/ui/sections`, and `shared/ui/glass-panel.tsx`
+animates the panel's height to fit whichever page is showing. The panel and
+onboarding are made of the same glass as the clock and dock,
+`shared/ui/glass.tsx`. An opacity fade on a parent stops the glass's blur, so
+panels and layouts never fade as a whole: the blur grows and shrinks, and each
+part around it fades itself.
+
+Event details have no panel. `shared/ui/seasonal-event-modal.tsx` shows an
+event's `details` one thought at a time over the background, and everything that
+has `data-recedes` fades away while it is open. Each element fades itself, for
+the same reason as the glass.
+
+The glass is only as dark as its small text needs. `use-glass-look.ts` shrinks
+the background canvases behind a panel to a few hundred pixels five times a
+second, and `glass-look.ts` finds the lightest part once blurred. Over a light
+background the text brightens first, and the glass darkens only when that is not
+enough. Both changes are eased. Only canvases directly inside `body` are
+measured, so a background has to be mounted there to count.
 
 The forecast has five layouts: tiles, dock, clock, caption, and soft edge. Tiles
 render in the forecast view. The others live in `features/weather/ui/layouts`
 and render in an overlay outside that view, because its opacity hint would stop
-their panels blurring the seasonal background. Event badges load after the
-forecast, so they are positioned without taking part in layout.
+their panels blurring the seasonal background. Detail views stack above that
+overlay, so its glass never covers them. Event badges load after the forecast,
+so they are positioned without taking part in layout.
 
 Everything in a corner sits 24 px from the edges in every layout: alerts, the
 location, the settings button, notices, and the calendar. On phones, the dock
@@ -148,11 +170,17 @@ restarting it. The style picker in settings shows ready-made pictures instead of
 drawing nine styles live, and fades between dark, middle, and vivid ones to
 follow the setting.
 
-New installs start with the Clock layout and daily art, which gives way to
-seasonal scenes on their dates. Existing installs move from tiles to Clock once,
-through a settings migration, and keep any layout chosen after that. They keep
-their background, because `repairConfig` fills missing background settings with
-what people had before.
+New installs start with the Clock layout, five days, and daily art, which gives
+way to seasonal scenes on their dates. Existing installs move from tiles to
+Clock once, through a settings migration, and keep any layout chosen after that.
+They keep their background, because `repairConfig` fills missing background
+settings with what people had before. Tile glow is set per event, and an older
+install's single glow setting carries over to every event. Settings offers it
+only with the tiles layout.
+
+Onboarding also opens on the daily art, which needs no location.
+`useSeasonalEvents` keeps that art up until it knows whether the day has an
+event of its own.
 
 New Year's Eve and New Year's Day share one scene, driven by the clock and the
 saved location's sunrise and sunset. Its landscape is seeded, so the new canvas

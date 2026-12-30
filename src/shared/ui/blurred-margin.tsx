@@ -36,6 +36,7 @@ export const BlurredMargin = ({
 			<motion.div
 				animate={{ opacity: isVisible ? 1 : 0 }}
 				className="absolute inset-0"
+				data-recedes
 				exit={{ opacity: 0 }}
 				initial={{ opacity: 0 }}
 				key={index}

@@ -1,4 +1,4 @@
-import { Trans } from '@lingui/react/macro'
+import { msg } from '@lingui/core/macro'
 
 import type { SeasonalEvent, SeasonalEventContext } from '../core/types'
 
@@ -25,78 +25,19 @@ const LUNAR_NEW_YEAR_DATES = new Set([
 	'2043-02-10',
 ])
 
-const EventDetails = () => (
-	<>
-		<h2>
-			<Trans>Overview</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Lunar New Year begins with the first new moon of the lunar calendar and
-				unfolds across a festival season lasting up to fifteen days.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				It is marked by family reunions, travel, and the renewal of long-held
-				bonds.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Legends and customs</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Traditional stories of the monster Nian are said to have inspired the
-				use of loud sounds, firecrackers, and the colour red as symbols of
-				protection and good fortune.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Homes are carefully cleaned and decorated to clear away old luck and
-				welcome prosperity for the year ahead.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Symbols of luck</Trans>
-		</h2>
-		<p>
-			<Trans>
-				Red envelopes, tangerines, and calligraphy couplets express wishes for
-				abundance, happiness, and fresh beginnings.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				The zodiac animal associated with the year is believed to shape its
-				character and fortunes.
-			</Trans>
-		</p>
-
-		<h2>
-			<Trans>Good to know</Trans>
-		</h2>
-		<p>
-			<Trans>
-				The season builds toward the Lantern Festival on the fifteenth night,
-				when thousands of lanterns are released into the sky.
-			</Trans>
-		</p>
-		<p>
-			<Trans>
-				Dragon and lion dances wind through streets packed with spectators,
-				firecrackers, and the smell of street food — a finale that can last well
-				past midnight.
-			</Trans>
-		</p>
-	</>
-)
+const DETAILS = [
+	msg`Lunar New Year begins with the first new moon of the lunar calendar and unfolds across a festival season lasting up to fifteen days.`,
+	msg`It is marked by family reunions, travel, and the renewal of long-held bonds.`,
+	msg`Traditional stories of the monster Nian are said to have inspired the use of loud sounds, firecrackers, and the colour red as symbols of protection and good fortune.`,
+	msg`Homes are carefully cleaned and decorated to clear away old luck and welcome prosperity for the year ahead.`,
+	msg`Red envelopes, tangerines, and calligraphy couplets express wishes for abundance, happiness, and fresh beginnings.`,
+	msg`The zodiac animal associated with the year is believed to shape its character and fortunes.`,
+	msg`The season builds toward the Lantern Festival on the fifteenth night, when thousands of lanterns are released into the sky.`,
+	msg`Dragon and lion dances wind through streets packed with spectators, firecrackers, and the smell of street food — a finale that can last well past midnight.`,
+]
 
 export const lunarNewYearEvent: SeasonalEvent = {
-	details: EventDetails,
+	details: DETAILS,
 	id: SeasonalEventId.LunarNewYear,
 	isActive: isLunarNewYear,
 	run: () =>

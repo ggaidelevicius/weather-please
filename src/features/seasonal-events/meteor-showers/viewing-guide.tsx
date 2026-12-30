@@ -2,27 +2,13 @@ import type { ReactNode } from 'react'
 
 import { useLingui } from '@lingui/react'
 import { Trans } from '@lingui/react/macro'
-import {
-	IconClock,
-	IconCompass,
-	IconMoon,
-	IconSparkles,
-	IconSunLow,
-} from '@tabler/icons-react'
 import { useId } from 'react'
 
 import type { SeasonalEventId } from '../core/types'
 
+import { getSystemTimeZone } from '../../../shared/lib/time'
 import { getMeteorShower } from './catalog'
 import { getMeteorViewingGuide } from './viewing'
-
-type GuideRowProps = {
-	children: ReactNode
-	detail?: ReactNode
-	icon: ReactNode
-	label: ReactNode
-	shouldWarn?: boolean
-}
 
 type MeteorViewingGuideProps = {
 	date: Temporal.PlainDate
@@ -59,17 +45,31 @@ export function MeteorViewingGuide({
 	return (
 		<section
 			aria-labelledby={headingId}
-			className="mb-7 rounded-xl border border-sky-300/15 bg-linear-to-br from-sky-950/60 to-dark-900/70 p-4 sm:p-5"
+			className="mx-auto max-w-140 text-sm/5 text-balance"
 		>
-			<h3
-				className="flex items-center gap-2 text-base font-medium text-sky-100"
-				id={headingId}
-			>
-				<IconSparkles aria-hidden size={18} stroke={1.5} />
+			<h3 className="sr-only" id={headingId}>
 				<Trans>Viewing from your location</Trans>
 			</h3>
 			{content}
 		</section>
+	)
+}
+
+function Fact({
+	children,
+	detail,
+	label,
+}: Readonly<{ children: ReactNode; detail: ReactNode; label: ReactNode }>) {
+	return (
+		<div>
+			<dt className="text-[13px] text-(--muted-text)">{label}</dt>
+			<dd className="mt-1 text-[13.5px]/5 font-medium tracking-[-0.02em] text-white sm:text-[15px]/5 sm:tracking-normal">
+				{children}
+			</dd>
+			<dd className="mt-0.5 text-xs/4.5 text-(--muted-text) sm:text-[13px]/4.5">
+				{detail}
+			</dd>
+		</div>
 	)
 }
 
@@ -101,7 +101,7 @@ function getGuideContent({
 					</Trans>
 				</p>
 				{peakLabel ? (
-					<p className="text-xs text-dark-200">
+					<p className="mt-1 text-[13px] text-(--muted-text)">
 						<Trans>Usual peak: around {peakLabel}.</Trans>
 					</p>
 				) : null}
@@ -112,24 +112,15 @@ function getGuideContent({
 		return getUnavailableMessage(guide.status)
 	}
 
-	const nightLabel = date.toLocaleString(locale, {
+	const night = date.toLocaleString(locale, {
 		day: 'numeric',
 		month: 'short',
 		weekday: 'short',
 	})
-	const timeFormatter = new Intl.DateTimeFormat(locale, {
-		timeStyle: 'short',
-		timeZone: guide.timeZone,
-	})
-	const getTimeZoneName = (timeZoneName: 'long' | 'short') =>
-		new Intl.DateTimeFormat(locale, { timeZone: guide.timeZone, timeZoneName })
-			.formatToParts(guide.referenceTime.epochMilliseconds)
-			.find((part) => part.type === 'timeZoneName')?.value ?? guide.timeZone
-	const referenceLabel = timeFormatter.format(
-		guide.referenceTime.epochMilliseconds,
-	)
-	const startLabel = timeFormatter.format(guide.start.epochMilliseconds)
-	const endLabel = timeFormatter.format(guide.end.epochMilliseconds)
+	const nightLabel =
+		guide.timeZone === getSystemTimeZone()
+			? night
+			: `${night} (${getTimeZoneName({ guide, locale })})`
 	const altitude = new Intl.NumberFormat(locale, {
 		maximumFractionDigits: 0,
 	}).format(guide.radiantAltitude)
@@ -140,72 +131,34 @@ function getGuideContent({
 
 	return (
 		<>
-			<dl className="mt-3 divide-y divide-white/10 border-t border-white/10">
-				<GuideRow
-					detail={
-						<>
-							<Trans>Night of {nightLabel}</Trans>
-							{' · '}
-							<abbr className="no-underline" title={getTimeZoneName('long')}>
-								{getTimeZoneName('short')}
-							</abbr>
-						</>
-					}
-					icon={<IconClock size={18} stroke={1.5} />}
-					label={<Trans>Suggested viewing window</Trans>}
+			<dl className="grid grid-cols-3 *:px-1 *:not-first:border-l *:not-first:border-white/14 sm:*:px-4">
+				<Fact
+					detail={<Trans>Night of {nightLabel}</Trans>}
+					label={<Trans>When</Trans>}
 				>
-					<span className="font-medium tabular-nums">
-						<time dateTime={guide.start.toString()}>{startLabel}</time>
-						{' – '}
-						<time dateTime={guide.end.toString()}>{endLabel}</time>
-					</span>
-				</GuideRow>
-				<GuideRow
+					{getWindowLabel({ guide, locale })}
+				</Fact>
+				<Fact
 					detail={<Trans>{altitude}° above the horizon</Trans>}
-					icon={<IconCompass size={18} stroke={1.5} />}
-					label={<Trans>Radiant position</Trans>}
+					label={<Trans>Where</Trans>}
 				>
 					{getRadiantDirection(guide.radiantAzimuth)}
-				</GuideRow>
-				<GuideRow
+				</Fact>
+				<Fact
 					detail={getMoonVisibility(guide.moonVisibility)}
-					icon={<IconMoon size={18} stroke={1.5} />}
 					label={<Trans>Moonlight</Trans>}
 				>
-					<Trans>{moonBrightness} illuminated</Trans>
-				</GuideRow>
-				{guide.hasTwilight ? (
-					<GuideRow
-						icon={<IconSunLow size={18} stroke={1.5} />}
-						label={<Trans>Twilight</Trans>}
-						shouldWarn
-					>
-						<Trans>
-							Twilight overlaps this window, so fainter meteors may be harder to
-							see.
-						</Trans>
-					</GuideRow>
-				) : null}
+					<Trans>{moonBrightness} lit</Trans>
+				</Fact>
 			</dl>
-			<div className="border-t border-white/10 pt-1 text-xs text-dark-200">
-				<p>
+			{guide.hasTwilight ? (
+				<p className="mt-4 text-[13px] text-(--muted-text)">
 					<Trans>
-						The radiant is where the trails appear to come from. Meteors can
-						cross any part of the sky: look roughly halfway up, away from the
-						Moon, with a wide, unobstructed view.
+						Twilight overlaps this window, so fainter meteors may be harder to
+						see.
 					</Trans>
 				</p>
-				<p>
-					<Trans>
-						Estimates near the usual peak, not a prediction of meteor activity
-						or cloud cover. Check the local forecast and choose a dark spot away
-						from lights.
-					</Trans>{' '}
-					<Trans>
-						Sky position and Moon illumination shown for {referenceLabel}.
-					</Trans>
-				</p>
-			</div>
+			) : null}
 		</>
 	)
 }
@@ -215,11 +168,11 @@ function getMoonVisibility(
 ): ReactNode {
 	switch (visibility) {
 		case 'above':
-			return <Trans>Above the horizon throughout this window.</Trans>
+			return <Trans>Up the whole time</Trans>
 		case 'below':
-			return <Trans>Below the horizon throughout this window.</Trans>
+			return <Trans>Below the horizon</Trans>
 		case 'mixed':
-			return <Trans>Above the horizon for part of this window.</Trans>
+			return <Trans>Up for part of the time</Trans>
 	}
 }
 
@@ -243,6 +196,23 @@ function getRadiantDirection(azimuth: number): ReactNode {
 		default:
 			return <Trans>Face north-west</Trans>
 	}
+}
+
+function getTimeZoneName({
+	guide,
+	locale,
+}: Readonly<{
+	guide: Extract<ViewingGuide, { status: 'available' }>
+	locale: string
+}>): string {
+	return (
+		new Intl.DateTimeFormat(locale, {
+			timeZone: guide.timeZone,
+			timeZoneName: 'short',
+		})
+			.formatToParts(guide.referenceTime.epochMilliseconds)
+			.find((part) => part.type === 'timeZoneName')?.value ?? guide.timeZone
+	)
 }
 
 function getUnavailableMessage(
@@ -287,27 +257,24 @@ function getUnavailableMessage(
 	}
 }
 
-function GuideRow({
-	children,
-	detail,
-	icon,
-	label,
-	shouldWarn = false,
-}: Readonly<GuideRowProps>) {
-	return (
-		<div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 py-3">
-			<dt
-				className={`row-span-2 mt-0.5 ${shouldWarn ? 'text-amber-200' : 'text-sky-300'}`}
-			>
-				<span aria-hidden>{icon}</span>
-				<span className="sr-only">{label}</span>
-			</dt>
-			<dd className={shouldWarn ? 'text-amber-200' : 'text-white'}>
-				{children}
-			</dd>
-			{detail ? (
-				<dd className="mt-0.5 text-xs text-dark-200">{detail}</dd>
-			) : null}
-		</div>
-	)
+function getWindowLabel({
+	guide: { end, start, timeZone },
+	locale,
+}: Readonly<{
+	guide: Extract<ViewingGuide, { status: 'available' }>
+	locale: string
+}>): string {
+	const formatter = new Intl.DateTimeFormat(locale, {
+		timeStyle: 'short',
+		timeZone,
+	})
+	const isWithinOneDay = start
+		.toZonedDateTimeISO(timeZone)
+		.toPlainDate()
+		.equals(end.toZonedDateTimeISO(timeZone).toPlainDate())
+
+	// A range that passes midnight would add both dates to the times.
+	return isWithinOneDay
+		? formatter.formatRange(start.epochMilliseconds, end.epochMilliseconds)
+		: `${formatter.format(start.epochMilliseconds)} – ${formatter.format(end.epochMilliseconds)}`
 }

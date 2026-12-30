@@ -1,7 +1,6 @@
 import type { SeasonalEventLocation } from '../core/types'
 import type { NewYearBayFirework } from './new-year-bay-fireworks'
 
-import { createSettingsModalAnimationController } from '../../../shared/lib/settings-modal-animation-controller'
 import {
 	getCurrentDateTime,
 	getCurrentTimestamp,
@@ -52,7 +51,6 @@ export async function launchNewYearBay({
 		now: getCurrentDateTime(),
 	})
 	const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
-	const animationController = createSettingsModalAnimationController()
 	const launchedAt = getNewYearBayHour({
 		timeline,
 		timestamp: getCurrentTimestamp(),
@@ -158,22 +156,19 @@ export async function launchNewYearBay({
 	}
 
 	const renderFrame = (time: number, generation: number) => {
-		// Settings can resume a queued callback just before visibility changes.
 		if (hasCanceled || generation !== animationGeneration) return
 		animationFrameId = null
 		if (!shouldAnimate || document.hidden) return
-		if (!animationController.isPaused()) {
-			const delta = Math.max(0, Math.min((time - lastTime) / 1000, 0.05))
-			lastTime = time
-			elapsed += delta
-			updateFireworks(delta)
-			drawScene()
-		}
+		const delta = Math.max(0, Math.min((time - lastTime) / 1000, 0.05))
+		lastTime = time
+		elapsed += delta
+		updateFireworks(delta)
+		drawScene()
 		requestFrame(generation)
 	}
 
 	const requestFrame = (generation: number) => {
-		animationFrameId = animationController.requestAnimationFrame((time) =>
+		animationFrameId = window.requestAnimationFrame((time) =>
 			renderFrame(time, generation),
 		)
 	}
@@ -181,7 +176,7 @@ export async function launchNewYearBay({
 	const syncAnimation = () => {
 		animationGeneration += 1
 		if (animationFrameId !== null) {
-			animationController.cancelAnimationFrame(animationFrameId)
+			window.cancelAnimationFrame(animationFrameId)
 			animationFrameId = null
 		}
 		shouldAnimate = !motionPreference.matches
@@ -195,17 +190,16 @@ export async function launchNewYearBay({
 	}
 
 	// Without animation frames, a still scene keeps up with the clock.
-	const stillRedrawId = animationController.setInterval(() => {
+	const stillRedrawId = window.setInterval(() => {
 		if (!shouldAnimate && !document.hidden) drawScene()
 	}, STILL_REDRAW_MS)
 
 	const cleanup = () => {
 		hasCanceled = true
 		if (animationFrameId !== null) {
-			animationController.cancelAnimationFrame(animationFrameId)
+			window.cancelAnimationFrame(animationFrameId)
 		}
-		animationController.clearInterval(stillRedrawId)
-		animationController.dispose()
+		window.clearInterval(stillRedrawId)
 		window.removeEventListener('resize', resizeCanvas)
 		document.removeEventListener('visibilitychange', syncAnimation)
 		motionPreference.removeEventListener('change', syncAnimation)

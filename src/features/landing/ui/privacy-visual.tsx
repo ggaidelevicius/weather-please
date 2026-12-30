@@ -217,7 +217,7 @@ export const PrivacyVisual = () => {
 					variant="server"
 				/>
 				<span
-					className="absolute flex size-5.5 -translate-1/2 items-center justify-center rounded-full bg-dark-800 text-red-300 ring-1 ring-red-400/45"
+					className="absolute flex size-5.5 -translate-1/2 items-center justify-center rounded-full bg-dark-950 text-red-300 ring-1 ring-red-400/45"
 					style={toPosition(SERVER_LINK_MIDPOINT)}
 				>
 					<IconX size={12} stroke={2.4} />
