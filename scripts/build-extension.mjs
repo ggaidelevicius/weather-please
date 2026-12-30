@@ -1,9 +1,9 @@
-import { config } from 'dotenv'
 import fs from 'fs-extra'
 import { spawnSync } from 'node:child_process'
 import path from 'node:path'
 
 import { buildExtensionOutput } from './build.mjs'
+import { loadBuildEnv } from './lib/build-env.mjs'
 import { getExtensionSourceFiles } from './lib/extension-source.mjs'
 import { rootPath } from './lib/root.mjs'
 
@@ -29,15 +29,7 @@ const runNext = (args, env) => {
 
 try {
 	fs.emptyDirSync(stage)
-	config({
-		path: [
-			'.env.production.local',
-			'.env.local',
-			'.env.production',
-			'.env',
-		].map((file) => path.join(rootPath, file)),
-		quiet: true,
-	})
+	loadBuildEnv()
 	for (const file of getExtensionSourceFiles()) {
 		fs.copySync(path.join(rootPath, file), path.join(stage, file))
 	}

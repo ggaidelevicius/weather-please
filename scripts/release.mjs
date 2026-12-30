@@ -4,6 +4,7 @@ import fs from 'fs'
 import path from 'path'
 
 import { createReleaseManifest, productionGoogleClientId } from './build.mjs'
+import { getReleaseEnvProblems, loadBuildEnv } from './lib/build-env.mjs'
 import { packageFirefox } from './lib/firefox-package.mjs'
 import { readJson, writeJson } from './lib/json.mjs'
 import { setCwdToRoot } from './lib/root.mjs'
@@ -18,6 +19,20 @@ const EXTENSION_MANIFEST_PATH = path.join(EXTENSION_DIR, MANIFEST_PATH)
 const args = process.argv.slice(2)
 const releaseType = args[0]
 const pnpmCommand = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm'
+
+const checkEnvironment = () => {
+	loadBuildEnv()
+	const problems = getReleaseEnvProblems(process.env)
+	if (problems.length === 0) return
+	console.error(
+		[
+			'Release stopped. Nothing was built, and the version is unchanged.',
+			...problems.map((problem) => `- ${problem}`),
+			'Set these in .env.local, then run the release again.',
+		].join('\n'),
+	)
+	process.exit(1)
+}
 
 const buildRelease = () => {
 	const result = spawnSync(pnpmCommand, ['build'], {
@@ -97,6 +112,7 @@ const processReleaseType = (releaseType) => {
 		process.exit(1)
 	}
 
+	checkEnvironment()
 	buildRelease()
 
 	const manifestContent = readJson({ filePath: MANIFEST_PATH })

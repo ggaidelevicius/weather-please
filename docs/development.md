@@ -154,10 +154,15 @@ pnpm build:firefox    # Builds the extension and packages the Firefox ZIPs
 pnpm release patch    # Builds, increments versions, and packages every ZIP
 ```
 
-The release script creates `extension/weather-please-<version>.zip` for the
-Chrome Web Store. It replaces the local Google OAuth settings in the ZIP with
-the public Chrome client registered for the published extension ID and checks
-that ID before writing the ZIP. The unpacked extension keeps its development
+The release script first checks that `NEXT_PUBLIC_MICROSOFT_CLIENT_ID` is set to
+a valid ID, and stops before building or changing the version if it is not. Add
+any other variable that the packaged extension needs to `releaseEnvSchema` in
+`scripts/lib/build-env.mjs`.
+
+It then creates `extension/weather-please-<version>.zip` for the Chrome Web
+Store. It replaces the local Google OAuth settings in the ZIP with the public
+Chrome client registered for the published extension ID and checks that ID
+before writing the ZIP. The unpacked extension keeps its development
 configuration.
 
 It also creates `extension/weather-please-<version>-firefox.zip` for Mozilla's
