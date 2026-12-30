@@ -1,4 +1,6 @@
 import { getCanvasDpr, randomInRange } from '../core/utils'
+import { createRandom } from '../scene-kit/drawing'
+import { createSharedClock, getDayFade } from '../scene-kit/shared-clock'
 import { createTotalSolarEclipseArtwork } from './total-solar-eclipse-artwork'
 
 const ECLIPSE_MOUNT_DELAY_MS = 900
@@ -34,17 +36,20 @@ function mountTotalSolarEclipse() {
 	if (!context) throw new Error('Unable to create total solar eclipse canvas')
 	const artwork = createTotalSolarEclipseArtwork({ dpr: 2 })
 	const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+	const clock = createSharedClock()
+	const random = createRandom(13)
 	const stars = Array.from({ length: 72 }, (_, index) => ({
-		opacity: randomInRange({ max: 0.43, min: 0.12 }),
-		phase: Math.random() * Math.PI * 2,
-		size: randomInRange({ max: index % 17 === 0 ? 9 : 4, min: 2.5 }),
-		speed: randomInRange({ max: 0.42, min: 0.18 }),
-		x: Math.random(),
-		y: Math.random(),
+		opacity: randomInRange({ max: 0.43, min: 0.12, random }),
+		phase: random() * Math.PI * 2,
+		size: randomInRange({ max: index % 17 === 0 ? 9 : 4, min: 2.5, random }),
+		speed: randomInRange({ max: 0.42, min: 0.18, random }),
+		x: random(),
+		y: random(),
 	}))
 	let width = Math.max(1, window.innerWidth)
 	let height = Math.max(1, window.innerHeight)
-	let elapsed = 0
+	let age = 0
+	let seconds = 0
 	let hasRevealed = motionPreference.matches
 	let lastTime: null | number = null
 	let animationFrameId: null | number = null
@@ -62,7 +67,8 @@ function mountTotalSolarEclipse() {
 
 	const drawScene = () => {
 		context.clearRect(0, 0, width, height)
-		const reveal = hasRevealed ? 1 : easeOut(elapsed / 3.8)
+		const dayFade = motionPreference.matches ? 1 : getDayFade(seconds)
+		const reveal = dayFade * (hasRevealed ? 1 : easeOut(age / 3.8))
 		const isCompact = width < 600
 		const radius = isCompact
 			? Math.min(width * 0.185, height * 0.1)
@@ -101,7 +107,7 @@ function mountTotalSolarEclipse() {
 			const y = star.y * height
 			const distance = Math.hypot(x - centerX, y - centerY) / radius
 			const exposure = Math.max(0, Math.min(1, (distance - 1.2) / 1.8))
-			const twinkle = 0.8 + Math.sin(elapsed * star.speed + star.phase) * 0.2
+			const twinkle = 0.8 + Math.sin(seconds * star.speed + star.phase) * 0.2
 			const starSize = star.size * (isCompact ? 0.85 : 1)
 			context.globalAlpha = reveal * star.opacity * twinkle * exposure
 			context.drawImage(
@@ -117,9 +123,9 @@ function mountTotalSolarEclipse() {
 		const streamerHeight = artwork.filaments.height * scale
 		context.save()
 		context.translate(centerX, centerY)
-		context.rotate((isCompact ? -1.15 : 0) + Math.sin(elapsed * 0.075) * 0.012)
+		context.rotate((isCompact ? -1.15 : 0) + Math.sin(seconds * 0.075) * 0.012)
 		context.globalAlpha =
-			reveal * (0.88 + Math.sin(elapsed * 0.21 + 0.8) * 0.06)
+			reveal * (0.88 + Math.sin(seconds * 0.21 + 0.8) * 0.06)
 		context.drawImage(
 			artwork.filaments.canvas,
 			-streamerWidth / 2,
@@ -128,7 +134,7 @@ function mountTotalSolarEclipse() {
 			streamerHeight,
 		)
 		context.restore()
-		const breath = 0.94 + Math.sin(elapsed * 0.16) * 0.035
+		const breath = 0.94 + Math.sin(seconds * 0.16) * 0.035
 		context.globalAlpha = reveal * breath
 		context.drawImage(artwork.corona.canvas, left, top, size, size)
 		context.globalAlpha = reveal
@@ -155,7 +161,8 @@ function mountTotalSolarEclipse() {
 		const delta =
 			lastTime === null ? 0 : Math.max(0, Math.min(50, time - lastTime))
 		lastTime = time
-		elapsed += delta / 1000
+		age += delta / 1000
+		seconds = clock.getSeconds(time)
 		try {
 			drawScene()
 			animationFrameId = window.requestAnimationFrame((nextTime) =>

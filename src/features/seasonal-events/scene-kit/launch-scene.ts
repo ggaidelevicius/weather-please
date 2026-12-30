@@ -1,5 +1,5 @@
 import type { SeasonalEffectId } from '../core/types'
-import type { CreateScene, Scene, SceneStage } from './scene'
+import type { CreateScene, Scene, SceneMoment, SceneStage } from './scene'
 
 import { SEASONAL_EVENT_DETAIL_BRIGHTNESS_ATTRIBUTE } from '../core/effect-blur'
 import { getCanvasDpr } from '../core/utils'
@@ -7,6 +7,7 @@ import { createGrainPattern, smoothstep } from './drawing'
 import { createPacer } from './pacer'
 import { createQualityController } from './quality'
 import { createSceneStage } from './scene'
+import { createSharedClock, getDayFade } from './shared-clock'
 
 const REVEAL_SECONDS = 1.2
 const RESIZE_DELAY_MS = 150
@@ -26,11 +27,14 @@ type PreparedScene = {
 	dpr: number
 	scene: Scene
 	stage: SceneStage
+	/** The time that `scene.step` has reached. */
+	steppedTime: number
 }
 
 /**
  * Mounts a scene behind the dashboard, or inside a container, and keeps it
- * running. The scene is prepared in the background, then fades in.
+ * running. The scene is prepared in the background, then fades in. Behind the
+ * dashboard, every tab shows the same moment. In a container, it starts at zero.
  */
 export function launchScene({
 	container,
@@ -76,7 +80,9 @@ export function launchScene({
 	let resizeTimeoutId: ReturnType<typeof setTimeout> | undefined
 	let lastTime = performance.now()
 	let lastRefresh = lastTime
+	const clock = container ? null : createSharedClock()
 	let elapsed = 0
+	let moment: SceneMoment = { age: 0, time: 0 }
 
 	canvas.setAttribute('aria-hidden', 'true')
 	canvas.setAttribute('data-seasonal-scene', eventId)
@@ -97,16 +103,22 @@ export function launchScene({
 	parent.appendChild(canvas)
 
 	const syncReveal = () => {
+		const dayFade = clock ? getDayFade(moment.time) : 1
 		canvas.style.opacity = String(
-			shouldAnimate ? smoothstep(elapsed / REVEAL_SECONDS) : 1,
+			shouldAnimate ? smoothstep(elapsed / REVEAL_SECONDS) * dayFade : 1,
 		)
 	}
+
+	const getMoment = (frameTime?: number): SceneMoment =>
+		shouldAnimate
+			? { age: elapsed, time: clock?.getSeconds(frameTime) ?? elapsed }
+			: { age: stillTime, time: stillTime }
 
 	const drawScene = () => {
 		if (!prepared) return
 		const { dpr, scene, stage } = prepared
 		resetContext({ context, scale: stage.pixelRatio })
-		scene.draw({ context, time: shouldAnimate ? elapsed : stillTime })
+		scene.draw({ ...moment, context })
 		if (grain && !scene.canvas) {
 			resetContext({ context, scale: dpr })
 			context.fillStyle = grain
@@ -127,22 +139,33 @@ export function launchScene({
 			viewportHeight: height,
 			viewportWidth: width,
 		})
-		const setup = createScene({ requestRedraw: drawScene, stage })
+		let builtScene: null | Scene = null
+		let settledMoment = getMoment()
+		const setup = (function* () {
+			const scene = yield* createScene({ requestRedraw: drawScene, stage })
+			builtScene = scene
+			settledMoment = getMoment()
+			yield* settleScene({ moment: settledMoment, scene, stillTime })
+			return scene
+		})()
 		let deadline = performance.now() + SETUP_SLICE_MS
 		let result = setup.next()
 		while (!result.done) {
 			if (performance.now() >= deadline) {
 				await yieldToMain()
-				if (hasCanceled || generation !== setupGeneration) return
+				if (hasCanceled || generation !== setupGeneration) {
+					disposeScene(builtScene)
+					return
+				}
 				deadline = performance.now() + SETUP_SLICE_MS
 			}
 			result = setup.next()
 		}
 
 		const scene = result.value
-		settleScene({ scene, stillTime, time: shouldAnimate ? elapsed : stillTime })
 		prepared?.scene.dispose?.()
-		prepared = { dpr, scene, stage }
+		prepared = { dpr, scene, stage, steppedTime: settledMoment.time }
+		moment = settledMoment
 		if (!scene.canvas) {
 			canvas.width = Math.round(width * dpr)
 			canvas.height = Math.round(height * dpr)
@@ -182,6 +205,24 @@ export function launchScene({
 		})
 	}
 
+	/** Moves the scene on to the time of a frame, and draws it. */
+	const advanceScene = (frameTime: number) => {
+		if (!prepared) return
+		moment = getMoment(frameTime)
+		const { scene, steppedTime } = prepared
+		if (scene.step && steppedTime - moment.time > 1) {
+			// The day started over, so its moving parts do too.
+			prepared.steppedTime = moment.time
+			startSetup()
+		} else {
+			const steps = settleScene({ from: steppedTime, moment, scene, stillTime })
+			while (!steps.next().done);
+			// A frame can be stamped slightly earlier than the scene was settled.
+			prepared.steppedTime = Math.max(steppedTime, moment.time)
+		}
+		drawScene()
+	}
+
 	const renderFrame = (time: number, generation: number) => {
 		// Setup can restart the loop mid-frame, leaving an outdated frame queued.
 		if (hasCanceled || generation !== animationGeneration) return
@@ -195,8 +236,7 @@ export function launchScene({
 			const delta = Math.min(frameTime / 1000, MAX_DELTA_SECONDS)
 			lastTime = time
 			elapsed += delta
-			prepared?.scene.step?.({ delta, time: elapsed })
-			drawScene()
+			advanceScene(time)
 			// A scene that skips refreshes on purpose is not slow.
 			if (quality.reportFrame(pacer ? refreshTime : frameTime)) startSetup()
 		}
@@ -223,6 +263,14 @@ export function launchScene({
 		lastRefresh = lastTime
 		pacer?.restart()
 		requestFrame(animationGeneration)
+	}
+
+	const handleVisibilityChange = () => {
+		// Other tabs have moved on, so catch up before this one is seen.
+		if (clock && shouldAnimate && !document.hidden) {
+			advanceScene(performance.now())
+		}
+		syncAnimation()
 	}
 
 	const handleMotionPreferenceChange = () => {
@@ -252,7 +300,7 @@ export function launchScene({
 		stopAnimation()
 		viewObserver?.disconnect()
 		window.removeEventListener('resize', handleResize)
-		document.removeEventListener('visibilitychange', syncAnimation)
+		document.removeEventListener('visibilitychange', handleVisibilityChange)
 		motionPreference.removeEventListener('change', handleMotionPreferenceChange)
 		prepared?.scene.dispose?.()
 		prepared = null
@@ -261,11 +309,17 @@ export function launchScene({
 
 	if (container) viewObserver?.observe(container)
 	window.addEventListener('resize', handleResize)
-	document.addEventListener('visibilitychange', syncAnimation)
+	document.addEventListener('visibilitychange', handleVisibilityChange)
 	motionPreference.addEventListener('change', handleMotionPreferenceChange)
 	startSetup()
 
 	return cleanup
+}
+
+// A call, because the scene is assigned inside a generator, which hides it from
+// type narrowing.
+function disposeScene(scene: null | Scene) {
+	scene?.dispose?.()
 }
 
 function resetContext({
@@ -280,21 +334,32 @@ function resetContext({
 	context.globalCompositeOperation = 'source-over'
 }
 
-/** Runs a new scene up to `time`, so moving parts are already in place. */
-function settleScene({
+/** Runs a scene up to a moment, so moving parts are already in place. */
+function* settleScene({
+	from = 0,
+	moment: { age, time },
 	scene,
 	stillTime,
-	time,
 }: {
+	from?: number
+	moment: SceneMoment
 	scene: Scene
 	stillTime: number
-	time: number
-}) {
+}): Generator<undefined, void, undefined> {
 	if (!scene.step) return
-	let current = Math.max(0, time - stillTime)
+	// Older movement has run its course by the time a scene is worth a picture.
+	let current = Math.max(from, time - stillTime)
+	const longestStep =
+		time - current > MAX_DELTA_SECONDS ? SETTLE_STEP_SECONDS : MAX_DELTA_SECONDS
 	while (current < time) {
-		current += SETTLE_STEP_SECONDS
-		scene.step({ delta: SETTLE_STEP_SECONDS, time: current })
+		const delta = Math.min(longestStep, time - current)
+		current = delta < longestStep ? time : current + delta
+		scene.step({
+			age: Math.max(0, age - (time - current)),
+			delta,
+			time: current,
+		})
+		yield
 	}
 }
 

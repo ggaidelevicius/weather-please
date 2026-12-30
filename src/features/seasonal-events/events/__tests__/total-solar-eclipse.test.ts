@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { mockUnixTime } from '../../scene-kit/__tests__/scene-test-kit'
 import { launchTotalSolarEclipse } from '../total-solar-eclipse'
 import { createTotalSolarEclipseArtwork } from '../total-solar-eclipse-artwork'
 
@@ -21,6 +22,7 @@ let cleanupEffect = () => {}
 beforeEach(() => {
 	vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
 	vi.spyOn(performance, 'now').mockReturnValue(0)
+	mockUnixTime()
 	vi.spyOn(Math, 'random').mockReturnValue(0.5)
 	vi.spyOn(console, 'error').mockImplementation(() => {})
 	vi.stubGlobal('innerWidth', 1024)
@@ -146,7 +148,7 @@ describe('Total solar eclipse scene', () => {
 		expect(createTotalSolarEclipseArtwork).toHaveBeenCalledOnce()
 	})
 
-	it('freezes for a hidden page and resumes with the same visual pose', async () => {
+	it('freezes for a hidden page, then shows the same moment as any other tab', async () => {
 		const scene = await createScene({ isHidden: true })
 		expect(scene.pending.size).toBe(0)
 		scene.setHidden(false)
@@ -164,15 +166,21 @@ describe('Total solar eclipse scene', () => {
 		expect(scene.pending.size).toBe(0)
 		scene.setHidden(false)
 		scene.runFrame(120_000)
-		expect(scene.snapshot()).toEqual(frozen)
-		scene.runFrame(120_020)
-		expect(scene.snapshot()).not.toEqual(frozen)
+		const resumed = scene.snapshot()
+		expect(resumed).not.toEqual(frozen)
+
+		cleanupEffect()
+		const otherTab = await createScene()
+		for (let frame = 0; frame <= 100; frame += 1) {
+			otherTab.runFrame(115_000 + frame * 50)
+		}
+		expect(otherTab.snapshot()).toEqual(resumed)
 	})
 
-	it('limits long frame gaps to the same visual advance as a 50ms frame', async () => {
+	it('fades in no faster after a long gap between frames', async () => {
 		const reference = await createScene()
-		reference.runFrame(0)
-		reference.runFrame(50)
+		reference.runFrame(119_950)
+		reference.runFrame(120_000)
 		const expected = reference.snapshot()
 		cleanupEffect()
 		const delayed = await createScene()
@@ -181,7 +189,7 @@ describe('Total solar eclipse scene', () => {
 		expect(delayed.snapshot()).toEqual(expected)
 	})
 
-	it('reveals a stable reduced-motion scene and resumes without restarting its motion', async () => {
+	it('reveals a stable reduced-motion scene and resumes without fading in again', async () => {
 		const scene = await createScene()
 		scene.runFrame(0)
 		scene.runFrame(20)
@@ -197,7 +205,7 @@ describe('Total solar eclipse scene', () => {
 		expect(scene.snapshot()).toEqual(frozen)
 		scene.setReducedMotion(false)
 		expect(scene.pending.size).toBe(1)
-		scene.runFrame(120_020)
+		scene.runFrame(20)
 		expect(scene.snapshot()).toEqual(frozen)
 	})
 

@@ -27,6 +27,9 @@ export const mockAnimationFrames = () => {
 	})
 	const runFrame = (time: number) => {
 		now = time
+		if (vi.isMockFunction(performance.now)) {
+			vi.mocked(performance.now).mockReturnValue(time)
+		}
 		for (const [id, callback] of [...pending]) {
 			pending.delete(id)
 			callback(time)
@@ -41,6 +44,17 @@ export const mockAnimationFrames = () => {
 		},
 	}
 }
+
+/** The time that tabs share when `performance.now` is zero. */
+export const SHARED_START_SECONDS = 43_200
+
+/** Keeps the Unix time in step with `performance.now`, starting at noon UTC. */
+export const mockUnixTime = (startSeconds = SHARED_START_SECONDS) =>
+	vi.spyOn(Temporal.Now, 'instant').mockImplementation(() =>
+		Temporal.Instant.from('2026-01-01T00:00Z').add({
+			milliseconds: Math.round(startSeconds * 1000 + performance.now()),
+		}),
+	)
 
 export const mockMotionPreference = (isReducedMotion = false) => {
 	const target = new EventTarget()

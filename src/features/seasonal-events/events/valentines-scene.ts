@@ -103,7 +103,7 @@ export function* createValentinesScene({
 	let secondsSinceMist = 0
 
 	return {
-		draw: ({ context, time }) => {
+		draw: ({ age, context, time }) => {
 			const shift = getDrift(time * 0.09) * 22
 			const balance = 0.05 * getDrift(time * 0.08, 3)
 			context.drawImage(night, 0, 0, width, height)
@@ -135,7 +135,7 @@ export function* createValentinesScene({
 			context.globalCompositeOperation = 'source-over'
 			context.globalAlpha = 1
 
-			const progress = getHeartProgress(time)
+			const progress = getHeartProgress(age)
 			mist.context.globalCompositeOperation = 'copy'
 			mist.context.globalAlpha = 1
 			mist.context.drawImage(glass, 0, 0, width, height)
@@ -284,8 +284,8 @@ function createHeartWipe({
 }
 
 /** The finger sets off gently, and slows down as it closes the heart. */
-function getHeartProgress(time: number): number {
-	const progress = clamp((time - HEART_STARTS_AT) / HEART_SECONDS)
+function getHeartProgress(age: number): number {
+	const progress = clamp((age - HEART_STARTS_AT) / HEART_SECONDS)
 	return lerp(progress, smoothstep(progress), 0.6)
 }
 

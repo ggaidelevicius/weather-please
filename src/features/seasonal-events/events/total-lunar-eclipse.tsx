@@ -1,4 +1,6 @@
 import { getCanvasDpr, randomInRange } from '../core/utils'
+import { createRandom } from '../scene-kit/drawing'
+import { createSharedClock, getDayFade } from '../scene-kit/shared-clock'
 import { createTotalLunarEclipseArtwork } from './total-lunar-eclipse-artwork'
 
 const ECLIPSE_MOUNT_DELAY_MS = 900
@@ -34,25 +36,28 @@ function mountTotalLunarEclipse() {
 	if (!context) throw new Error('Unable to create total lunar eclipse canvas')
 	const artwork = createTotalLunarEclipseArtwork({ dpr: 2 })
 	const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+	const clock = createSharedClock()
+	const random = createRandom(12)
 	const stars = Array.from({ length: 230 }, (_, index) => {
 		const isBright = index % 17 === 0
 		return {
 			isBright,
 			opacity: isBright
-				? randomInRange({ max: 0.94, min: 0.68 })
-				: randomInRange({ max: 0.76, min: 0.3 }),
-			phase: Math.random() * Math.PI * 2,
+				? randomInRange({ max: 0.94, min: 0.68, random })
+				: randomInRange({ max: 0.76, min: 0.3, random }),
+			phase: random() * Math.PI * 2,
 			size: isBright
-				? randomInRange({ max: 17, min: 11 })
-				: randomInRange({ max: 7.5, min: 3.2 }),
-			speed: randomInRange({ max: 0.38, min: 0.17 }),
-			x: Math.random(),
-			y: Math.random(),
+				? randomInRange({ max: 17, min: 11, random })
+				: randomInRange({ max: 7.5, min: 3.2, random }),
+			speed: randomInRange({ max: 0.38, min: 0.17, random }),
+			x: random(),
+			y: random(),
 		}
 	})
 	let width = Math.max(1, window.innerWidth)
 	let height = Math.max(1, window.innerHeight)
-	let elapsed = 0
+	let age = 0
+	let seconds = 0
 	let hasRevealed = motionPreference.matches
 	let lastTime: null | number = null
 	let animationFrameId: null | number = null
@@ -70,7 +75,8 @@ function mountTotalLunarEclipse() {
 
 	const drawScene = () => {
 		context.clearRect(0, 0, width, height)
-		const reveal = hasRevealed ? 1 : easeOut(elapsed / 3.6)
+		const dayFade = motionPreference.matches ? 1 : getDayFade(seconds)
+		const reveal = dayFade * (hasRevealed ? 1 : easeOut(age / 3.6))
 		const isCompact = width < 600
 		const radius = isCompact
 			? Math.min(width * 0.189, height * 0.094)
@@ -81,7 +87,7 @@ function mountTotalLunarEclipse() {
 		const size = artwork.moon.width * scale
 		const left = centerX - size / 2
 		const top = centerY - size / 2
-		const drift = Math.sin(elapsed * 0.045) * width * 0.035
+		const drift = Math.sin(seconds * 0.045) * width * 0.035
 
 		context.globalAlpha = reveal * 0.28
 		context.fillStyle = '#080913'
@@ -123,7 +129,7 @@ function mountTotalLunarEclipse() {
 			const exposure = Math.max(0, Math.min(1, (distance - 1.03) / 0.65))
 			const isCentral =
 				star.x > 0.3 && star.x < 0.7 && star.y > 0.3 && star.y < 0.7
-			const twinkle = 0.85 + Math.sin(elapsed * star.speed + star.phase) * 0.15
+			const twinkle = 0.85 + Math.sin(seconds * star.speed + star.phase) * 0.15
 			const starSize = star.size * (isCompact ? 0.9 : 1)
 			context.globalAlpha =
 				reveal * star.opacity * twinkle * exposure * (isCentral ? 0.82 : 1)
@@ -137,7 +143,7 @@ function mountTotalLunarEclipse() {
 		}
 
 		const haloSize = radius * 5.5
-		context.globalAlpha = reveal * (0.16 + Math.sin(elapsed * 0.08) * 0.012)
+		context.globalAlpha = reveal * (0.16 + Math.sin(seconds * 0.08) * 0.012)
 		context.drawImage(
 			artwork.glow.canvas,
 			centerX - haloSize / 2,
@@ -148,7 +154,7 @@ function mountTotalLunarEclipse() {
 		context.globalAlpha = reveal * 0.78
 		context.drawImage(artwork.moon.canvas, left, top, size, size)
 		context.globalAlpha =
-			reveal * (0.2 + Math.sin(elapsed * 0.065 + 0.6) * 0.055)
+			reveal * (0.2 + Math.sin(seconds * 0.065 + 0.6) * 0.055)
 		context.drawImage(artwork.shade.canvas, left, top, size, size)
 		context.globalAlpha = 1
 	}
@@ -172,7 +178,8 @@ function mountTotalLunarEclipse() {
 		const delta =
 			lastTime === null ? 0 : Math.max(0, Math.min(50, time - lastTime))
 		lastTime = time
-		elapsed += delta / 1000
+		age += delta / 1000
+		seconds = clock.getSeconds(time)
 		try {
 			drawScene()
 			animationFrameId = window.requestAnimationFrame((nextTime) =>

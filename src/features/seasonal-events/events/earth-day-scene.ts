@@ -97,13 +97,15 @@ export function* createEarthDayScene({
 
 	return {
 		dispose: () => globe?.dispose(),
-		draw: ({ context, time }) => {
+		// Every tab starts turned towards home, so this follows its age instead of
+		// the time that tabs share.
+		draw: ({ age, context }) => {
 			const image = globe?.render({
 				height: pixelHeight,
 				uniforms: {
 					r: [pixelWidth, pixelHeight],
-					rise: 0.35 + 0.65 * smoothstep(time / SUNRISE_SECONDS),
-					t: toRadians(longitude + LONGITUDE_LEAD - time * DEGREES_PER_SECOND),
+					rise: 0.35 + 0.65 * smoothstep(age / SUNRISE_SECONDS),
+					t: toRadians(longitude + LONGITUDE_LEAD - age * DEGREES_PER_SECOND),
 					v: [
 						radius * pixelRatio,
 						top * pixelRatio,

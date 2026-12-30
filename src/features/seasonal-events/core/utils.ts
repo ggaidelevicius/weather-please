@@ -50,8 +50,16 @@ export function getHemisphereFromLatitude(
 	return numericLatitude < 0 ? Hemisphere.Southern : Hemisphere.Northern
 }
 
-export function randomInRange({ max, min }: { max: number; min: number }) {
-	return Math.random() * (max - min) + min
+export function randomInRange({
+	max,
+	min,
+	random = Math.random,
+}: {
+	max: number
+	min: number
+	random?: () => number
+}) {
+	return random() * (max - min) + min
 }
 
 const DEFAULT_CANVAS_MAX_PIXELS = 8_000_000

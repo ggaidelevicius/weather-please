@@ -1,4 +1,6 @@
 import { getCanvasDpr, randomInRange } from '../core/utils'
+import { createRandom } from '../scene-kit/drawing'
+import { createSharedClock, getDayFade } from '../scene-kit/shared-clock'
 import { createHanukkahArtwork } from './hanukkah-artwork'
 
 type Light = {
@@ -20,13 +22,16 @@ export async function launchHanukkahGlow(): Promise<() => void> {
 	const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
 	const flame = createFlameSprite()
 	const glow = createGlowSprite()
-	const stars = Array.from({ length: 90 }, createLight)
-	const embers = Array.from({ length: 32 }, createLight)
+	const clock = createSharedClock()
+	const random = createRandom(14)
+	const stars = Array.from({ length: 90 }, () => createLight(random))
+	const embers = Array.from({ length: 32 }, () => createLight(random))
 	let artwork: null | ReturnType<typeof createHanukkahArtwork> = null
 	let artworkDpr = 0
 	let width = window.innerWidth
 	let height = window.innerHeight
-	let elapsed = 0
+	let age = 0
+	let seconds = 0
 	let lastTime = performance.now()
 	let shouldAnimate = !motionPreference.matches
 	let hasCanceled = false
@@ -49,8 +54,9 @@ export async function launchHanukkahGlow(): Promise<() => void> {
 	const drawScene = () => {
 		if (!artwork) return
 		context.clearRect(0, 0, width, height)
-		const reveal = shouldAnimate ? Math.min(1, elapsed / 1.8) : 1
-		const opacity = 1 - (1 - reveal) ** 3
+		const reveal = shouldAnimate ? Math.min(1, age / 1.8) : 1
+		const dayFade = shouldAnimate ? getDayFade(seconds) : 1
+		const opacity = dayFade * (1 - (1 - reveal) ** 3)
 		const scale = Math.min(width / 780, height / 920, 1)
 		const sceneWidth = artwork.width * scale
 		const sceneHeight = artwork.height * scale
@@ -59,7 +65,7 @@ export async function launchHanukkahGlow(): Promise<() => void> {
 
 		context.fillStyle = '#c5d8f5'
 		for (const star of stars) {
-			const shimmer = 0.68 + Math.sin(elapsed * 0.55 + star.phase) * 0.2
+			const shimmer = 0.68 + Math.sin(seconds * 0.55 + star.phase) * 0.2
 			context.globalAlpha = opacity * shimmer * 0.4
 			context.fillRect(star.x * width, star.y * height, star.size, star.size)
 		}
@@ -78,10 +84,10 @@ export async function launchHanukkahGlow(): Promise<() => void> {
 
 		for (const [index, ember] of embers.entries()) {
 			const candle = artwork.candles[index % artwork.candles.length]
-			const progress = (ember.y + elapsed * (0.022 + ember.size * 0.005)) % 1
+			const progress = (ember.y + seconds * (0.022 + ember.size * 0.005)) % 1
 			const rise = progress * Math.min(height * 0.52, 380)
 			const drift =
-				Math.sin(elapsed * 0.32 + ember.phase) * 14 +
+				Math.sin(seconds * 0.32 + ember.phase) * 14 +
 				(ember.x - 0.5) * progress * 110
 			const x = sceneX + candle.x * scale + drift
 			const y = sceneY + candle.y * scale - rise
@@ -100,9 +106,9 @@ export async function launchHanukkahGlow(): Promise<() => void> {
 			const x = sceneX + candle.x * scale
 			const y = sceneY + candle.y * scale
 			const flicker =
-				Math.sin(elapsed * 2.3 + candle.phase) * 0.035 +
-				Math.sin(elapsed * 3.7 + candle.phase * 2) * 0.02
-			const lean = Math.sin(elapsed * 1.6 + candle.phase) * 0.7 * scale
+				Math.sin(seconds * 2.3 + candle.phase) * 0.035 +
+				Math.sin(seconds * 3.7 + candle.phase * 2) * 0.02
+			const lean = Math.sin(seconds * 1.6 + candle.phase) * 0.7 * scale
 			const flameHeight = 31 * scale * (1 + flicker)
 			const flameWidth = 17 * scale * (1 - flicker * 0.6)
 			const haloSize = 100 * scale
@@ -146,7 +152,8 @@ export async function launchHanukkahGlow(): Promise<() => void> {
 		if (hasCanceled || generation !== animationGeneration) return
 		animationFrameId = null
 		if (!shouldAnimate || document.hidden) return
-		elapsed += Math.min((time - lastTime) / 1000, 0.05)
+		age += Math.min((time - lastTime) / 1000, 0.05)
+		seconds = clock.getSeconds(time)
 		lastTime = time
 		drawScene()
 		animationFrameId = window.requestAnimationFrame((nextTime) =>
@@ -240,11 +247,11 @@ function createGlowSprite(): HTMLCanvasElement {
 	return canvas
 }
 
-function createLight(): Light {
+function createLight(random: () => number): Light {
 	return {
-		phase: Math.random() * Math.PI * 2,
-		size: randomInRange({ max: 1.4, min: 0.5 }),
-		x: Math.random(),
-		y: Math.random(),
+		phase: random() * Math.PI * 2,
+		size: randomInRange({ max: 1.4, min: 0.5, random }),
+		x: random(),
+		y: random(),
 	}
 }

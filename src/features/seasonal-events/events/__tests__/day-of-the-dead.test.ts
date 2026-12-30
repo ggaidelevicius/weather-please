@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { mockUnixTime } from '../../scene-kit/__tests__/scene-test-kit'
 import { launchDayOfTheDead } from '../day-of-the-dead'
 import * as artwork from '../day-of-the-dead-artwork'
 import * as banners from '../day-of-the-dead-banners'
@@ -9,6 +10,7 @@ let cleanupEffect = () => {}
 beforeEach(() => {
 	vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
 	vi.spyOn(performance, 'now').mockReturnValue(0)
+	mockUnixTime()
 	vi.spyOn(Math, 'random').mockReturnValue(0.5)
 	vi.stubGlobal('innerWidth', 1024)
 	vi.stubGlobal('innerHeight', 768)
@@ -118,7 +120,7 @@ describe('Day of the Dead scene', () => {
 		expect(scene.createBanners).toHaveBeenCalledOnce()
 	})
 
-	it('waits while the page is hidden, redraws on resize, and resumes without a visual jump', async () => {
+	it('waits while the page is hidden, redraws on resize, then shows the same moment as any other tab', async () => {
 		const scene = await createScene({ isHidden: true })
 		expect(scene.pending.size).toBe(0)
 		scene.setHidden(false)
@@ -141,8 +143,13 @@ describe('Day of the Dead scene', () => {
 		scene.setHidden(false)
 		const afterPause = scene.captureFrame(120_000)
 
-		expect(afterPause).toEqual(beforePause)
-		expect(scene.captureFrame(120_020)).not.toEqual(afterPause)
+		expect(afterPause).not.toEqual(beforePause)
+		cleanupEffect()
+		const otherTab = await createScene()
+		for (let frame = 0; frame < 100; frame += 1) {
+			otherTab.runFrame(115_000 + frame * 50)
+		}
+		expect(otherTab.captureFrame(120_000)).toEqual(afterPause)
 	})
 
 	it('reveals and freezes the scene when reduced motion changes live', async () => {
@@ -165,7 +172,7 @@ describe('Day of the Dead scene', () => {
 		expect(scene.getSnapshot()).toEqual(staticFrame)
 		scene.setReducedMotion(false)
 		expect(scene.pending.size).toBe(1)
-		expect(scene.captureFrame(120_020)).toEqual(staticFrame)
+		expect(scene.captureFrame(20)).toEqual(staticFrame)
 	})
 
 	it('ignores canceled callbacks after pause and resume without creating an extra loop', async () => {

@@ -28,6 +28,7 @@ import {
 	mockAnimationFrames,
 	mockCanvasContext,
 	mockMotionPreference,
+	mockUnixTime,
 } from '../../scene-kit/__tests__/scene-test-kit'
 
 // Black hole needs WebGL 2, so it only runs in a real browser.
@@ -58,6 +59,7 @@ const EVENTS: SeasonalEvent[] = [
 let cleanupScene = () => {}
 
 beforeEach(() => {
+	mockUnixTime()
 	vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
 	vi.stubGlobal('innerWidth', 1280)
 	vi.stubGlobal('innerHeight', 764)

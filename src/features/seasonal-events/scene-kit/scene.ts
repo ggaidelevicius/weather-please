@@ -14,9 +14,20 @@ export type Scene = {
 	canvas?: HTMLCanvasElement
 	dispose?: () => void
 	/** Paints one whole frame. The context arrives reset and scaled to stage units. */
-	draw: (params: { context: CanvasRenderingContext2D; time: number }) => void
+	draw: (params: SceneMoment & { context: CanvasRenderingContext2D }) => void
 	/** Advances anything that depends on earlier frames. */
-	step?: (params: { delta: number; time: number }) => void
+	step?: (params: SceneMoment & { delta: number }) => void
+}
+
+/** Both are in seconds. */
+export type SceneMoment = {
+	/** How long this tab has shown the scene. Only for how a scene opens. */
+	age: number
+	/**
+	 * The same in every tab, so that switching between them changes nothing. It
+	 * can be any moment of the day when a scene starts.
+	 */
+	time: number
 }
 
 /**

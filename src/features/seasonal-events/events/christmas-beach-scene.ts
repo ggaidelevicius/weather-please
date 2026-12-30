@@ -1,4 +1,4 @@
-import type { SceneSetup, SceneStage } from '../scene-kit/scene'
+import type { SceneMoment, SceneSetup, SceneStage } from '../scene-kit/scene'
 
 import {
 	bakeLayer,
@@ -149,11 +149,14 @@ export function* createChristmasBeachScene({
 		}
 	}
 
-	const drawBulbs = (context: CanvasRenderingContext2D, time: number) => {
+	const drawBulbs = (
+		context: CanvasRenderingContext2D,
+		{ age, time }: SceneMoment,
+	) => {
 		context.fillStyle = '#fff0cd'
 		for (const { delay, nearness, phase, x, y } of bulbs) {
 			const alpha =
-				smoothstep((time - LIGHTS_ON_SECONDS - delay * 2.4) / 0.6) *
+				smoothstep((age - LIGHTS_ON_SECONDS - delay * 2.4) / 0.6) *
 				(0.82 + 0.18 * Math.sin(time * 0.8 + phase)) *
 				(0.4 + nearness * 0.6)
 			if (alpha <= 0) continue
@@ -199,7 +202,7 @@ export function* createChristmasBeachScene({
 			water.dispose()
 			surf.dispose()
 		},
-		draw: ({ context, time }) => {
+		draw: ({ age, context, time }) => {
 			context.drawImage(sky.canvas, 0, 0, width, height)
 			drawStars({ alpha: 0.6, context, stage, stars, time })
 			context.globalCompositeOperation = 'lighter'
@@ -217,7 +220,7 @@ export function* createChristmasBeachScene({
 			context.drawImage(dune.canvas, 0, 0, width, height)
 			context.drawImage(tree.canvas, 0, 0, width, height)
 
-			const brightness = smoothstep((time - LIGHTS_ON_SECONDS) / 2.6)
+			const brightness = smoothstep((age - LIGHTS_ON_SECONDS) / 2.6)
 			const top = { x: treeX, y: treeY - treeHeight }
 			context.globalCompositeOperation = 'lighter'
 			drawGlow(context, warmGlow, {
@@ -226,7 +229,7 @@ export function* createChristmasBeachScene({
 				x: treeX,
 				y: treeY - treeHeight * 0.42,
 			})
-			drawBulbs(context, time)
+			drawBulbs(context, { age, time })
 			drawMoths(context, { brightness, time })
 			drawGlow(context, warmGlow, {
 				...top,

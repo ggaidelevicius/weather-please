@@ -1,4 +1,4 @@
-import type { Scene, SceneStage } from '../scene-kit/scene'
+import type { SceneStage } from '../scene-kit/scene'
 
 import {
 	clamp,
@@ -126,7 +126,7 @@ export function createDrops({
 	stage: SceneStage
 }): {
 	draw: (context: CanvasRenderingContext2D) => void
-	step: NonNullable<Scene['step']>
+	step: (params: { delta: number; time: number }) => void
 } {
 	const { height, isCompact, unit, width } = stage
 	const random = createRandom(58)

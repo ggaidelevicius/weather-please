@@ -1,4 +1,4 @@
-import type { SceneSetup, SceneStage } from '../scene-kit/scene'
+import type { SceneMoment, SceneSetup, SceneStage } from '../scene-kit/scene'
 
 import {
 	bakeLayer,
@@ -121,27 +121,27 @@ export function* createHoliScene({ stage }: { stage: SceneStage }): SceneSetup {
 	let landedCount = 0
 
 	return {
-		draw: ({ context, time }) => {
+		draw: ({ age, context, time }) => {
 			context.drawImage(background, 0, 0, width, height)
 			context.drawImage(floor.canvas, 0, 0, width, height)
-			drawSettledPowder({ context, sprites, stage, time })
+			drawSettledPowder({ age, context, sprites, stage, time })
 			for (const thrown of throws) {
-				if (time <= thrown.thrownAt) continue
+				if (age <= thrown.thrownAt) continue
 				drawThrow({
 					context,
 					sprites: sprites[thrown.pigmentIndex],
 					stage,
 					thrown,
-					time,
+					time: age,
 				})
 			}
 			context.globalAlpha = 1
 		},
-		// Everything in the air follows from `time`. Only the floor remembers.
-		step: ({ time }) => {
+		// Everything in the air follows from the moment. Only the floor remembers.
+		step: ({ age }) => {
 			while (
 				landedCount < throws.length &&
-				time - throws[landedCount].thrownAt > LANDING_SECONDS
+				age - throws[landedCount].thrownAt > LANDING_SECONDS
 			) {
 				const { pigmentIndex, puffs, x } = throws[landedCount]
 				scatterPowder({
@@ -204,18 +204,18 @@ function createThrow({
 
 /** What stays behind: thin veils of color, close to the ground, barely moving. */
 function drawSettledPowder({
+	age,
 	context,
 	sprites,
 	stage,
 	time,
-}: {
+}: SceneMoment & {
 	context: CanvasRenderingContext2D
 	sprites: readonly PigmentSprites[]
 	stage: SceneStage
-	time: number
 }) {
 	const { height, isCompact, unit, width } = stage
-	const calm = smoothstep((time - 3) / 11)
+	const calm = smoothstep((age - 3) / 11)
 	const veilY = height * (isCompact ? 0.975 : 0.93)
 	for (let index = 0; index < 12; index += 1) {
 		const size = (150 + (index % 4) * 46) * unit

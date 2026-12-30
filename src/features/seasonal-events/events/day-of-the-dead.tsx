@@ -1,4 +1,6 @@
 import { getCanvasDpr, randomInRange } from '../core/utils'
+import { createRandom } from '../scene-kit/drawing'
+import { createSharedClock, getDayFade } from '../scene-kit/shared-clock'
 import { createDayOfTheDeadArtwork } from './day-of-the-dead-artwork'
 import { createDayOfTheDeadBanners } from './day-of-the-dead-banners'
 
@@ -38,39 +40,42 @@ function mountDayOfTheDead() {
 	const context = canvas.getContext('2d')
 	if (!context) throw new Error('Unable to create Day of the Dead canvas')
 	const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+	const clock = createSharedClock()
+	const random = createRandom(11)
 	const artwork = createDayOfTheDeadArtwork({ dpr: 2 })
 	const banners = createDayOfTheDeadBanners({ dpr: 2 })
 	const petals = Array.from({ length: 40 }, (_, index) => ({
-		opacity: randomInRange({ max: 0.66, min: 0.32 }),
-		phase: Math.random() * Math.PI * 2,
-		rotation: Math.random() * Math.PI * 2,
-		size: randomInRange({ max: 48, min: 27 }),
-		speed: randomInRange({ max: 0.022, min: 0.01 }),
-		spin: randomInRange({ max: 0.2, min: -0.2 }),
+		opacity: randomInRange({ max: 0.66, min: 0.32, random }),
+		phase: random() * Math.PI * 2,
+		rotation: random() * Math.PI * 2,
+		size: randomInRange({ max: 48, min: 27, random }),
+		speed: randomInRange({ max: 0.022, min: 0.01, random }),
+		spin: randomInRange({ max: 0.2, min: -0.2, random }),
 		variant: index % artwork.petals.length,
 		x:
 			index % 4 === 0
-				? Math.random()
+				? random()
 				: index % 2
-					? randomInRange({ max: 0.24, min: 0.03 })
-					: randomInRange({ max: 0.97, min: 0.76 }),
-		y: Math.random(),
+					? randomInRange({ max: 0.24, min: 0.03, random })
+					: randomInRange({ max: 0.97, min: 0.76, random }),
+		y: random(),
 	}))
 	const butterflies = Array.from({ length: 6 }, (_, index) => ({
-		opacity: randomInRange({ max: 0.78, min: 0.5 }),
-		phase: Math.random() * Math.PI * 2,
-		size: randomInRange({ max: 76, min: 48 }),
-		speed: randomInRange({ max: 0.009, min: 0.004 }),
+		opacity: randomInRange({ max: 0.78, min: 0.5, random }),
+		phase: random() * Math.PI * 2,
+		size: randomInRange({ max: 76, min: 48, random }),
+		speed: randomInRange({ max: 0.009, min: 0.004, random }),
 		variant: index % artwork.butterflies.length,
 		x:
 			index % 2
-				? randomInRange({ max: 0.93, min: 0.76 })
-				: randomInRange({ max: 0.24, min: 0.07 }),
-		y: Math.random(),
+				? randomInRange({ max: 0.93, min: 0.76, random })
+				: randomInRange({ max: 0.24, min: 0.07, random }),
+		y: random(),
 	}))
 	let width = Math.max(1, window.innerWidth)
 	let height = Math.max(1, window.innerHeight)
-	let elapsed = 0
+	let age = 0
+	let seconds = 0
 	let hasRevealed = motionPreference.matches
 	let lastTime: null | number = null
 	let animationFrameId: null | number = null
@@ -131,11 +136,11 @@ function mountDayOfTheDead() {
 		context.drawImage(artwork.candle, x - 64 * scale, top, 128 * scale, size)
 		const flameSize = 74 * scale
 		const flicker =
-			Math.sin(elapsed * 2.2 + phase) * 0.6 +
-			Math.sin(elapsed * 3.7 + phase) * 0.4
+			Math.sin(seconds * 2.2 + phase) * 0.6 +
+			Math.sin(seconds * 3.7 + phase) * 0.4
 		context.save()
 		context.translate(x, top + 74 * scale)
-		context.rotate(Math.sin(elapsed * 1.6 + phase) * 0.035)
+		context.rotate(Math.sin(seconds * 1.6 + phase) * 0.035)
 		context.scale(1 - flicker * 0.05, 1 + flicker * 0.04)
 		context.globalAlpha = reveal * (0.91 + flicker * 0.06)
 		context.drawImage(
@@ -149,7 +154,8 @@ function mountDayOfTheDead() {
 	}
 	const drawScene = () => {
 		context.clearRect(0, 0, width, height)
-		const reveal = hasRevealed ? 1 : easeOut(elapsed / 3.5)
+		const dayFade = motionPreference.matches ? 1 : getDayFade(seconds)
+		const reveal = dayFade * (hasRevealed ? 1 : easeOut(age / 3.5))
 		const isCompact = width < 600
 		const sceneScale = Math.min(1, height / 650)
 		context.globalAlpha = reveal * 0.17
@@ -193,11 +199,11 @@ function mountDayOfTheDead() {
 			const position = (x + 20) / (width + 40)
 			const y = -5 + bow * 4 * position * (1 - position)
 			const slope = Math.atan2(bow * 4 * (1 - position * 2), width + 40)
-			const flutter = Math.sin(elapsed * 0.7 + index * 0.65)
+			const flutter = Math.sin(seconds * 0.7 + index * 0.65)
 			context.save()
 			context.translate(x, y)
 			context.rotate(slope + flutter * 0.014)
-			context.scale(1, 0.97 + Math.sin(elapsed * 0.55 + index * 0.45) * 0.03)
+			context.scale(1, 0.97 + Math.sin(seconds * 0.55 + index * 0.45) * 0.03)
 			context.globalAlpha = reveal * 0.66
 			context.drawImage(
 				banners[index % banners.length],
@@ -212,14 +218,14 @@ function mountDayOfTheDead() {
 		const petalCount = isCompact ? 24 : petals.length
 		for (let index = 0; index < petalCount; index += 1) {
 			const petal = petals[index]
-			const vertical = wrap(petal.y + elapsed * petal.speed)
-			const sway = Math.sin(elapsed * 0.45 + petal.phase)
+			const vertical = wrap(petal.y + seconds * petal.speed)
+			const sway = Math.sin(seconds * 0.45 + petal.phase)
 			const isCentral = petal.x > 0.28 && petal.x < 0.72
 			drawSprite(artwork.petals[petal.variant], {
 				alpha:
 					reveal * petal.opacity * edgeFade(vertical) * (isCentral ? 0.4 : 1),
-				rotation: petal.rotation + elapsed * petal.spin + sway * 0.25,
-				scaleX: 0.7 + Math.sin(elapsed * 0.8 + petal.phase) * 0.3,
+				rotation: petal.rotation + seconds * petal.spin + sway * 0.25,
+				scaleX: 0.7 + Math.sin(seconds * 0.8 + petal.phase) * 0.3,
 				size: petal.size * (isCompact ? 0.85 : 1),
 				x: petal.x * width + sway * (isCompact ? 12 : 27),
 				y: vertical * (height + 110) - 55,
@@ -228,19 +234,19 @@ function mountDayOfTheDead() {
 		const butterflyCount = isCompact ? 3 : butterflies.length
 		for (let index = 0; index < butterflyCount; index += 1) {
 			const butterfly = butterflies[index]
-			const vertical = wrap(butterfly.y - elapsed * butterfly.speed)
-			const sway = Math.sin(elapsed * 0.42 + butterfly.phase)
+			const vertical = wrap(butterfly.y - seconds * butterfly.speed)
+			const sway = Math.sin(seconds * 0.42 + butterfly.phase)
 			drawSprite(artwork.butterflies[butterfly.variant], {
 				alpha: reveal * butterfly.opacity * edgeFade(vertical),
 				rotation: sway * 0.2,
 				scaleX:
-					0.24 + Math.abs(Math.cos(elapsed * 3.5 + butterfly.phase)) * 0.76,
+					0.24 + Math.abs(Math.cos(seconds * 3.5 + butterfly.phase)) * 0.76,
 				size: butterfly.size * (isCompact ? 0.8 : 1),
 				x: butterfly.x * width + sway * (isCompact ? 15 : 34),
 				y:
 					vertical * (height + 140) -
 					70 +
-					Math.sin(elapsed * 0.8 + butterfly.phase) * 8,
+					Math.sin(seconds * 0.8 + butterfly.phase) * 8,
 			})
 		}
 
@@ -325,7 +331,8 @@ function mountDayOfTheDead() {
 		const delta =
 			lastTime === null ? 0 : Math.max(0, Math.min(50, time - lastTime))
 		lastTime = time
-		elapsed += delta / 1000
+		age += delta / 1000
+		seconds = clock.getSeconds(time)
 		drawScene()
 		animationFrameId = window.requestAnimationFrame((nextTime) =>
 			renderFrame(nextTime, generation),

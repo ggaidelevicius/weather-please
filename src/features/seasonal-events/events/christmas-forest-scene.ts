@@ -1,4 +1,4 @@
-import type { SceneSetup, SceneStage } from '../scene-kit/scene'
+import type { SceneMoment, SceneSetup, SceneStage } from '../scene-kit/scene'
 
 import {
 	clamp,
@@ -105,8 +105,11 @@ export function* createChristmasForestScene({
 		stage,
 	})
 
-	const drawTreeLights = (context: CanvasRenderingContext2D, time: number) => {
-		const brightness = smoothstep((time - LIGHTS_ON_SECONDS) / 2.6)
+	const drawTreeLights = (
+		context: CanvasRenderingContext2D,
+		{ age, time }: SceneMoment,
+	) => {
+		const brightness = smoothstep((age - LIGHTS_ON_SECONDS) / 2.6)
 		context.globalCompositeOperation = 'lighter'
 		// Light on the snow around the tree.
 		context.globalAlpha = 0.5 * brightness
@@ -134,7 +137,7 @@ export function* createChristmasForestScene({
 
 		for (const { nearness, order, phase, x, y } of bulbs) {
 			const alpha =
-				smoothstep((time - LIGHTS_ON_SECONDS - order * 2.4) / 0.6) *
+				smoothstep((age - LIGHTS_ON_SECONDS - order * 2.4) / 0.6) *
 				(0.82 + 0.18 * Math.sin(time * 0.8 + phase)) *
 				(0.45 + nearness * 0.55)
 			if (alpha <= 0) continue
@@ -177,10 +180,10 @@ export function* createChristmasForestScene({
 	}
 
 	return {
-		draw: ({ context, time }) => {
+		draw: ({ age, context, time }) => {
 			context.drawImage(forest, 0, 0, width, height)
 			drawStars({ alpha: 0.6, context, stage, stars, time })
-			drawTreeLights(context, time)
+			drawTreeLights(context, { age, time })
 			drawSnowfall(context, time)
 		},
 	}

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { CreateScene } from '../scene'
+import type { CreateScene, SceneMoment } from '../scene'
 
 import { SeasonalEventId } from '../../core/types'
 import { launchScene } from '../launch-scene'
@@ -8,6 +8,8 @@ import {
 	mockAnimationFrames,
 	mockCanvasContext,
 	mockMotionPreference,
+	mockUnixTime,
+	SHARED_START_SECONDS,
 } from './scene-test-kit'
 
 const STILL_TIME = 9
@@ -17,6 +19,7 @@ let cleanupScene = () => {}
 beforeEach(() => {
 	vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
 	vi.spyOn(performance, 'now').mockReturnValue(0)
+	mockUnixTime()
 	vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
 	vi.stubGlobal('innerWidth', 1280)
 	vi.stubGlobal('innerHeight', 764)
@@ -44,17 +47,56 @@ describe('launching a scene', () => {
 		expect(canvas.style.opacity).toBe('1')
 	})
 
-	it('steps and draws with the same clock, starting from zero', () => {
+	it('settles moving parts, then steps and draws at the shared time', () => {
 		const { animation, scene } = launch()
-		expect(scene.draw).toHaveBeenLastCalledWith(
-			expect.objectContaining({ time: 0 }),
+		expect(scene.step.mock.calls[0][0].time).toBeCloseTo(
+			SHARED_START_SECONDS - STILL_TIME,
+			1,
 		)
-		expect(scene.step).not.toHaveBeenCalled()
+		expect(scene.step.mock.lastCall?.[0].time).toBe(SHARED_START_SECONDS)
+		expect(scene.draw).toHaveBeenLastCalledWith(
+			expect.objectContaining({ age: 0, time: SHARED_START_SECONDS }),
+		)
+		scene.step.mockClear()
 		animation.runFrame(40)
-		expect(scene.step).toHaveBeenLastCalledWith({ delta: 0.04, time: 0.04 })
+		const time = SHARED_START_SECONDS + 0.04
+		expect(scene.step).toHaveBeenCalledExactlyOnceWith({
+			age: 0.04,
+			delta: expect.closeTo(0.04),
+			time,
+		})
 		expect(scene.draw).toHaveBeenLastCalledWith(
-			expect.objectContaining({ time: 0.04 }),
+			expect.objectContaining({ age: 0.04, time }),
 		)
+	})
+
+	it('shows the same moment as a tab that opened earlier', () => {
+		const first = launch()
+		first.animation.runSeconds(40)
+		const time = first.scene.draw.mock.lastCall?.[0].time
+		cleanupScene()
+
+		vi.spyOn(performance, 'now').mockReturnValue(39_984)
+		const second = launch()
+		second.animation.runFrame(40_000)
+		expect(second.scene.draw.mock.lastCall?.[0]).toMatchObject({
+			age: 0.016,
+			time,
+		})
+	})
+
+	it('fades out and starts moving parts afresh as the day starts over', () => {
+		mockUnixTime(86_400 - 5)
+		const { animation, canvas, createScene, scene } = launch()
+		animation.runSeconds(3)
+		expect(canvas.style.opacity).toBe('1')
+		animation.runFrame(4_990)
+		expect(Number(canvas.style.opacity)).toBeLessThan(0.01)
+		expect(createScene).toHaveBeenCalledOnce()
+		animation.runFrame(5_010)
+		expect(createScene).toHaveBeenCalledTimes(2)
+		expect(scene.draw.mock.lastCall?.[0].time).toBeLessThan(0.1)
+		expect(Number(canvas.style.opacity)).toBeLessThan(0.01)
 	})
 
 	it('skips refreshes that fast displays do not need', () => {
@@ -106,19 +148,37 @@ describe('launching a scene', () => {
 		expect(createScene).toHaveBeenCalledTimes(2)
 	})
 
-	it('pauses for a hidden tab and continues from the same moment', () => {
+	it('pauses for a hidden tab, and catches up as soon as it is shown', () => {
 		const { animation, scene } = launch()
 		animation.runFrame(40)
 		vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
 		document.dispatchEvent(new Event('visibilitychange'))
 		expect(animation.pending.size).toBe(0)
 
+		scene.step.mockClear()
 		vi.spyOn(performance, 'now').mockReturnValue(60_000)
 		vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
 		document.dispatchEvent(new Event('visibilitychange'))
 		expect(animation.pending.size).toBe(1)
+		expect(scene.draw).toHaveBeenLastCalledWith(
+			expect.objectContaining({ age: 0.04, time: SHARED_START_SECONDS + 60 }),
+		)
+		// Only the latest movement still shows, so the rest is left out.
+		expect(scene.step.mock.calls[0][0].time).toBeCloseTo(
+			SHARED_START_SECONDS + 60 - STILL_TIME,
+			1,
+		)
+
+		// Browsers can stamp a frame with a slightly earlier time.
+		scene.step.mockClear()
+		animation.runFrame(59_995)
+		expect(scene.step).not.toHaveBeenCalled()
 		animation.runFrame(60_040)
-		expect(scene.step).toHaveBeenLastCalledWith({ delta: 0.04, time: 0.08 })
+		expect(scene.step).toHaveBeenLastCalledWith({
+			age: 0.08,
+			delta: expect.closeTo(0.04),
+			time: SHARED_START_SECONDS + 60.04,
+		})
 	})
 
 	it('repaints on request while paused, without moving on', () => {
@@ -128,7 +188,7 @@ describe('launching a scene', () => {
 		createScene.mock.lastCall?.[0].requestRedraw()
 		expect(scene.draw).toHaveBeenCalledTimes(drawCount + 1)
 		expect(scene.draw).toHaveBeenLastCalledWith(
-			expect.objectContaining({ time: 0 }),
+			expect.objectContaining({ time: SHARED_START_SECONDS }),
 		)
 		expect(animation.pending.size).toBe(0)
 	})
@@ -144,7 +204,7 @@ describe('launching a scene', () => {
 		expect(scene.step.mock.calls.length).toBeGreaterThanOrEqual(STILL_TIME * 30)
 	})
 
-	it('fills a container and pauses while it is out of view', () => {
+	it('fills a container, starts at zero, and pauses while out of view', () => {
 		let report: (isIntersecting: boolean) => void = () => {}
 		const disconnect = vi.fn()
 		vi.stubGlobal(
@@ -164,7 +224,10 @@ describe('launching a scene', () => {
 		vi.spyOn(container, 'clientHeight', 'get').mockReturnValue(506)
 		document.body.append(container)
 
-		const { animation, canvas } = launch({ container })
+		const { animation, canvas, scene } = launch({ container })
+		expect(scene.draw).toHaveBeenLastCalledWith(
+			expect.objectContaining({ age: 0, time: 0 }),
+		)
 		expect(canvas.parentElement).toBe(container)
 		expect(canvas.style.position).toBe('absolute')
 		expect([canvas.width, canvas.height]).toEqual([990, 506])
@@ -207,8 +270,11 @@ describe('launching a scene', () => {
 		})
 		expect(scene.dispose).toHaveBeenCalledOnce()
 		expect([canvas.width, canvas.height]).toEqual([390, 844])
-		expect(scene.step.mock.calls[0][0].time).toBeCloseTo(20 - STILL_TIME, 0)
-		expect(scene.draw.mock.lastCall?.[0].time).toBeCloseTo(20, 5)
+		expect(scene.step.mock.calls[0][0].time).toBeCloseTo(
+			SHARED_START_SECONDS + 20 - STILL_TIME,
+			0,
+		)
+		expect(scene.draw.mock.lastCall?.[0].age).toBeCloseTo(20, 5)
 		expect(animation.pending.size).toBe(1)
 	})
 
@@ -283,8 +349,8 @@ const launch = ({
 	const scene = {
 		canvas: sceneCanvas,
 		dispose: vi.fn(),
-		draw: vi.fn((_: { time: number }) => {}),
-		step: vi.fn((_: { delta: number; time: number }) => {}),
+		draw: vi.fn((_: SceneMoment) => {}),
+		step: vi.fn((_: SceneMoment & { delta: number }) => {}),
 	}
 	const createScene = vi.fn<CreateScene>(function* () {
 		for (let piece = 0; piece < pieces; piece += 1) {
