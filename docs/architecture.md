@@ -100,11 +100,16 @@ model and can be tested without mounting the dashboard. Settings float over the
 dashboard without dimming it, so each change shows as it is made. The first page
 lists every section with its current values. Each section is a separate
 component under `features/settings/ui/sections`, and `shared/ui/glass-panel.tsx`
-animates the panel's height to fit whichever page is showing. The panel and
-onboarding are made of the same glass as the clock and dock,
-`shared/ui/glass.tsx`. An opacity fade on a parent stops the glass's blur, so
-panels and layouts never fade as a whole: the blur grows and shrinks, and each
-part around it fades itself.
+animates the panel's height to fit whichever page is showing, in whole screen
+pixels, because rounded corners between two pixels are much slower to draw. The
+first time that Chrome draws something in a new way, it can stop for a fifth of
+a second, so `shared/ui/panel-warm-up.tsx` plays the slide to Appearance once a
+day while the dashboard rests, too faintly to see. It never draws the first page
+early, because that looks up the name of the location. The panel and onboarding
+are made of the same glass as the clock and dock, `shared/ui/glass.tsx`. An
+opacity fade on a parent stops the glass's blur, so panels and layouts never
+fade as a whole: the blur grows and shrinks, and each part around it fades
+itself.
 
 Event details have no panel. `shared/ui/seasonal-event-modal.tsx` shows an
 event's `details` one thought at a time over the background, and everything that
@@ -113,9 +118,10 @@ the same reason as the glass.
 
 The glass is only as dark as its small text needs. `use-glass-look.ts` shrinks
 the background canvases behind a panel to a few hundred pixels five times a
-second, and `glass-look.ts` finds the lightest part once blurred. Over a light
-background the text brightens first, and the glass darkens only when that is not
-enough. Both changes are eased. Only canvases directly inside `body` are
+second, except while a panel changes page, because reading them waits for the
+graphics card. `glass-look.ts` finds the lightest part once blurred. Over a
+light background the text brightens first, and the glass darkens only when that
+is not enough. Both changes are eased. Only canvases directly inside `body` are
 measured, so a background has to be mounted there to count.
 
 The forecast has five layouts: tiles, dock, clock, caption, and soft edge. Tiles

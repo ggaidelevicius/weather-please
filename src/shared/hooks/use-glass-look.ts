@@ -20,6 +20,16 @@ const SMALLEST_CHANGE = 0.009
 const STRENGTHEN = { bounce: 0, duration: 0.6, type: 'spring' } as const
 const RELAX = { bounce: 0, duration: 1.8, type: 'spring' } as const
 
+let pausedUntil = 0
+
+/**
+ * Lets the glass keep its look for a while. Reading the background waits for the
+ * graphics card, and when that is busy, everything else on the page waits too.
+ */
+export const pauseGlassLook = (durationMs: number): void => {
+	pausedUntil = Math.max(pausedUntil, performance.now() + durationMs)
+}
+
 /** Keeps glass and its small text in step with the moving background behind it. */
 export const useGlassLook = (
 	ref: RefObject<HTMLElement | null>,
@@ -37,6 +47,7 @@ export const useGlassLook = (
 
 		const measure = () => {
 			if (document.hidden) return
+			if (goal && performance.now() < pausedUntil) return
 			const nextGoal = measureLook({ context, element })
 			if (!nextGoal) return
 			if (!goal) {

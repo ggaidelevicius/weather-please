@@ -22,6 +22,7 @@ import type {
 import { locales } from '../../../shared/lib/i18n'
 import { IconButton } from '../../../shared/ui/button'
 import { GlassPanel } from '../../../shared/ui/glass-panel'
+import { DailyPanelWarmUp } from '../../../shared/ui/panel-warm-up'
 import { isLikelySoftwareRenderer } from '../../seasonal-events/core/utils'
 import { AboutSettingsSection } from './sections/about-settings'
 import { AppearanceSettingsSection } from './sections/appearance-settings'
@@ -87,6 +88,23 @@ export const Settings = ({
 		isDeveloperMode: process.env.NODE_ENV === 'development',
 	})
 
+	const sectionProps: SettingsContentProps = {
+		calendarConnection,
+		handleChange,
+		hasSoftwareRenderer,
+		input,
+		localeKeys: Object.keys(locales) as LocaleKey[],
+	}
+
+	// Not the first page itself, because that looks up the name of the location.
+	// Appearance has the most to draw, which covers the other sections too.
+	const warmUpPages = hasSoftwareRenderer
+		? undefined
+		: ([
+				<Trans key="settings">Settings</Trans>,
+				<AppearanceSettingsSection key="appearance" {...sectionProps} />,
+			] as const)
+
 	const handleBack = () => {
 		setLastSection(activeSection)
 		setActiveSection(null)
@@ -106,6 +124,7 @@ export const Settings = ({
 			>
 				<Trans>Settings</Trans>
 			</IconButton>
+			{isOpen || !warmUpPages ? null : <DailyPanelWarmUp pages={warmUpPages} />}
 			<AnimatePresence>
 				{isOpen ? (
 					<GlassPanel
@@ -117,16 +136,10 @@ export const Settings = ({
 								<Trans>Settings</Trans>
 							)
 						}
+						warmUpPages={activeSection ? undefined : warmUpPages}
 					>
 						{activeSection ? (
-							renderSection({
-								calendarConnection,
-								handleChange,
-								hasSoftwareRenderer,
-								input,
-								localeKeys: Object.keys(locales) as LocaleKey[],
-								section: activeSection,
-							})
+							renderSection({ ...sectionProps, section: activeSection })
 						) : (
 							<SettingsHome
 								calendarConnection={calendarConnection}
