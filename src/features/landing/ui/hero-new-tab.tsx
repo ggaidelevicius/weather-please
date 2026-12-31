@@ -42,11 +42,16 @@ export const HeroNewTab = ({ forecast }: Readonly<{ forecast: Data }>) => {
 			return () => window.cancelAnimationFrame(frameId)
 		}
 
-		const frameId = window.requestAnimationFrame(() => setScene('playing'))
-		const timeoutId = window.setTimeout(
-			() => setScene('open'),
-			HERO_TAB_OPEN_DELAY_MS,
-		)
+		let timeoutId: number | undefined
+		// Background tabs run timers but draw no frames, so the timer has to wait for
+		// the cursor. Otherwise the tab would open first, and never again after it.
+		const frameId = window.requestAnimationFrame(() => {
+			setScene('playing')
+			timeoutId = window.setTimeout(
+				() => setScene('open'),
+				HERO_TAB_OPEN_DELAY_MS,
+			)
+		})
 
 		return () => {
 			window.cancelAnimationFrame(frameId)

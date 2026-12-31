@@ -52,6 +52,7 @@ beforeEach(() => {
 
 afterEach(() => {
 	cleanup()
+	vi.restoreAllMocks()
 	vi.useRealTimers()
 })
 
@@ -71,6 +72,31 @@ describe('HeroNewTab', () => {
 		})
 		expect(frame).toHaveAttribute('data-hero-new-tab', 'open')
 		expect(screen.getByTestId('forecast')).toHaveAttribute('data-events', '4')
+	})
+
+	it('plays from the start when a background tab is finally shown', () => {
+		let showTab: FrameRequestCallback = () => {}
+		vi.spyOn(window, 'requestAnimationFrame').mockImplementationOnce(
+			(callback) => {
+				showTab = callback
+				return 1
+			},
+		)
+		render(<HeroNewTab forecast={forecast} />)
+		const frame = screen.getByRole('img', { name: /new browser tab/i })
+
+		// Timers run in a background tab, but frames wait until it is shown.
+		act(() => {
+			vi.advanceTimersByTime(HERO_TAB_OPEN_DELAY_MS * 2)
+		})
+		expect(frame).toHaveAttribute('data-hero-new-tab', 'idle')
+
+		act(() => showTab(0))
+		expect(frame).toHaveAttribute('data-hero-new-tab', 'playing')
+		act(() => {
+			vi.advanceTimersByTime(HERO_TAB_OPEN_DELAY_MS)
+		})
+		expect(frame).toHaveAttribute('data-hero-new-tab', 'open')
 	})
 
 	it("counts the days from the visitor's own date", () => {

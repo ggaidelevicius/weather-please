@@ -8,32 +8,14 @@ import type { Fade } from './layout-fade'
 
 import { useGlassLook } from '../hooks/use-glass-look'
 import {
-	GLASS_BLUR,
-	GLASS_SATURATION,
-	GLASS_TINT_COLOR,
-} from '../lib/glass-look'
-import { getNoiseImage } from './noise-image'
+	GLASS_EDGE_CLASS_NAME,
+	GLASS_PRESENCE,
+	GLASS_STYLE,
+	GLASS_TINT,
+} from './glass-surface'
 import { EASE_OUT } from './panel-motion'
 
-const PRESENCE = '--glass-presence'
 const TEXT_OPACITY = '--glass-text-opacity'
-const TINT = '--glass-tint'
-
-const BACKDROP_FILTER = `blur(calc(${GLASS_BLUR}px * var(${PRESENCE}, 1))) saturate(calc(1 + ${(GLASS_SATURATION - 1).toFixed(2)} * var(${PRESENCE}, 1)))`
-
-const GLASS_STYLE = {
-	backdropFilter: BACKDROP_FILTER,
-	backgroundColor: `rgb(${GLASS_TINT_COLOR.join(' ')} / calc(var(${TINT}) * var(${PRESENCE}, 1)))`,
-	// Too faint to see, and just strong enough to hide steps between the colours
-	// of the blurred background.
-	backgroundImage: getNoiseImage([
-		{
-			colors: '0 0 0 0 0.118 0 0 0 0 0.122 0 0 0 0 0.141 0 0.12 0 0 -0.04',
-			seed: 1,
-		},
-	]),
-	WebkitBackdropFilter: BACKDROP_FILTER,
-}
 
 /**
  * A glass panel for the clock, the dock, and settings. It is as clear as the
@@ -59,10 +41,10 @@ export const Glass = ({
 	const { textOpacity, tint } = useGlassLook(ref)
 	const style: MotionStyle &
 		Record<'--muted-text', string> &
-		Record<typeof TEXT_OPACITY | typeof TINT, MotionValue<number>> = {
+		Record<typeof GLASS_TINT | typeof TEXT_OPACITY, MotionValue<number>> = {
 		'--muted-text': `rgb(255 255 255 / var(${TEXT_OPACITY}))`,
+		[GLASS_TINT]: tint,
 		[TEXT_OPACITY]: textOpacity,
-		[TINT]: tint,
 	}
 
 	return (
@@ -73,10 +55,7 @@ export const Glass = ({
 				data-recedes-glass={fade['data-recedes']}
 				style={GLASS_STYLE}
 			/>
-			<motion.div
-				{...fade}
-				className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1),inset_0_1px_0_0_rgb(255_255_255/0.24),0_12px_40px_rgb(0_0_0/0.24)]"
-			/>
+			<motion.div {...fade} className={GLASS_EDGE_CLASS_NAME} />
 			{children}
 		</motion.div>
 	)
@@ -84,9 +63,9 @@ export const Glass = ({
 
 // The blur grows ahead of the fade, so that sharp detail is gone at once.
 const getBlurMotion = ({ animate, exit, initial, transition }: Fade) => ({
-	animate: { [PRESENCE]: animate.opacity },
-	exit: exit && { [PRESENCE]: exit.opacity, transition: exit.transition },
-	initial: { [PRESENCE]: initial.opacity },
+	animate: { [GLASS_PRESENCE]: animate.opacity },
+	exit: exit && { [GLASS_PRESENCE]: exit.opacity, transition: exit.transition },
+	initial: { [GLASS_PRESENCE]: initial.opacity },
 	transition: {
 		duration: transition.duration,
 		ease: animate.opacity === 1 ? EASE_OUT : ('easeInOut' as const),

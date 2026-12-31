@@ -14,10 +14,12 @@ interactive demonstrations and their English translation providers. The hero
 shows the app's own Clock layout with a live forecast over a piece of daily art,
 which runs live once the example tab opens and pauses out of view. The glass
 measures any background inside an element marked `data-glass-background`, as it
-does the dashboard's. Phones hide the hero, show the video's thumbnail in its
-place, and never load the art. Nothing loads from YouTube until someone opens
-the video. The other sections show pictures of the app, and `PictureLight`
-spreads a faint light from each one onto the page.
+does the dashboard's. The header shares that glass through
+`shared/ui/glass-surface.ts`, but with a fixed tint, because it measures
+nothing. Phones hide the hero, show the video's thumbnail in its place, and
+never load the art. Nothing loads from YouTube until someone opens the video.
+The other sections show pictures of the app, and `PictureLight` spreads a faint
+light from each one onto the page.
 
 The website uses Cache Components to retain the hero forecast's conditional
 refresh policy: one hour for live weather and five minutes for sample data.

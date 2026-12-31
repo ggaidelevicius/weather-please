@@ -5,6 +5,11 @@ import { clsx } from 'clsx'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
+import {
+	GLASS_EDGE_CLASS_NAME,
+	GLASS_STYLE,
+	GLASS_TINT,
+} from '../../../shared/ui/glass-surface'
 import { CHROME_STORE_URL } from '../model/site'
 import { SiteLogo } from './site-logo'
 
@@ -13,8 +18,6 @@ const primaryPaths = [
 	['Live demo', '/demo'],
 ]
 
-const pillClassName =
-	'border border-white/10 bg-dark-700/95 shadow-[0_2px_10px_-5px_rgb(0_0_0/0.3)] backdrop-blur-xl backdrop-saturate-150 supports-backdrop-filter:bg-dark-700/80'
 const linkClassName =
 	'inline-flex min-h-11 items-center justify-center duration-100 rounded-full px-2.5 text-sm font-medium whitespace-nowrap text-dark-100 transition-colors hover:bg-white/8 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-8 sm:px-3 sm:text-[13px]'
 const demoClassName =
@@ -31,12 +34,8 @@ export const SiteHeader = () => {
 			>
 				{({ close }) => (
 					<>
-						<div
-							className={clsx(
-								pillClassName,
-								'flex items-center gap-1 rounded-full p-1',
-							)}
-						>
+						<div className="relative isolate flex items-center gap-1 rounded-full p-1">
+							<HeaderGlass />
 							<Link
 								aria-current={pathname === '/' ? 'page' : undefined}
 								aria-label="Weather Please home"
@@ -104,41 +103,43 @@ export const SiteHeader = () => {
 							</div>
 						</div>
 						<PopoverPanel
-							className={clsx(
-								pillClassName,
-								'absolute top-full left-1/2 mt-2 w-52 -translate-x-1/2 origin-top rounded-3xl p-2 transition duration-150 ease-out data-closed:-translate-y-1 data-closed:opacity-0 motion-reduce:transition-none sm:hidden',
-							)}
+							// The whole menu fades with the glass's own property, because an opacity
+							// fade here would stop the blur until it ended.
+							className="absolute top-full left-1/2 isolate mt-2 w-52 -translate-x-1/2 rounded-3xl transition-[translate,--glass-presence] duration-150 ease-out data-closed:-translate-y-1 data-closed:[--glass-presence:0] motion-reduce:transition-none sm:hidden"
 							transition
 						>
-							{primaryPaths.map(([label, href]) => (
+							<HeaderGlass />
+							<div className="p-2 opacity-(--glass-presence)">
+								{primaryPaths.map(([label, href]) => (
+									<PopoverButton
+										aria-current={pathname === href ? 'page' : undefined}
+										as={Link}
+										className={clsx(
+											linkClassName,
+											'w-full justify-start rounded-2xl',
+											pathname === href && 'bg-white/10 text-white',
+										)}
+										href={href}
+										key={label}
+										rel={
+											href.startsWith('https://')
+												? 'noopener noreferrer'
+												: undefined
+										}
+										target={href.startsWith('https://') ? '_blank' : undefined}
+									>
+										{label}
+									</PopoverButton>
+								))}
 								<PopoverButton
-									aria-current={pathname === href ? 'page' : undefined}
 									as={Link}
-									className={clsx(
-										linkClassName,
-										'w-full justify-start rounded-2xl',
-										pathname === href && 'bg-white/10 text-white',
-									)}
-									href={href}
-									key={label}
-									rel={
-										href.startsWith('https://')
-											? 'noopener noreferrer'
-											: undefined
-									}
-									target={href.startsWith('https://') ? '_blank' : undefined}
+									className={clsx(demoClassName, 'mt-2 w-full rounded-2xl')}
+									href={CHROME_STORE_URL}
+									target="_blank"
 								>
-									{label}
+									Add to Chrome
 								</PopoverButton>
-							))}
-							<PopoverButton
-								as={Link}
-								className={clsx(demoClassName, 'mt-2 w-full rounded-2xl')}
-								href={CHROME_STORE_URL}
-								target="_blank"
-							>
-								Add to Chrome
-							</PopoverButton>
+							</div>
 						</PopoverPanel>
 					</>
 				)}
@@ -146,3 +147,22 @@ export const SiteHeader = () => {
 		</header>
 	)
 }
+
+// The same glass as the clock and dock, but always tinted enough to read links
+// over anything that scrolls beneath it.
+const HeaderGlass = () => (
+	<>
+		<div
+			className="absolute inset-0 -z-10 rounded-[inherit]"
+			style={HEADER_GLASS_STYLE}
+		/>
+		<div
+			className={clsx(
+				GLASS_EDGE_CLASS_NAME,
+				'-z-10 opacity-(--glass-presence)',
+			)}
+		/>
+	</>
+)
+
+const HEADER_GLASS_STYLE = { ...GLASS_STYLE, [GLASS_TINT]: 0.66 }
