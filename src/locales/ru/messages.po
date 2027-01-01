@@ -105,15 +105,15 @@ msgstr "{0}% в <0/>"
 msgid "{altitude}° above the horizon"
 msgstr "{altitude}° над горизонтом"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:96
+#: src/features/integrations/ui/calendar-event-labels.tsx:164
 msgid "{hours}h"
 msgstr "{hours} ч"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:100
+#: src/features/integrations/ui/calendar-event-labels.tsx:168
 msgid "{hours}h {minutes}m"
 msgstr "{hours} ч {minutes} мин"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:92
+#: src/features/integrations/ui/calendar-event-labels.tsx:160
 msgid "{minutes}m"
 msgstr "{minutes} мин"
 
@@ -156,6 +156,10 @@ msgstr "Вероятность осадков {rainChance}%, ветер {windSpe
 #: src/features/weather/ui/layouts/caption-forecast.tsx:99
 msgid "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
 msgstr "Вероятность осадков {rainChance}%, ветер {windSpeed} миль/ч."
+
+#: src/features/integrations/ui/calendar-event-labels.tsx:84
+msgid "{timeLeft} left"
+msgstr "ещё {timeLeft}"
 
 #: src/features/settings/ui/initialisation.tsx:114
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
@@ -234,7 +238,7 @@ msgstr "Качество воздуха"
 msgid "Air quality unavailable"
 msgstr "Качество воздуха недоступно"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:52
+#: src/features/integrations/ui/calendar-event-labels.tsx:53
 msgid "All day"
 msgstr "Весь день"
 
@@ -1350,7 +1354,7 @@ msgstr "Не сейчас"
 msgid "November"
 msgstr "Ноябрь"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:56
+#: src/features/integrations/ui/calendar-event-labels.tsx:57
 msgid "Now"
 msgstr "Сейчас"
 
@@ -1386,7 +1390,7 @@ msgstr "На следующий день в воздух летит цветна
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "В самый длинный день сумерки растягиваются на часы, а полная темнота может так и не наступить."
 
-#: src/features/integrations/ui/agenda-event.tsx:97
+#: src/features/integrations/ui/agenda-event.tsx:99
 msgid "Open in calendar"
 msgstr "Открыть в календаре"
 
@@ -2250,7 +2254,7 @@ msgstr "В отличие от солнечного затмения, лунно
 msgid "Unlike most meteor showers, the Geminids originate from the asteroid 3200 Phaethon rather than a comet."
 msgstr "В отличие от большинства метеорных потоков, Геминиды происходят от астероида 3200 Фаэтон, а не от кометы."
 
-#: src/features/integrations/ui/agenda-event.tsx:42
+#: src/features/integrations/ui/agenda-event.tsx:46
 msgid "Untitled event"
 msgstr "Событие без названия"
 

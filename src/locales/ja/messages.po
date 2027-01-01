@@ -105,15 +105,15 @@ msgstr "{0}%（<0/>）"
 msgid "{altitude}° above the horizon"
 msgstr "地平線から{altitude}°上"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:96
+#: src/features/integrations/ui/calendar-event-labels.tsx:164
 msgid "{hours}h"
 msgstr "{hours}時間"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:100
+#: src/features/integrations/ui/calendar-event-labels.tsx:168
 msgid "{hours}h {minutes}m"
 msgstr "{hours}時間{minutes}分"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:92
+#: src/features/integrations/ui/calendar-event-labels.tsx:160
 msgid "{minutes}m"
 msgstr "{minutes}分"
 
@@ -156,6 +156,10 @@ msgstr "降水確率{rainChance}%、風速{windSpeed} キロメートル/時。"
 #: src/features/weather/ui/layouts/caption-forecast.tsx:99
 msgid "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
 msgstr "降水確率{rainChance}%、風速{windSpeed} マイル/時。"
+
+#: src/features/integrations/ui/calendar-event-labels.tsx:84
+msgid "{timeLeft} left"
+msgstr "残り{timeLeft}"
 
 #: src/features/settings/ui/initialisation.tsx:114
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
@@ -234,7 +238,7 @@ msgstr "大気質"
 msgid "Air quality unavailable"
 msgstr "大気質データを取得できません"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:52
+#: src/features/integrations/ui/calendar-event-labels.tsx:53
 msgid "All day"
 msgstr "終日"
 
@@ -1350,7 +1354,7 @@ msgstr "後で"
 msgid "November"
 msgstr "11月"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:56
+#: src/features/integrations/ui/calendar-event-labels.tsx:57
 msgid "Now"
 msgstr "現在"
 
@@ -1386,7 +1390,7 @@ msgstr "翌日には色粉が空に舞い、人々は社会的な境界を越え
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "最も長い日には、薄暮が何時間も続き、完全な暗闇が訪れないこともあります。"
 
-#: src/features/integrations/ui/agenda-event.tsx:97
+#: src/features/integrations/ui/agenda-event.tsx:99
 msgid "Open in calendar"
 msgstr "カレンダーで開く"
 
@@ -2250,7 +2254,7 @@ msgstr "日食とは異なり、月食には特別な機器が必要ありませ
 msgid "Unlike most meteor showers, the Geminids originate from the asteroid 3200 Phaethon rather than a comet."
 msgstr "ふたご座流星群は多くの流星群と異なり、彗星ではなく小惑星3200パエトンに由来します。"
 
-#: src/features/integrations/ui/agenda-event.tsx:42
+#: src/features/integrations/ui/agenda-event.tsx:46
 msgid "Untitled event"
 msgstr "無題の予定"
 

@@ -10,7 +10,10 @@ import {
 	CALENDAR_ACCOUNT_CATEGORY_STYLES,
 	CalendarAccountCategory,
 } from '../model/account-category'
-import { formatDurationLabel, getEventTimeLabel } from './calendar-event-labels'
+import {
+	getEventDurationLabel,
+	getEventTimeLabel,
+} from './calendar-event-labels'
 
 // A two-line event for layouts that set the calendar directly on the scene.
 // Selecting it opens whatever the full cards would show.
@@ -31,6 +34,7 @@ export const AgendaEvent = ({
 	const hasDetails = Boolean(
 		event.description || event.location || event.webLink,
 	)
+	const durationLabel = getEventDurationLabel({ event, locale, now })
 	const summary = (
 		<>
 			<span
@@ -43,9 +47,7 @@ export const AgendaEvent = ({
 			</span>
 			<span className="block truncate text-[13px] leading-4.5 text-(--muted-text) tabular-nums">
 				{getEventTimeLabel({ event, locale, now })}
-				{event.isAllDay ? null : (
-					<>, {formatDurationLabel({ event, locale })}</>
-				)}
+				{durationLabel ? <>, {durationLabel}</> : null}
 			</span>
 		</>
 	)

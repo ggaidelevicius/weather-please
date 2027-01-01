@@ -105,15 +105,15 @@ msgstr "{0}% (<0/>에)"
 msgid "{altitude}° above the horizon"
 msgstr "지평선 위 {altitude}°"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:96
+#: src/features/integrations/ui/calendar-event-labels.tsx:164
 msgid "{hours}h"
 msgstr "{hours}시간"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:100
+#: src/features/integrations/ui/calendar-event-labels.tsx:168
 msgid "{hours}h {minutes}m"
 msgstr "{hours}시간 {minutes}분"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:92
+#: src/features/integrations/ui/calendar-event-labels.tsx:160
 msgid "{minutes}m"
 msgstr "{minutes}분"
 
@@ -156,6 +156,10 @@ msgstr "강수 확률 {rainChance}%, 풍속 {windSpeed} km/h."
 #: src/features/weather/ui/layouts/caption-forecast.tsx:99
 msgid "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
 msgstr "강수 확률 {rainChance}%, 풍속 {windSpeed} mph."
+
+#: src/features/integrations/ui/calendar-event-labels.tsx:84
+msgid "{timeLeft} left"
+msgstr "{timeLeft} 남음"
 
 #: src/features/settings/ui/initialisation.tsx:114
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
@@ -234,7 +238,7 @@ msgstr "대기질"
 msgid "Air quality unavailable"
 msgstr "대기질 데이터를 사용할 수 없음"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:52
+#: src/features/integrations/ui/calendar-event-labels.tsx:53
 msgid "All day"
 msgstr "종일"
 
@@ -1350,7 +1354,7 @@ msgstr "나중에"
 msgid "November"
 msgstr "11월"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:56
+#: src/features/integrations/ui/calendar-event-labels.tsx:57
 msgid "Now"
 msgstr "지금"
 
@@ -1386,7 +1390,7 @@ msgstr "다음 날에는 색가루가 공기 가득 퍼지며, 사람들은 사�
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "가장 긴 날에는 황혼이 몇 시간씩 이어지고 완전한 어둠은 오지 않을 수도 있습니다."
 
-#: src/features/integrations/ui/agenda-event.tsx:97
+#: src/features/integrations/ui/agenda-event.tsx:99
 msgid "Open in calendar"
 msgstr "캘린더에서 열기"
 
@@ -2250,7 +2254,7 @@ msgstr "일식과 달리 월식은 특별한 장비가 필요 없습니다 — �
 msgid "Unlike most meteor showers, the Geminids originate from the asteroid 3200 Phaethon rather than a comet."
 msgstr "대부분의 유성우와 달리, 쌍둥이자리 유성우는 혜성이 아니라 소행성 3200 파에톤(Phaethon)에서 비롯됩니다."
 
-#: src/features/integrations/ui/agenda-event.tsx:42
+#: src/features/integrations/ui/agenda-event.tsx:46
 msgid "Untitled event"
 msgstr "제목 없는 일정"
 

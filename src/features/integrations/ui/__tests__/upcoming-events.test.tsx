@@ -123,6 +123,118 @@ it.each([
 	},
 )
 
+it.each([
+	{
+		end: '2026-09-30T00:00Z',
+		expected: 'All day, 10 days left',
+		isAllDay: true,
+		now: '2026-09-20T08:00Z',
+		situation: 'under way',
+	},
+	{
+		end: '2026-09-30T00:00Z',
+		expected: 'All day, 10 days left',
+		isAllDay: true,
+		now: '2026-09-20T23:59Z',
+		situation: 'late on the same day',
+	},
+	{
+		end: '2026-09-30T00:00Z',
+		expected: 'All day, 9 days left',
+		isAllDay: true,
+		now: '2026-09-21T00:00Z',
+		situation: 'a day later',
+	},
+	{
+		end: '2026-09-21T00:00Z',
+		expected: 'All day, 1 day left',
+		isAllDay: true,
+		now: '2026-09-20T08:00Z',
+		situation: 'on its last day',
+	},
+	{
+		end: '2026-09-28T17:00Z',
+		expected: 'Now, 8 days left',
+		isAllDay: false,
+		now: '2026-09-20T08:00Z',
+		situation: 'with set times',
+	},
+	{
+		end: '2026-09-20T17:00Z',
+		expected: 'Now, 8h 30m left',
+		isAllDay: false,
+		now: '2026-09-20T08:30Z',
+		situation: 'with set times, in its last hours',
+	},
+])(
+	'shows what is left of a long event $situation',
+	({ end, expected, isAllDay, now }) => {
+		render(
+			<UpcomingEvents
+				{...createProps()}
+				events={[
+					createEvent({
+						endTimestamp: Temporal.Instant.from(end).epochMilliseconds,
+						isAllDay,
+						startTimestamp:
+							Temporal.Instant.from('2026-09-16T00:00Z').epochMilliseconds,
+						subject: '',
+					}),
+				]}
+				now={Temporal.Instant.from(now).epochMilliseconds}
+			/>,
+		)
+
+		expect(screen.getByRole('listitem')).toHaveTextContent(expected)
+	},
+)
+
+it('only says "All day" for a single day, even when the clocks change', () => {
+	const timeZone = 'America/New_York'
+	vi.spyOn(Temporal.Now, 'timeZoneId').mockReturnValue(timeZone)
+	const start = Temporal.ZonedDateTime.from(`2026-11-01T00:00[${timeZone}]`)
+	render(
+		<UpcomingEvents
+			{...createProps()}
+			events={[
+				createEvent({
+					endTimestamp: start.add({ days: 1 }).epochMilliseconds,
+					isAllDay: true,
+					startTimestamp: start.epochMilliseconds,
+				}),
+			]}
+			now={start.add({ hours: 9 }).epochMilliseconds}
+		/>,
+	)
+
+	expect(screen.getByRole('listitem').textContent).toMatch(/All day$/)
+})
+
+it.each([
+	{ expected: '9:30 AM, 1h', now: '2026-09-20T09:29Z' },
+	{ expected: 'Now, 1h left', now: '2026-09-20T09:30Z' },
+	{ expected: 'Now, 30m left', now: '2026-09-20T10:00Z' },
+	{ expected: 'Now, 1m left', now: '2026-09-20T10:29:40Z' },
+])('shows a one-hour event as $expected at $now', ({ expected, now }) => {
+	render(
+		<UpcomingEvents
+			{...createProps()}
+			events={[
+				createEvent({
+					endTimestamp:
+						Temporal.Instant.from('2026-09-20T10:30Z').epochMilliseconds,
+					startTimestamp:
+						Temporal.Instant.from('2026-09-20T09:30Z').epochMilliseconds,
+					subject: '',
+				}),
+			]}
+			now={Temporal.Instant.from(now).epochMilliseconds}
+		/>,
+	)
+
+	expect(screen.getByRole('listitem')).toHaveTextContent(expected)
+})
+
 it('fades the end of the list only while there is more below', () => {
 	const { container } = render(<UpcomingEvents {...createProps()} />)
 	const scroller = container.querySelector('.overflow-y-auto')

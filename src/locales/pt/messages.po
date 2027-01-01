@@ -105,15 +105,15 @@ msgstr "{0}% às <0/>"
 msgid "{altitude}° above the horizon"
 msgstr "{altitude}° acima do horizonte"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:96
+#: src/features/integrations/ui/calendar-event-labels.tsx:164
 msgid "{hours}h"
 msgstr "{hours}h"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:100
+#: src/features/integrations/ui/calendar-event-labels.tsx:168
 msgid "{hours}h {minutes}m"
 msgstr "{hours}h {minutes}m"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:92
+#: src/features/integrations/ui/calendar-event-labels.tsx:160
 msgid "{minutes}m"
 msgstr "{minutes}m"
 
@@ -156,6 +156,10 @@ msgstr "{rainChance}% de probabilidade de precipitação e vento de {windSpeed} 
 #: src/features/weather/ui/layouts/caption-forecast.tsx:99
 msgid "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
 msgstr "{rainChance}% de probabilidade de precipitação e vento de {windSpeed} mph."
+
+#: src/features/integrations/ui/calendar-event-labels.tsx:84
+msgid "{timeLeft} left"
+msgstr "mais {timeLeft}"
 
 #: src/features/settings/ui/initialisation.tsx:114
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
@@ -234,7 +238,7 @@ msgstr "Qualidade do ar"
 msgid "Air quality unavailable"
 msgstr "Qualidade do ar indisponível"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:52
+#: src/features/integrations/ui/calendar-event-labels.tsx:53
 msgid "All day"
 msgstr "Dia inteiro"
 
@@ -1350,7 +1354,7 @@ msgstr "Agora não"
 msgid "November"
 msgstr "Novembro"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:56
+#: src/features/integrations/ui/calendar-event-labels.tsx:57
 msgid "Now"
 msgstr "Agora"
 
@@ -1386,7 +1390,7 @@ msgstr "No dia seguinte, pós coloridos enchem o ar enquanto as pessoas atravess
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "No dia mais longo, o crepúsculo se estende por horas e a escuridão total pode nunca chegar."
 
-#: src/features/integrations/ui/agenda-event.tsx:97
+#: src/features/integrations/ui/agenda-event.tsx:99
 msgid "Open in calendar"
 msgstr "Abrir no calendário"
 
@@ -2250,7 +2254,7 @@ msgstr "Ao contrário de um eclipse solar, um eclipse lunar não exige nenhum eq
 msgid "Unlike most meteor showers, the Geminids originate from the asteroid 3200 Phaethon rather than a comet."
 msgstr "Ao contrário da maioria das chuvas de meteoros, as Gemínidas se originam do asteroide 3200 Phaethon, e não de um cometa."
 
-#: src/features/integrations/ui/agenda-event.tsx:42
+#: src/features/integrations/ui/agenda-event.tsx:46
 msgid "Untitled event"
 msgstr "Evento sem título"
 

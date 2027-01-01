@@ -7,6 +7,7 @@ import type { CalendarEvent } from '../model/calendar-event'
 import { getDateTime } from '../../../shared/lib/time'
 
 const MINUTES_PER_DAY = 24 * 60
+const MILLISECONDS_PER_DAY = MINUTES_PER_DAY * 60_000
 
 export type DayGroup = {
 	date: Temporal.PlainDate
@@ -65,24 +66,91 @@ export const getEventTimeLabel = ({
 	)
 }
 
-// Hours stop meaning much after a day, so longer events are rounded to days.
-export const formatDurationLabel = ({
+// Once an event is under way, what is left of it matters more than how long it
+// runs in total.
+export const getEventDurationLabel = ({
 	event,
 	locale,
+	now,
 }: Readonly<{
 	event: CalendarEvent
 	locale: string
+	now: number
 }>): ReactNode => {
-	const totalMinutes = Math.round(
-		(event.endTimestamp - event.startTimestamp) / 60_000,
-	)
+	const isUnderWay = event.startTimestamp <= now
+
+	if (isUnderWay && !isSingleDay(event)) {
+		const timeLeft = getTimeLeftLabel({ event, locale, now })
+		return <Trans>{timeLeft} left</Trans>
+	}
+
+	return event.isAllDay
+		? null
+		: formatDuration({
+				locale,
+				milliseconds: event.endTimestamp - event.startTimestamp,
+			})
+}
+
+/** Whether "All day" already says everything about how long an event lasts. */
+const isSingleDay = ({
+	endTimestamp,
+	isAllDay,
+	startTimestamp,
+}: CalendarEvent): boolean =>
+	isAllDay && countDays({ from: startTimestamp, to: endTimestamp }) <= 1
+
+// Counts dates rather than hours, so that it goes down at midnight. An all-day
+// event ends at the midnight after its last day, which counts today too.
+const getTimeLeftLabel = ({
+	event: { endTimestamp, isAllDay },
+	locale,
+	now,
+}: Readonly<{
+	event: CalendarEvent
+	locale: string
+	now: number
+}>): ReactNode => {
+	const milliseconds = endTimestamp - now
+
+	return isAllDay || milliseconds >= MILLISECONDS_PER_DAY
+		? formatDays({ days: countDays({ from: now, to: endTimestamp }), locale })
+		: formatDuration({ locale, milliseconds })
+}
+
+const countDays = ({
+	from,
+	to,
+}: Readonly<{ from: number; to: number }>): number =>
+	getDateTime({ timestamp: from })
+		.toPlainDate()
+		.until(getDateTime({ timestamp: to }).toPlainDate(), {
+			largestUnit: 'day',
+		}).days
+
+const formatDays = ({
+	days,
+	locale,
+}: Readonly<{ days: number; locale: string }>): string =>
+	new Intl.NumberFormat(locale, {
+		style: 'unit',
+		unit: 'day',
+		unitDisplay: 'long',
+	}).format(days)
+
+// Hours stop meaning much after a day, so longer events are rounded to days.
+const formatDuration = ({
+	locale,
+	milliseconds,
+}: Readonly<{ locale: string; milliseconds: number }>): ReactNode => {
+	// Rounds up, so that the last minute is not shown as none.
+	const totalMinutes = Math.ceil(milliseconds / 60_000)
 
 	if (totalMinutes >= MINUTES_PER_DAY) {
-		return new Intl.NumberFormat(locale, {
-			style: 'unit',
-			unit: 'day',
-			unitDisplay: 'long',
-		}).format(Math.round(totalMinutes / MINUTES_PER_DAY))
+		return formatDays({
+			days: Math.round(totalMinutes / MINUTES_PER_DAY),
+			locale,
+		})
 	}
 
 	const hours = Math.floor(totalMinutes / 60)

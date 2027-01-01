@@ -105,15 +105,15 @@ msgstr "{0}% lúc <0/>"
 msgid "{altitude}° above the horizon"
 msgstr "Cao {altitude}° so với đường chân trời"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:96
+#: src/features/integrations/ui/calendar-event-labels.tsx:164
 msgid "{hours}h"
 msgstr "{hours} giờ"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:100
+#: src/features/integrations/ui/calendar-event-labels.tsx:168
 msgid "{hours}h {minutes}m"
 msgstr "{hours} giờ {minutes} phút"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:92
+#: src/features/integrations/ui/calendar-event-labels.tsx:160
 msgid "{minutes}m"
 msgstr "{minutes} phút"
 
@@ -156,6 +156,10 @@ msgstr "Khả năng có mưa hoặc tuyết {rainChance}%, gió {windSpeed} km/h
 #: src/features/weather/ui/layouts/caption-forecast.tsx:99
 msgid "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
 msgstr "Khả năng có mưa hoặc tuyết {rainChance}%, gió {windSpeed} mph."
+
+#: src/features/integrations/ui/calendar-event-labels.tsx:84
+msgid "{timeLeft} left"
+msgstr "còn {timeLeft}"
 
 #: src/features/settings/ui/initialisation.tsx:114
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
@@ -234,7 +238,7 @@ msgstr "Chất lượng không khí"
 msgid "Air quality unavailable"
 msgstr "Chất lượng không khí không khả dụng"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:52
+#: src/features/integrations/ui/calendar-event-labels.tsx:53
 msgid "All day"
 msgstr "Cả ngày"
 
@@ -1350,7 +1354,7 @@ msgstr "Để sau"
 msgid "November"
 msgstr "Tháng Mười Một"
 
-#: src/features/integrations/ui/calendar-event-labels.tsx:56
+#: src/features/integrations/ui/calendar-event-labels.tsx:57
 msgid "Now"
 msgstr "Bây giờ"
 
@@ -1386,7 +1390,7 @@ msgstr "Vào ngày hôm sau, bột màu bay đầy không khí khi mọi ngườ
 msgid "On the longest day, twilight stretches out for hours and full darkness may never arrive."
 msgstr "Vào ngày dài nhất, hoàng hôn kéo dài hàng giờ và bóng tối hoàn toàn có thể không bao giờ đến."
 
-#: src/features/integrations/ui/agenda-event.tsx:97
+#: src/features/integrations/ui/agenda-event.tsx:99
 msgid "Open in calendar"
 msgstr "Mở trong lịch"
 
@@ -2250,7 +2254,7 @@ msgstr "Khác với nhật thực, nguyệt thực không cần thiết bị đ�
 msgid "Unlike most meteor showers, the Geminids originate from the asteroid 3200 Phaethon rather than a comet."
 msgstr "Khác với hầu hết các mưa sao băng, Geminids bắt nguồn từ tiểu hành tinh 3200 Phaethon chứ không phải từ sao chổi."
 
-#: src/features/integrations/ui/agenda-event.tsx:42
+#: src/features/integrations/ui/agenda-event.tsx:46
 msgid "Untitled event"
 msgstr "Sự kiện không có tiêu đề"
 
