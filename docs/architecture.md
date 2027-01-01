@@ -170,10 +170,13 @@ lights coming on. Earth Day runs on `age` alone, because it starts turned
 towards home, and a scene inside a container starts at zero. The random New Year
 fireworks also differ between tabs.
 
-The four seasons share one scene, as do the meteor showers. Scenes draw at most
-about 80 times a second, unless they set `isFollowingDisplay`. Those draw at
-every refresh, and `scene-kit/pacer.ts` lowers their rate while the page misses
-refreshes, so that interactions stay smooth.
+The four seasons share one scene, as do the meteor showers. Each shower has its
+own sky: its constellation in the stars' real colours, the Milky Way where it
+really runs past, and random stars that always stay fainter than the
+constellation. Scenes draw at most about 80 times a second, unless they set
+`isFollowingDisplay`. Those draw at every refresh, and `scene-kit/pacer.ts`
+lowers their rate while the page misses refreshes, so that interactions stay
+smooth.
 
 Daily art, in `features/daily-art`, is a background that belongs to no date.
 Each of its styles is a shader that can arrange its picture in several

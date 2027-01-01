@@ -67,21 +67,7 @@ export function createCloudTexture({
 	seed: number
 	size: number
 }): HTMLCanvasElement {
-	const random = createRandom(seed)
-	const grid = Float32Array.from({ length: 64 * 64 }, () => random())
-	const sample = (x: number, y: number) => {
-		const column = Math.floor(x)
-		const row = Math.floor(y)
-		const blendX = smoothstep(x - column)
-		const blendY = smoothstep(y - row)
-		const at = (right: number, down: number) =>
-			grid[((row + down) & 63) * 64 + ((column + right) & 63)]
-		return lerp(
-			lerp(at(0, 0), at(1, 0), blendX),
-			lerp(at(0, 1), at(1, 1), blendX),
-			blendY,
-		)
-	}
+	const sample = createNoise(createRandom(seed))
 	const { canvas, context } = createLayer({ height: size, width: size })
 	const image = context.createImageData(size, size)
 	const rgb = toRgb(color)
@@ -174,6 +160,26 @@ export const createMist = ({
 	cut?: number
 	seed: number
 }) => createCloudTexture({ cells: 3, color, cut, gain: 1.4, seed, size: 256 })
+
+/** Smooth noise from 0 to 1, which repeats every 64 steps. */
+export function createNoise(
+	random: () => number,
+): (x: number, y: number) => number {
+	const grid = Float32Array.from({ length: 64 * 64 }, () => random())
+	return (x, y) => {
+		const column = Math.floor(x)
+		const row = Math.floor(y)
+		const blendX = smoothstep(x - column)
+		const blendY = smoothstep(y - row)
+		const at = (right: number, down: number) =>
+			grid[((row + down) & 63) * 64 + ((column + right) & 63)] ?? 0
+		return lerp(
+			lerp(at(0, 0), at(1, 0), blendX),
+			lerp(at(0, 1), at(1, 1), blendX),
+			blendY,
+		)
+	}
+}
 
 export function createRandom(seed: number): () => number {
 	let state = seed
