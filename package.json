@@ -1,6 +1,6 @@
 {
 	"name": "weather-please",
-	"version": "2.13.23",
+	"version": "2.13.24",
 	"description": "Savor the elegance and grace of Weather Please as it integrates flawlessly into your browser. A symphony of design and performance awaits – where weather meets artistry in the most subtle, yet captivating, manner.",
 	"private": true,
 	"author": {
@@ -20,7 +20,7 @@
 	},
 	"license": "SEE LICENSE IN LICENSE.md",
 	"scripts": {
-		"dev": "next dev",
+		"dev": "pnpm skills:update && next dev",
 		"build": "node scripts/build-extension.mjs",
 		"start": "next start",
 		"lint": "oxlint . --fix",
@@ -37,7 +37,8 @@
 		"test:browser": "playwright test",
 		"source:archive": "node scripts/package-source.mjs",
 		"source:verify": "node scripts/verify-source-build.mjs",
-		"format": "oxfmt . --write"
+		"format": "oxfmt . --write",
+		"skills:update": "node scripts/update-skills.mjs"
 	},
 	"dependencies": {
 		"@headlessui/react": "^2.2.10",

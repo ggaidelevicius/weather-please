@@ -17,6 +17,7 @@ import {
 	getInlineWeatherErrorMessage,
 } from '../features/dashboard/ui/weather-errors'
 import { useCalendarConnection } from '../features/integrations/hooks/use-calendar-connection'
+import { getEventsInWindow } from '../features/integrations/lib/calendar-window'
 import { createSpoofedCalendarData } from '../features/integrations/model/spoofed-calendar'
 import { GoogleReconnectNotice } from '../features/integrations/ui/google-reconnect-notice'
 import { UpcomingEvents } from '../features/integrations/ui/upcoming-events'
@@ -266,7 +267,11 @@ const WeatherDashboard = () => {
 		!isLoading &&
 		forecastDays.length > 0
 	const visibleEvents = config.showCalendarEvents
-		? calendarEvents.filter((event) => event.endTimestamp > now)
+		? getEventsInWindow({
+				days: config.calendarDaysToShow,
+				events: calendarEvents,
+				now,
+			})
 		: []
 	const hasEventsBeside = visibleEvents.length > 0 && !isSoftEdgeLayout
 	const { gridStyle } = useWeatherTileGrid({

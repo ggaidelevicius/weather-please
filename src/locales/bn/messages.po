@@ -177,7 +177,7 @@ msgstr "পূর্ণ চন্দ্রগ্রহণ তখন ঘটে �
 msgid "A total solar eclipse occurs when the Moon moves directly in front of the Sun, briefly transforming daylight into twilight."
 msgstr "পূর্ণ সূর্যগ্রহণ তখন ঘটে যখন চাঁদ সরাসরি সূর্যের সামনে চলে আসে, সংক্ষিপ্ত সময়ের জন্য দিনের আলোকে গোধূলিতে রূপান্তরিত করে।"
 
-#: src/features/settings/ui/settings.tsx:58
+#: src/features/settings/ui/settings.tsx:59
 msgid "About and language"
 msgstr "পরিচিতি ও ভাষা"
 
@@ -213,7 +213,7 @@ msgstr "অনেক সংস্কৃতিতে ইউল ও স্যা�
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "দান, খাদ্য ভাগাভাগি এবং পরিবার, প্রতিবেশী ও দরিদ্রদের প্রতি যত্ন এই উৎসবের মূল প্রাণ।"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:185
+#: src/features/settings/ui/sections/integrations-settings.tsx:186
 msgid "Add account"
 msgstr "অ্যাকাউন্ট যোগ করুন"
 
@@ -274,7 +274,7 @@ msgstr "আরও একটি বহুল প্রচলিত গল্প �
 msgid "Aperture"
 msgstr "আলোর জানালা"
 
-#: src/features/settings/ui/settings.tsx:38
+#: src/features/settings/ui/settings.tsx:39
 msgid "Appearance"
 msgstr "চেহারা"
 
@@ -336,7 +336,7 @@ msgstr "শরৎ বিষুব"
 msgid "Average wind"
 msgstr "গড় বায়ু"
 
-#: src/shared/ui/glass-panel.tsx:183
+#: src/shared/ui/panel-pages.tsx:111
 msgid "Back"
 msgstr "ফিরে যান"
 
@@ -382,11 +382,11 @@ msgstr "আঠারো শতকের মধ্যে হাতে লেখ�
 msgid "Calculating local viewing times…"
 msgstr "আপনার অবস্থান থেকে দেখার সময় গণনা করা হচ্ছে…"
 
-#: src/features/settings/ui/settings.tsx:53
+#: src/features/settings/ui/settings.tsx:54
 msgid "Calendar"
 msgstr "ক্যালেন্ডার"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:231
+#: src/features/settings/ui/sections/integrations-settings.tsx:232
 msgid "Calendar connections aren't available in this build."
 msgstr "এই বিল্ডে ক্যালেন্ডার সংযোগ উপলভ্য নয়।"
 
@@ -398,7 +398,7 @@ msgstr "ক্যাপশন"
 msgid "Carved pumpkins, sweets, and playful scares echo much older customs of lanterns, bonfires, and protective charms."
 msgstr "খোদাই করা কুমড়ো, মিষ্টি ও মজাদার ভয়ের উপকরণ লণ্ঠন, আগুনের মশাল ও রক্ষার তাবিজের বহু পুরোনো রীতিকে প্রতিধ্বনিত করে।"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:116
+#: src/features/settings/ui/sections/integrations-settings.tsx:117
 msgid "Category"
 msgstr "বিভাগ"
 
@@ -435,7 +435,7 @@ msgstr "সবচেয়ে পরিষ্কার ঘণ্টা"
 msgid "Clock"
 msgstr "ঘড়ি"
 
-#: src/shared/ui/glass-panel.tsx:118
+#: src/shared/ui/glass-panel.tsx:126
 #: src/shared/ui/seasonal-event-modal.tsx:163
 msgid "Close"
 msgstr "বন্ধ করুন"
@@ -464,11 +464,11 @@ msgstr "অবস্থা"
 msgid "Conditions"
 msgstr "আবহাওয়ার অবস্থা"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:187
+#: src/features/settings/ui/sections/integrations-settings.tsx:188
 msgid "Connect"
 msgstr "সংযুক্ত করুন"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:105
+#: src/features/settings/ui/sections/integrations-settings.tsx:106
 msgid "Connected account"
 msgstr "সংযুক্ত অ্যাকাউন্ট"
 
@@ -554,7 +554,7 @@ msgstr "রাইম কুয়াশা জমা"
 msgid "Depth"
 msgstr "গভীরতা"
 
-#: src/features/settings/ui/settings.tsx:63
+#: src/features/settings/ui/settings.tsx:64
 msgid "Developer"
 msgstr "ডেভেলপার"
 
@@ -562,7 +562,7 @@ msgstr "ডেভেলপার"
 msgid "Direct sunlight is making it feel warmer than the measured temperature right now."
 msgstr "সরাসরি সূর্যালোক এখন পরিমাপ করা তাপমাত্রার চেয়ে বেশি গরম অনুভব করাচ্ছে।"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:111
+#: src/features/settings/ui/sections/integrations-settings.tsx:112
 msgid "Disconnect"
 msgstr "সংযোগ বিচ্ছিন্ন করুন"
 
@@ -741,7 +741,7 @@ msgstr "পরিবারগুলো মেনোরায় আলো জ্
 msgid "Families spend the night in cemeteries, cleaning graves, laying marigold paths, and sharing meals beside the headstones. It's social, warm, and often funny — people tell stories and play music until morning."
 msgstr "পরিবারগুলো রাত কবরস্থানে কাটায়, কবর পরিষ্কার করে, গাঁদার পথ বিছায় এবং সমাধিপ্রস্তরের পাশে খাবার ভাগ করে নেয়। এটি সামাজিক, উষ্ণ এবং প্রায়ই মজার — মানুষ সকাল পর্যন্ত গল্প বলে এবং সঙ্গীত বাজায়।"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:55
+#: src/features/settings/ui/sections/integrations-settings.tsx:56
 msgid "Family"
 msgstr "পরিবার"
 
@@ -753,11 +753,12 @@ msgstr "ফেব্রুয়ারি"
 msgid "Feels like now"
 msgstr "এখন অনুভূতি"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:261
 #: src/features/settings/ui/sections/weather-settings.tsx:69
 msgid "Fewer days"
 msgstr "কম দিন"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:56
+#: src/features/settings/ui/sections/integrations-settings.tsx:57
 msgid "Finance"
 msgstr "অর্থ"
 
@@ -781,7 +782,7 @@ msgstr "পূর্বাভাস"
 msgid "Forecast"
 msgstr "পূর্বাভাস"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:57
+#: src/features/settings/ui/sections/integrations-settings.tsx:58
 msgid "Freelance"
 msgstr "ফ্রিল্যান্স"
 
@@ -846,7 +847,7 @@ msgid "Google Calendar is disconnected"
 msgstr "Google Calendar সংযোগ বিচ্ছিন্ন হয়েছে"
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:47
-#: src/features/settings/ui/sections/integrations-settings.tsx:194
+#: src/features/settings/ui/sections/integrations-settings.tsx:195
 msgid "Google Calendar now only works in Chrome."
 msgstr "Google Calendar এখন শুধু Chrome-এ কাজ করে।"
 
@@ -1245,6 +1246,7 @@ msgstr "বিশ্বজুড়ে স্মৃতিস্তম্ভ ও প
 msgid "Moonlight"
 msgstr "চাঁদের আলো"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:262
 #: src/features/settings/ui/sections/weather-settings.tsx:70
 msgid "More days"
 msgstr "বেশি দিন"
@@ -1356,6 +1358,10 @@ msgstr "এখন"
 msgid "Number of days to forecast"
 msgstr "পূর্বাভাস দেওয়ার দিনের সংখ্যা"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:263
+msgid "Number of days to show"
+msgstr "কত দিন দেখানো হবে"
+
 #: src/features/weather/ui/tile.tsx:93
 msgid "October"
 msgstr "অক্টোবর"
@@ -1466,7 +1472,7 @@ msgstr "পারসিডস উল্কাবৃষ্টি"
 msgid "Perseids Meteor Shower"
 msgstr "পারসিডস উল্কাবৃষ্টি"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:58
+#: src/features/settings/ui/sections/integrations-settings.tsx:59
 msgid "Personal"
 msgstr "ব্যক্তিগত"
 
@@ -1518,7 +1524,7 @@ msgid "Rather than a solemn farewell, it treats remembrance as something vibrant
 msgstr "গম্ভীর বিদায় নয়—এটি স্মরণকে দেখে প্রাণবন্ত, সামষ্টিক, এবং জীবন্ত কিছু হিসেবে।"
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:83
-#: src/features/settings/ui/sections/integrations-settings.tsx:146
+#: src/features/settings/ui/sections/integrations-settings.tsx:147
 msgid "Reconnect"
 msgstr "পুনরায় সংযুক্ত করুন"
 
@@ -1535,8 +1541,8 @@ msgstr "ধর্মীয় ও সাংস্কৃতিক"
 msgid "Report a bug"
 msgstr "একটি বাগ রিপোর্ট করুন"
 
-#: src/pages/demo.tsx:354
-#: src/pages/demo.tsx:371
+#: src/pages/demo.tsx:359
+#: src/pages/demo.tsx:376
 msgid "Retry"
 msgstr "পুনরায় চেষ্টা করুন"
 
@@ -1553,7 +1559,7 @@ msgstr "শনি {hour}"
 msgid "Saturday"
 msgstr "শনিবার"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:59
+#: src/features/settings/ui/sections/integrations-settings.tsx:60
 msgid "School"
 msgstr "স্কুল"
 
@@ -1566,7 +1572,7 @@ msgstr "আপনার ব্রাউজারটি সফটওয়্য�
 msgid "Seasonal event override"
 msgstr "মৌসুমী ইভেন্ট ওভাররাইড"
 
-#: src/features/settings/ui/settings.tsx:48
+#: src/features/settings/ui/settings.tsx:49
 msgid "Seasonal events"
 msgstr "ঋতুভিত্তিক অনুষ্ঠান"
 
@@ -1578,7 +1584,7 @@ msgstr "ঋতু ও প্রকৃতি"
 msgid "Securely stored"
 msgstr "নিরাপদে সংরক্ষিত"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:222
+#: src/features/settings/ui/sections/integrations-settings.tsx:223
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "আপনার পূর্বাভাসের পাশে আসন্ন ক্যালেন্ডার ইভেন্ট দেখুন। Weather Please সরাসরি আপনার ক্যালেন্ডার প্রদানকারীর সঙ্গে সংযুক্ত হয় এবং আপনার ইভেন্ট কখনো আমাদের সার্ভারের মধ্য দিয়ে যায় না।"
 
@@ -1598,8 +1604,9 @@ msgstr "আমার অবস্থান নির্ধারণ করুন
 msgid "Set your language, units, and location"
 msgstr "আপনার ভাষা, ইউনিট এবং অবস্থান সেট করুন"
 
-#: src/features/settings/ui/settings.tsx:107
-#: src/features/settings/ui/settings.tsx:117
+#: src/features/settings/ui/settings.tsx:104
+#: src/features/settings/ui/settings.tsx:125
+#: src/features/settings/ui/settings.tsx:136
 msgid "Settings"
 msgstr "সেটিংস"
 
@@ -1611,7 +1618,7 @@ msgstr "ভাগাভাগি করা মিষ্টি, ফুল ও ছ
 msgid "Show a new background every day"
 msgstr "প্রতিদিন একটি নতুন পটভূমি দেখান"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:252
+#: src/features/settings/ui/sections/integrations-settings.tsx:254
 msgid "Show calendar events"
 msgstr "ক্যালেন্ডার ইভেন্ট দেখান"
 
@@ -1693,7 +1700,7 @@ msgstr "সূর্যগ্রহণ হাজার হাজার বছর
 msgid "Some appear white, others yellow or blue-green. The colour depends on the mineral composition of each grain of dust as it burns up."
 msgstr "কিছু সাদা দেখায়, অন্যগুলো হলুদ বা নীলাভ-সবুজ। রঙ নির্ভর করে পুড়ে যাওয়ার সময় ধুলোর প্রতিটি কণার খনিজ গঠনের উপর।"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:41
+#: src/features/settings/ui/sections/integrations-settings.tsx:42
 msgid "Some calendar events couldn't be loaded. Please try again in a moment."
 msgstr "কিছু ক্যালেন্ডার ইভেন্ট লোড করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।"
 
@@ -2090,7 +2097,7 @@ msgstr "এগুলি সাধারণত একটি কোমল উল�
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "এগুলোর শীর্ষ মে মাসের শুরুর দিকে এবং দক্ষিণ গোলার্ধ থেকে বিশেষভাবে ভালো দেখা যায়, যদিও উত্তর দিকের আকাশও নিজেদের অংশের রেখা ধরে।"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:135
+#: src/features/settings/ui/sections/integrations-settings.tsx:136
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "এই অ্যাকাউন্টের সাইন-ইনের মেয়াদ শেষ হয়েছে। আবার সংযুক্ত করুন।"
 
@@ -2316,7 +2323,7 @@ msgstr "উজ্জ্বল"
 msgid "Waiting for map data"
 msgstr "মানচিত্র ডেটার জন্য অপেক্ষা করছে"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:36
+#: src/features/settings/ui/sections/integrations-settings.tsx:37
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "আপনার ক্যালেন্ডার অ্যাকাউন্ট সংযুক্ত করা যায়নি। আবার চেষ্টা করুন।"
 
@@ -2336,7 +2343,7 @@ msgstr "আমরা আপনার ক্যালেন্ডার পুন
 msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
 msgstr "আমরা Google সাইন-ইন Chrome-এ সরিয়ে নিয়েছি, যা আরও নিরাপদ। আপনার ইভেন্টগুলি ফিরিয়ে আনতে একবার পুনরায় সংযুক্ত করুন।"
 
-#: src/features/settings/ui/settings.tsx:43
+#: src/features/settings/ui/settings.tsx:44
 msgid "Weather"
 msgstr "আবহাওয়া"
 
@@ -2419,7 +2426,7 @@ msgstr "শীত অয়নান্ত"
 msgid "Within minutes of stepping outside, everyone looks the same — drenched head to toe in colour, impossible to tell apart."
 msgstr "বাইরে বের হওয়ার কয়েক মিনিটের মধ্যে সবাইকে একই দেখায় — মাথা থেকে পা পর্যন্ত রঙে ভিজে, আলাদা করা অসম্ভব।"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:60
+#: src/features/settings/ui/sections/integrations-settings.tsx:61
 msgid "Work"
 msgstr "কাজ"
 
@@ -2447,7 +2454,7 @@ msgstr "আপনার অবস্থান শুধু আপনার ড�
 msgid "Your message"
 msgstr "আপনার বার্তা"
 
-#: src/pages/demo.tsx:527
+#: src/pages/demo.tsx:532
 msgid "Your new tab has a new look. Change it in settings"
 msgstr "আপনার নতুন ট্যাবের নতুন রূপ। সেটিংসে গিয়ে বদলে নিন"
 

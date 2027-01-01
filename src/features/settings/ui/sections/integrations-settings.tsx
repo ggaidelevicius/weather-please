@@ -14,8 +14,9 @@ import { isFirefox } from '../../../../shared/lib/browser'
 import { Alert } from '../../../../shared/ui/alert'
 import { AlertVariant } from '../../../../shared/ui/alert-variant'
 import { Button } from '../../../../shared/ui/button'
-import { Select, Switch } from '../../../../shared/ui/input'
+import { Select, Stepper, Switch } from '../../../../shared/ui/input'
 import { CalendarConnectionError } from '../../../integrations/hooks/use-calendar-connection'
+import { MAXIMUM_CALENDAR_DAYS } from '../../../integrations/lib/calendar-window'
 import {
 	CALENDAR_ACCOUNT_CATEGORIES,
 	CALENDAR_ACCOUNT_CATEGORY_STYLES,
@@ -247,13 +248,28 @@ export const IntegrationsSettingsSection = ({
 							))}
 						</div>
 						{calendarConnection.accounts.length > 0 ? (
-							<Switch
-								checked={input.showCalendarEvents}
-								label={<Trans>Show calendar events</Trans>}
-								onChange={(checked) =>
-									handleChange('showCalendarEvents', checked)
-								}
-							/>
+							<>
+								<Switch
+									checked={input.showCalendarEvents}
+									label={<Trans>Show calendar events</Trans>}
+									onChange={(checked) =>
+										handleChange('showCalendarEvents', checked)
+									}
+								/>
+								{input.showCalendarEvents ? (
+									<Stepper
+										decreaseLabel={<Trans>Fewer days</Trans>}
+										increaseLabel={<Trans>More days</Trans>}
+										label={<Trans>Number of days to show</Trans>}
+										max={MAXIMUM_CALENDAR_DAYS}
+										min={1}
+										onChange={(days) =>
+											handleChange('calendarDaysToShow', days)
+										}
+										value={input.calendarDaysToShow}
+									/>
+								) : null}
+							</>
 						) : null}
 					</>
 				)}

@@ -1,6 +1,6 @@
 # „Weather Please“ naršyklės plėtinio privatumo politika
 
-_Paskutinį kartą atnaujinta: 2026 m. gruodžio 28 d._
+_Paskutinį kartą atnaujinta: 2027 m. sausio 1 d._
 
 Šioje politikoje paaiškinama, kokius duomenis plėtinys pasiekia, kaip juos
 naudoja ir saugo bei kokias teises turite.
@@ -39,9 +39,10 @@ Visomis orų funkcijomis galite naudotis ir neprijungę kalendoriaus.
 - Trumpalaikiai „OAuth“ prieigos žetonai, kuriuos suteikia „Chrome“, kad
   plėtinys galėtų tiesiogiai iš „Google“ gauti jūsų paskyros duomenis ir
   kalendoriaus įvykius.
-- Iki 10 pagrindinio kalendoriaus įvykių per artimiausias tris dienas:
+- Iki 50 pagrindinio kalendoriaus šios dienos ir kitų šešių dienų įvykių:
   pavadinimas, aprašymas, pradžia ir pabaiga, visos dienos būsena, vieta,
-  būsena, identifikatoriai ir šaltinio nuoroda.
+  būsena, įvykio tipas, jūsų atsakymas į kvietimą, identifikatoriai ir šaltinio
+  nuoroda.
 
 Prieiga tik skaitymo. Plėtinys negali kurti, keisti ar trinti įvykių ar
 kalendorių.
@@ -52,8 +53,8 @@ kalendorių.
 
 Paskyros duomenis ir prieigos žetonus naudojame tik jūsų paskyrai atpažinti ir
 kalendoriui skaityti. Įvykių duomenis naudojame tik būsimiems įvykiams rodyti,
-grupuoti ir rūšiuoti, įrašų dublikatams iš sąrašo pašalinti ir nuorodoms į
-pradinius įvykius „Google Calendar“ pateikti.
+filtruoti, grupuoti ir rūšiuoti, įrašų dublikatams iš sąrašo pašalinti ir
+nuorodoms į pradinius įvykius „Google Calendar“ pateikti.
 
 Duomenys nenaudojami reklamai, profiliavimui, kredito ar tinkamumo sprendimams
 ar bendrųjų DI/mašininio mokymosi modelių kūrimui, tobulinimui ar mokymui.

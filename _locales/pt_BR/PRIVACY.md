@@ -1,6 +1,6 @@
 # Política de Privacidade da extensão de navegador "Weather Please"
 
-_Última atualização: 28 de dezembro de 2026_
+_Última atualização: 1º de janeiro de 2027_
 
 Esta política explica quais dados a extensão "Weather Please" acessa, como os
 utiliza e protege e quais opções estão disponíveis para você.
@@ -49,9 +49,10 @@ Se você conectar uma conta, acessaremos:
 - tokens de acesso OAuth de curta duração fornecidos pelo Chrome para que a
   extensão solicite os dados da sua conta e os eventos da sua agenda diretamente
   ao Google,
-- até 10 próximos eventos do calendário principal nos três dias seguintes:
+- até 50 eventos do calendário principal para hoje e os próximos seis dias:
   título, descrição, início e término, status de dia inteiro, localização,
-  status e identificadores do evento e link de origem do Google Agenda.
+  status, tipo e identificadores do evento, sua resposta ao convite e link de
+  origem do Google Agenda.
 
 O acesso é somente para leitura. A extensão não pode criar, editar nem excluir
 eventos ou calendários.
@@ -61,9 +62,9 @@ eventos ou calendários.
 ### 3.2 Como usamos os dados de usuário do Google
 
 Usamos os dados da sua conta e os tokens de acesso apenas para identificar sua
-conta e ler sua agenda. Usamos os dados dos eventos somente para exibir, agrupar
-e ordenar os próximos eventos, remover duplicatas e fornecer links para os
-eventos originais no Google Agenda.
+conta e ler sua agenda. Usamos os dados dos eventos somente para exibir,
+filtrar, agrupar e ordenar os próximos eventos, remover duplicatas e fornecer
+links para os eventos originais no Google Agenda.
 
 Não usamos dados do Google para publicidade, criação de perfis, decisões de
 crédito ou elegibilidade, nem para desenvolver, aprimorar ou treinar modelos

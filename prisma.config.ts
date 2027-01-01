@@ -16,4 +16,7 @@ export default definePrismaConfig({
 		migrations: { dir: 'prisma/migrations' },
 		output: 'prisma/contract',
 	}),
+	// Where `prisma skills sync` copies its skills: .claude for Claude, and .agents
+	// for Codex.
+	skills: { agents: ['claude', 'agents'] },
 })

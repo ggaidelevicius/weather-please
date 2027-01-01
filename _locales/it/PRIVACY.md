@@ -1,6 +1,6 @@
 # Informativa sulla privacy dell’estensione "Weather Please"
 
-_Ultimo aggiornamento: 28 dicembre 2026_
+_Ultimo aggiornamento: 1 gennaio 2027_
 
 Questa informativa spiega a quali dati accede l’estensione "Weather Please",
 come li usa e protegge e quali scelte sono disponibili.
@@ -43,9 +43,10 @@ Se colleghi un account, accediamo a:
 - token di accesso OAuth di breve durata forniti da Chrome per consentire
   all’estensione di richiedere direttamente a Google i dati del tuo account e
   gli eventi del calendario,
-- fino a 10 eventi del calendario principale nei tre giorni successivi: titolo,
-  descrizione, inizio e fine, giornata intera, luogo, stato, identificatori e
-  link originale di Google Calendar.
+- fino a 50 eventi del calendario principale per oggi e i sei giorni successivi:
+  titolo, descrizione, inizio e fine, giornata intera, luogo, stato, tipo di
+  evento, la tua risposta all’invito, identificatori e link originale di Google
+  Calendar.
 
 L’accesso è di sola lettura: l’estensione non può creare, modificare o eliminare
 eventi o calendari.
@@ -56,8 +57,8 @@ eventi o calendari.
 
 Usiamo i dati del tuo account e i token di accesso solo per identificare
 l’account e leggere il calendario. Usiamo i dati degli eventi solo per
-visualizzare, raggruppare e ordinare i prossimi eventi, eliminare i duplicati e
-fornire un link agli eventi originali in Google Calendar.
+visualizzare, filtrare, raggruppare e ordinare i prossimi eventi, eliminare i
+duplicati e fornire un link agli eventi originali in Google Calendar.
 
 I dati Google non sono usati per pubblicità, profilazione, decisioni creditizie
 o di idoneità, né per sviluppare, migliorare o addestrare modelli generici di IA

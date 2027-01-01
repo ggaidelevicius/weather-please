@@ -1,6 +1,6 @@
 # Privacy Policy for the "Weather Please" Browser Extension
 
-_Last updated: December 28, 2026_
+_Last updated: January 1, 2027_
 
 This policy explains what data the "Weather Please" browser extension accesses,
 how it uses and protects that data, and the choices available to you.
@@ -45,10 +45,10 @@ If you connect a Google account, we access:
   and label your account in the extension.
 - Short-lived OAuth access tokens that Chrome provides so the extension can
   request your account details and calendar events directly from Google.
-- Up to 10 upcoming events from your primary Google Calendar within the next
-  three days. The event fields accessed are title, description, start and end
-  time, all-day status, location, event status, event identifiers, and the
-  Google Calendar source link.
+- Up to 50 events from your primary Google Calendar, covering today and the next
+  six days. The event fields accessed are title, description, start and end
+  time, all-day status, location, event status, event type, your response to the
+  invitation, event identifiers, and the Google Calendar source link.
 
 This is read-only access. The extension cannot create, edit, delete, or
 otherwise modify your events or calendars.
@@ -56,8 +56,8 @@ otherwise modify your events or calendars.
 ### 3.2 How We Use Google User Data
 
 We use your account information and access tokens only to identify your account
-and read your calendar. We use event data only to display, group, sort, and
-deduplicate upcoming events and to link to the original events in Google
+and read your calendar. We use event data only to display, filter, group, sort,
+and deduplicate upcoming events and to link to the original events in Google
 Calendar.
 
 Google user data is not used for advertising, profiling, credit or eligibility

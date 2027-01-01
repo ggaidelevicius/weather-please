@@ -4,7 +4,11 @@ import type { CalendarEvent } from '../model/calendar-event'
 
 import { getCurrentInstant } from '../../../shared/lib/time'
 import { CalendarReauthRequiredError } from './calendar-reauth-error'
-import { getUpcomingEventsWindowEnd } from './calendar-window'
+import {
+	getUpcomingEventsWindowEnd,
+	MAXIMUM_CALENDAR_DAYS,
+	MAXIMUM_EVENTS_PER_ACCOUNT,
+} from './calendar-window'
 
 export const fetchUpcomingCalendarEvents = async ({
 	accessToken,
@@ -20,13 +24,14 @@ export const fetchUpcomingCalendarEvents = async ({
 	timeZone: string
 }>): Promise<CalendarEvent[]> => {
 	const windowEnd = getUpcomingEventsWindowEnd({
+		days: MAXIMUM_CALENDAR_DAYS,
 		now: now.toZonedDateTimeISO(timeZone),
 	})
 	const params = new URLSearchParams({
 		$orderby: 'start/dateTime',
 		$select:
-			'id,iCalUId,subject,bodyPreview,start,end,isAllDay,location,webLink',
-		$top: MAX_EVENTS.toString(),
+			'id,iCalUId,subject,bodyPreview,start,end,isAllDay,location,webLink,responseStatus',
+		$top: MAXIMUM_EVENTS_PER_ACCOUNT.toString(),
 		endDateTime: windowEnd.toInstant().toString({ fractionalSecondDigits: 3 }),
 		startDateTime: now.toString({ fractionalSecondDigits: 3 }),
 	})
@@ -57,13 +62,13 @@ export const fetchUpcomingCalendarEvents = async ({
 	}
 
 	return parsed.data.value
+		.filter((event) => event.responseStatus?.response !== 'declined')
 		.map((event) => mapGraphEvent({ accountId, event, timeZone }))
 		.sort((a, b) => a.startTimestamp - b.startTimestamp)
 }
 
 const CALENDAR_VIEW_ENDPOINT =
 	'https://graph.microsoft.com/v1.0/me/calendarView'
-const MAX_EVENTS = 10
 
 const graphDateTimeSchema = z.object({
 	dateTime: z.string().min(1),
@@ -77,6 +82,10 @@ const graphEventSchema = z.object({
 	isAllDay: z.boolean(),
 	location: z
 		.object({ displayName: z.string().nullable().optional() })
+		.nullable()
+		.optional(),
+	responseStatus: z
+		.object({ response: z.string().nullable().optional() })
 		.nullable()
 		.optional(),
 	start: graphDateTimeSchema,

@@ -1,6 +1,6 @@
 # Kebijakan Privasi Ekstensi Browser "Weather Please"
 
-_Terakhir diperbarui: 28 Desember 2026_
+_Terakhir diperbarui: 1 Januari 2027_
 
 Kebijakan ini menjelaskan data yang diakses ekstensi "Weather Please", cara data
 digunakan dan dilindungi, serta pilihan yang tersedia bagi Anda.
@@ -42,9 +42,10 @@ Jika Anda menghubungkan akun, kami mengakses:
   label pada akun di ekstensi
 - token akses OAuth berumur pendek yang disediakan Chrome agar ekstensi dapat
   meminta detail akun dan acara kalender Anda langsung dari Google
-- hingga 10 acara kalender utama dalam tiga hari mendatang: judul, deskripsi,
-  waktu mulai/selesai, status sepanjang hari, lokasi, status dan pengenal acara,
-  serta tautan sumber Google Kalender.
+- hingga 50 acara kalender utama untuk hari ini dan enam hari berikutnya: judul,
+  deskripsi, waktu mulai/selesai, status sepanjang hari, lokasi, status, jenis,
+  dan pengenal acara, tanggapan Anda atas undangan, serta tautan sumber Google
+  Kalender.
 
 Akses bersifat hanya-baca. Ekstensi tidak dapat membuat, mengubah, atau
 menghapus acara maupun kalender.
@@ -54,7 +55,7 @@ menghapus acara maupun kalender.
 ### 3.2 Cara kami menggunakan data pengguna Google
 
 Kami menggunakan informasi akun dan token akses hanya untuk mengenali akun dan
-membaca kalender Anda. Data acara hanya digunakan untuk menampilkan,
+membaca kalender Anda. Data acara hanya digunakan untuk menampilkan, memfilter,
 mengelompokkan, mengurutkan, dan menghilangkan duplikat acara mendatang serta
 menyediakan tautan ke acara asli di Google Kalender.
 

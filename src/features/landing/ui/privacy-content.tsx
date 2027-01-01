@@ -6,9 +6,7 @@ export const PrivacyContent = () => (
 		<h1 className="text-3xl font-medium tracking-tight text-pretty text-white">
 			Privacy Policy for the &quot;Weather Please&quot; Browser Extension
 		</h1>
-		<p className="mt-4 text-sm text-dark-200">
-			Last updated: December 28, 2026
-		</p>
+		<p className="mt-4 text-sm text-dark-200">Last updated: January 1, 2027</p>
 		<Paragraph>
 			This policy explains what data the &quot;Weather Please&quot; browser
 			extension accesses, how it uses and protects that data, and the choices
@@ -81,10 +79,11 @@ export const PrivacyContent = () => (
 				Google.
 			</ListItem>
 			<ListItem>
-				Up to 10 upcoming events from your primary Google Calendar within the
-				next three days. The event fields accessed are title, description, start
-				and end time, all-day status, location, event status, event identifiers,
-				and the Google Calendar source link.
+				Up to 50 events from your primary Google Calendar, covering today and
+				the next six days. The event fields accessed are title, description,
+				start and end time, all-day status, location, event status, event type,
+				your response to the invitation, event identifiers, and the Google
+				Calendar source link.
 			</ListItem>
 		</ul>
 		<Paragraph>
@@ -97,9 +96,9 @@ export const PrivacyContent = () => (
 		</SubsectionHeading>
 		<Paragraph>
 			We use your account information and access tokens only to identify your
-			account and read your calendar. We use event data only to display, group,
-			sort, and deduplicate upcoming events and to link to the original events
-			in Google Calendar.
+			account and read your calendar. We use event data only to display, filter,
+			group, sort, and deduplicate upcoming events and to link to the original
+			events in Google Calendar.
 		</Paragraph>
 		<Paragraph>
 			Google user data is not used for advertising, profiling, credit or

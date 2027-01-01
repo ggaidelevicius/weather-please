@@ -52,7 +52,9 @@ describe('fetchUpcomingGoogleCalendarEvents', () => {
 		expect(url.pathname).toBe('/calendar/v3/calendars/primary/events')
 		expect(url.searchParams.get('singleEvents')).toBe('true')
 		expect(url.searchParams.get('timeMin')).toBe('2026-06-14T12:00:00.000Z')
-		expect(url.searchParams.get('timeMax')).toBe('2026-06-17T12:00:00.000Z')
+		expect(url.searchParams.get('maxAttendees')).toBe('1')
+		expect(url.searchParams.get('maxResults')).toBe('50')
+		expect(url.searchParams.get('timeMax')).toBe('2026-06-21T00:00:00.000Z')
 		expect(requestInit.cache).toBe('no-store')
 		expect(requestInit.headers).toMatchObject({
 			Authorization: 'Bearer access-token',
@@ -115,6 +117,47 @@ describe('fetchUpcomingGoogleCalendarEvents', () => {
 		)
 		expect(allDayEvent?.subject).toBe('')
 		expect(allDayEvent?.webLink).toBeNull()
+	})
+
+	it('skips declined invitations and working locations', async () => {
+		stubEventsResponse({
+			items: [
+				createGoogleEvent({
+					attendees: [{ responseStatus: 'declined', self: true }],
+					id: 'declined',
+				}),
+				createGoogleEvent({
+					end: { date: '2026-06-13' },
+					eventType: 'workingLocation',
+					id: 'home-office',
+					start: { date: '2026-06-12' },
+				}),
+				createGoogleEvent({
+					attendees: [
+						{ responseStatus: 'declined' },
+						{ responseStatus: 'accepted', self: true },
+					],
+					id: 'declined-by-someone-else',
+				}),
+				createGoogleEvent({
+					attendees: [{ responseStatus: 'needsAction', self: true }],
+					eventType: 'default',
+					id: 'unanswered',
+				}),
+				createGoogleEvent({ eventType: 'focusTime', id: 'focus-time' }),
+			],
+		})
+
+		const events = await fetchUpcomingGoogleCalendarEvents({
+			accessToken: 'access-token',
+			accountId: 'google-account',
+		})
+
+		expect(events.map(({ id }) => id)).toEqual([
+			'declined-by-someone-else',
+			'unanswered',
+			'focus-time',
+		])
 	})
 
 	it.each([

@@ -5,6 +5,7 @@ import type { LocaleKey } from '../../../shared/lib/i18n'
 import { locales } from '../../../shared/lib/i18n'
 import { getCurrentTimestamp } from '../../../shared/lib/time'
 import { DailyArtId, MIDDLE_VIVIDNESS } from '../../daily-art/model/daily-art'
+import { MAXIMUM_CALENDAR_DAYS } from '../../integrations/lib/calendar-window'
 import {
 	Hemisphere,
 	HEMISPHERE_OVERRIDE_NONE,
@@ -29,6 +30,7 @@ const LATITUDE_PATTERN = /^[-+]?(90(\.0+)?|[1-8]?\d(\.\d+)?)$/
 const LONGITUDE_PATTERN = /^[-+]?(180(\.0+)?|(1[0-7]\d|[1-9]?\d)(\.\d+)?)$/
 
 export const configSchema = z.object({
+	calendarDaysToShow: z.number().int().min(1).max(MAXIMUM_CALENDAR_DAYS),
 	dailyArtSelection: z.array(z.enum(DailyArtId)).min(1),
 	dailyArtVividness: z.number().min(0).max(100),
 	dashboardLayout: z.enum(DashboardLayout),
@@ -72,6 +74,7 @@ export const createDefaultConfig = (): Config => ({
 	seasonalBackground: SEASONAL_BACKGROUND_DAILY_ART,
 	seasonalEventOverride: SEASONAL_EVENT_OVERRIDE_NONE,
 	...BOOLEAN_CONFIG_DEFAULTS,
+	calendarDaysToShow: MAXIMUM_CALENDAR_DAYS,
 	dailyArtSelection: Object.values(DailyArtId),
 	dailyArtVividness: MIDDLE_VIVIDNESS,
 	dashboardLayout: DashboardLayout.Clock,

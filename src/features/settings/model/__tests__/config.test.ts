@@ -115,6 +115,16 @@ describe('repairConfig', () => {
 		},
 	)
 
+	it.each([undefined, null, '3', 0, 2.5, 8])(
+		'repairs the calendar range %s to a week',
+		(calendarDaysToShow) => {
+			expect(
+				repairConfig({ ...createDefaultConfig(), calendarDaysToShow })
+					.calendarDaysToShow,
+			).toBe(7)
+		},
+	)
+
 	it('repairs invalid fields while preserving valid preferences', () => {
 		const config = repairConfig({
 			daysToRetrieve: '900',

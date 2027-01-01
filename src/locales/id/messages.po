@@ -177,7 +177,7 @@ msgstr "Gerhana Bulan total terjadi ketika Bumi bergerak tepat di antara Matahar
 msgid "A total solar eclipse occurs when the Moon moves directly in front of the Sun, briefly transforming daylight into twilight."
 msgstr "Gerhana Matahari total terjadi ketika Bulan bergerak tepat di depan Matahari, sejenak mengubah siang menjadi senja."
 
-#: src/features/settings/ui/settings.tsx:58
+#: src/features/settings/ui/settings.tsx:59
 msgid "About and language"
 msgstr "Tentang dan bahasa"
 
@@ -213,7 +213,7 @@ msgstr "Di banyak budaya, tradisi seperti Yule dan Saturnalia berkembang di seki
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "Tindakan amal, berbagi makanan, serta kepedulian pada keluarga, tetangga, dan mereka yang membutuhkan menjadi inti perayaan."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:185
+#: src/features/settings/ui/sections/integrations-settings.tsx:186
 msgid "Add account"
 msgstr "Tambah akun"
 
@@ -274,7 +274,7 @@ msgstr "Kisah lain yang banyak diceritakan merayakan Krishna, yang pertukaran wa
 msgid "Aperture"
 msgstr "Celah cahaya"
 
-#: src/features/settings/ui/settings.tsx:38
+#: src/features/settings/ui/settings.tsx:39
 msgid "Appearance"
 msgstr "Tampilan"
 
@@ -336,7 +336,7 @@ msgstr "Ekuinoks musim gugur"
 msgid "Average wind"
 msgstr "Angin rata-rata"
 
-#: src/shared/ui/glass-panel.tsx:183
+#: src/shared/ui/panel-pages.tsx:111
 msgid "Back"
 msgstr "Kembali"
 
@@ -382,11 +382,11 @@ msgstr "Pada abad kedelapan belas, catatan tulisan tangan dan kartu cetak memban
 msgid "Calculating local viewing times…"
 msgstr "Menghitung waktu pengamatan setempat…"
 
-#: src/features/settings/ui/settings.tsx:53
+#: src/features/settings/ui/settings.tsx:54
 msgid "Calendar"
 msgstr "Kalender"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:231
+#: src/features/settings/ui/sections/integrations-settings.tsx:232
 msgid "Calendar connections aren't available in this build."
 msgstr "Koneksi kalender tidak tersedia dalam build ini."
 
@@ -398,7 +398,7 @@ msgstr "Keterangan"
 msgid "Carved pumpkins, sweets, and playful scares echo much older customs of lanterns, bonfires, and protective charms."
 msgstr "Labu ukir, manisan, dan kejutan yang jenaka menggema kebiasaan yang jauh lebih tua tentang lentera, api unggun, dan jimat pelindung."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:116
+#: src/features/settings/ui/sections/integrations-settings.tsx:117
 msgid "Category"
 msgstr "Kategori"
 
@@ -435,7 +435,7 @@ msgstr "Jam paling cerah"
 msgid "Clock"
 msgstr "Jam"
 
-#: src/shared/ui/glass-panel.tsx:118
+#: src/shared/ui/glass-panel.tsx:126
 #: src/shared/ui/seasonal-event-modal.tsx:163
 msgid "Close"
 msgstr "Tutup"
@@ -464,11 +464,11 @@ msgstr "kondisi"
 msgid "Conditions"
 msgstr "Kondisi"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:187
+#: src/features/settings/ui/sections/integrations-settings.tsx:188
 msgid "Connect"
 msgstr "Hubungkan"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:105
+#: src/features/settings/ui/sections/integrations-settings.tsx:106
 msgid "Connected account"
 msgstr "Akun terhubung"
 
@@ -554,7 +554,7 @@ msgstr "kabut membeku"
 msgid "Depth"
 msgstr "Kedalaman"
 
-#: src/features/settings/ui/settings.tsx:63
+#: src/features/settings/ui/settings.tsx:64
 msgid "Developer"
 msgstr "Pengembang"
 
@@ -562,7 +562,7 @@ msgstr "Pengembang"
 msgid "Direct sunlight is making it feel warmer than the measured temperature right now."
 msgstr "Sinar matahari langsung membuat suhu terasa lebih panas dari suhu yang terukur saat ini."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:111
+#: src/features/settings/ui/sections/integrations-settings.tsx:112
 msgid "Disconnect"
 msgstr "Putuskan"
 
@@ -741,7 +741,7 @@ msgstr "Keluarga berkumpul untuk menyalakan menorah, bernyanyi, dan bermain perm
 msgid "Families spend the night in cemeteries, cleaning graves, laying marigold paths, and sharing meals beside the headstones. It's social, warm, and often funny — people tell stories and play music until morning."
 msgstr "Keluarga-keluarga menghabiskan malam di pemakaman, membersihkan makam, menabur jalan bunga marigold, dan berbagi makanan di samping nisan. Suasananya sosial, hangat, dan seringkali lucu — orang-orang bercerita dan bermain musik hingga pagi."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:55
+#: src/features/settings/ui/sections/integrations-settings.tsx:56
 msgid "Family"
 msgstr "Keluarga"
 
@@ -753,11 +753,12 @@ msgstr "Februari"
 msgid "Feels like now"
 msgstr "Terasa sekarang"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:261
 #: src/features/settings/ui/sections/weather-settings.tsx:69
 msgid "Fewer days"
 msgstr "Kurangi hari"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:56
+#: src/features/settings/ui/sections/integrations-settings.tsx:57
 msgid "Finance"
 msgstr "Keuangan"
 
@@ -781,7 +782,7 @@ msgstr "prakiraan"
 msgid "Forecast"
 msgstr "Prakiraan"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:57
+#: src/features/settings/ui/sections/integrations-settings.tsx:58
 msgid "Freelance"
 msgstr "Lepas"
 
@@ -846,7 +847,7 @@ msgid "Google Calendar is disconnected"
 msgstr "Google Kalender terputus"
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:47
-#: src/features/settings/ui/sections/integrations-settings.tsx:194
+#: src/features/settings/ui/sections/integrations-settings.tsx:195
 msgid "Google Calendar now only works in Chrome."
 msgstr "Google Kalender sekarang hanya berfungsi di Chrome."
 
@@ -1245,6 +1246,7 @@ msgstr "Monumen dan situs kuno di seluruh dunia disejajarkan untuk menandai sols
 msgid "Moonlight"
 msgstr "Cahaya Bulan"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:262
 #: src/features/settings/ui/sections/weather-settings.tsx:70
 msgid "More days"
 msgstr "Tambah hari"
@@ -1356,6 +1358,10 @@ msgstr "Sekarang"
 msgid "Number of days to forecast"
 msgstr "Jumlah hari untuk ramalan"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:263
+msgid "Number of days to show"
+msgstr "Jumlah hari yang ditampilkan"
+
 #: src/features/weather/ui/tile.tsx:93
 msgid "October"
 msgstr "Oktober"
@@ -1466,7 +1472,7 @@ msgstr "Hujan meteor Perseid"
 msgid "Perseids Meteor Shower"
 msgstr "Hujan meteor Perseid"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:58
+#: src/features/settings/ui/sections/integrations-settings.tsx:59
 msgid "Personal"
 msgstr "Pribadi"
 
@@ -1518,7 +1524,7 @@ msgid "Rather than a solemn farewell, it treats remembrance as something vibrant
 msgstr "Alih-alih perpisahan yang khidmat, tradisi ini memperlakukan mengenang sebagai sesuatu yang hidup, komunal, dan penuh warna."
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:83
-#: src/features/settings/ui/sections/integrations-settings.tsx:146
+#: src/features/settings/ui/sections/integrations-settings.tsx:147
 msgid "Reconnect"
 msgstr "Hubungkan kembali"
 
@@ -1535,8 +1541,8 @@ msgstr "Keagamaan & budaya"
 msgid "Report a bug"
 msgstr "Laporkan bug"
 
-#: src/pages/demo.tsx:354
-#: src/pages/demo.tsx:371
+#: src/pages/demo.tsx:359
+#: src/pages/demo.tsx:376
 msgid "Retry"
 msgstr "Coba lagi"
 
@@ -1553,7 +1559,7 @@ msgstr "Sab {hour}"
 msgid "Saturday"
 msgstr "Sabtu"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:59
+#: src/features/settings/ui/sections/integrations-settings.tsx:60
 msgid "School"
 msgstr "Sekolah"
 
@@ -1566,7 +1572,7 @@ msgstr "Efek musiman dinonaktifkan karena browser Anda tampaknya menggunakan ren
 msgid "Seasonal event override"
 msgstr "Penimpaan acara musiman"
 
-#: src/features/settings/ui/settings.tsx:48
+#: src/features/settings/ui/settings.tsx:49
 msgid "Seasonal events"
 msgstr "Acara musiman"
 
@@ -1578,7 +1584,7 @@ msgstr "Musim & alam"
 msgid "Securely stored"
 msgstr "Tersimpan dengan aman"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:222
+#: src/features/settings/ui/sections/integrations-settings.tsx:223
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "Lihat acara kalender mendatang bersama prakiraan cuaca. Weather Please terhubung langsung ke penyedia kalender Anda, dan acara tidak pernah melewati server kami."
 
@@ -1598,8 +1604,9 @@ msgstr "Atur lokasi saya"
 msgid "Set your language, units, and location"
 msgstr "Atur bahasa, satuan, dan lokasi Anda"
 
-#: src/features/settings/ui/settings.tsx:107
-#: src/features/settings/ui/settings.tsx:117
+#: src/features/settings/ui/settings.tsx:104
+#: src/features/settings/ui/settings.tsx:125
+#: src/features/settings/ui/settings.tsx:136
 msgid "Settings"
 msgstr "Pengaturan"
 
@@ -1611,7 +1618,7 @@ msgstr "Manisan bersama, bunga, dan hadiah kecil menjaga perayaan tetap intim da
 msgid "Show a new background every day"
 msgstr "Tampilkan latar belakang baru setiap hari"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:252
+#: src/features/settings/ui/sections/integrations-settings.tsx:254
 msgid "Show calendar events"
 msgstr "Tampilkan acara kalender"
 
@@ -1693,7 +1700,7 @@ msgstr "Gerhana Matahari telah dicatat selama ribuan tahun, menginspirasi kekagu
 msgid "Some appear white, others yellow or blue-green. The colour depends on the mineral composition of each grain of dust as it burns up."
 msgstr "Beberapa tampak putih, yang lain kuning atau hijau kebiruan. Warnanya bergantung pada komposisi mineral setiap butiran debu saat terbakar."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:41
+#: src/features/settings/ui/sections/integrations-settings.tsx:42
 msgid "Some calendar events couldn't be loaded. Please try again in a moment."
 msgstr "Beberapa acara kalender tidak dapat dimuat. Coba lagi sebentar lagi."
 
@@ -2090,7 +2097,7 @@ msgstr "Mereka biasanya merupakan hujan meteor yang lembut yang menghargai penga
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "Mereka memuncak pada awal Mei dan paling baik terlihat dari belahan bumi selatan, meski langit utara tetap kebagian garis-garisnya."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:135
+#: src/features/settings/ui/sections/integrations-settings.tsx:136
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "Sesi masuk akun ini telah berakhir. Hubungkan kembali."
 
@@ -2316,7 +2323,7 @@ msgstr "Cerah"
 msgid "Waiting for map data"
 msgstr "Menunggu data peta"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:36
+#: src/features/settings/ui/sections/integrations-settings.tsx:37
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "Kami tidak dapat menghubungkan akun kalender Anda. Coba lagi."
 
@@ -2336,7 +2343,7 @@ msgstr "Kami tidak dapat menghubungkan kembali kalender Anda."
 msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
 msgstr "Kami telah memindahkan login Google ke Chrome, yang lebih aman. Hubungkan kembali sekali untuk menampilkan acara Anda lagi."
 
-#: src/features/settings/ui/settings.tsx:43
+#: src/features/settings/ui/settings.tsx:44
 msgid "Weather"
 msgstr "Cuaca"
 
@@ -2419,7 +2426,7 @@ msgstr "Solstis musim dingin"
 msgid "Within minutes of stepping outside, everyone looks the same — drenched head to toe in colour, impossible to tell apart."
 msgstr "Dalam hitungan menit setelah keluar, semua orang terlihat sama — dibasahi warna dari kepala hingga kaki, mustahil untuk dibedakan."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:60
+#: src/features/settings/ui/sections/integrations-settings.tsx:61
 msgid "Work"
 msgstr "Pekerjaan"
 
@@ -2447,7 +2454,7 @@ msgstr "Lokasi Anda hanya disimpan di perangkat Anda."
 msgid "Your message"
 msgstr "Pesan Anda"
 
-#: src/pages/demo.tsx:527
+#: src/pages/demo.tsx:532
 msgid "Your new tab has a new look. Change it in settings"
 msgstr "Tab baru Anda punya tampilan baru. Ubah di Pengaturan"
 

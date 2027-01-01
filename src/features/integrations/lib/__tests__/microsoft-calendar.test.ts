@@ -49,10 +49,12 @@ describe('fetchUpcomingCalendarEvents', () => {
 		expect(url.origin).toBe('https://graph.microsoft.com')
 		expect(url.pathname).toBe('/v1.0/me/calendarView')
 		expect(url.searchParams.get('$select')).toContain('bodyPreview')
+		expect(url.searchParams.get('$select')).toContain('responseStatus')
 		expect(url.searchParams.get('startDateTime')).toBe(
 			'2026-06-12T12:00:00.000Z',
 		)
-		expect(url.searchParams.get('endDateTime')).toBe('2026-06-15T12:00:00.000Z')
+		expect(url.searchParams.get('$top')).toBe('50')
+		expect(url.searchParams.get('endDateTime')).toBe('2026-06-18T14:00:00.000Z')
 		expect(requestInit.cache).toBe('no-store')
 		expect(requestInit.headers).toMatchObject({
 			Authorization: 'Bearer access-token',
@@ -99,6 +101,38 @@ describe('fetchUpcomingCalendarEvents', () => {
 		expect(events[1]?.startTimestamp).toBe(
 			Temporal.Instant.from('2026-06-12T05:00:00Z').epochMilliseconds,
 		)
+	})
+
+	it('skips declined invitations', async () => {
+		stubGraphResponse({
+			value: [
+				createGraphEvent({
+					id: 'declined',
+					responseStatus: { response: 'declined' },
+				}),
+				createGraphEvent({
+					id: 'unanswered',
+					responseStatus: { response: 'notResponded' },
+				}),
+				createGraphEvent({
+					id: 'organizer',
+					responseStatus: { response: 'organizer' },
+				}),
+				createGraphEvent({ id: 'no-response', responseStatus: null }),
+			],
+		})
+
+		const events = await fetchUpcomingCalendarEvents({
+			accessToken: 'access-token',
+			accountId: 'account-1',
+			timeZone: 'UTC',
+		})
+
+		expect(events.map(({ id }) => id)).toEqual([
+			'unanswered',
+			'organizer',
+			'no-response',
+		])
 	})
 
 	it('accepts provider fractional seconds while preserving explicit offsets', async () => {

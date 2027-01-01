@@ -4,6 +4,11 @@ import type { CalendarEvent } from '../model/calendar-event'
 
 import { getCurrentInstant, getSystemTimeZone } from '../../../shared/lib/time'
 import { CalendarReauthRequiredError } from './calendar-reauth-error'
+import {
+	getUpcomingEventsWindowEnd,
+	MAXIMUM_CALENDAR_DAYS,
+	MAXIMUM_EVENTS_PER_ACCOUNT,
+} from './calendar-window'
 
 export const fetchUpcomingGoogleCalendarEvents = async ({
 	accessToken,
@@ -18,9 +23,14 @@ export const fetchUpcomingGoogleCalendarEvents = async ({
 	signal?: AbortSignal
 	timeZone?: string
 }>): Promise<CalendarEvent[]> => {
-	const windowEnd = now.toZonedDateTimeISO(timeZone).add({ days: 3 })
+	const windowEnd = getUpcomingEventsWindowEnd({
+		days: MAXIMUM_CALENDAR_DAYS,
+		now: now.toZonedDateTimeISO(timeZone),
+	})
 	const params = new URLSearchParams({
-		maxResults: MAX_EVENTS.toString(),
+		// Larger events then list only the person's own response, not other guests.
+		maxAttendees: '1',
+		maxResults: MAXIMUM_EVENTS_PER_ACCOUNT.toString(),
 		orderBy: 'startTime',
 		singleEvents: 'true',
 		timeMax: windowEnd.toInstant().toString({ fractionalSecondDigits: 3 }),
@@ -52,6 +62,8 @@ export const fetchUpcomingGoogleCalendarEvents = async ({
 		.filter(
 			(event) =>
 				event.status !== 'cancelled' &&
+				event.eventType !== 'workingLocation' &&
+				!hasDeclinedEvent(event) &&
 				Boolean(event.start.date ?? event.start.dateTime),
 		)
 		.map((event) => mapGoogleEvent({ accountId, event, timeZone }))
@@ -60,7 +72,6 @@ export const fetchUpcomingGoogleCalendarEvents = async ({
 
 const EVENTS_ENDPOINT =
 	'https://www.googleapis.com/calendar/v3/calendars/primary/events'
-const MAX_EVENTS = 10
 
 const googleEventTimeSchema = z.object({
 	date: z.string().optional(),
@@ -68,8 +79,17 @@ const googleEventTimeSchema = z.object({
 })
 
 const googleEventSchema = z.object({
+	attendees: z
+		.array(
+			z.object({
+				responseStatus: z.string().optional(),
+				self: z.boolean().optional(),
+			}),
+		)
+		.optional(),
 	description: z.string().nullable().optional(),
 	end: googleEventTimeSchema,
+	eventType: z.string().optional(),
 	htmlLink: z.string().nullable().optional(),
 	iCalUID: z.string().nullable().optional(),
 	id: z.string().min(1),
@@ -82,6 +102,13 @@ const googleEventSchema = z.object({
 const eventsResponseSchema = z.object({
 	items: z.array(googleEventSchema).optional(),
 })
+
+const hasDeclinedEvent = ({
+	attendees,
+}: z.infer<typeof googleEventSchema>): boolean =>
+	attendees?.some(
+		({ responseStatus, self }) => self && responseStatus === 'declined',
+	) ?? false
 
 const mapGoogleEvent = ({
 	accountId,

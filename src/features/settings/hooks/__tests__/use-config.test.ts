@@ -74,6 +74,7 @@ vi.mock('../../../../shared/lib/helpers', () => ({
 
 const mockValidConfig: Config = {
 	...BOOLEAN_CONFIG_DEFAULTS,
+	calendarDaysToShow: 7,
 	dailyArtSelection: Object.values(DailyArtId),
 	dailyArtVividness: 50,
 	dashboardLayout: DashboardLayout.Tiles,
@@ -146,6 +147,7 @@ describe('useConfig - Core Functionality', () => {
 
 		expect(result.current.config).toEqual({
 			...BOOLEAN_CONFIG_DEFAULTS,
+			calendarDaysToShow: 7,
 			dailyArtSelection: Object.values(DailyArtId),
 			dailyArtVividness: 50,
 			dashboardLayout: DashboardLayout.Clock,

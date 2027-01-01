@@ -1,6 +1,6 @@
 # Chính sách quyền riêng tư của tiện ích "Weather Please"
 
-_Cập nhật lần cuối: 28 tháng 12 năm 2026_
+_Cập nhật lần cuối: 1 tháng 1 năm 2027_
 
 Chính sách này giải thích dữ liệu mà tiện ích truy cập, cách sử dụng và bảo vệ
 dữ liệu, cùng các lựa chọn của bạn.
@@ -39,8 +39,9 @@ nối lịch.
   nhãn tài khoản trong tiện ích
 - mã truy cập OAuth có thời hạn ngắn do Chrome cung cấp để tiện ích có thể yêu
   cầu thông tin tài khoản và sự kiện trên lịch trực tiếp từ Google
-- tối đa 10 sự kiện trong lịch chính trong ba ngày tới: tiêu đề, mô tả, bắt
-  đầu/kết thúc, cả ngày, địa điểm, trạng thái, mã sự kiện và liên kết nguồn.
+- tối đa 50 sự kiện trong lịch chính của hôm nay và sáu ngày tiếp theo: tiêu đề,
+  mô tả, bắt đầu/kết thúc, cả ngày, địa điểm, trạng thái, loại sự kiện, phản hồi
+  của bạn đối với lời mời, mã sự kiện và liên kết nguồn.
 
 Quyền chỉ đọc; tiện ích không thể tạo, sửa hoặc xóa lịch hay sự kiện.
 
@@ -49,9 +50,9 @@ Quyền chỉ đọc; tiện ích không thể tạo, sửa hoặc xóa lịch h
 ### 3.2 Cách sử dụng dữ liệu Google
 
 Chúng tôi chỉ dùng thông tin tài khoản và mã truy cập để nhận diện tài khoản và
-đọc lịch của bạn. Dữ liệu sự kiện chỉ được dùng để hiển thị, nhóm, sắp xếp và
-loại bỏ các sự kiện sắp tới bị trùng lặp, cũng như cung cấp liên kết đến sự kiện
-gốc trong Lịch Google.
+đọc lịch của bạn. Dữ liệu sự kiện chỉ được dùng để hiển thị, lọc, nhóm, sắp xếp
+và loại bỏ các sự kiện sắp tới bị trùng lặp, cũng như cung cấp liên kết đến sự
+kiện gốc trong Lịch Google.
 
 Dữ liệu không dùng cho quảng cáo, lập hồ sơ, quyết định tín dụng/đủ điều kiện,
 hoặc phát triển, cải thiện hay huấn luyện mô hình AI/ML đa dụng.

@@ -177,7 +177,7 @@ msgstr "皆既月食は、地球が太陽と月の間に一直線に入り、月
 msgid "A total solar eclipse occurs when the Moon moves directly in front of the Sun, briefly transforming daylight into twilight."
 msgstr "皆既日食は、月が太陽の正面を通過し、昼の光が一時的に薄明へと変わるときに起こります。"
 
-#: src/features/settings/ui/settings.tsx:58
+#: src/features/settings/ui/settings.tsx:59
 msgid "About and language"
 msgstr "アプリ情報と言語"
 
@@ -213,7 +213,7 @@ msgstr "ユールやサートゥルナーリアのような伝統は多くの文
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "施し、食べ物の分かち合い、家族や近隣、困っている人への思いやりが、この祝祭の中心にあります。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:185
+#: src/features/settings/ui/sections/integrations-settings.tsx:186
 msgid "Add account"
 msgstr "アカウントを追加"
 
@@ -274,7 +274,7 @@ msgstr "別のよく語られる物語では、色を使ったクリシュナの
 msgid "Aperture"
 msgstr "光の窓"
 
-#: src/features/settings/ui/settings.tsx:38
+#: src/features/settings/ui/settings.tsx:39
 msgid "Appearance"
 msgstr "外観"
 
@@ -336,7 +336,7 @@ msgstr "秋分"
 msgid "Average wind"
 msgstr "平均風速"
 
-#: src/shared/ui/glass-panel.tsx:183
+#: src/shared/ui/panel-pages.tsx:111
 msgid "Back"
 msgstr "戻る"
 
@@ -382,11 +382,11 @@ msgstr "18世紀までに、手書きのメモや印刷されたカードが広�
 msgid "Calculating local viewing times…"
 msgstr "現地の観測時間を計算しています…"
 
-#: src/features/settings/ui/settings.tsx:53
+#: src/features/settings/ui/settings.tsx:54
 msgid "Calendar"
 msgstr "カレンダー"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:231
+#: src/features/settings/ui/sections/integrations-settings.tsx:232
 msgid "Calendar connections aren't available in this build."
 msgstr "このビルドではカレンダー接続を利用できません。"
 
@@ -398,7 +398,7 @@ msgstr "キャプション"
 msgid "Carved pumpkins, sweets, and playful scares echo much older customs of lanterns, bonfires, and protective charms."
 msgstr "かぼちゃのランタンやお菓子、いたずら半分の驚かしは、灯りやたき火、護符といったもっと古い風習の名残です。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:116
+#: src/features/settings/ui/sections/integrations-settings.tsx:117
 msgid "Category"
 msgstr "カテゴリー"
 
@@ -435,7 +435,7 @@ msgstr "最もよく晴れる時間帯"
 msgid "Clock"
 msgstr "時計"
 
-#: src/shared/ui/glass-panel.tsx:118
+#: src/shared/ui/glass-panel.tsx:126
 #: src/shared/ui/seasonal-event-modal.tsx:163
 msgid "Close"
 msgstr "閉じる"
@@ -464,11 +464,11 @@ msgstr "条件"
 msgid "Conditions"
 msgstr "天気の状態"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:187
+#: src/features/settings/ui/sections/integrations-settings.tsx:188
 msgid "Connect"
 msgstr "接続"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:105
+#: src/features/settings/ui/sections/integrations-settings.tsx:106
 msgid "Connected account"
 msgstr "接続済みアカウント"
 
@@ -554,7 +554,7 @@ msgstr "着氷霧"
 msgid "Depth"
 msgstr "降水深"
 
-#: src/features/settings/ui/settings.tsx:63
+#: src/features/settings/ui/settings.tsx:64
 msgid "Developer"
 msgstr "開発者"
 
@@ -562,7 +562,7 @@ msgstr "開発者"
 msgid "Direct sunlight is making it feel warmer than the measured temperature right now."
 msgstr "直射日光により、現在の実測気温よりも暑く感じられます。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:111
+#: src/features/settings/ui/sections/integrations-settings.tsx:112
 msgid "Disconnect"
 msgstr "接続解除"
 
@@ -741,7 +741,7 @@ msgstr "家族はメノーラーに火を灯し、歌を歌い、ドレイドル
 msgid "Families spend the night in cemeteries, cleaning graves, laying marigold paths, and sharing meals beside the headstones. It's social, warm, and often funny — people tell stories and play music until morning."
 msgstr "家族は墓地で夜を過ごし、墓を清め、マリーゴールドの道を作り、墓石の傍で食事を共にします。社交的で温かく、しばしば楽しい — 人々は朝まで話をしたり音楽を演奏したりします。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:55
+#: src/features/settings/ui/sections/integrations-settings.tsx:56
 msgid "Family"
 msgstr "家族"
 
@@ -753,11 +753,12 @@ msgstr "2月"
 msgid "Feels like now"
 msgstr "現在の体感温度"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:261
 #: src/features/settings/ui/sections/weather-settings.tsx:69
 msgid "Fewer days"
 msgstr "日数を減らす"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:56
+#: src/features/settings/ui/sections/integrations-settings.tsx:57
 msgid "Finance"
 msgstr "家計"
 
@@ -781,7 +782,7 @@ msgstr "予報"
 msgid "Forecast"
 msgstr "予報"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:57
+#: src/features/settings/ui/sections/integrations-settings.tsx:58
 msgid "Freelance"
 msgstr "フリーランス"
 
@@ -846,7 +847,7 @@ msgid "Google Calendar is disconnected"
 msgstr "Google カレンダーの接続が切れています"
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:47
-#: src/features/settings/ui/sections/integrations-settings.tsx:194
+#: src/features/settings/ui/sections/integrations-settings.tsx:195
 msgid "Google Calendar now only works in Chrome."
 msgstr "Google カレンダーは Chrome でのみ利用できるようになりました。"
 
@@ -1245,6 +1246,7 @@ msgstr "世界各地の記念碑や古代遺跡は、至点と太陽の道筋の
 msgid "Moonlight"
 msgstr "月明かり"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:262
 #: src/features/settings/ui/sections/weather-settings.tsx:70
 msgid "More days"
 msgstr "日数を増やす"
@@ -1356,6 +1358,10 @@ msgstr "現在"
 msgid "Number of days to forecast"
 msgstr "予報する日数"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:263
+msgid "Number of days to show"
+msgstr "表示する日数"
+
 #: src/features/weather/ui/tile.tsx:93
 msgid "October"
 msgstr "10月"
@@ -1466,7 +1472,7 @@ msgstr "ペルセウス座流星群"
 msgid "Perseids Meteor Shower"
 msgstr "ペルセウス座流星群"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:58
+#: src/features/settings/ui/sections/integrations-settings.tsx:59
 msgid "Personal"
 msgstr "個人"
 
@@ -1518,7 +1524,7 @@ msgid "Rather than a solemn farewell, it treats remembrance as something vibrant
 msgstr "厳粛な別れではなく、記憶を生き生きとした共同体の営みとして扱います。"
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:83
-#: src/features/settings/ui/sections/integrations-settings.tsx:146
+#: src/features/settings/ui/sections/integrations-settings.tsx:147
 msgid "Reconnect"
 msgstr "再接続"
 
@@ -1535,8 +1541,8 @@ msgstr "宗教・文化"
 msgid "Report a bug"
 msgstr "バグを報告する"
 
-#: src/pages/demo.tsx:354
-#: src/pages/demo.tsx:371
+#: src/pages/demo.tsx:359
+#: src/pages/demo.tsx:376
 msgid "Retry"
 msgstr "再試行"
 
@@ -1553,7 +1559,7 @@ msgstr "土 {hour}"
 msgid "Saturday"
 msgstr "土曜日"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:59
+#: src/features/settings/ui/sections/integrations-settings.tsx:60
 msgid "School"
 msgstr "学校"
 
@@ -1566,7 +1572,7 @@ msgstr "季節のエフェクトは、ブラウザーがソフトウェアレン
 msgid "Seasonal event override"
 msgstr "季節イベントの上書き"
 
-#: src/features/settings/ui/settings.tsx:48
+#: src/features/settings/ui/settings.tsx:49
 msgid "Seasonal events"
 msgstr "季節のイベント"
 
@@ -1578,7 +1584,7 @@ msgstr "季節と自然"
 msgid "Securely stored"
 msgstr "安全に保存済み"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:222
+#: src/features/settings/ui/sections/integrations-settings.tsx:223
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "天気予報と一緒に今後の予定を確認できます。Weather Please はカレンダープロバイダーへ直接接続し、予定が当社サーバーを経由することはありません。"
 
@@ -1598,8 +1604,9 @@ msgstr "私の位置を設定"
 msgid "Set your language, units, and location"
 msgstr "言語、単位、場所を設定してください"
 
-#: src/features/settings/ui/settings.tsx:107
-#: src/features/settings/ui/settings.tsx:117
+#: src/features/settings/ui/settings.tsx:104
+#: src/features/settings/ui/settings.tsx:125
+#: src/features/settings/ui/settings.tsx:136
 msgid "Settings"
 msgstr "設定"
 
@@ -1611,7 +1618,7 @@ msgstr "お菓子や花、小さな贈り物の分かち合いが、祝祭を親
 msgid "Show a new background every day"
 msgstr "毎日新しい背景を表示"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:252
+#: src/features/settings/ui/sections/integrations-settings.tsx:254
 msgid "Show calendar events"
 msgstr "カレンダーの予定を表示"
 
@@ -1693,7 +1700,7 @@ msgstr "日食は数千年にわたって記録されており、畏敬や不安
 msgid "Some appear white, others yellow or blue-green. The colour depends on the mineral composition of each grain of dust as it burns up."
 msgstr "あるものは白く、他は黄色や青緑に見えます。色は各塵の粒が燃えるときの鉱物組成によって異なります。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:41
+#: src/features/settings/ui/sections/integrations-settings.tsx:42
 msgid "Some calendar events couldn't be loaded. Please try again in a moment."
 msgstr "一部の予定を読み込めませんでした。しばらくしてからもう一度お試しください。"
 
@@ -2090,7 +2097,7 @@ msgstr "一般に穏やかな流星群で、辛抱強く空を見上げる人に
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "5月初旬に極大を迎え、南半球で特に見やすい一方、北の空でも相応の流星が見られます。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:135
+#: src/features/settings/ui/sections/integrations-settings.tsx:136
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "このアカウントのログイン期限が切れました。再接続してください。"
 
@@ -2316,7 +2323,7 @@ msgstr "鮮やか"
 msgid "Waiting for map data"
 msgstr "地図データを読み込んでいます"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:36
+#: src/features/settings/ui/sections/integrations-settings.tsx:37
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "カレンダーアカウントに接続できませんでした。もう一度お試しください。"
 
@@ -2336,7 +2343,7 @@ msgstr "カレンダーを再接続できませんでした。"
 msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
 msgstr "Google へのログインを、より安全な Chrome 経由に変更しました。予定を再び表示するには、一度だけ再接続してください。"
 
-#: src/features/settings/ui/settings.tsx:43
+#: src/features/settings/ui/settings.tsx:44
 msgid "Weather"
 msgstr "天気"
 
@@ -2419,7 +2426,7 @@ msgstr "冬至"
 msgid "Within minutes of stepping outside, everyone looks the same — drenched head to toe in colour, impossible to tell apart."
 msgstr "外に出て数分で、全員が同じように見えます — 頭から足まで色に染まり、見分けがつきません。"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:60
+#: src/features/settings/ui/sections/integrations-settings.tsx:61
 msgid "Work"
 msgstr "仕事"
 
@@ -2447,7 +2454,7 @@ msgstr "位置情報はお使いのデバイスにのみ保存されます。"
 msgid "Your message"
 msgstr "あなたのメッセージ"
 
-#: src/pages/demo.tsx:527
+#: src/pages/demo.tsx:532
 msgid "Your new tab has a new look. Change it in settings"
 msgstr "新しいタブのデザインが新しくなりました。設定で変更できます"
 

@@ -204,6 +204,40 @@ describe('Settings', () => {
 		).toBeGreaterThan(0)
 	})
 
+	it('steps through the days of calendar events, up to a week', () => {
+		const handleChange = vi.fn()
+		renderSettings({
+			calendarConnection: createCalendarConnection({
+				accounts: [createCalendarAccount()],
+			}),
+			handleChange,
+		})
+		openSettings()
+		openSettingsSection('Calendar')
+
+		expect(
+			screen.getByRole('group', { name: 'Number of days to show' }),
+		).toBeVisible()
+		expect(screen.getByRole('button', { name: 'More days' })).toBeDisabled()
+		fireEvent.click(screen.getByRole('button', { name: 'Fewer days' }))
+		expect(handleChange).toHaveBeenLastCalledWith('calendarDaysToShow', 6)
+	})
+
+	it('hides the calendar days while calendar events are off', () => {
+		renderSettings({
+			calendarConnection: createCalendarConnection({
+				accounts: [createCalendarAccount()],
+			}),
+			input: { ...createConfig(), showCalendarEvents: false },
+		})
+		openSettings()
+		openSettingsSection('Calendar')
+
+		expect(
+			screen.queryByRole('group', { name: 'Number of days to show' }),
+		).not.toBeInTheDocument()
+	})
+
 	it('steps through the days to forecast, from one to nine', () => {
 		const handleChange = vi.fn()
 		renderSettings({
@@ -910,6 +944,7 @@ const createCalendarConnection = (
 
 const createConfig = (): Config => ({
 	...BOOLEAN_CONFIG_DEFAULTS,
+	calendarDaysToShow: 7,
 	dailyArtSelection: Object.values(DailyArtId),
 	dailyArtVividness: 50,
 	dashboardLayout: DashboardLayout.Tiles,

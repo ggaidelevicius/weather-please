@@ -1,6 +1,6 @@
 # Politique de confidentialité de l’extension « Weather Please »
 
-_Dernière mise à jour : 28 décembre 2026_
+_Dernière mise à jour : 1er janvier 2027_
 
 Cette politique explique les données auxquelles l’extension « Weather Please »
 accède, leur utilisation et leur protection, ainsi que vos choix.
@@ -46,9 +46,10 @@ Si vous connectez un compte, nous accédons :
 - aux jetons d’accès OAuth de courte durée fournis par Chrome pour que
   l’extension puisse demander directement à Google les informations de votre
   compte et les événements de votre agenda,
-- à jusqu’à 10 événements du calendrier principal sur les trois prochains jours
-  : titre, description, début et fin, journée entière, lieu, état, identifiants
-  et lien source Google Agenda.
+- à jusqu’à 50 événements du calendrier principal, pour aujourd’hui et les six
+  prochains jours : titre, description, début et fin, journée entière, lieu,
+  état, type d’événement, votre réponse à l’invitation, identifiants et lien
+  source Google Agenda.
 
 L’accès est en lecture seule. L’extension ne peut ni créer, ni modifier, ni
 supprimer des événements ou des agendas.
@@ -59,9 +60,9 @@ supprimer des événements ou des agendas.
 
 Nous utilisons les informations de votre compte et les jetons d’accès uniquement
 pour identifier votre compte et consulter votre agenda. Les données des
-événements servent uniquement à afficher, regrouper et trier les événements à
-venir, à éliminer les doublons et à fournir un lien vers les événements
-d’origine dans Google Agenda.
+événements servent uniquement à afficher, filtrer, regrouper et trier les
+événements à venir, à éliminer les doublons et à fournir un lien vers les
+événements d’origine dans Google Agenda.
 
 Les données Google ne servent pas à la publicité, au profilage, aux décisions de
 crédit ou d’éligibilité, ni au développement, à l’amélioration ou à

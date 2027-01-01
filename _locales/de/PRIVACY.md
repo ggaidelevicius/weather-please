@@ -1,6 +1,6 @@
 # Datenschutzrichtlinie für die Browsererweiterung „Weather Please“
 
-_Letzte Aktualisierung: 28. Dezember 2026_
+_Letzte Aktualisierung: 1. Januar 2027_
 
 Diese Richtlinie erläutert, auf welche Daten die Browsererweiterung „Weather
 Please“ zugreift, wie sie diese Daten verwendet und schützt und welche
@@ -47,9 +47,10 @@ Wenn Sie ein Google-Konto verbinden, greifen wir auf Folgendes zu:
   Konto in der Erweiterung zu identifizieren und zu kennzeichnen,
 - kurzlebige OAuth-Zugriffstoken, die Chrome bereitstellt, damit die Erweiterung
   Ihre Kontodaten und Kalendertermine direkt bei Google abrufen kann,
-- bis zu 10 anstehende Termine aus Ihrem primären Google Kalender innerhalb der
-  nächsten drei Tage: Titel, Beschreibung, Beginn und Ende, Ganztagsstatus, Ort,
-  Terminstatus, Terminkennungen und Google-Kalender-Quelllink.
+- bis zu 50 Termine aus Ihrem primären Google Kalender für heute und die
+  nächsten sechs Tage: Titel, Beschreibung, Beginn und Ende, Ganztagsstatus,
+  Ort, Terminstatus, Terminart, Ihre Antwort auf die Einladung, Terminkennungen
+  und Google-Kalender-Quelllink.
 
 Der Zugriff ist schreibgeschützt. Die Erweiterung kann keine Kalender oder
 Termine erstellen, bearbeiten oder löschen.
@@ -60,8 +61,9 @@ Termine erstellen, bearbeiten oder löschen.
 
 Wir verwenden Ihre Kontodaten und Zugriffstoken ausschließlich, um Ihr Konto zu
 identifizieren und Ihren Kalender zu lesen. Wir verwenden Termindaten nur, um
-anstehende Termine anzuzeigen, zu gruppieren und zu sortieren, doppelte Einträge
-zu entfernen und die Originaltermine in Google Kalender zu verlinken.
+anstehende Termine anzuzeigen, zu filtern, zu gruppieren und zu sortieren,
+doppelte Einträge zu entfernen und die Originaltermine in Google Kalender zu
+verlinken.
 
 Google-Nutzerdaten werden nicht für Werbung, Profilbildung,
 Bonitäts-/Berechtigungsentscheidungen oder zum Entwickeln, Verbessern oder

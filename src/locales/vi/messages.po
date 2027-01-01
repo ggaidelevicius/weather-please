@@ -177,7 +177,7 @@ msgstr "Nguyệt thực toàn phần xảy ra khi Trái Đất nằm thẳng gi�
 msgid "A total solar eclipse occurs when the Moon moves directly in front of the Sun, briefly transforming daylight into twilight."
 msgstr "Nhật thực toàn phần xảy ra khi Mặt Trăng đi ngang trực tiếp trước Mặt Trời, biến ánh ban ngày thành hoàng hôn trong chốc lát."
 
-#: src/features/settings/ui/settings.tsx:58
+#: src/features/settings/ui/settings.tsx:59
 msgid "About and language"
 msgstr "Giới thiệu và ngôn ngữ"
 
@@ -213,7 +213,7 @@ msgstr "Trong nhiều nền văn hoá, các truyền thống như Yule và Satur
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "Những hành động từ thiện, sẻ chia thức ăn và sự quan tâm tới gia đình, hàng xóm và những người cần giúp đỡ là trái tim của lễ kỷ niệm."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:185
+#: src/features/settings/ui/sections/integrations-settings.tsx:186
 msgid "Add account"
 msgstr "Thêm tài khoản"
 
@@ -274,7 +274,7 @@ msgstr "Một câu chuyện được kể rộng rãi khác tôn vinh Krishna, v
 msgid "Aperture"
 msgstr "Khung sáng"
 
-#: src/features/settings/ui/settings.tsx:38
+#: src/features/settings/ui/settings.tsx:39
 msgid "Appearance"
 msgstr "Giao diện"
 
@@ -336,7 +336,7 @@ msgstr "Thu phân"
 msgid "Average wind"
 msgstr "Gió trung bình"
 
-#: src/shared/ui/glass-panel.tsx:183
+#: src/shared/ui/panel-pages.tsx:111
 msgid "Back"
 msgstr "Quay lại"
 
@@ -382,11 +382,11 @@ msgstr "Đến thế kỷ mười tám, những mẩu ghi chú viết tay và th
 msgid "Calculating local viewing times…"
 msgstr "Đang tính thời gian quan sát tại vị trí của bạn…"
 
-#: src/features/settings/ui/settings.tsx:53
+#: src/features/settings/ui/settings.tsx:54
 msgid "Calendar"
 msgstr "Lịch"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:231
+#: src/features/settings/ui/sections/integrations-settings.tsx:232
 msgid "Calendar connections aren't available in this build."
 msgstr "Kết nối lịch không có sẵn trong bản dựng này."
 
@@ -398,7 +398,7 @@ msgstr "Chú thích"
 msgid "Carved pumpkins, sweets, and playful scares echo much older customs of lanterns, bonfires, and protective charms."
 msgstr "Những quả bí ngô khắc, kẹo ngọt và các màn hù doạ vui nhộn gợi lại những tập tục còn xưa hơn về đèn lồng, lửa trại và bùa hộ mệnh."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:116
+#: src/features/settings/ui/sections/integrations-settings.tsx:117
 msgid "Category"
 msgstr "Danh mục"
 
@@ -435,7 +435,7 @@ msgstr "Giờ quang đãng nhất"
 msgid "Clock"
 msgstr "Đồng hồ"
 
-#: src/shared/ui/glass-panel.tsx:118
+#: src/shared/ui/glass-panel.tsx:126
 #: src/shared/ui/seasonal-event-modal.tsx:163
 msgid "Close"
 msgstr "Đóng"
@@ -464,11 +464,11 @@ msgstr "điều kiện"
 msgid "Conditions"
 msgstr "Điều kiện"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:187
+#: src/features/settings/ui/sections/integrations-settings.tsx:188
 msgid "Connect"
 msgstr "Kết nối"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:105
+#: src/features/settings/ui/sections/integrations-settings.tsx:106
 msgid "Connected account"
 msgstr "Tài khoản đã kết nối"
 
@@ -554,7 +554,7 @@ msgstr "sương muối đọng lại"
 msgid "Depth"
 msgstr "Độ sâu"
 
-#: src/features/settings/ui/settings.tsx:63
+#: src/features/settings/ui/settings.tsx:64
 msgid "Developer"
 msgstr "Nhà phát triển"
 
@@ -562,7 +562,7 @@ msgstr "Nhà phát triển"
 msgid "Direct sunlight is making it feel warmer than the measured temperature right now."
 msgstr "Ánh nắng trực tiếp đang khiến trời cảm thấy nóng hơn nhiệt độ đo được hiện tại."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:111
+#: src/features/settings/ui/sections/integrations-settings.tsx:112
 msgid "Disconnect"
 msgstr "Ngắt kết nối"
 
@@ -741,7 +741,7 @@ msgstr "Các gia đình tụ họp để thắp đèn menorah, hát các bài ca
 msgid "Families spend the night in cemeteries, cleaning graves, laying marigold paths, and sharing meals beside the headstones. It's social, warm, and often funny — people tell stories and play music until morning."
 msgstr "Các gia đình qua đêm trong nghĩa trang, dọn dẹp mộ phần, rải những con đường hoa cúc vạn thọ và chia sẻ bữa ăn bên cạnh bia mộ. Đây là hoạt động mang tính cộng đồng, ấm áp và thường vui nhộn — mọi người kể chuyện và chơi nhạc cho đến sáng."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:55
+#: src/features/settings/ui/sections/integrations-settings.tsx:56
 msgid "Family"
 msgstr "Gia đình"
 
@@ -753,11 +753,12 @@ msgstr "Tháng 2"
 msgid "Feels like now"
 msgstr "Cảm giác hiện tại"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:261
 #: src/features/settings/ui/sections/weather-settings.tsx:69
 msgid "Fewer days"
 msgstr "Ít ngày hơn"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:56
+#: src/features/settings/ui/sections/integrations-settings.tsx:57
 msgid "Finance"
 msgstr "Tài chính"
 
@@ -781,7 +782,7 @@ msgstr "dự báo"
 msgid "Forecast"
 msgstr "Dự báo"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:57
+#: src/features/settings/ui/sections/integrations-settings.tsx:58
 msgid "Freelance"
 msgstr "Làm tự do"
 
@@ -846,7 +847,7 @@ msgid "Google Calendar is disconnected"
 msgstr "Google Lịch đã bị ngắt kết nối"
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:47
-#: src/features/settings/ui/sections/integrations-settings.tsx:194
+#: src/features/settings/ui/sections/integrations-settings.tsx:195
 msgid "Google Calendar now only works in Chrome."
 msgstr "Google Lịch hiện chỉ hoạt động trên Chrome."
 
@@ -1245,6 +1246,7 @@ msgstr "Các công trình và địa điểm cổ trên khắp thế giới đư
 msgid "Moonlight"
 msgstr "Ánh trăng"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:262
 #: src/features/settings/ui/sections/weather-settings.tsx:70
 msgid "More days"
 msgstr "Nhiều ngày hơn"
@@ -1356,6 +1358,10 @@ msgstr "Bây giờ"
 msgid "Number of days to forecast"
 msgstr "Số ngày dự báo"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:263
+msgid "Number of days to show"
+msgstr "Số ngày hiển thị"
+
 #: src/features/weather/ui/tile.tsx:93
 msgid "October"
 msgstr "Tháng Mười"
@@ -1466,7 +1472,7 @@ msgstr "Mưa sao băng Perseid"
 msgid "Perseids Meteor Shower"
 msgstr "Mưa sao băng Perseid"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:58
+#: src/features/settings/ui/sections/integrations-settings.tsx:59
 msgid "Personal"
 msgstr "Cá nhân"
 
@@ -1518,7 +1524,7 @@ msgid "Rather than a solemn farewell, it treats remembrance as something vibrant
 msgstr "Thay vì một lời tạm biệt trang nghiêm, nó coi việc tưởng nhớ là điều sống động, mang tính cộng đồng và đầy sức sống."
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:83
-#: src/features/settings/ui/sections/integrations-settings.tsx:146
+#: src/features/settings/ui/sections/integrations-settings.tsx:147
 msgid "Reconnect"
 msgstr "Kết nối lại"
 
@@ -1535,8 +1541,8 @@ msgstr "Tôn giáo & văn hóa"
 msgid "Report a bug"
 msgstr "Báo cáo lỗi"
 
-#: src/pages/demo.tsx:354
-#: src/pages/demo.tsx:371
+#: src/pages/demo.tsx:359
+#: src/pages/demo.tsx:376
 msgid "Retry"
 msgstr "Thử lại"
 
@@ -1553,7 +1559,7 @@ msgstr "T7 {hour}"
 msgid "Saturday"
 msgstr "Thứ Bảy"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:59
+#: src/features/settings/ui/sections/integrations-settings.tsx:60
 msgid "School"
 msgstr "Trường học"
 
@@ -1566,7 +1572,7 @@ msgstr "Hiệu ứng theo mùa bị tắt vì trình duyệt của bạn có v�
 msgid "Seasonal event override"
 msgstr "Ghi đè sự kiện theo mùa"
 
-#: src/features/settings/ui/settings.tsx:48
+#: src/features/settings/ui/settings.tsx:49
 msgid "Seasonal events"
 msgstr "Sự kiện theo mùa"
 
@@ -1578,7 +1584,7 @@ msgstr "Mùa & thiên nhiên"
 msgid "Securely stored"
 msgstr "Được lưu trữ an toàn"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:222
+#: src/features/settings/ui/sections/integrations-settings.tsx:223
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "Xem các sự kiện sắp tới bên cạnh dự báo. Weather Please kết nối trực tiếp với nhà cung cấp lịch và sự kiện không bao giờ đi qua máy chủ của chúng tôi."
 
@@ -1598,8 +1604,9 @@ msgstr "Đặt vị trí của tôi"
 msgid "Set your language, units, and location"
 msgstr "Đặt ngôn ngữ, đơn vị và vị trí của bạn"
 
-#: src/features/settings/ui/settings.tsx:107
-#: src/features/settings/ui/settings.tsx:117
+#: src/features/settings/ui/settings.tsx:104
+#: src/features/settings/ui/settings.tsx:125
+#: src/features/settings/ui/settings.tsx:136
 msgid "Settings"
 msgstr "Cài đặt"
 
@@ -1611,7 +1618,7 @@ msgstr "Kẹo ngọt, hoa và những món quà nhỏ được sẻ chia khiến
 msgid "Show a new background every day"
 msgstr "Hiện một nền mới mỗi ngày"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:252
+#: src/features/settings/ui/sections/integrations-settings.tsx:254
 msgid "Show calendar events"
 msgstr "Hiển thị sự kiện lịch"
 
@@ -1693,7 +1700,7 @@ msgstr "Nhật thực đã được ghi chép suốt hàng nghìn năm, khơi d�
 msgid "Some appear white, others yellow or blue-green. The colour depends on the mineral composition of each grain of dust as it burns up."
 msgstr "Một số có màu trắng, một số khác vàng hoặc xanh lam-xanh lá. Màu sắc phụ thuộc vào thành phần khoáng chất của từng hạt bụi khi nó bốc cháy."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:41
+#: src/features/settings/ui/sections/integrations-settings.tsx:42
 msgid "Some calendar events couldn't be loaded. Please try again in a moment."
 msgstr "Không thể tải một số sự kiện lịch. Vui lòng thử lại sau giây lát."
 
@@ -2090,7 +2097,7 @@ msgstr "Chúng thường là một trận mưa nhẹ nhàng, thưởng cho việ
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "Chúng đạt đỉnh vào đầu tháng 5 và đặc biệt dễ thấy từ bán cầu nam, dù bầu trời phía bắc vẫn có phần những vệt sáng của mình."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:135
+#: src/features/settings/ui/sections/integrations-settings.tsx:136
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "Phiên đăng nhập của tài khoản này đã hết hạn. Vui lòng kết nối lại."
 
@@ -2316,7 +2323,7 @@ msgstr "Rực rỡ"
 msgid "Waiting for map data"
 msgstr "Đang chờ dữ liệu bản đồ"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:36
+#: src/features/settings/ui/sections/integrations-settings.tsx:37
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "Không thể kết nối tài khoản lịch của bạn. Vui lòng thử lại."
 
@@ -2336,7 +2343,7 @@ msgstr "Không thể kết nối lại lịch của bạn."
 msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
 msgstr "Chúng tôi đã chuyển đăng nhập Google sang Chrome để an toàn hơn. Hãy kết nối lại một lần để xem lại các sự kiện của bạn."
 
-#: src/features/settings/ui/settings.tsx:43
+#: src/features/settings/ui/settings.tsx:44
 msgid "Weather"
 msgstr "Thời tiết"
 
@@ -2419,7 +2426,7 @@ msgstr "Đông chí"
 msgid "Within minutes of stepping outside, everyone looks the same — drenched head to toe in colour, impossible to tell apart."
 msgstr "Chỉ vài phút sau khi bước ra ngoài, mọi người đều trông giống nhau — ướt đẫm màu sắc từ đầu đến chân, không thể phân biệt được."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:60
+#: src/features/settings/ui/sections/integrations-settings.tsx:61
 msgid "Work"
 msgstr "Công việc"
 
@@ -2447,7 +2454,7 @@ msgstr "Vị trí của bạn chỉ được lưu trên thiết bị của bạn
 msgid "Your message"
 msgstr "Tin nhắn của bạn"
 
-#: src/pages/demo.tsx:527
+#: src/pages/demo.tsx:532
 msgid "Your new tab has a new look. Change it in settings"
 msgstr "Thẻ mới của bạn có giao diện mới. Thay đổi trong Cài đặt"
 

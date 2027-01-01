@@ -177,7 +177,7 @@ msgstr "Un’eclissi totale di Luna si verifica quando la Terra si trova diretta
 msgid "A total solar eclipse occurs when the Moon moves directly in front of the Sun, briefly transforming daylight into twilight."
 msgstr "Un’eclissi totale di Sole si verifica quando la Luna passa direttamente davanti al Sole, trasformando per breve tempo la luce del giorno in crepuscolo."
 
-#: src/features/settings/ui/settings.tsx:58
+#: src/features/settings/ui/settings.tsx:59
 msgid "About and language"
 msgstr "Informazioni e lingua"
 
@@ -213,7 +213,7 @@ msgstr "In molte culture, tradizioni come Yule e Saturnalia si sono sviluppate a
 msgid "Acts of charity, the sharing of food, and care for family, neighbours, and those in need form the heart of the celebration."
 msgstr "Atti di carità, la condivisione del cibo e la cura per la famiglia, i vicini e chi è nel bisogno formano il cuore della celebrazione."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:185
+#: src/features/settings/ui/sections/integrations-settings.tsx:186
 msgid "Add account"
 msgstr "Aggiungi account"
 
@@ -274,7 +274,7 @@ msgstr "Un’altra storia molto diffusa celebra Krishna, i cui giocosi scambi di
 msgid "Aperture"
 msgstr "Apertura"
 
-#: src/features/settings/ui/settings.tsx:38
+#: src/features/settings/ui/settings.tsx:39
 msgid "Appearance"
 msgstr "Aspetto"
 
@@ -336,7 +336,7 @@ msgstr "Equinozio d'autunno"
 msgid "Average wind"
 msgstr "Vento medio"
 
-#: src/shared/ui/glass-panel.tsx:183
+#: src/shared/ui/panel-pages.tsx:111
 msgid "Back"
 msgstr "Indietro"
 
@@ -382,11 +382,11 @@ msgstr "Entro il XVIII secolo, biglietti manoscritti e cartoline stampate avevan
 msgid "Calculating local viewing times…"
 msgstr "Calcolo degli orari di osservazione locali…"
 
-#: src/features/settings/ui/settings.tsx:53
+#: src/features/settings/ui/settings.tsx:54
 msgid "Calendar"
 msgstr "Calendario"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:231
+#: src/features/settings/ui/sections/integrations-settings.tsx:232
 msgid "Calendar connections aren't available in this build."
 msgstr "Le connessioni al calendario non sono disponibili in questa build."
 
@@ -398,7 +398,7 @@ msgstr "Didascalia"
 msgid "Carved pumpkins, sweets, and playful scares echo much older customs of lanterns, bonfires, and protective charms."
 msgstr "Zucca intagliate, dolci e spaventi giocosi riecheggiano usanze molto più antiche di lanterne, falò e amuleti protettivi."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:116
+#: src/features/settings/ui/sections/integrations-settings.tsx:117
 msgid "Category"
 msgstr "Categoria"
 
@@ -435,7 +435,7 @@ msgstr "Ora più serena"
 msgid "Clock"
 msgstr "Orologio"
 
-#: src/shared/ui/glass-panel.tsx:118
+#: src/shared/ui/glass-panel.tsx:126
 #: src/shared/ui/seasonal-event-modal.tsx:163
 msgid "Close"
 msgstr "Chiudi"
@@ -464,11 +464,11 @@ msgstr "condizioni"
 msgid "Conditions"
 msgstr "Condizioni"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:187
+#: src/features/settings/ui/sections/integrations-settings.tsx:188
 msgid "Connect"
 msgstr "Collega"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:105
+#: src/features/settings/ui/sections/integrations-settings.tsx:106
 msgid "Connected account"
 msgstr "Account collegato"
 
@@ -554,7 +554,7 @@ msgstr "galaverna depositante"
 msgid "Depth"
 msgstr "Profondità"
 
-#: src/features/settings/ui/settings.tsx:63
+#: src/features/settings/ui/settings.tsx:64
 msgid "Developer"
 msgstr "Sviluppatore"
 
@@ -562,7 +562,7 @@ msgstr "Sviluppatore"
 msgid "Direct sunlight is making it feel warmer than the measured temperature right now."
 msgstr "La luce solare diretta fa sì che si senta più caldo rispetto alla temperatura misurata in questo momento."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:111
+#: src/features/settings/ui/sections/integrations-settings.tsx:112
 msgid "Disconnect"
 msgstr "Disconnetti"
 
@@ -741,7 +741,7 @@ msgstr "Le famiglie si riuniscono per accendere la menorah, cantare e giocare a 
 msgid "Families spend the night in cemeteries, cleaning graves, laying marigold paths, and sharing meals beside the headstones. It's social, warm, and often funny — people tell stories and play music until morning."
 msgstr "Le famiglie passano la notte nei cimiteri, pulendo le tombe, stendendo sentieri di calendule e condividendo pasti accanto alle lapidi. È un momento sociale, caldo e spesso divertente — le persone raccontano storie e suonano musica fino al mattino."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:55
+#: src/features/settings/ui/sections/integrations-settings.tsx:56
 msgid "Family"
 msgstr "Famiglia"
 
@@ -753,11 +753,12 @@ msgstr "Febbraio"
 msgid "Feels like now"
 msgstr "Percepita ora"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:261
 #: src/features/settings/ui/sections/weather-settings.tsx:69
 msgid "Fewer days"
 msgstr "Meno giorni"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:56
+#: src/features/settings/ui/sections/integrations-settings.tsx:57
 msgid "Finance"
 msgstr "Finanze"
 
@@ -781,7 +782,7 @@ msgstr "previsioni"
 msgid "Forecast"
 msgstr "Previsioni"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:57
+#: src/features/settings/ui/sections/integrations-settings.tsx:58
 msgid "Freelance"
 msgstr "Freelance"
 
@@ -846,7 +847,7 @@ msgid "Google Calendar is disconnected"
 msgstr "Google Calendar è disconnesso"
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:47
-#: src/features/settings/ui/sections/integrations-settings.tsx:194
+#: src/features/settings/ui/sections/integrations-settings.tsx:195
 msgid "Google Calendar now only works in Chrome."
 msgstr "Google Calendar ora funziona solo in Chrome."
 
@@ -1245,6 +1246,7 @@ msgstr "Monumenti e siti antichi in tutto il mondo sono allineati per segnare il
 msgid "Moonlight"
 msgstr "Luce lunare"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:262
 #: src/features/settings/ui/sections/weather-settings.tsx:70
 msgid "More days"
 msgstr "Più giorni"
@@ -1356,6 +1358,10 @@ msgstr "Ora"
 msgid "Number of days to forecast"
 msgstr "Numero di giorni da prevedere"
 
+#: src/features/settings/ui/sections/integrations-settings.tsx:263
+msgid "Number of days to show"
+msgstr "Numero di giorni da mostrare"
+
 #: src/features/weather/ui/tile.tsx:93
 msgid "October"
 msgstr "Ottobre"
@@ -1466,7 +1472,7 @@ msgstr "Pioggia di meteore delle Perseidi"
 msgid "Perseids Meteor Shower"
 msgstr "Pioggia di meteore delle Perseidi"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:58
+#: src/features/settings/ui/sections/integrations-settings.tsx:59
 msgid "Personal"
 msgstr "Personale"
 
@@ -1518,7 +1524,7 @@ msgid "Rather than a solemn farewell, it treats remembrance as something vibrant
 msgstr "Più che un commiato solenne, tratta il ricordo come qualcosa di vibrante, comunitario e vivo."
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:83
-#: src/features/settings/ui/sections/integrations-settings.tsx:146
+#: src/features/settings/ui/sections/integrations-settings.tsx:147
 msgid "Reconnect"
 msgstr "Ricollega"
 
@@ -1535,8 +1541,8 @@ msgstr "Religioso e culturale"
 msgid "Report a bug"
 msgstr "Segnala un bug"
 
-#: src/pages/demo.tsx:354
-#: src/pages/demo.tsx:371
+#: src/pages/demo.tsx:359
+#: src/pages/demo.tsx:376
 msgid "Retry"
 msgstr "Riprova"
 
@@ -1553,7 +1559,7 @@ msgstr "Sab {hour}"
 msgid "Saturday"
 msgstr "Sabato"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:59
+#: src/features/settings/ui/sections/integrations-settings.tsx:60
 msgid "School"
 msgstr "Scuola"
 
@@ -1566,7 +1572,7 @@ msgstr "Gli effetti stagionali sono disattivati perché il tuo browser sembra ut
 msgid "Seasonal event override"
 msgstr "Sostituzione evento stagionale"
 
-#: src/features/settings/ui/settings.tsx:48
+#: src/features/settings/ui/settings.tsx:49
 msgid "Seasonal events"
 msgstr "Eventi stagionali"
 
@@ -1578,7 +1584,7 @@ msgstr "Stagioni e natura"
 msgid "Securely stored"
 msgstr "Archiviato in modo sicuro"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:222
+#: src/features/settings/ui/sections/integrations-settings.tsx:223
 msgid "See upcoming calendar events alongside your forecast. Weather Please connects directly to your calendar provider, and your events never pass through our servers."
 msgstr "Visualizza i prossimi eventi insieme alle previsioni. Weather Please si collega direttamente al provider del calendario e gli eventi non passano mai dai nostri server."
 
@@ -1598,8 +1604,9 @@ msgstr "Imposta la mia posizione"
 msgid "Set your language, units, and location"
 msgstr "Imposta lingua, unità e posizione"
 
-#: src/features/settings/ui/settings.tsx:107
-#: src/features/settings/ui/settings.tsx:117
+#: src/features/settings/ui/settings.tsx:104
+#: src/features/settings/ui/settings.tsx:125
+#: src/features/settings/ui/settings.tsx:136
 msgid "Settings"
 msgstr "Impostazioni"
 
@@ -1611,7 +1618,7 @@ msgstr "Dolci condivisi, fiori e piccoli regali mantengono la celebrazione intim
 msgid "Show a new background every day"
 msgstr "Mostra uno sfondo nuovo ogni giorno"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:252
+#: src/features/settings/ui/sections/integrations-settings.tsx:254
 msgid "Show calendar events"
 msgstr "Mostra eventi del calendario"
 
@@ -1693,7 +1700,7 @@ msgstr "Le eclissi di Sole sono registrate da migliaia di anni, ispirando meravi
 msgid "Some appear white, others yellow or blue-green. The colour depends on the mineral composition of each grain of dust as it burns up."
 msgstr "Alcune appaiono bianche, altre gialle o verde-azzurre. Il colore dipende dalla composizione minerale di ogni granello di polvere mentre brucia."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:41
+#: src/features/settings/ui/sections/integrations-settings.tsx:42
 msgid "Some calendar events couldn't be loaded. Please try again in a moment."
 msgstr "Non è stato possibile caricare alcuni eventi. Riprova tra poco."
 
@@ -2090,7 +2097,7 @@ msgstr "Di solito sono una pioggia gentile che premia chi osserva il cielo con p
 msgid "They peak in early May and are especially well seen from the southern hemisphere, though northern skies still catch their share of streaks."
 msgstr "Raggiungono il picco all’inizio di maggio e si osservano particolarmente bene dall’emisfero sud, anche se anche i cieli del nord ne vedono la loro parte."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:135
+#: src/features/settings/ui/sections/integrations-settings.tsx:136
 msgid "This account's sign-in expired. Please reconnect it."
 msgstr "L’accesso di questo account è scaduto. Ricollegalo."
 
@@ -2316,7 +2323,7 @@ msgstr "Vivaci"
 msgid "Waiting for map data"
 msgstr "In attesa dei dati della mappa"
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:36
+#: src/features/settings/ui/sections/integrations-settings.tsx:37
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "Non è stato possibile collegare il tuo account del calendario. Riprova."
 
@@ -2336,7 +2343,7 @@ msgstr "Non siamo riusciti a ricollegare il tuo calendario."
 msgid "We’ve moved Google sign-in to Chrome, which is more secure. Reconnect once to bring your events back."
 msgstr "Abbiamo spostato l’accesso a Google su Chrome, che è più sicuro. Ricollegati una volta per ritrovare i tuoi eventi."
 
-#: src/features/settings/ui/settings.tsx:43
+#: src/features/settings/ui/settings.tsx:44
 msgid "Weather"
 msgstr "Meteo"
 
@@ -2419,7 +2426,7 @@ msgstr "Solstizio d'inverno"
 msgid "Within minutes of stepping outside, everyone looks the same — drenched head to toe in colour, impossible to tell apart."
 msgstr "In pochi minuti dall’uscire fuori, tutti hanno lo stesso aspetto — inzuppati di colore dalla testa ai piedi, impossibile distinguerli."
 
-#: src/features/settings/ui/sections/integrations-settings.tsx:60
+#: src/features/settings/ui/sections/integrations-settings.tsx:61
 msgid "Work"
 msgstr "Lavoro"
 
@@ -2447,7 +2454,7 @@ msgstr "La tua posizione è salvata solo sul tuo dispositivo."
 msgid "Your message"
 msgstr "Il tuo messaggio"
 
-#: src/pages/demo.tsx:527
+#: src/pages/demo.tsx:532
 msgid "Your new tab has a new look. Change it in settings"
 msgstr "La tua nuova scheda ha un nuovo look. Cambialo nelle Impostazioni"
 

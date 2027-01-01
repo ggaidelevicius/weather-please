@@ -71,8 +71,9 @@ minimumReleaseAgeExclude:
   - '@isaacs/nonrecursive-glob-match@1.1.11'
   - '@tabler/icons-react@3.62.0 || 3.64.0'
   - '@tabler/icons@3.62.0 || 3.64.0'
+# `pnpm skills:update` copies these packages' skills instead.
 permissions:
   '@prisma/orm-postgres':
-    skills: true
+    skills: false
   prisma:
-    skills: true
+    skills: false
