@@ -169,8 +169,8 @@ export const useCalendarConnection = (): CalendarConnection => {
 	}, [])
 
 	// Long-lived tabs would otherwise keep showing the events fetched at
-	// mount. Stale data is refreshed once it ages past the refresh interval,
-	// checked periodically and whenever the tab becomes visible again.
+	// mount. People often come back right after changing their calendar, so
+	// returning to the tab or window accepts only very recent events.
 	useEffect(() => {
 		const connectionState = {
 			accountsRef,
@@ -182,32 +182,36 @@ export const useCalendarConnection = (): CalendarConnection => {
 			setIsConnecting,
 			storedAccountsRef,
 		}
-		const refreshEventsIfStale = () => {
+		const refreshEventsOlderThan = (maxAgeMs: number) => {
 			const isStale =
-				getCurrentTimestamp() - lastEventsFetchAtRef.current >
-				EVENTS_REFRESH_INTERVAL_MS
+				getCurrentTimestamp() - lastEventsFetchAtRef.current > maxAgeMs
 			if (
 				document.visibilityState === 'visible' &&
 				isStale &&
 				accountsRef.current.length > 0
 			) {
-				void loadEvents(connectionState)
+				void loadEvents(connectionState, { maxAgeMs })
 			}
 		}
+		const handleReturn = () =>
+			refreshEventsOlderThan(EVENTS_MAX_AGE_ON_RETURN_MS)
 
 		const staleCheckInterval = setInterval(
-			refreshEventsIfStale,
+			() => refreshEventsOlderThan(EVENTS_REFRESH_INTERVAL_MS),
 			EVENTS_STALE_CHECK_INTERVAL_MS,
 		)
-		document.addEventListener('visibilitychange', refreshEventsIfStale)
-		document.addEventListener('resume', refreshEventsIfStale)
-		window.addEventListener('pageshow', refreshEventsIfStale)
+		document.addEventListener('visibilitychange', handleReturn)
+		document.addEventListener('resume', handleReturn)
+		window.addEventListener('pageshow', handleReturn)
+		// Coming back from a calendar app beside the browser changes only focus.
+		window.addEventListener('focus', handleReturn)
 
 		return () => {
 			clearInterval(staleCheckInterval)
-			document.removeEventListener('visibilitychange', refreshEventsIfStale)
-			document.removeEventListener('resume', refreshEventsIfStale)
-			window.removeEventListener('pageshow', refreshEventsIfStale)
+			document.removeEventListener('visibilitychange', handleReturn)
+			document.removeEventListener('resume', handleReturn)
+			window.removeEventListener('pageshow', handleReturn)
+			window.removeEventListener('focus', handleReturn)
 		}
 	}, [])
 
@@ -367,7 +371,10 @@ export const useCalendarConnection = (): CalendarConnection => {
 }
 
 const TOKEN_EXPIRY_SKEW_MS = 60_000
-const EVENTS_REFRESH_INTERVAL_MS = 10 * 60_000
+// Applies to opening a tab too, where it lets several opened in a row share one
+// request.
+const EVENTS_MAX_AGE_ON_RETURN_MS = 30_000
+const EVENTS_REFRESH_INTERVAL_MS = 5 * 60_000
 const EVENTS_STALE_CHECK_INTERVAL_MS = 60_000
 
 type AccountLoadResult = {
@@ -526,8 +533,9 @@ const hasLegacyGoogleTokens = (account: StoredCalendarAccount) =>
 const loadEvents = async (
 	connectionState: ConnectionState,
 	{
+		maxAgeMs = EVENTS_MAX_AGE_ON_RETURN_MS,
 		shouldForceRefresh = false,
-	}: Readonly<{ shouldForceRefresh?: boolean }> = {},
+	}: Readonly<{ maxAgeMs?: number; shouldForceRefresh?: boolean }> = {},
 ) => {
 	const requests = connectionState.requestsRef.current
 	if (!requests.isMounted) return
@@ -581,6 +589,7 @@ const loadEvents = async (
 			loadAccountEvents({
 				account,
 				connectionState,
+				maxAgeMs,
 				shouldForceRefresh,
 				signal: controller.signal,
 				timeZone,
@@ -649,19 +658,21 @@ const loadEvents = async (
 		connectionState.lastEventsFetchAtRef.current = 0
 	}
 	if (shouldReloadAccounts) {
-		void loadEvents(connectionState)
+		void loadEvents(connectionState, { maxAgeMs })
 	}
 }
 
 const loadAccountEvents = async ({
 	account,
 	connectionState,
+	maxAgeMs,
 	shouldForceRefresh,
 	signal,
 	timeZone,
 }: Readonly<{
 	account: StoredCalendarAccount
 	connectionState: ConnectionState
+	maxAgeMs: number
 	shouldForceRefresh: boolean
 	signal: AbortSignal
 	timeZone: string
@@ -752,7 +763,7 @@ const loadAccountEvents = async ({
 			},
 			key: getAccountEventsKey({ account, timeZone }),
 			lockKey: `calendar-account:${account.provider}:${account.accountId}`,
-			maxAgeMs: EVENTS_REFRESH_INTERVAL_MS,
+			maxAgeMs,
 			schema: sharedAccountEventsSchema,
 			signal,
 			validate: (result) => {

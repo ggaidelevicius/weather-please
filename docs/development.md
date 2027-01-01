@@ -87,9 +87,12 @@ its validated cache entry. Weather keys include the location and relevant
 settings. Calendar requests use account-specific locks and share event details
 through BroadcastChannel. New tabs can request a snapshot from an open tab.
 Without one, a tab shows the events saved in localStorage, which never count as
-fresh, until its own request finishes. Dashboard startup removes saved events
-that do not belong to a connected account. Account credentials and preferences
-use a separate short lock when updating the stored account list.
+fresh, until its own request finishes. Opening a tab, or returning to one or to
+its window, accepts calendar events up to 30 seconds old. A tab that stays
+visible refreshes them after five minutes, and hidden tabs never do. Dashboard
+startup removes saved events that do not belong to a connected account. Account
+credentials and preferences use a separate short lock when updating the stored
+account list.
 
 Switching tabs lets the current owner finish its in-flight requests and share
 the result. Waiting tabs recheck the cache and visibility after acquiring a

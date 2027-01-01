@@ -756,6 +756,84 @@ describe('shared calendar fetching', () => {
 		expect(fetchEvents).toHaveBeenCalledTimes(2)
 	})
 
+	describe('refresh timing', () => {
+		const start = Temporal.Instant.from(
+			'2026-06-19T09:30:00Z',
+		).epochMilliseconds
+
+		beforeEach(() => {
+			vi.useFakeTimers()
+			vi.setSystemTime(start)
+			seedAccount()
+		})
+
+		afterEach(() => {
+			vi.useRealTimers()
+		})
+
+		const advance = (milliseconds: number) =>
+			act(() => vi.advanceTimersByTimeAsync(milliseconds))
+
+		it.each([
+			[
+				'the window regains focus',
+				() => window.dispatchEvent(new Event('focus')),
+			],
+			[
+				'the tab becomes visible',
+				() => document.dispatchEvent(new Event('visibilitychange')),
+			],
+		])(
+			'fetches again when %s after 30 seconds',
+			async (_name, handleReturn) => {
+				fetchEvents.mockResolvedValue([event('initial')])
+				const { result } = renderHook(() => useCalendarConnection())
+				await advance(1_000)
+				expect(fetchEvents).toHaveBeenCalledTimes(1)
+
+				await advance(20_000)
+				act(() => void handleReturn())
+				await advance(1_000)
+				expect(fetchEvents).toHaveBeenCalledTimes(1)
+
+				await advance(15_000)
+				fetchEvents.mockResolvedValue([event('added')])
+				act(() => void handleReturn())
+				expect(result.current.events[0]?.id).toBe('initial')
+				await advance(1_000)
+				expect(fetchEvents).toHaveBeenCalledTimes(2)
+				expect(result.current.events[0]?.id).toBe('added')
+			},
+		)
+
+		it('reuses events from another tab only while they are very recent', async () => {
+			fetchEvents.mockResolvedValue([event('shared')])
+			renderHook(() => useCalendarConnection())
+			await advance(20_000)
+			renderHook(() => useCalendarConnection())
+			await advance(1_000)
+			expect(fetchEvents).toHaveBeenCalledTimes(1)
+
+			await advance(15_000)
+			renderHook(() => useCalendarConnection())
+			await advance(1_000)
+			expect(fetchEvents).toHaveBeenCalledTimes(2)
+		})
+
+		it('refreshes a visible tab after five minutes and a hidden one never', async () => {
+			fetchEvents.mockResolvedValue([event('initial')])
+			renderHook(() => useCalendarConnection())
+			await advance(4.5 * 60_000)
+			expect(fetchEvents).toHaveBeenCalledTimes(1)
+			await advance(2 * 60_000)
+			expect(fetchEvents).toHaveBeenCalledTimes(2)
+
+			vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden')
+			await advance(30 * 60_000)
+			expect(fetchEvents).toHaveBeenCalledTimes(2)
+		})
+	})
+
 	it('keeps cached events and errors stable across duplicate shared notifications', async () => {
 		vi.spyOn(console, 'error').mockImplementation(() => {})
 		fetchEvents.mockResolvedValueOnce([event('cached')])
