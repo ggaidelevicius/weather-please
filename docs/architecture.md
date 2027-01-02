@@ -164,11 +164,12 @@ midnight UTC because shaders lose precision with larger numbers, and the scene
 fades out and in when the count starts over. From then on, time only passes
 while the tab shows. A tab that is opened again carries on from where it paused,
 because the browser shows its last picture before the page can draw, so catching
-up would look like a flash. Scenes move with this `time`. They use `age`, how
-long the tab has shown the scene, only for how they open, such as Christmas
-lights coming on. Earth Day runs on `age` alone, because it starts turned
-towards home, and a scene inside a container starts at zero. The random New Year
-fireworks also differ between tabs.
+up would look like a flash. Scenes move with this `time`, which can already be
+most of a day when a tab opens, so their motion has to loop or stay within
+bounds. They use `age`, how long the tab has shown the scene, only for how they
+open, such as Christmas lights coming on. Earth Day runs on `age` alone, because
+it starts turned towards home, and a scene inside a container starts at zero.
+The random New Year fireworks also differ between tabs.
 
 The four seasons share one scene, as do the meteor showers. Each shower has its
 own sky: its constellation in the stars' real colours, the Milky Way where it

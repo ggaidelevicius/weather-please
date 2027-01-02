@@ -9,6 +9,7 @@ import {
 } from '../scene-kit/drawing'
 import { createShaderCanvas } from '../scene-kit/shader'
 import { CITIES } from './earth-day-cities'
+import { createEarthStars } from './earth-day-stars'
 
 type View = {
 	/** The longitude the globe turns towards, in degrees. */
@@ -31,7 +32,7 @@ const LONGITUDE_LEAD = 14
 const DEGREES_PER_SECOND = 0.35
 const SUNRISE_SECONDS = 40
 
-// The globe, its clouds, city lights, thin blue line of air, and a few stars.
+// The globe, its clouds, city lights, and thin blue line of air.
 // `v` holds the radius, the top of the globe, the tilt, and pixels per unit.
 // `cover` blends the globe into the sky over a pixel or so. Without it, the edge
 // of the globe is jagged.
@@ -52,7 +53,6 @@ if(cover<1.){float a=max(0.,q-1.)*R/px;
 col+=vec3(.20,.46,.95)*(exp(-a/7.)*.95+exp(-a/26.)*.3)*day;
 col+=vec3(1.,.46,.2)*exp(-a/3.4)*dawn*1.0;col+=vec3(.9,.36,.3)*exp(-a/16.)*dawn*.2;
 col+=vec3(.10,.24,.20)*(exp(-pow((a-9.)/4.,2.))*.5+exp(-a/9.)*.35)*(1.-day);
-vec2 g=floor(p/(px*3.));float s=h(vec3(g,3.));if(s>.9972)col+=vec3(.75,.8,.95)*fract(s*913.)*exp(-dot(fract(p/(px*3.))-.5,fract(p/(px*3.))-.5)*14.)*smoothstep(10.,60.,a)*(1.-smoothstep(.0,.55,day)*.6);
 sky=col;}
 if(cover>0.){if(q>1.)d=e*.9999;float z=sqrt(max(0.,1.-dot(d,d)));vec3 N=vec3(d.x,-d.y,z);
 vec2 at=spot(d);float lat=at.x,lon=at.y;
@@ -91,6 +91,8 @@ export function* createEarthDayScene({
 
 	const surfaceMap = yield* createSurfaceMap(landMap)
 	yield
+	const stars = createEarthStars({ radius, stage, top })
+	yield
 
 	const globe = createShaderCanvas({ fragmentSource: EARTH_SHADER })
 	globe?.setTexture(surfaceMap)
@@ -115,8 +117,15 @@ export function* createEarthDayScene({
 				},
 				width: pixelWidth,
 			})
-			if (image) context.drawImage(image, 0, 0, width, height)
-			else context.clearRect(0, 0, width, height)
+			if (!image) {
+				context.clearRect(0, 0, width, height)
+				return
+			}
+			context.drawImage(image, 0, 0, width, height)
+			if (!stars) return
+			context.globalCompositeOperation = 'lighter'
+			context.drawImage(stars, 0, 0, width, height)
+			context.globalCompositeOperation = 'source-over'
 		},
 	}
 }

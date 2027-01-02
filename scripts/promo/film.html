@@ -127,7 +127,7 @@
 		<div id="names"></div>
 		<div id="days"></div>
 		<script type="module">
-			import { ART_WEEK, CUE, FLIGHT, LENGTH } from './cues.js'
+			import { ART_WEEK, CUE, FLIGHT, LAYOUTS, LENGTH } from './cues.js'
 			import { swoop } from './ease.js'
 			import { createWall } from './wall.js'
 
@@ -181,7 +181,6 @@
 					mix(0, 0.23, k),
 				]
 			}
-			const LAYOUTS = ['tiles', 'dock', 'clock', 'caption', 'soft-edge']
 			// Every full picture: when it shows, how it fades in, and its camera.
 			const LAYERS = [
 				{
@@ -211,7 +210,7 @@
 					name: 'bay',
 					to: CUE.layouts[0] + 0.25,
 				},
-				...LAYOUTS.map((name, i) => ({
+				...LAYOUTS.map(([name], i) => ({
 					cam: (t) => [
 						mix(1.015, 1, out((t - CUE.layouts[0] + 0.1) / 3)),
 						0.5,
@@ -467,9 +466,9 @@
 			const days = get('days')
 			days.innerHTML = DAYS.map((name) => `<span>${name}</span>`).join('')
 			const names = get('names')
-			names.innerHTML = ['Tiles', 'Dock', 'Clock', 'Caption', 'Soft edge']
-				.map((name) => `<span>${name}</span>`)
-				.join('')
+			names.innerHTML = LAYOUTS.map(([, name]) => `<span>${name}</span>`).join(
+				'',
+			)
 
 			window.seek = async (t) => {
 				const live = LAYERS.filter((layer) => t >= layer.from && t < layer.to)

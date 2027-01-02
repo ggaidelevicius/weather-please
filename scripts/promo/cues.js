@@ -99,13 +99,22 @@ export const FLIGHT = [
 	['fireworks', 'New Year’s.'],
 ]
 
+// In alphabetical order, as on the website.
+export const LAYOUTS = [
+	['caption', 'Caption'],
+	['clock', 'Clock'],
+	['dock', 'Dock'],
+	['soft-edge', 'Soft edge'],
+	['tiles', 'Tiles'],
+]
+
 // A week of daily art, as the app draws it on those dates.
 export const ART_WEEK = [
 	['aperture', '2027-05-03'],
-	['ink-in-water', '2027-05-25'],
+	['ink-in-water', '2027-07-05'],
 	['aurora', '2027-05-06'],
-	['silk', '2027-05-05'],
-	['agate', '2027-05-04'],
-	['nebula', '2027-05-11'],
-	['cut-paper', '2027-05-08'],
+	['silk', '2027-04-09'],
+	['agate', '2027-08-03'],
+	['nebula', '2027-05-17'],
+	['cut-paper', '2027-04-11'],
 ]

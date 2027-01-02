@@ -4,10 +4,17 @@ import { existsSync, mkdirSync } from 'node:fs'
 // Run "film.mjs wall 22.1" first, for the wall of backgrounds, and
 // "images.mjs" for the video's thumbnail. Names after the
 // command redo only those pictures.
-import { launch, NO_TILE_GLOW, openApp, ROOT, sharp, WORK } from './app.mjs'
+import {
+	launch,
+	NO_TILE_GLOW,
+	openApp,
+	ROOT,
+	SCENE_ONLY,
+	sharp,
+	WORK,
+} from './app.mjs'
 const only = process.argv.slice(2)
 const FOLDER = `${ROOT}/src/features/landing/images`
-const SCENE_ONLY = 'main,main~*{visibility:hidden!important}'
 const NO_ICONS = String.raw`.group\/seasonal{display:none!important}`
 // The blur behind the events has a fixed width, so it would fill half of a window
 // this small. This gives it the share it takes up on a large screen.

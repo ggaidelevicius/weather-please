@@ -26,8 +26,10 @@ type LightPatch = {
 }
 
 const PLASTER_PATCHES = 26
-/** How fast the light creeps along the wall, in stage units per second. */
-const CREEP_SPEED = 0.05
+/** How far the light creeps to either side, in stage units. */
+const CREEP_REACH = 24
+/** Slow enough that the light never creeps faster than 0.05 units a second. */
+const CREEP_PACE = 0.0016
 
 /** Moonlight through a carved screen, falling across a dark wall. */
 export function* createEidAlAdhaScene({
@@ -52,7 +54,7 @@ export function* createEidAlAdhaScene({
 			paintPool({
 				context: pool.context,
 				patches,
-				shift: time * CREEP_SPEED * unit,
+				shift: getDrift(time * CREEP_PACE) * CREEP_REACH * unit,
 				stage,
 			})
 			context.globalCompositeOperation = 'lighter'

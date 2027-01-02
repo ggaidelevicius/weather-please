@@ -32,6 +32,10 @@ export const NO_TILE_GLOW = Object.fromEntries(
 		.match(/\w+TileGlow(?=')/g)
 		.map((key) => [key, false]),
 )
+// Leaves only the background. Views set their own visibility, so this also has to
+// reach inside them.
+export const SCENE_ONLY =
+	'main,main *,main~*,[role=alert]{visibility:hidden!important}'
 export const SPOOF = {
 	'128 Collins St, Melbourne': '14 Park Street',
 	'Coffee with Alex': 'Coffee with Alex',
@@ -101,6 +105,11 @@ export async function openApp({
 		({ config }) => {
 			localStorage.setItem('config', JSON.stringify(config))
 			localStorage.setItem('weather-please:layout-promo-dismissed', 'true')
+			// Otherwise a faint panel plays over the first few seconds.
+			localStorage.setItem(
+				'weather-please:last-panel-warm-up',
+				`${Temporal.Now.plainDateISO()} ${navigator.userAgent}`,
+			)
 		},
 		{
 			config: {

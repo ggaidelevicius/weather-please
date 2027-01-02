@@ -1,8 +1,8 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 
 // Films the app for the video: node scripts/promo/shots.mjs [shot ...]
-import { launch, NO_TILE_GLOW, openApp, WORK } from './app.mjs'
-import { ART_WEEK, CUE, FLIGHT, LENGTH, WALL } from './cues.js'
+import { launch, NO_TILE_GLOW, openApp, SCENE_ONLY, WORK } from './app.mjs'
+import { ART_WEEK, CUE, FLIGHT, LAYOUTS, LENGTH, WALL } from './cues.js'
 import { swoop } from './ease.js'
 const only = process.argv.slice(2)
 const RAIN = [
@@ -14,7 +14,6 @@ const RAIN = [
 ]
 // Event icons are too small to read in a video, so it leaves them out.
 const NO_ICONS = String.raw`.group\/seasonal{display:none!important}`
-const SCENE_ONLY = 'main,main~*,[role=alert]{visibility:hidden!important}'
 const click = (page, name) =>
 	page
 		.getByRole('button', { name })
@@ -42,8 +41,7 @@ const openAlert = (page, t) => {
 			{ fade: swoop((since - 0.05) / 0.8), open: swoop(since / 1.15) },
 		)
 }
-const LAYOUTS = ['tiles', 'dock', 'clock', 'caption', 'soft-edge']
-const layoutShots = LAYOUTS.map((id, i) => [
+const layoutShots = LAYOUTS.map(([id], i) => [
 	id,
 	{
 		from: CUE.layouts[0] - 0.4,

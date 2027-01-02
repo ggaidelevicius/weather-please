@@ -125,6 +125,6 @@ const createContext = () => {
 		setTransform: () => {},
 		stroke: () => {},
 		transform: () => {},
-		translate: () => {},
+		translate: vi.fn(),
 	}
 }

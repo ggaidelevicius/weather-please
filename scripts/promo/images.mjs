@@ -2,11 +2,24 @@ import { mkdirSync, readFileSync } from 'node:fs'
 
 // Makes the store images in every language: node scripts/promo/images.mjs
 // Run "film.mjs wall 22.1" first, for the wall of scenes.
-// "compose" as the first argument reuses the last captures.
-import { FONT, launch, openApp, ROOT, sharp, SPOOF, WORK } from './app.mjs'
+// "compose" as the first argument reuses the last captures. "all" and then names,
+// such as "images.mjs capture all 4-scenes,440w-280h", redo only those images.
+import {
+	FONT,
+	launch,
+	openApp,
+	ROOT,
+	SCENE_ONLY,
+	sharp,
+	SPOOF,
+	WORK,
+} from './app.mjs'
 import { COPY } from './copy.mjs'
-const langs = process.argv[3] ? process.argv[3].split(',') : Object.keys(COPY),
+const isEveryLanguage = !process.argv[3] || process.argv[3] === 'all',
+	langs = isEveryLanguage ? Object.keys(COPY) : process.argv[3].split(','),
+	only = process.argv[4]?.split(','),
 	step = process.argv[2]
+const isWanted = (name) => !only || only.includes(name)
 const b = await launch()
 const s0 = Date.now()
 const pool = async (n, q, f) => {
@@ -30,8 +43,21 @@ const pool = async (n, q, f) => {
 }
 mkdirSync(`${WORK}/store`, { recursive: true })
 if (step !== 'compose') {
-	const jobs = langs.flatMap((l) => ['eve', 'bay', 'autumn'].map((k) => [l, k]))
-	if (!process.argv[3]) jobs.push(['x', 'earth-day'])
+	const jobs = langs.flatMap((l) =>
+		[
+			['eve', '1-new-tab'],
+			['bay', '2-calendar'],
+			['autumn', '3-layouts'],
+		]
+			.filter(([, name]) => isWanted(name))
+			.map(([k]) => [l, k]),
+	)
+	if (isEveryLanguage) {
+		if (isWanted('440w-280h') || isWanted('1400w-560h'))
+			jobs.push(['x', 'earth-day'])
+		if (isWanted('thumbnail') && !isWanted('2-calendar'))
+			jobs.push(['en', 'bay'])
+	}
 	await pool(5, jobs, async ([l, k]) => {
 		const c = COPY[l]
 		const keys = [
@@ -84,7 +110,7 @@ if (step !== 'compose') {
 		})
 		if (!c)
 			await p.addStyleTag({
-				content: 'main,main~*{visibility:hidden!important}',
+				content: SCENE_ONLY,
 			})
 		await p.tick(16)
 		await p.shoot(`${WORK}/store/${l}-${k}.jpg`, { quality: 97 })
@@ -177,7 +203,9 @@ const sizes = {}
 await pool(
 	5,
 	langs.flatMap((l) =>
-		PAGES.map(([name, html], i) => [l, `${i + 1}-${name}`, html]),
+		PAGES.map(([name, html], i) => [l, `${i + 1}-${name}`, html]).filter(
+			([, name]) => isWanted(name),
+		),
 	),
 	async ([l, name, html]) => {
 		const d = `${ROOT}/assets/${COPY[l].dir ?? l}`
@@ -191,32 +219,35 @@ await pool(
 		)
 	},
 )
-if (!process.argv[3]) {
+if (isEveryLanguage) {
 	mkdirSync(`${ROOT}/assets/youtube`, { recursive: true })
 	const mark = (s) =>
 		`<div style="display:flex;align-items:center;gap:${s * 0.3}px;font-size:${s}px;font-weight:600;letter-spacing:-.045em;line-height:1"><div style="width:${s}px;height:${s}px">${LOGO}</div><div>Weather <span style="color:#f2675e">Please</span></div></div>`
-	const earth = I('x-earth-day')
-	await render(
-		440,
-		280,
-		'en',
-		`<img style="left:-20px;top:40px;width:480px;height:270px" src="${earth}"><div style="position:absolute;inset:0;background:linear-gradient(#0f1013 14%,transparent 40%)"></div><div style="position:absolute;inset:0 0 76px;display:grid;place-items:center">${mark(46)}</div>`,
-		`${ROOT}/assets/440w-280h.png`,
-	)
-	await render(
-		1400,
-		560,
-		'en',
-		`<img style="left:0;top:-140px;width:1400px;height:788px" src="${earth}"><div style="position:absolute;inset:0 0 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px">${mark(112)}<div style="font-size:32px;font-weight:500;letter-spacing:-.015em;opacity:.86">Your weather and your day, in every new tab.</div></div>`,
-		`${ROOT}/assets/1400w-560h.png`,
-	)
-	await render(
-		1280,
-		720,
-		'en',
-		`<img class="full" src="${I('en-bay')}"><div style="position:absolute;left:470px;top:130px">${mark(92)}<div style="margin-top:26px;font-size:42px;font-weight:600;letter-spacing:-.03em;opacity:.92">Your new tab, reimagined.</div></div>`,
-		`${ROOT}/assets/youtube/thumbnail.png`,
-	)
+	const earth = () => I('x-earth-day')
+	if (isWanted('440w-280h'))
+		await render(
+			440,
+			280,
+			'en',
+			`<img style="left:-20px;top:40px;width:480px;height:270px" src="${earth()}"><div style="position:absolute;inset:0;background:linear-gradient(#0f1013 14%,transparent 40%)"></div><div style="position:absolute;inset:0 0 76px;display:grid;place-items:center">${mark(46)}</div>`,
+			`${ROOT}/assets/440w-280h.png`,
+		)
+	if (isWanted('1400w-560h'))
+		await render(
+			1400,
+			560,
+			'en',
+			`<img style="left:0;top:-140px;width:1400px;height:788px" src="${earth()}"><div style="position:absolute;inset:0 0 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px">${mark(112)}<div style="font-size:32px;font-weight:500;letter-spacing:-.015em;opacity:.86">Your weather and your day, in every new tab.</div></div>`,
+			`${ROOT}/assets/1400w-560h.png`,
+		)
+	if (isWanted('thumbnail'))
+		await render(
+			1280,
+			720,
+			'en',
+			`<img class="full" src="${I('en-bay')}"><div style="position:absolute;left:470px;top:130px">${mark(92)}<div style="margin-top:26px;font-size:42px;font-weight:600;letter-spacing:-.03em;opacity:.92">Your new tab, reimagined.</div></div>`,
+			`${ROOT}/assets/youtube/thumbnail.png`,
+		)
 }
 console.log(JSON.stringify(sizes))
 console.log(((Date.now() - s0) / 1000).toFixed(0) + 's')

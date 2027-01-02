@@ -232,7 +232,8 @@ node scripts/promo/previews.mjs                # Daily art for settings
 Run them in that order. `previews.mjs` stands alone: run it after changing a
 daily art style or its colours. `shots.mjs` also takes the names of the shots to
 film again, and `film.mjs still 3 12.5` makes a contact sheet of those moments.
-The song is not in the repository. `music.mjs` also needs Xcode's Swift and the
+`images.mjs capture all 4-scenes,440w-280h` redoes only those store images. The
+song is not in the repository. `music.mjs` also needs Xcode's Swift and the
 Klevgrand Revolv plugin, which makes the reversed reverb that opens the video.
 
 The store description for each language is `description.txt`, beside its images
