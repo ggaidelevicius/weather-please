@@ -135,6 +135,18 @@ their panels blurring the seasonal background. Detail views stack above that
 overlay, so its glass never covers them. Event badges load after the forecast,
 so they are positioned without taking part in layout.
 
+A layout appears as soon as its settings have loaded, or on a new install, once
+the setup panel has finished leaving. The clock and dock are there sooner: their
+`Glass` takes over the panel's through `originRef`, and reshapes from it while
+the panel's words clear. `createPendingDays` gives it days without weather, and
+`Awaited` shows dashes the size of typical values until the real ones fade in.
+The days keep their elements, so the layout never restarts its entrance. Saved
+events also show without waiting for the weather. `isLoadingFirstEvents` is true
+only while a signed-in account has no saved events and its first request is
+running. The dashboard then shows two empty events in the calendar's place, as
+long as calendar events are turned on. An account with no events has an empty
+list saved, so later tabs leave that space alone.
+
 Everything in a corner sits 24 px from the edges in every layout: alerts, the
 location, the settings button, notices, and the calendar. On phones, the dock
 and clock may come closer to the sides so that their days fit.
@@ -142,9 +154,9 @@ and clock may come closer to the sides so that their days fit.
 Calendar events are listed directly on the background, over a margin whose blur
 builds up through stacked, separately masked layers. Soft edge lists them in its
 own column. The other layouts show `UpcomingEvents` on the right, or across the
-top on narrow screens, and only while there are events left. The forecast stays
-centred until it would reach them. The view navigation puts a rounded patch of
-the same blur behind its dots while they show.
+top on narrow screens, and only while there are events left or still loading.
+The forecast stays centred until it would reach them. The view navigation puts a
+rounded patch of the same blur behind its dots while they show.
 
 Seasonal definitions contain dates, descriptions, and tile accents. They import
 animation implementations dynamically only when an event runs. Date selection

@@ -4,10 +4,10 @@ import { motion } from 'framer-motion'
 import type { ForecastLayoutProps } from './forecast-layout-types'
 
 import { Glass } from '../../../../shared/ui/glass'
-import { WeatherGlyph } from '../weather-glyph'
 import {
 	BESIDE_EVENTS_CLASS_NAME,
 	ForecastDayBadge,
+	ForecastGlyph,
 	ForecastTemperatures,
 	SwappingForecastDayName,
 } from './forecast-day-parts'
@@ -16,7 +16,9 @@ export const DockForecast = ({
 	days,
 	events,
 	fade,
+	glassOriginRef,
 	identifier,
+	isLoadingEvents,
 	locale,
 	seasonalDaySettings,
 	temperatureUnit,
@@ -24,7 +26,7 @@ export const DockForecast = ({
 	<div
 		className={clsx(
 			'absolute inset-x-0 bottom-0 px-4 pb-6 sm:px-6',
-			events.length > 0
+			events.length > 0 || isLoadingEvents
 				? [
 						BESIDE_EVENTS_CLASS_NAME,
 						days.length <= 6 ? 'max-2xl:pb-18' : 'pb-18',
@@ -32,7 +34,11 @@ export const DockForecast = ({
 				: ['flex justify-center', getCornerClearance(days.length)],
 		)}
 	>
-		<Glass className="pointer-events-auto relative rounded-[18px]" fade={fade}>
+		<Glass
+			className="pointer-events-auto relative rounded-[18px]"
+			fade={fade}
+			originRef={glassOriginRef}
+		>
 			<motion.ul
 				{...fade}
 				className={clsx(
@@ -52,7 +58,7 @@ export const DockForecast = ({
 						)}
 						key={day.day}
 					>
-						<WeatherGlyph className="size-7.5" code={day.description} />
+						<ForecastGlyph className="size-7.5" day={day} />
 						<div className="min-w-14">
 							<p className="font-medium whitespace-nowrap">
 								<SwappingForecastDayName

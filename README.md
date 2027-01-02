@@ -29,7 +29,8 @@ See [development](docs/development.md#setup).
 | `pnpm test:browser`         | Playwright tests against the website and the extension   |
 | `pnpm exec oxlint .`        | Lint (read-only; `pnpm lint` applies fixes)              |
 | `pnpm exec oxfmt . --check` | Format check (read-only; `pnpm format` writes)           |
-| `pnpm skills:update`        | Updates the agent skills (`pnpm dev` does this first)    |
+| `pnpm deps:update`          | Updates the packages, then the agent skills              |
+| `pnpm skills:update`        | Updates only the agent skills                            |
 | `pnpm build:extension`      | Unpacked extension in `extension/` (alias: `pnpm build`) |
 | `pnpm build:firefox`        | Extension build plus the Firefox and source ZIPs         |
 | `pnpm build:web`            | Website build for Vercel; needs `DATABASE_URL`           |

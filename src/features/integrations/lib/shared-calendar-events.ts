@@ -104,6 +104,7 @@ export const createCalendarEventsStore = ({
 			events: mergeCalendarEvents(
 				resources.map((resource) => resource?.value.events ?? []),
 			),
+			isComplete: resources.every((resource) => resource !== null),
 		}
 		return previousSnapshot
 	}
@@ -145,7 +146,11 @@ export const createCalendarEventsStore = ({
 	}
 }
 
-const EMPTY_SNAPSHOT: { events: SharedAccountEvents['events'] } = { events: [] }
+const EMPTY_SNAPSHOT: {
+	events: SharedAccountEvents['events']
+	/** Whether events have been saved for every account, even if it has none. */
+	isComplete: boolean
+} = { events: [], isComplete: true }
 
 // Token rotation keeps the same login's visible events while they refresh.
 // Reconnection and expired sessions must discard the previous login's data.

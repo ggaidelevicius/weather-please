@@ -8,7 +8,7 @@ import type { CalendarEvent } from '../model/calendar-event'
 import { BlurredMargin } from '../../../shared/ui/blurred-margin'
 import { ContainedScroller } from '../../../shared/ui/contained-scroller'
 import { LAYOUT_FADE } from '../../../shared/ui/layout-fade'
-import { EventAgenda } from './event-agenda'
+import { CalendarAgenda } from './calendar-agenda'
 
 // Runs down the right on wide screens and across the top on narrow ones. The
 // wrapper must not create a stacking context: the margin goes behind the
@@ -16,6 +16,7 @@ import { EventAgenda } from './event-agenda'
 export const UpcomingEvents = ({
 	accounts,
 	events,
+	isLoading,
 	isVisible,
 	locale,
 	notice,
@@ -23,6 +24,7 @@ export const UpcomingEvents = ({
 }: Readonly<{
 	accounts: CalendarAccountSummary[]
 	events: CalendarEvent[]
+	isLoading?: boolean
 	isVisible: boolean
 	locale: string
 	notice?: ReactNode
@@ -47,9 +49,10 @@ export const UpcomingEvents = ({
 					<div className="pointer-events-auto lg:-ml-10">{notice}</div>
 				) : null}
 				<ContainedScroller>
-					<EventAgenda
+					<CalendarAgenda
 						accounts={accounts}
 						events={events}
+						isLoading={isLoading}
 						locale={locale}
 						now={now}
 					/>

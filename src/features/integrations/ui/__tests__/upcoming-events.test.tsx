@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import type { CalendarEvent } from '../../model/calendar-event'
@@ -257,6 +257,18 @@ it('cannot be reached while another weather view is showing', () => {
 	render(<UpcomingEvents {...createProps()} isVisible={false} />)
 
 	expect(screen.getByText('Calendar event').closest('[inert]')).not.toBeNull()
+})
+
+it('replaces the placeholder with events once they have loaded', async () => {
+	const props = createProps()
+	const { rerender } = render(
+		<UpcomingEvents {...props} events={[]} isLoading />,
+	)
+	expect(screen.getByTestId('pending-events')).toHaveTextContent('today')
+
+	rerender(<UpcomingEvents {...props} />)
+	expect(screen.getByText('Calendar event')).toBeInTheDocument()
+	await waitFor(() => expect(screen.queryByTestId('pending-events')).toBeNull())
 })
 
 const createProps = () => ({

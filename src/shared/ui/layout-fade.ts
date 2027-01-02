@@ -1,9 +1,13 @@
 export type Fade = Readonly<{
-	animate: { opacity: number }
+	animate: {
+		filter?: string
+		opacity: number
+		transitionEnd?: { filter: string }
+	}
 	'data-recedes'?: string
-	exit?: { opacity: number; transition: { duration: number } }
-	initial: { opacity: number }
-	transition: { duration: number; ease?: 'easeOut' }
+	exit?: { opacity: number; transition: { delay?: number; duration: number } }
+	initial: { filter?: string; opacity: number }
+	transition: { delay?: number; duration: number; ease?: 'easeOut' }
 }>
 
 // The forecast, the calendar, and the shading behind them fade in together, so

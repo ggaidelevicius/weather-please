@@ -30,9 +30,13 @@ export const pauseGlassLook = (durationMs: number): void => {
 	pausedUntil = Math.max(pausedUntil, performance.now() + durationMs)
 }
 
-/** Keeps glass and its small text in step with the moving background behind it. */
+/**
+ * Keeps glass and its small text in step with the moving background behind it.
+ * Glass that already has a look eases into its first measured one.
+ */
 export const useGlassLook = (
 	ref: RefObject<HTMLElement | null>,
+	{ hasLook = false }: Readonly<{ hasLook?: boolean }> = {},
 ): Readonly<Record<keyof GlassLook, MotionValue<number>>> => {
 	const textOpacity = useMotionValue(FALLBACK_LOOK.textOpacity)
 	const tint = useMotionValue(FALLBACK_LOOK.tint)
@@ -50,12 +54,15 @@ export const useGlassLook = (
 			if (goal && performance.now() < pausedUntil) return
 			const nextGoal = measureLook({ context, element })
 			if (!nextGoal) return
-			if (!goal) {
+			const look =
+				goal ??
+				(hasLook ? { textOpacity: textOpacity.get(), tint: tint.get() } : null)
+			if (!look) {
 				textOpacity.jump(nextGoal.textOpacity)
 				tint.jump(nextGoal.tint)
 			} else {
 				const change =
-					nextGoal.tint - goal.tint + nextGoal.textOpacity - goal.textOpacity
+					nextGoal.tint - look.tint + nextGoal.textOpacity - look.textOpacity
 				if (Math.abs(change) < SMALLEST_CHANGE) return
 				const transition = change > 0 ? STRENGTHEN : RELAX
 				void animate(textOpacity, nextGoal.textOpacity, transition)
@@ -78,7 +85,7 @@ export const useGlassLook = (
 			textOpacity.stop()
 			tint.stop()
 		}
-	}, [ref, textOpacity, tint])
+	}, [hasLook, ref, textOpacity, tint])
 
 	return { textOpacity, tint }
 }

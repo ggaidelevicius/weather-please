@@ -1,5 +1,5 @@
 import { clsx } from 'clsx'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 
 import type { ForecastLayoutProps } from './forecast-layout-types'
 
@@ -7,10 +7,10 @@ import { useCurrentMinute } from '../../../../shared/hooks/use-current-minute'
 import { getDateTime } from '../../../../shared/lib/time'
 import { BlurredMargin } from '../../../../shared/ui/blurred-margin'
 import { ContainedScroller } from '../../../../shared/ui/contained-scroller'
-import { EventAgenda } from '../../../integrations/ui/event-agenda'
-import { WeatherGlyph } from '../weather-glyph'
+import { CalendarAgenda } from '../../../integrations/ui/calendar-agenda'
 import {
 	ForecastDayBadge,
+	ForecastGlyph,
 	ForecastTemperatures,
 	SwappingForecastDayName,
 } from './forecast-day-parts'
@@ -21,6 +21,7 @@ export const SoftEdgeForecast = ({
 	events,
 	fade,
 	identifier,
+	isLoadingEvents,
 	locale,
 	location,
 	seasonalDaySettings,
@@ -55,16 +56,22 @@ export const SoftEdgeForecast = ({
 						{today.toLocaleString(locale, { day: 'numeric', month: 'long' })}
 					</p>
 				</header>
-				{events.length > 0 ? (
-					<ContainedScroller className="order-2 max-lg:overflow-visible lg:order-1 lg:flex-1">
-						<EventAgenda
-							accounts={accounts}
-							events={events}
-							locale={locale}
-							now={now}
-						/>
-					</ContainedScroller>
-				) : null}
+				<AnimatePresence initial={false}>
+					{events.length > 0 || isLoadingEvents ? (
+						<ContainedScroller
+							className="order-2 max-lg:overflow-visible lg:order-1 lg:flex-1"
+							key="events"
+						>
+							<CalendarAgenda
+								accounts={accounts}
+								events={events}
+								isLoading={isLoadingEvents}
+								locale={locale}
+								now={now}
+							/>
+						</ContainedScroller>
+					) : null}
+				</AnimatePresence>
 				{/* The shared columns line the event icons up after the longest name. */}
 				<ul className="order-1 grid shrink-0 grid-cols-[max-content_1fr_1.75rem_4.25rem] lg:order-2 lg:mt-auto">
 					{days.map((day) => (
@@ -127,7 +134,7 @@ const DayWeather = ({
 				settings={seasonalDaySettings}
 			/>
 		</div>
-		<WeatherGlyph className="size-7" code={day.description} />
+		<ForecastGlyph className="size-7" day={day} />
 		<ForecastTemperatures
 			className="justify-end gap-2"
 			day={day}

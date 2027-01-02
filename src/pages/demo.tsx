@@ -1,8 +1,8 @@
 import { Trans } from '@lingui/react/macro'
 import { IconAlertTriangle } from '@tabler/icons-react'
 import { clsx } from 'clsx'
-import { AnimatePresence, motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
 
 import { useViewNavigation } from '../features/dashboard/hooks/use-view-navigation'
 import {
@@ -49,11 +49,14 @@ import { ReviewPrompt } from '../features/settings/ui/review-prompt'
 import { Settings } from '../features/settings/ui/settings'
 import { usePeriodicLocationRefresh } from '../features/weather/hooks/use-periodic-location-refresh'
 import { useWeather } from '../features/weather/hooks/use-weather'
-import { hasCachedWeather } from '../features/weather/model/cache'
+import { createPendingDays } from '../features/weather/model/forecast-day'
 import { getTemperatureAccentColor } from '../features/weather/model/temperature-colour'
 import { CaptionShadow } from '../features/weather/ui/layouts/caption-forecast'
 import { BESIDE_EVENTS_CLASS_NAME } from '../features/weather/ui/layouts/forecast-day-parts'
-import { ForecastLayoutView } from '../features/weather/ui/layouts/forecast-layout-view'
+import {
+	ForecastLayoutView,
+	isGlassLayout,
+} from '../features/weather/ui/layouts/forecast-layout-view'
 import { SoftEdgeMargin } from '../features/weather/ui/layouts/soft-edge-forecast'
 import {
 	Next24HoursDetailView,
@@ -68,10 +71,7 @@ import { Alert } from '../shared/ui/alert'
 import { AlertVariant } from '../shared/ui/alert-variant'
 import { Button } from '../shared/ui/button'
 import { LAYOUT_FADE, VIEW_TRANSITION } from '../shared/ui/layout-fade'
-import { RingLoader } from '../shared/ui/loader'
 import { PromoPill } from '../shared/ui/promo-pill'
-
-const TILE_STAGGER_DELAY_BASELINE = 0.75
 
 const WeatherDashboard = () => {
 	// Marks the document so the global stylesheet disables page scrolling,
@@ -120,6 +120,18 @@ const WeatherDashboard = () => {
 		config.useAirQualityUvOverride,
 	)
 	const isOnboarded = Boolean(config.lat && config.lon)
+	// Stays true while the panel leaves, so nothing ever appears beneath it.
+	const [isOnboardingOpen, setIsOnboardingOpen] = useState(false)
+	if (isHydrated && !isOnboarded && !isOnboardingOpen) setIsOnboardingOpen(true)
+	const canShowDashboard = isHydrated && isOnboarded && !isOnboardingOpen
+	const setupGlassRef = useRef<HTMLDivElement>(null)
+	const shouldReduceMotion = useReducedMotion()
+	// A glass layout is there sooner, to take over the panel's glass.
+	const isTakingOverSetup =
+		isOnboardingOpen &&
+		isOnboarded &&
+		!shouldReduceMotion &&
+		isGlassLayout(config.dashboardLayout)
 	const hemisphere = resolveHemisphere({
 		hemisphereOverride: config.hemisphereOverride,
 		latitude: config.lat,
@@ -185,12 +197,9 @@ const WeatherDashboard = () => {
 		},
 	})
 
-	const hasCachedData = hasCachedWeather()
-
 	const dismissLayoutPromo = () => setHasDismissedLayoutPromo(true)
 
-	const shouldShowLayoutPromoPill =
-		isHydrated && isOnboarded && !hasDismissedLayoutPromo
+	const shouldShowLayoutPromoPill = canShowDashboard && !hasDismissedLayoutPromo
 
 	// Remembers that a new install skips the alert once its settings are saved.
 	useEffect(() => {
@@ -204,9 +213,7 @@ const WeatherDashboard = () => {
 	}
 
 	const shouldShowGoogleReconnectNotice =
-		isHydrated &&
-		isOnboarded &&
-		calendarConnection.shouldShowGoogleReconnectNotice
+		canShowDashboard && calendarConnection.shouldShowGoogleReconnectNotice
 
 	const googleReconnectNotice = shouldShowGoogleReconnectNotice ? (
 		<GoogleReconnectNotice calendarConnection={calendarConnection} />
@@ -242,15 +249,19 @@ const WeatherDashboard = () => {
 		seasonalEventOverride: config.seasonalEventOverride,
 		showSeasonalEvents: canShowSeasonalEvents,
 	}
-	const entranceDelay = hasCachedData ? 0 : TILE_STAGGER_DELAY_BASELINE
-	const forecastDays = weatherData.slice(0, parseInt(config.daysToRetrieve))
+	const dayCount = parseInt(config.daysToRetrieve)
+	const availableDays =
+		isLoading || (isTakingOverSetup && !hasData)
+			? createPendingDays({ count: dayCount, now })
+			: weatherData.slice(0, dayCount)
+	const forecastDays =
+		canShowDashboard || isTakingOverSetup ? availableDays : []
 	const tiles =
 		config.dashboardLayout === DashboardLayout.Tiles
 			? forecastDays.map((day, index) => (
 					<Tile
-						{...day}
 						{...seasonalDaySettings}
-						delayBaseline={entranceDelay}
+						day={day}
 						identifier={config.identifier}
 						index={index}
 						isSeasonalTileGlowEnabled={isSeasonalTileGlowEnabled}
@@ -264,22 +275,29 @@ const WeatherDashboard = () => {
 	const isLocationInLayout =
 		(config.dashboardLayout === DashboardLayout.Caption || isSoftEdgeLayout) &&
 		activeAvailableViewId === 'forecast' &&
-		!isLoading &&
 		forecastDays.length > 0
-	const visibleEvents = config.showCalendarEvents
+	const canShowCalendarEvents = canShowDashboard && config.showCalendarEvents
+	const visibleEvents = canShowCalendarEvents
 		? getEventsInWindow({
 				days: config.calendarDaysToShow,
 				events: calendarEvents,
 				now,
 			})
 		: []
-	const hasEventsBeside = visibleEvents.length > 0 && !isSoftEdgeLayout
+	const isLoadingEvents =
+		canShowCalendarEvents &&
+		!shouldSpoofCalendarEvents &&
+		calendarConnection.isLoadingFirstEvents &&
+		visibleEvents.length === 0
+	const hasEventsBeside =
+		(visibleEvents.length > 0 || isLoadingEvents) && !isSoftEdgeLayout
 	const { gridStyle } = useWeatherTileGrid({
 		hasEventsBeside,
 		tileCount: tiles.length,
 	})
 
-	const shouldShowBlockingError = status === AsyncStatus.Error && !hasData
+	const shouldShowBlockingError =
+		canShowDashboard && status === AsyncStatus.Error && !hasData
 	const shouldShowInlineError = status === AsyncStatus.Error && hasData
 	const blockingWeatherErrorMessage = shouldShowBlockingError
 		? getBlockingWeatherErrorMessage(error)
@@ -325,7 +343,6 @@ const WeatherDashboard = () => {
 						isVisible={shouldShowDetailFallbackGlow}
 						temperatureAccentColor={temperatureAccentColor}
 					/>
-					<AnimatePresence>{isLoading ? <RingLoader /> : null}</AnimatePresence>
 					<DirectionalView
 						activeViewId={activeAvailableViewId}
 						className={clsx(
@@ -342,9 +359,11 @@ const WeatherDashboard = () => {
 							style={gridStyle}
 						>
 							<Initialisation
+								glassRef={setupGlassRef}
 								handleChange={handleChange}
 								input={input}
-								pending={isHydrated && (!config?.lat || !config?.lon)}
+								onClosed={() => setIsOnboardingOpen(false)}
+								pending={isHydrated && !isOnboarded}
 								setInput={setInput}
 							/>
 							{shouldShowBlockingError ? (
@@ -379,16 +398,14 @@ const WeatherDashboard = () => {
 											</Alert>
 										</div>
 									)}
-									{!isLoading ? (
-										<AnimatePresence>{tiles}</AnimatePresence>
-									) : null}
+									<AnimatePresence>{tiles}</AnimatePresence>
 								</>
 							)}
 						</div>
 					</DirectionalView>
 					{config.dashboardLayout === DashboardLayout.Caption &&
 					activeSeasonalEvent &&
-					!isLoading ? (
+					forecastDays.length > 0 ? (
 						<motion.div
 							animate={{
 								opacity: activeAvailableViewId === 'forecast' ? 1 : 0,
@@ -400,11 +417,10 @@ const WeatherDashboard = () => {
 							<CaptionShadow />
 						</motion.div>
 					) : null}
-					{isSoftEdgeLayout && !isLoading && forecastDays.length > 0 ? (
+					{isSoftEdgeLayout && forecastDays.length > 0 ? (
 						<SoftEdgeMargin isVisible={activeAvailableViewId === 'forecast'} />
 					) : null}
 					{config.dashboardLayout !== DashboardLayout.Tiles &&
-					!isLoading &&
 					forecastDays.length > 0 ? (
 						<motion.div
 							animate={
@@ -432,7 +448,9 @@ const WeatherDashboard = () => {
 								accounts={calendarAccounts}
 								days={forecastDays}
 								events={visibleEvents}
+								glassOriginRef={isTakingOverSetup ? setupGlassRef : undefined}
 								identifier={config.identifier}
+								isLoadingEvents={isLoadingEvents}
 								isVisible={activeAvailableViewId === 'forecast'}
 								layout={config.dashboardLayout}
 								locale={config.lang}
@@ -450,16 +468,21 @@ const WeatherDashboard = () => {
 							/>
 						</motion.div>
 					) : null}
-					{hasEventsBeside && !isLoading ? (
-						<UpcomingEvents
-							accounts={calendarAccounts}
-							events={visibleEvents}
-							isVisible={activeAvailableViewId === 'forecast'}
-							locale={config.lang}
-							notice={googleReconnectNotice}
-							now={now}
-						/>
-					) : googleReconnectNotice && !isLoading ? (
+					<AnimatePresence>
+						{hasEventsBeside ? (
+							<UpcomingEvents
+								accounts={calendarAccounts}
+								events={visibleEvents}
+								isLoading={isLoadingEvents}
+								isVisible={activeAvailableViewId === 'forecast'}
+								key="events"
+								locale={config.lang}
+								notice={googleReconnectNotice}
+								now={now}
+							/>
+						) : null}
+					</AnimatePresence>
+					{googleReconnectNotice && !hasEventsBeside ? (
 						<motion.div
 							animate={
 								activeAvailableViewId === 'forecast'
@@ -509,7 +532,7 @@ const WeatherDashboard = () => {
 				</motion.main>
 			</AnimatePresence>
 
-			{isLocationInLayout ? null : (
+			{isLocationInLayout || !canShowDashboard ? null : (
 				<div className="fixed bottom-6 left-6 z-31">
 					<IdentifiedLocationIndicator
 						lat={config.lat}

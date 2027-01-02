@@ -220,8 +220,6 @@ export const getCachedWeather = ({
 	return cached
 }
 
-export const hasCachedWeather = (): boolean => Boolean(readCache())
-
 export const readCachedWeatherSnapshot = ():
 	| (CachedWeather & CacheIdentity)
 	| null => {

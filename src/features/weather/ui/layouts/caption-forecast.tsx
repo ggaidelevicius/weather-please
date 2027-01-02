@@ -3,10 +3,13 @@ import { clsx } from 'clsx'
 import { motion } from 'framer-motion'
 import { useState } from 'react'
 
+import type { Data } from '../../model/types'
 import type { ForecastLayoutProps } from './forecast-layout-types'
 
 import { UnitSystem } from '../../../settings/model/unit-system'
 import { convertWind } from '../../model/detail-formatting'
+import { hasWeather } from '../../model/forecast-day'
+import { Awaited, PendingValue } from '../awaited'
 import { getConditionLabel } from '../weather-descriptions'
 import {
 	ForecastDayBadge,
@@ -27,22 +30,6 @@ export const CaptionForecast = ({
 	const [selectedDay, setSelectedDay] = useState<null | number>(null)
 	const activeDay = days.find(({ day }) => day === selectedDay) ?? days[0]
 	if (!activeDay) return null
-
-	const highTemperature = formatTemperature({
-		temperature: activeDay.max,
-		temperatureUnit,
-	})
-	const lowTemperature = formatTemperature({
-		temperature: activeDay.min,
-		temperatureUnit,
-	})
-	const rainChance = Math.round(activeDay.rain)
-	const windSpeed = Math.round(
-		convertWind({
-			usesMetricUnits: unitSystem === UnitSystem.Metric,
-			wind: activeDay.wind,
-		}),
-	)
 
 	return (
 		<motion.div {...fade} className="absolute inset-0 overflow-hidden">
@@ -83,24 +70,22 @@ export const CaptionForecast = ({
 					</li>
 				</ul>
 				<div aria-live="polite" className="pointer-events-auto">
-					<p className="first-letter:uppercase">
-						<Trans>
-							{getConditionLabel(activeDay.description)}, with a high of{' '}
-							{highTemperature} and a low of {lowTemperature}.
-						</Trans>
-					</p>
-					<p className="text-white/70">
-						{unitSystem === UnitSystem.Metric ? (
-							<Trans>
-								{rainChance}% chance of precipitation, and {windSpeed} km/h
-								wind.
-							</Trans>
-						) : (
-							<Trans>
-								{rainChance}% chance of precipitation, and {windSpeed} mph wind.
-							</Trans>
-						)}
-					</p>
+					<Awaited
+						placeholder={
+							<>
+								<PendingValue className="justify-items-start" />
+								<PendingValue className="justify-items-start text-white/70" />
+							</>
+						}
+					>
+						{hasWeather(activeDay) ? (
+							<DaySummary
+								day={activeDay}
+								temperatureUnit={temperatureUnit}
+								unitSystem={unitSystem}
+							/>
+						) : null}
+					</Awaited>
 				</div>
 				{/* The name loads late, so its line keeps its place until then. */}
 				<div className="pointer-events-auto mt-2.5 h-4 w-fit max-w-[calc(100%-3rem)] max-sm:mt-4">
@@ -120,6 +105,54 @@ export const CaptionShadow = () => (
 		style={{ backgroundImage: SHADOW_GRADIENT }}
 	/>
 )
+
+const DaySummary = ({
+	day,
+	temperatureUnit,
+	unitSystem,
+}: Readonly<
+	Pick<ForecastLayoutProps, 'temperatureUnit' | 'unitSystem'> & {
+		day: Data[number]
+	}
+>) => {
+	const highTemperature = formatTemperature({
+		temperature: day.max,
+		temperatureUnit,
+	})
+	const lowTemperature = formatTemperature({
+		temperature: day.min,
+		temperatureUnit,
+	})
+	const rainChance = Math.round(day.rain)
+	const windSpeed = Math.round(
+		convertWind({
+			usesMetricUnits: unitSystem === UnitSystem.Metric,
+			wind: day.wind,
+		}),
+	)
+
+	return (
+		<>
+			<p className="first-letter:uppercase">
+				<Trans>
+					{getConditionLabel(day.description)}, with a high of {highTemperature}{' '}
+					and a low of {lowTemperature}.
+				</Trans>
+			</p>
+			<p className="text-white/70">
+				{unitSystem === UnitSystem.Metric ? (
+					<Trans>
+						{rainChance}% chance of precipitation, and {windSpeed} km/h wind.
+					</Trans>
+				) : (
+					<Trans>
+						{rainChance}% chance of precipitation, and {windSpeed} mph wind.
+					</Trans>
+				)}
+			</p>
+		</>
+	)
+}
 
 // Eased stops, so the shadow has no visible edge on a bright scene.
 const SHADOW_GRADIENT =

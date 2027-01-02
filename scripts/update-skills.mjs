@@ -2,9 +2,9 @@ import { spawnSync } from 'node:child_process'
 
 import { rootPath } from './lib/root.mjs'
 
-// `pnpm dev` runs this before Next.js so the agent skills follow the latest
-// upstream advice. Development works without the newest skills, so a failure
-// (such as being offline) only prints a warning.
+// `pnpm deps:update` runs this after updating the packages, so the agent skills
+// move forward with them. Development works without the newest skills, so a
+// failure (such as being offline) only prints a warning.
 const updateSkills = ({ args, command, label }) => {
 	console.log(`\n› ${label}`)
 	const { signal, status } = spawnSync(command, args, {
@@ -12,7 +12,7 @@ const updateSkills = ({ args, command, label }) => {
 		stdio: 'inherit',
 		timeout: 60_000,
 	})
-	// Ctrl+C stops `pnpm dev` instead of moving on to the next step.
+	// Ctrl+C stops here instead of moving on to the next step.
 	if (signal === 'SIGINT' || status === 130) process.exit(130)
 	if (status !== 0) {
 		console.warn(`\n! ${label} failed. Continuing with the current skills.`)
@@ -26,8 +26,8 @@ updateSkills({
 	command: 'prisma',
 	label: 'Syncing Prisma skills',
 })
-// The rest come from their GitHub repositories: this project's
-// (skills-lock.json) and the global ones in the home folder.
+// The rest come from their GitHub repositories, listed in skills-lock.json. Global
+// skills in the home folder are left alone.
 updateSkills({
 	args: [
 		// Without this, pnpm retries for over a minute when offline.
@@ -36,9 +36,8 @@ updateSkills({
 		'skills',
 		'update',
 		'--project',
-		'--global',
 		'--yes',
 	],
 	command: 'pnpm',
-	label: 'Updating project and global skills',
+	label: 'Updating project skills',
 })

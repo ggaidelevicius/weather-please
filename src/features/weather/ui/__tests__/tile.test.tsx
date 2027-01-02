@@ -151,7 +151,7 @@ it.each(['Pacific/Auckland', 'Pacific/Fiji', 'America/Los_Angeles'])(
 		render(
 			<Tile
 				{...createTileProps()}
-				day={PERTH_MONDAY_MIDNIGHT}
+				day={{ day: PERTH_MONDAY_MIDNIGHT }}
 				showSeasonalEvents={false}
 				timeZone="Australia/Perth"
 			/>,
@@ -168,7 +168,7 @@ it('keeps using the visitor timezone when no timezone is provided', () => {
 	render(
 		<Tile
 			{...createTileProps()}
-			day={PERTH_MONDAY_MIDNIGHT}
+			day={{ day: PERTH_MONDAY_MIDNIGHT }}
 			showSeasonalEvents={false}
 		/>,
 	)
@@ -180,7 +180,7 @@ it('keeps using the visitor timezone when no timezone is provided', () => {
 it('uses the displayed date for seasonal events when the timezone changes', async () => {
 	vi.spyOn(Temporal.Now, 'timeZoneId').mockReturnValue('America/Los_Angeles')
 	seasonalModule.getSeasonalEventForDate.mockReturnValue(null)
-	const props = { ...createTileProps(), day: PERTH_MONDAY_MIDNIGHT }
+	const props = { ...createTileProps(), day: { day: PERTH_MONDAY_MIDNIGHT } }
 	const { rerender } = render(<Tile {...props} timeZone="Australia/Perth" />)
 
 	await act(async () => {
@@ -205,29 +205,46 @@ it('uses the displayed date for seasonal events when the timezone changes', asyn
 	).toBe('2026-10-18')
 })
 
+it('shows the day before its weather arrives, then adds the weather in place', () => {
+	const props = createTileProps()
+	const { container, rerender } = render(
+		<Tile {...props} day={{ day: props.day.day }} />,
+	)
+	const name = screen.getByText('Friday')
+	expect(container.querySelector('img')).toBeNull()
+	expect(screen.getAllByText('–')).toHaveLength(4)
+
+	rerender(<Tile {...props} />)
+	expect(screen.getByText('Friday')).toBe(name)
+	expect(screen.getByText('25')).toBeInTheDocument()
+	expect(screen.queryByText('–')).toBeNull()
+})
+
 const PERTH_MONDAY_MIDNIGHT =
 	Temporal.PlainDate.from('2026-10-19').toZonedDateTime({
 		timeZone: 'Australia/Perth',
 	}).epochMilliseconds / 1000
 
 const createTileProps = (): ComponentProps<typeof Tile> => ({
-	day: Temporal.Instant.from('2026-12-25T12:00:00Z').epochMilliseconds / 1_000,
-	delayBaseline: 0,
-	description: 0,
+	day: {
+		day:
+			Temporal.Instant.from('2026-12-25T12:00:00Z').epochMilliseconds / 1_000,
+		description: 0,
+		max: 25,
+		min: 15,
+		rain: 0,
+		uv: 0,
+		wind: 0,
+	},
 	hemisphere: Hemisphere.Northern,
 	identifier: TileIdentifier.Day,
 	index: 0,
 	isSeasonalEventBackgroundEnabled: () => true,
 	isSeasonalEventEnabled: () => true,
 	isSeasonalTileGlowEnabled: () => false,
-	max: 25,
-	min: 15,
 	onToggleSeasonalEvent: vi.fn(),
 	onToggleSeasonalEventBackground: vi.fn(),
-	rain: 0,
 	showSeasonalEvents: true,
 	temperatureUnit: TemperatureUnit.Celsius,
 	unitSystem: UnitSystem.Metric,
-	uv: 0,
-	wind: 0,
 })

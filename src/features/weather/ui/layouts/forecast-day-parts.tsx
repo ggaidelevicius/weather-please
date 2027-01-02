@@ -1,18 +1,21 @@
 import { clsx } from 'clsx'
 
-import type { Data } from '../../model/types'
+import type { ForecastDay } from '../../model/forecast-day'
 import type { SeasonalDaySettings } from '../seasonal-day-badge'
 
 import { getDateTime } from '../../../../shared/lib/time'
 import { TileIdentifier } from '../../../settings/model/tile-identifier'
 import { TemperatureUnit } from '../../../settings/model/unit-system'
 import { convertTemperature } from '../../model/detail-formatting'
+import { hasWeather } from '../../model/forecast-day'
+import { Awaited, PendingValue } from '../awaited'
 import { SeasonalDayBadge, useSeasonalDay } from '../seasonal-day-badge'
 import {
 	ConditionDescription,
 	MaximumTemperatureDescription,
 	MinimumTemperatureDescription,
 } from '../weather-descriptions'
+import { WeatherGlyph } from '../weather-glyph'
 
 // Centres the forecast on the screen until it would reach the calendar events on
 // the right, and then only moves it as far as it needs to.
@@ -120,28 +123,51 @@ export const ForecastTemperatures = ({
 	temperatureUnit,
 }: Readonly<{
 	className?: string
-	day: Data[number]
+	day: ForecastDay
 	temperatureUnit: TemperatureUnit
 }>) => (
-	<div className={clsx('flex tabular-nums', className)}>
-		<span aria-hidden>
-			{formatTemperature({ temperature: day.max, temperatureUnit })}
-		</span>
-		<span aria-hidden className="text-(--muted-text,rgb(255_255_255/0.64))">
-			{formatTemperature({ temperature: day.min, temperatureUnit })}
-		</span>
-		<span className="sr-only">
-			<MaximumTemperatureDescription
-				temperature={day.max}
-				temperatureUnit={temperatureUnit}
-			/>{' '}
-			<MinimumTemperatureDescription
-				temperature={day.min}
-				temperatureUnit={temperatureUnit}
-			/>{' '}
-			<ConditionDescription code={day.description} />
-		</span>
-	</div>
+	<Awaited
+		className={clsx('flex tabular-nums', className)}
+		placeholder={
+			<>
+				<PendingValue />
+				<PendingValue className="justify-items-center text-(--muted-text,rgb(255_255_255/0.64))" />
+			</>
+		}
+	>
+		{hasWeather(day) ? (
+			<>
+				<span aria-hidden>
+					{formatTemperature({ temperature: day.max, temperatureUnit })}
+				</span>
+				<span aria-hidden className="text-(--muted-text,rgb(255_255_255/0.64))">
+					{formatTemperature({ temperature: day.min, temperatureUnit })}
+				</span>
+				<span className="sr-only">
+					<MaximumTemperatureDescription
+						temperature={day.max}
+						temperatureUnit={temperatureUnit}
+					/>{' '}
+					<MinimumTemperatureDescription
+						temperature={day.min}
+						temperatureUnit={temperatureUnit}
+					/>{' '}
+					<ConditionDescription code={day.description} />
+				</span>
+			</>
+		) : null}
+	</Awaited>
+)
+
+export const ForecastGlyph = ({
+	className,
+	day,
+}: Readonly<{ className: string; day: ForecastDay }>) => (
+	<Awaited className={clsx('shrink-0', className)}>
+		{hasWeather(day) ? (
+			<WeatherGlyph className="size-full" code={day.description} />
+		) : null}
+	</Awaited>
 )
 
 type ForecastDayNameProps = {

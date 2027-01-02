@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0}（<0/>の間）"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:298
+#: src/features/weather/ui/tile.tsx:396
 msgid "{0} km/h"
 msgstr "{0} キロメートル/時"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:300
+#: src/features/weather/ui/tile.tsx:398
 msgid "{0} mph"
 msgstr "{0} マイル/時"
 
@@ -91,8 +91,8 @@ msgstr "本日 {0}"
 msgid "{0} tomorrow"
 msgstr "明日 {0}"
 
-#. placeholder {0}: getConditionLabel(activeDay.description)
-#: src/features/weather/ui/layouts/caption-forecast.tsx:87
+#. placeholder {0}: getConditionLabel(day.description)
+#: src/features/weather/ui/layouts/caption-forecast.tsx:137
 msgid "{0}, with a high of {highTemperature} and a low of {lowTemperature}."
 msgstr "{0}、最高{highTemperature}、最低{lowTemperature}。"
 
@@ -149,11 +149,11 @@ msgstr "今後24時間で{precipitationMm}mmの降水が予想されます。"
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "今後1時間で{precipitationMm}mmの降水が予想されます。"
 
-#: src/features/weather/ui/layouts/caption-forecast.tsx:94
+#: src/features/weather/ui/layouts/caption-forecast.tsx:144
 msgid "{rainChance}% chance of precipitation, and {windSpeed} km/h wind."
 msgstr "降水確率{rainChance}%、風速{windSpeed} キロメートル/時。"
 
-#: src/features/weather/ui/layouts/caption-forecast.tsx:99
+#: src/features/weather/ui/layouts/caption-forecast.tsx:148
 msgid "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
 msgstr "降水確率{rainChance}%、風速{windSpeed} マイル/時。"
 
@@ -161,11 +161,11 @@ msgstr "降水確率{rainChance}%、風速{windSpeed} マイル/時。"
 msgid "{timeLeft} left"
 msgstr "残り{timeLeft}"
 
-#: src/features/settings/ui/initialisation.tsx:114
+#: src/features/settings/ui/initialisation.tsx:124
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
 msgstr "<0>位置情報へのアクセスが拒否されました。</0> ブラウザーの設定でこのサイトが位置情報にアクセスできるようにし、再度お試しください。"
 
-#: src/features/settings/ui/initialisation.tsx:106
+#: src/features/settings/ui/initialisation.tsx:116
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>位置情報へのアクセスが拒否されました。</0> アドレスバーの位置情報アイコンをクリックし、\"このサイトが位置情報に常にアクセスすることを許可\"を選択してください。その後、下のボタンをクリックして再度お試しください。"
 
@@ -282,7 +282,7 @@ msgstr "光の窓"
 msgid "Appearance"
 msgstr "外観"
 
-#: src/features/weather/ui/tile.tsx:87
+#: src/features/weather/ui/tile.tsx:94
 msgid "April"
 msgstr "4月"
 
@@ -318,7 +318,7 @@ msgstr "各境界で花火が上がり、鐘が鳴り、見知らぬ人々が一
 msgid "Attributions"
 msgstr "クレジット"
 
-#: src/features/weather/ui/tile.tsx:91
+#: src/features/weather/ui/tile.tsx:98
 msgid "August"
 msgstr "8月"
 
@@ -530,7 +530,7 @@ msgstr "死者の日"
 msgid "Day of the Dead is a celebration of life, memory, and the enduring bond between the living and those who have passed."
 msgstr "死者の日は、生命と記憶、そして生者と亡き人々の間にある変わらぬ絆を祝う日です。"
 
-#: src/features/weather/ui/tile.tsx:95
+#: src/features/weather/ui/tile.tsx:102
 msgid "December"
 msgstr "12月"
 
@@ -749,7 +749,7 @@ msgstr "家族は墓地で夜を過ごし、墓を清め、マリーゴールド
 msgid "Family"
 msgstr "家族"
 
-#: src/features/weather/ui/tile.tsx:85
+#: src/features/weather/ui/tile.tsx:92
 msgid "February"
 msgstr "2月"
 
@@ -794,7 +794,7 @@ msgstr "フリーランス"
 msgid "Fri {hour}"
 msgstr "金 {hour}"
 
-#: src/features/weather/ui/tile.tsx:79
+#: src/features/weather/ui/tile.tsx:86
 msgid "Friday"
 msgstr "金曜日"
 
@@ -946,7 +946,7 @@ msgstr "湿気により、現在の実測気温よりも暑く感じられます
 msgid "Identifier"
 msgstr "識別子"
 
-#: src/features/settings/ui/initialisation.tsx:243
+#: src/features/settings/ui/initialisation.tsx:261
 msgid "If your browser asks, choose Allow"
 msgstr "ブラウザに確認されたら「許可」を選択"
 
@@ -1043,15 +1043,15 @@ msgstr "多くの場合、大きなジェスチャーよりも、誰かが気に
 msgid "Jack-o'-lanterns were originally carved from turnips in Ireland and Scotland — the pumpkin version is a North American adaptation, chosen because pumpkins were bigger and easier to hollow out."
 msgstr "ジャック・オー・ランタンは元々アイルランドとスコットランドでカブから作られていました — カボチャのバージョンは北米流のアレンジで、カボチャの方が大きくくり抜きやすかったため選ばれました。"
 
-#: src/features/weather/ui/tile.tsx:84
+#: src/features/weather/ui/tile.tsx:91
 msgid "January"
 msgstr "1月"
 
-#: src/features/weather/ui/tile.tsx:90
+#: src/features/weather/ui/tile.tsx:97
 msgid "July"
 msgstr "7月"
 
-#: src/features/weather/ui/tile.tsx:89
+#: src/features/weather/ui/tile.tsx:96
 msgid "June"
 msgstr "6月"
 
@@ -1059,7 +1059,7 @@ msgstr "6月"
 msgid "Keep the daily art"
 msgstr "日替わりアートのまま"
 
-#: src/features/settings/ui/initialisation.tsx:196
+#: src/features/settings/ui/initialisation.tsx:214
 #: src/features/settings/ui/sections/about-settings.tsx:48
 msgid "Language"
 msgstr "言語"
@@ -1190,7 +1190,7 @@ msgstr "地図"
 msgid "Map data unavailable"
 msgstr "地図データを取得できません"
 
-#: src/features/weather/ui/tile.tsx:86
+#: src/features/weather/ui/tile.tsx:93
 msgid "March"
 msgstr "3月"
 
@@ -1198,7 +1198,7 @@ msgstr "3月"
 msgid "Marigolds, papel picado, sugar skulls, candles, and favourite foods form a visual language of welcome and connection."
 msgstr "マリーゴールド、パペルピカド、シュガースカル、ろうそく、好物の料理が、歓迎とつながりを示す視覚の言語を形づくります。"
 
-#: src/features/weather/ui/tile.tsx:88
+#: src/features/weather/ui/tile.tsx:95
 msgid "May"
 msgstr "5月"
 
@@ -1238,7 +1238,7 @@ msgstr "適度な降雪"
 msgid "Mon {hour}"
 msgstr "月 {hour}"
 
-#: src/features/weather/ui/tile.tsx:75
+#: src/features/weather/ui/tile.tsx:82
 msgid "Monday"
 msgstr "月曜日"
 
@@ -1350,7 +1350,7 @@ msgstr "未接続"
 msgid "Not now"
 msgstr "後で"
 
-#: src/features/weather/ui/tile.tsx:94
+#: src/features/weather/ui/tile.tsx:101
 msgid "November"
 msgstr "11月"
 
@@ -1366,7 +1366,7 @@ msgstr "予報する日数"
 msgid "Number of days to show"
 msgstr "表示する日数"
 
-#: src/features/weather/ui/tile.tsx:93
+#: src/features/weather/ui/tile.tsx:100
 msgid "October"
 msgstr "10月"
 
@@ -1545,8 +1545,8 @@ msgstr "宗教・文化"
 msgid "Report a bug"
 msgstr "バグを報告する"
 
-#: src/pages/demo.tsx:359
-#: src/pages/demo.tsx:376
+#: src/pages/demo.tsx:378
+#: src/pages/demo.tsx:395
 msgid "Retry"
 msgstr "再試行"
 
@@ -1559,7 +1559,7 @@ msgid "Sat {hour}"
 msgstr "土 {hour}"
 
 #: src/features/landing/ui/__tests__/landing-i18n-provider.test.tsx:92
-#: src/features/weather/ui/tile.tsx:80
+#: src/features/weather/ui/tile.tsx:87
 msgid "Saturday"
 msgstr "土曜日"
 
@@ -1596,15 +1596,15 @@ msgstr "天気予報と一緒に今後の予定を確認できます。Weather P
 msgid "Seen from above, cities during Diwali are transformed — rooftops, balconies, and streets are outlined in light, and the effect is visible from space in satellite imagery."
 msgstr "上から見ると、ディワリ期間中の都市は一変します — 屋上、バルコニー、街路が光で縁取られ、その効果は衛星写真で宇宙からも見えます。"
 
-#: src/features/weather/ui/tile.tsx:92
+#: src/features/weather/ui/tile.tsx:99
 msgid "September"
 msgstr "9月"
 
-#: src/features/settings/ui/initialisation.tsx:232
+#: src/features/settings/ui/initialisation.tsx:250
 msgid "Set my location"
 msgstr "私の位置を設定"
 
-#: src/features/settings/ui/initialisation.tsx:192
+#: src/features/settings/ui/initialisation.tsx:210
 msgid "Set your language, units, and location"
 msgstr "言語、単位、場所を設定してください"
 
@@ -1766,7 +1766,7 @@ msgstr "太陽"
 msgid "Sun {hour}"
 msgstr "日 {hour}"
 
-#: src/features/weather/ui/tile.tsx:74
+#: src/features/weather/ui/tile.tsx:81
 msgid "Sunday"
 msgstr "日曜日"
 
@@ -1877,11 +1877,11 @@ msgstr "しし座流星群は歴史的な流星嵐で知られ、とりわけ183
 msgid "The Leonids originate from Comet Tempel–Tuttle, and every few decades Earth passes through especially dense streams of its debris."
 msgstr "しし座流星群はテンペル・タットル彗星に由来し、数十年ごとに地球が特に濃い破片の流れを通過します。"
 
-#: src/features/settings/ui/initialisation.tsx:138
+#: src/features/settings/ui/initialisation.tsx:148
 msgid "The location request timed out - this looks like a service issue rather than a problem on your end. Please try again in a moment."
 msgstr "位置情報のリクエストがタイムアウトしました。お使いのデバイスではなく、サービス側の問題のようです。しばらくしてからもう一度お試しください。"
 
-#: src/features/settings/ui/initialisation.tsx:146
+#: src/features/settings/ui/initialisation.tsx:156
 msgid "The location request timed out. Please check your internet connection and try again."
 msgstr "位置情報のリクエストがタイムアウトしました。インターネット接続を確認して再度お試しください。"
 
@@ -1907,18 +1907,18 @@ msgstr "最高気温は{0}度Cになります。"
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "最高気温は{0}度ファーレンハイトになります。"
 
-#. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:292
+#. placeholder {0}: Math.round(day.uv)
+#: src/features/weather/ui/tile.tsx:258
 msgid "The maximum UV index will be {0}."
 msgstr "最大UV指数は{0}になります。"
 
-#. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:305
+#. placeholder {0}: Math.round(day.wind)
+#: src/features/weather/ui/tile.tsx:276
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "最大風速は時速{0}キロメートルになります。"
 
-#. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:311
+#. placeholder {0}: Math.round(day.wind / 1.609344)
+#: src/features/weather/ui/tile.tsx:281
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "最大風速は時速{0}マイルになります。"
 
@@ -2076,8 +2076,8 @@ msgstr "極大は長く暗い観測時間帯と重なることが多く、条件
 msgid "Their radiant lies in the constellation Perseus. The shower is best placed in the northern hemisphere, with visibility decreasing farther south."
 msgstr "放射点はペルセウス座にあります。この流星群は北半球で最も観測しやすく、南へ行くほど見えにくくなります。"
 
-#. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:325
+#. placeholder {0}: Math.round(day.rain)
+#: src/features/weather/ui/tile.tsx:295
 msgid "There is a {0}% chance of precipitation."
 msgstr "降水確率は{0}%です。"
 
@@ -2141,7 +2141,7 @@ msgstr "ひどいひょうを伴う雷雨"
 msgid "thunderstorm with slight hail"
 msgstr "小規模なひょうを伴う雷雨"
 
-#: src/features/weather/ui/tile.tsx:78
+#: src/features/weather/ui/tile.tsx:85
 msgid "Thursday"
 msgstr "木曜日"
 
@@ -2205,7 +2205,7 @@ msgstr "ノウルーズのような伝統は、春分の前後に再生のテー
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:81
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:60
-#: src/features/settings/ui/initialisation.tsx:230
+#: src/features/settings/ui/initialisation.tsx:248
 msgid "Try again"
 msgstr "もう一度試す"
 
@@ -2213,7 +2213,7 @@ msgstr "もう一度試す"
 msgid "Tue {hour}"
 msgstr "火 {hour}"
 
-#: src/features/weather/ui/tile.tsx:76
+#: src/features/weather/ui/tile.tsx:83
 msgid "Tuesday"
 msgstr "火曜日"
 
@@ -2331,7 +2331,7 @@ msgstr "地図データを読み込んでいます"
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "カレンダーアカウントに接続できませんでした。もう一度お試しください。"
 
-#: src/features/settings/ui/initialisation.tsx:122
+#: src/features/settings/ui/initialisation.tsx:132
 msgid "We couldn't reach the location service right now - this isn't an issue with your device. Please try again in a moment."
 msgstr "現在、位置情報サービスに接続できませんでした。お使いのデバイスの問題ではありません。しばらくしてからもう一度お試しください。"
 
@@ -2379,7 +2379,7 @@ msgstr "Weather Pleaseは以下のサードパーティデータソースと位�
 msgid "Wed {hour}"
 msgstr "水 {hour}"
 
-#: src/features/weather/ui/tile.tsx:77
+#: src/features/weather/ui/tile.tsx:84
 msgid "Wednesday"
 msgstr "水曜日"
 
@@ -2446,11 +2446,11 @@ msgstr "あなたはしばらく「Weather Please」を使用してきました"
 msgid "Your email (optional)"
 msgstr "あなたのメール（任意）"
 
-#: src/features/settings/ui/initialisation.tsx:130
+#: src/features/settings/ui/initialisation.tsx:140
 msgid "Your location is currently unavailable. Please check that location services are enabled on your device and try again."
 msgstr "現在、位置情報を利用できません。デバイスの位置情報サービスが有効になっていることを確認して再度お試しください。"
 
-#: src/features/settings/ui/initialisation.tsx:255
+#: src/features/settings/ui/initialisation.tsx:273
 msgid "Your location is only stored on your device."
 msgstr "位置情報はお使いのデバイスにのみ保存されます。"
 
@@ -2458,7 +2458,7 @@ msgstr "位置情報はお使いのデバイスにのみ保存されます。"
 msgid "Your message"
 msgstr "あなたのメッセージ"
 
-#: src/pages/demo.tsx:532
+#: src/pages/demo.tsx:555
 msgid "Your new tab has a new look. Change it in settings"
 msgstr "新しいタブのデザインが新しくなりました。設定で変更できます"
 

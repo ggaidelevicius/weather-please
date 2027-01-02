@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0} trong khoảng <0/>"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:298
+#: src/features/weather/ui/tile.tsx:396
 msgid "{0} km/h"
 msgstr "{0} km/h"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:300
+#: src/features/weather/ui/tile.tsx:398
 msgid "{0} mph"
 msgstr "{0} mph"
 
@@ -91,8 +91,8 @@ msgstr "{0} hôm nay"
 msgid "{0} tomorrow"
 msgstr "{0} ngày mai"
 
-#. placeholder {0}: getConditionLabel(activeDay.description)
-#: src/features/weather/ui/layouts/caption-forecast.tsx:87
+#. placeholder {0}: getConditionLabel(day.description)
+#: src/features/weather/ui/layouts/caption-forecast.tsx:137
 msgid "{0}, with a high of {highTemperature} and a low of {lowTemperature}."
 msgstr "{0}, cao nhất {highTemperature} và thấp nhất {lowTemperature}."
 
@@ -149,11 +149,11 @@ msgstr "Dự kiến có {precipitationMm} mm lượng mưa trong 24 giờ tới.
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "Dự kiến có {precipitationMm} mm lượng mưa trong giờ tới."
 
-#: src/features/weather/ui/layouts/caption-forecast.tsx:94
+#: src/features/weather/ui/layouts/caption-forecast.tsx:144
 msgid "{rainChance}% chance of precipitation, and {windSpeed} km/h wind."
 msgstr "Khả năng có mưa hoặc tuyết {rainChance}%, gió {windSpeed} km/h."
 
-#: src/features/weather/ui/layouts/caption-forecast.tsx:99
+#: src/features/weather/ui/layouts/caption-forecast.tsx:148
 msgid "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
 msgstr "Khả năng có mưa hoặc tuyết {rainChance}%, gió {windSpeed} mph."
 
@@ -161,11 +161,11 @@ msgstr "Khả năng có mưa hoặc tuyết {rainChance}%, gió {windSpeed} mph.
 msgid "{timeLeft} left"
 msgstr "còn {timeLeft}"
 
-#: src/features/settings/ui/initialisation.tsx:114
+#: src/features/settings/ui/initialisation.tsx:124
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
 msgstr "<0>Đã từ chối quyền truy cập vị trí.</0> Kiểm tra cài đặt trình duyệt để cho phép trang web này truy cập vị trí của bạn, rồi thử lại."
 
-#: src/features/settings/ui/initialisation.tsx:106
+#: src/features/settings/ui/initialisation.tsx:116
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>Đã từ chối quyền truy cập vị trí.</0> Nhấp vào biểu tượng vị trí trên thanh địa chỉ và chọn \"luôn cho phép truy cập vị trí của bạn\". Sau đó nhấp nút bên dưới để thử lại."
 
@@ -282,7 +282,7 @@ msgstr "Khung sáng"
 msgid "Appearance"
 msgstr "Giao diện"
 
-#: src/features/weather/ui/tile.tsx:87
+#: src/features/weather/ui/tile.tsx:94
 msgid "April"
 msgstr "Tháng 4"
 
@@ -318,7 +318,7 @@ msgstr "Tại mỗi múi giờ, pháo hoa bắn lên, chuông reo vang, và nh�
 msgid "Attributions"
 msgstr "Ghi công"
 
-#: src/features/weather/ui/tile.tsx:91
+#: src/features/weather/ui/tile.tsx:98
 msgid "August"
 msgstr "Tháng 8"
 
@@ -530,7 +530,7 @@ msgstr "Ngày của Người Chết"
 msgid "Day of the Dead is a celebration of life, memory, and the enduring bond between the living and those who have passed."
 msgstr "Ngày của Người Chết là lễ kỷ niệm sự sống, ký ức và mối liên kết bền lâu giữa người đang sống và những người đã khuất."
 
-#: src/features/weather/ui/tile.tsx:95
+#: src/features/weather/ui/tile.tsx:102
 msgid "December"
 msgstr "Tháng 12"
 
@@ -749,7 +749,7 @@ msgstr "Các gia đình qua đêm trong nghĩa trang, dọn dẹp mộ phần, r
 msgid "Family"
 msgstr "Gia đình"
 
-#: src/features/weather/ui/tile.tsx:85
+#: src/features/weather/ui/tile.tsx:92
 msgid "February"
 msgstr "Tháng 2"
 
@@ -794,7 +794,7 @@ msgstr "Làm tự do"
 msgid "Fri {hour}"
 msgstr "T6 {hour}"
 
-#: src/features/weather/ui/tile.tsx:79
+#: src/features/weather/ui/tile.tsx:86
 msgid "Friday"
 msgstr "Thứ Sáu"
 
@@ -946,7 +946,7 @@ msgstr "Không khí ẩm đang khiến trời cảm thấy nóng hơn nhiệt đ
 msgid "Identifier"
 msgstr "Định danh"
 
-#: src/features/settings/ui/initialisation.tsx:243
+#: src/features/settings/ui/initialisation.tsx:261
 msgid "If your browser asks, choose Allow"
 msgstr "Nếu trình duyệt hỏi, hãy chọn \"Cho phép\""
 
@@ -1043,15 +1043,15 @@ msgstr "Thường thì điều quan trọng không phải là những cử chỉ
 msgid "Jack-o'-lanterns were originally carved from turnips in Ireland and Scotland — the pumpkin version is a North American adaptation, chosen because pumpkins were bigger and easier to hollow out."
 msgstr "Đèn lồng jack-o'-lantern ban đầu được khắc từ củ cải ở Ireland và Scotland — phiên bản bí ngô là sự điều chỉnh của Bắc Mỹ, được chọn vì bí ngô to hơn và dễ khoét rỗng hơn."
 
-#: src/features/weather/ui/tile.tsx:84
+#: src/features/weather/ui/tile.tsx:91
 msgid "January"
 msgstr "Tháng 1"
 
-#: src/features/weather/ui/tile.tsx:90
+#: src/features/weather/ui/tile.tsx:97
 msgid "July"
 msgstr "Tháng 7"
 
-#: src/features/weather/ui/tile.tsx:89
+#: src/features/weather/ui/tile.tsx:96
 msgid "June"
 msgstr "Tháng 6"
 
@@ -1059,7 +1059,7 @@ msgstr "Tháng 6"
 msgid "Keep the daily art"
 msgstr "Giữ nghệ thuật mỗi ngày"
 
-#: src/features/settings/ui/initialisation.tsx:196
+#: src/features/settings/ui/initialisation.tsx:214
 #: src/features/settings/ui/sections/about-settings.tsx:48
 msgid "Language"
 msgstr "Ngôn ngữ"
@@ -1190,7 +1190,7 @@ msgstr "Bản đồ"
 msgid "Map data unavailable"
 msgstr "Dữ liệu bản đồ không khả dụng"
 
-#: src/features/weather/ui/tile.tsx:86
+#: src/features/weather/ui/tile.tsx:93
 msgid "March"
 msgstr "Tháng 3"
 
@@ -1198,7 +1198,7 @@ msgstr "Tháng 3"
 msgid "Marigolds, papel picado, sugar skulls, candles, and favourite foods form a visual language of welcome and connection."
 msgstr "Hoa cúc vạn thọ, papel picado, đầu lâu đường, nến và những món ăn ưa thích tạo thành một ngôn ngữ thị giác của sự chào đón và kết nối."
 
-#: src/features/weather/ui/tile.tsx:88
+#: src/features/weather/ui/tile.tsx:95
 msgid "May"
 msgstr "Tháng 5"
 
@@ -1238,7 +1238,7 @@ msgstr "tuyết rơi vừa"
 msgid "Mon {hour}"
 msgstr "T2 {hour}"
 
-#: src/features/weather/ui/tile.tsx:75
+#: src/features/weather/ui/tile.tsx:82
 msgid "Monday"
 msgstr "Thứ Hai"
 
@@ -1350,7 +1350,7 @@ msgstr "Chưa kết nối"
 msgid "Not now"
 msgstr "Để sau"
 
-#: src/features/weather/ui/tile.tsx:94
+#: src/features/weather/ui/tile.tsx:101
 msgid "November"
 msgstr "Tháng Mười Một"
 
@@ -1366,7 +1366,7 @@ msgstr "Số ngày dự báo"
 msgid "Number of days to show"
 msgstr "Số ngày hiển thị"
 
-#: src/features/weather/ui/tile.tsx:93
+#: src/features/weather/ui/tile.tsx:100
 msgid "October"
 msgstr "Tháng Mười"
 
@@ -1545,8 +1545,8 @@ msgstr "Tôn giáo & văn hóa"
 msgid "Report a bug"
 msgstr "Báo cáo lỗi"
 
-#: src/pages/demo.tsx:359
-#: src/pages/demo.tsx:376
+#: src/pages/demo.tsx:378
+#: src/pages/demo.tsx:395
 msgid "Retry"
 msgstr "Thử lại"
 
@@ -1559,7 +1559,7 @@ msgid "Sat {hour}"
 msgstr "T7 {hour}"
 
 #: src/features/landing/ui/__tests__/landing-i18n-provider.test.tsx:92
-#: src/features/weather/ui/tile.tsx:80
+#: src/features/weather/ui/tile.tsx:87
 msgid "Saturday"
 msgstr "Thứ Bảy"
 
@@ -1596,15 +1596,15 @@ msgstr "Xem các sự kiện sắp tới bên cạnh dự báo. Weather Please k
 msgid "Seen from above, cities during Diwali are transformed — rooftops, balconies, and streets are outlined in light, and the effect is visible from space in satellite imagery."
 msgstr "Nhìn từ trên cao, các thành phố trong dịp Diwali hoàn toàn thay đổi — mái nhà, ban công và đường phố được viền bằng ánh sáng, và hiệu ứng này có thể nhìn thấy từ không gian qua hình ảnh vệ tinh."
 
-#: src/features/weather/ui/tile.tsx:92
+#: src/features/weather/ui/tile.tsx:99
 msgid "September"
 msgstr "Tháng Chín"
 
-#: src/features/settings/ui/initialisation.tsx:232
+#: src/features/settings/ui/initialisation.tsx:250
 msgid "Set my location"
 msgstr "Đặt vị trí của tôi"
 
-#: src/features/settings/ui/initialisation.tsx:192
+#: src/features/settings/ui/initialisation.tsx:210
 msgid "Set your language, units, and location"
 msgstr "Đặt ngôn ngữ, đơn vị và vị trí của bạn"
 
@@ -1766,7 +1766,7 @@ msgstr "Mặt trời"
 msgid "Sun {hour}"
 msgstr "CN {hour}"
 
-#: src/features/weather/ui/tile.tsx:74
+#: src/features/weather/ui/tile.tsx:81
 msgid "Sunday"
 msgstr "Chủ Nhật"
 
@@ -1877,11 +1877,11 @@ msgstr "Leonids nổi tiếng với những cơn bão sao băng lịch sử, đ�
 msgid "The Leonids originate from Comet Tempel–Tuttle, and every few decades Earth passes through especially dense streams of its debris."
 msgstr "Leonids bắt nguồn từ sao chổi Tempel–Tuttle, và cứ vài thập kỷ một lần Trái Đất đi qua những dòng mảnh vụn đặc biệt dày."
 
-#: src/features/settings/ui/initialisation.tsx:138
+#: src/features/settings/ui/initialisation.tsx:148
 msgid "The location request timed out - this looks like a service issue rather than a problem on your end. Please try again in a moment."
 msgstr "Yêu cầu vị trí đã hết thời gian. Đây có vẻ là sự cố dịch vụ chứ không phải vấn đề với thiết bị của bạn. Vui lòng thử lại sau một lúc."
 
-#: src/features/settings/ui/initialisation.tsx:146
+#: src/features/settings/ui/initialisation.tsx:156
 msgid "The location request timed out. Please check your internet connection and try again."
 msgstr "Yêu cầu vị trí đã hết thời gian chờ. Vui lòng kiểm tra kết nối internet và thử lại."
 
@@ -1907,18 +1907,18 @@ msgstr "Nhiệt độ tối đa sẽ là {0} độ C."
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "Nhiệt độ tối đa sẽ là {0} độ F."
 
-#. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:292
+#. placeholder {0}: Math.round(day.uv)
+#: src/features/weather/ui/tile.tsx:258
 msgid "The maximum UV index will be {0}."
 msgstr "Chỉ số UV tối đa sẽ là {0}."
 
-#. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:305
+#. placeholder {0}: Math.round(day.wind)
+#: src/features/weather/ui/tile.tsx:276
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "Tốc độ gió tối đa sẽ là {0} km một giờ."
 
-#. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:311
+#. placeholder {0}: Math.round(day.wind / 1.609344)
+#: src/features/weather/ui/tile.tsx:281
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "Tốc độ gió tối đa sẽ là {0} dặm một giờ."
 
@@ -2076,8 +2076,8 @@ msgstr "Đỉnh điểm của chúng thường trùng với những giờ quan s
 msgid "Their radiant lies in the constellation Perseus. The shower is best placed in the northern hemisphere, with visibility decreasing farther south."
 msgstr "Tâm điểm của trận mưa sao băng này nằm trong chòm sao Anh Tiên (Perseus). Bắc bán cầu có điều kiện quan sát thuận lợi nhất; càng về phía nam, khả năng quan sát càng giảm."
 
-#. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:325
+#. placeholder {0}: Math.round(day.rain)
+#: src/features/weather/ui/tile.tsx:295
 msgid "There is a {0}% chance of precipitation."
 msgstr "Có {0}% khả năng có mưa."
 
@@ -2141,7 +2141,7 @@ msgstr "bão kèm mưa đá lớn"
 msgid "thunderstorm with slight hail"
 msgstr "bão kèm mưa đá nhỏ"
 
-#: src/features/weather/ui/tile.tsx:78
+#: src/features/weather/ui/tile.tsx:85
 msgid "Thursday"
 msgstr "Thứ Năm"
 
@@ -2205,7 +2205,7 @@ msgstr "Các truyền thống như Nowruz tiếp tục tôn vinh chủ đề tá
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:81
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:60
-#: src/features/settings/ui/initialisation.tsx:230
+#: src/features/settings/ui/initialisation.tsx:248
 msgid "Try again"
 msgstr "Thử lại"
 
@@ -2213,7 +2213,7 @@ msgstr "Thử lại"
 msgid "Tue {hour}"
 msgstr "T3 {hour}"
 
-#: src/features/weather/ui/tile.tsx:76
+#: src/features/weather/ui/tile.tsx:83
 msgid "Tuesday"
 msgstr "Thứ Ba"
 
@@ -2331,7 +2331,7 @@ msgstr "Đang chờ dữ liệu bản đồ"
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "Không thể kết nối tài khoản lịch của bạn. Vui lòng thử lại."
 
-#: src/features/settings/ui/initialisation.tsx:122
+#: src/features/settings/ui/initialisation.tsx:132
 msgid "We couldn't reach the location service right now - this isn't an issue with your device. Please try again in a moment."
 msgstr "Chúng tôi không thể kết nối với dịch vụ vị trí ngay bây giờ. Đây không phải là vấn đề với thiết bị của bạn. Vui lòng thử lại sau một lúc."
 
@@ -2379,7 +2379,7 @@ msgstr "Weather Please sử dụng các nguồn dữ liệu của bên thứ ba 
 msgid "Wed {hour}"
 msgstr "T4 {hour}"
 
-#: src/features/weather/ui/tile.tsx:77
+#: src/features/weather/ui/tile.tsx:84
 msgid "Wednesday"
 msgstr "Thứ Tư"
 
@@ -2446,11 +2446,11 @@ msgstr "Bạn đã sử dụng Weather Please trong một thời gian"
 msgid "Your email (optional)"
 msgstr "Email của bạn (tùy chọn)"
 
-#: src/features/settings/ui/initialisation.tsx:130
+#: src/features/settings/ui/initialisation.tsx:140
 msgid "Your location is currently unavailable. Please check that location services are enabled on your device and try again."
 msgstr "Vị trí của bạn hiện không khả dụng. Vui lòng kiểm tra rằng dịch vụ vị trí đã được bật trên thiết bị của bạn và thử lại."
 
-#: src/features/settings/ui/initialisation.tsx:255
+#: src/features/settings/ui/initialisation.tsx:273
 msgid "Your location is only stored on your device."
 msgstr "Vị trí của bạn chỉ được lưu trên thiết bị của bạn."
 
@@ -2458,7 +2458,7 @@ msgstr "Vị trí của bạn chỉ được lưu trên thiết bị của bạn
 msgid "Your message"
 msgstr "Tin nhắn của bạn"
 
-#: src/pages/demo.tsx:532
+#: src/pages/demo.tsx:555
 msgid "Your new tab has a new look. Change it in settings"
 msgstr "Thẻ mới của bạn có giao diện mới. Thay đổi trong Cài đặt"
 

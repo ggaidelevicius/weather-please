@@ -94,6 +94,8 @@ export type CalendarConnection = {
 	events: CalendarEvent[]
 	eventsStatus: AsyncStatus
 	isConnecting: boolean
+	/** Whether an account's events have never loaded, and now are. */
+	isLoadingFirstEvents: boolean
 	retryEvents: () => void
 	setAccountCategory: (
 		accountId: string,
@@ -260,7 +262,7 @@ export const useCalendarConnection = (): CalendarConnection => {
 			}),
 		)
 	}
-	const { events } = useSyncExternalStore(
+	const { events, isComplete } = useSyncExternalStore(
 		eventsStore.subscribe,
 		eventsStore.getSnapshot,
 		eventsStore.getServerSnapshot,
@@ -354,6 +356,9 @@ export const useCalendarConnection = (): CalendarConnection => {
 		events,
 		eventsStatus,
 		isConnecting,
+		// Retries after a failure stay quiet.
+		isLoadingFirstEvents:
+			!isComplete && !error && eventsStatus === AsyncStatus.Loading,
 		retryEvents,
 		setAccountCategory,
 		shouldShowGoogleReconnectNotice:

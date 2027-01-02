@@ -6,17 +6,19 @@ Use the pnpm version in `package.json` and run `pnpm install --frozen-lockfile`.
 The `devEngines.runtime` entry pins Node.js 26.8.1, which pnpm installs and uses
 for project commands and Git hooks, even when a terminal or editor inherits an
 older Node version. Check the project runtime with `pnpm exec node --version`.
-The `/demo` dashboard works without environment configuration. `pnpm dev`
-updates the agent skills, then starts the hosted development server.
+The `/demo` dashboard works without environment configuration. `pnpm dev` starts
+the hosted development server.
 
 Agent skills are committed in `.agents/skills` for Codex and `.claude/skills`
 for Claude, so they work without any global setup. Prisma's come from the
 installed packages, for the agents named in `prisma.config.ts`. The rest come
 from GitHub and are pinned in `skills-lock.json`; add one with
 `pnpm dlx skills add <repository> --skill <name> --agent claude-code --agent codex`.
-The update also covers the global skills in your home folder. Commit any changes
-it makes. If it fails, such as when you are offline, it prints a warning and the
-server still starts. Run it on its own with `pnpm skills:update`.
+`pnpm deps:update` raises the package versions with npm-check-updates, installs
+them, and then updates the skills. `pnpm skills:update` does only the last step.
+Neither touches the global skills in your home folder. Commit any changes they
+make. If the skills cannot be updated, such as when you are offline, it prints a
+warning and keeps the current ones.
 
 The extension supports Chrome 144+ and Firefox 139+. The application uses native
 Temporal throughout its date and time logic, and the extension build leaves the

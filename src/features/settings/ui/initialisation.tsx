@@ -1,4 +1,4 @@
-import type { Dispatch, SetStateAction } from 'react'
+import type { Dispatch, RefObject, SetStateAction } from 'react'
 
 import {
 	Button,
@@ -23,7 +23,11 @@ import { getHttpErrorStatusCode } from '../../../shared/lib/http-error-status'
 import { locales } from '../../../shared/lib/i18n'
 import { Glass } from '../../../shared/ui/glass'
 import { Select } from '../../../shared/ui/input'
-import { getPanelMovement, PANEL_FADE } from '../../../shared/ui/panel-motion'
+import {
+	getPanelMovement,
+	SETUP_GLASS_FADE,
+	SETUP_WORDS_FADE,
+} from '../../../shared/ui/panel-motion'
 import { SETTINGS_FIELD_LAYOUT } from './sections/section-layout'
 import { UnitFields } from './unit-fields'
 
@@ -34,8 +38,12 @@ enum LocationErrorCode {
 }
 
 interface InitialisationProps {
+	/** The panel's glass, for the dashboard to take over. */
+	glassRef: RefObject<HTMLDivElement | null>
 	handleChange: (k: keyof Config, v: Config[keyof Config]) => void
 	input: Config
+	/** Runs once the panel has finished leaving. */
+	onClosed: () => void
 	pending: boolean
 	setInput: Dispatch<SetStateAction<Config>>
 }
@@ -46,8 +54,10 @@ type LocationError = {
 }
 
 export const Initialisation = ({
+	glassRef,
 	handleChange,
 	input,
+	onClosed,
 	pending,
 	setInput,
 }: Readonly<InitialisationProps>) => {
@@ -153,7 +163,7 @@ export const Initialisation = ({
 	}
 
 	return (
-		<AnimatePresence>
+		<AnimatePresence onExitComplete={onClosed}>
 			{pending ? (
 				<Dialog
 					className="relative z-50"
@@ -169,10 +179,18 @@ export const Initialisation = ({
 									shouldReduceMotion: Boolean(shouldReduceMotion),
 								})}
 								className="w-full max-w-92.5"
+								exit={undefined}
 							>
 								<DialogPanel>
-									<Glass className="relative rounded-[22px]" fade={PANEL_FADE}>
-										<motion.div {...PANEL_FADE} className="relative p-6 sm:p-7">
+									<Glass
+										className="relative rounded-[22px]"
+										fade={SETUP_GLASS_FADE}
+										ref={glassRef}
+									>
+										<motion.div
+											{...SETUP_WORDS_FADE}
+											className="relative p-6 sm:p-7"
+										>
 											<div className="flex items-center justify-center gap-3">
 												<Image
 													alt=""
@@ -244,7 +262,7 @@ export const Initialisation = ({
 											</p>
 										</motion.div>
 										<motion.p
-											{...PANEL_FADE}
+											{...SETUP_WORDS_FADE}
 											className="relative border-t border-white/10 px-6 py-3.5 text-center text-xs text-balance text-(--muted-text)"
 										>
 											<IconShieldCheckFilled

@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0} zwischen <0/>"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:298
+#: src/features/weather/ui/tile.tsx:396
 msgid "{0} km/h"
 msgstr "{0} km/h"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:300
+#: src/features/weather/ui/tile.tsx:398
 msgid "{0} mph"
 msgstr "{0} mph"
 
@@ -91,8 +91,8 @@ msgstr "{0} heute"
 msgid "{0} tomorrow"
 msgstr "{0} morgen"
 
-#. placeholder {0}: getConditionLabel(activeDay.description)
-#: src/features/weather/ui/layouts/caption-forecast.tsx:87
+#. placeholder {0}: getConditionLabel(day.description)
+#: src/features/weather/ui/layouts/caption-forecast.tsx:137
 msgid "{0}, with a high of {highTemperature} and a low of {lowTemperature}."
 msgstr "{0}, Höchstwert {highTemperature} und Tiefstwert {lowTemperature}."
 
@@ -149,11 +149,11 @@ msgstr "In den nächsten 24 Stunden werden {precipitationMm} mm Niederschlag erw
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "In der nächsten Stunde werden {precipitationMm} mm Niederschlag erwartet."
 
-#: src/features/weather/ui/layouts/caption-forecast.tsx:94
+#: src/features/weather/ui/layouts/caption-forecast.tsx:144
 msgid "{rainChance}% chance of precipitation, and {windSpeed} km/h wind."
 msgstr "{rainChance} % Niederschlagswahrscheinlichkeit und Wind mit {windSpeed} km/h."
 
-#: src/features/weather/ui/layouts/caption-forecast.tsx:99
+#: src/features/weather/ui/layouts/caption-forecast.tsx:148
 msgid "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
 msgstr "{rainChance} % Niederschlagswahrscheinlichkeit und Wind mit {windSpeed} mph."
 
@@ -161,11 +161,11 @@ msgstr "{rainChance} % Niederschlagswahrscheinlichkeit und Wind mit {windSpeed} 
 msgid "{timeLeft} left"
 msgstr "noch {timeLeft}"
 
-#: src/features/settings/ui/initialisation.tsx:114
+#: src/features/settings/ui/initialisation.tsx:124
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
 msgstr "<0>Standortzugriff verweigert.</0> Überprüfen Sie die Einstellungen Ihres Browsers, um dieser Website den Zugriff auf Ihren Standort zu erlauben, und versuchen Sie es dann erneut."
 
-#: src/features/settings/ui/initialisation.tsx:106
+#: src/features/settings/ui/initialisation.tsx:116
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>Standortzugriff verweigert.</0> Klicken Sie auf das Standortsymbol in der Adressleiste und wählen Sie \"immer den Zugriff auf Ihren Standort erlauben\". Klicken Sie dann auf die Schaltfläche unten, um es erneut zu versuchen."
 
@@ -282,7 +282,7 @@ msgstr "Lichtöffnung"
 msgid "Appearance"
 msgstr "Darstellung"
 
-#: src/features/weather/ui/tile.tsx:87
+#: src/features/weather/ui/tile.tsx:94
 msgid "April"
 msgstr "April"
 
@@ -318,7 +318,7 @@ msgstr "An jeder Grenze steigen Feuerwerke auf, Glocken läuten, und Fremde zäh
 msgid "Attributions"
 msgstr "Quellenangaben"
 
-#: src/features/weather/ui/tile.tsx:91
+#: src/features/weather/ui/tile.tsx:98
 msgid "August"
 msgstr "August"
 
@@ -530,7 +530,7 @@ msgstr "Tag der Toten"
 msgid "Day of the Dead is a celebration of life, memory, and the enduring bond between the living and those who have passed."
 msgstr "Der Tag der Toten ist eine Feier des Lebens, der Erinnerung und der dauerhaften Verbindung zwischen den Lebenden und den Verstorbenen."
 
-#: src/features/weather/ui/tile.tsx:95
+#: src/features/weather/ui/tile.tsx:102
 msgid "December"
 msgstr "Dezember"
 
@@ -749,7 +749,7 @@ msgstr "Familien verbringen die Nacht auf Friedhöfen, reinigen Gräber, legen R
 msgid "Family"
 msgstr "Familie"
 
-#: src/features/weather/ui/tile.tsx:85
+#: src/features/weather/ui/tile.tsx:92
 msgid "February"
 msgstr "Februar"
 
@@ -794,7 +794,7 @@ msgstr "Freiberuflich"
 msgid "Fri {hour}"
 msgstr "Fr {hour}"
 
-#: src/features/weather/ui/tile.tsx:79
+#: src/features/weather/ui/tile.tsx:86
 msgid "Friday"
 msgstr "Freitag"
 
@@ -946,7 +946,7 @@ msgstr "Feuchte Luft lässt es sich wärmer anfühlen als die gemessene Temperat
 msgid "Identifier"
 msgstr "Identifikator"
 
-#: src/features/settings/ui/initialisation.tsx:243
+#: src/features/settings/ui/initialisation.tsx:261
 msgid "If your browser asks, choose Allow"
 msgstr "Wenn dein Browser fragt, wähle \"Erlauben\""
 
@@ -1043,15 +1043,15 @@ msgstr "Es geht oft weniger um grosse Gesten als darum, jemandem zu zeigen, dass
 msgid "Jack-o'-lanterns were originally carved from turnips in Ireland and Scotland — the pumpkin version is a North American adaptation, chosen because pumpkins were bigger and easier to hollow out."
 msgstr "Jack-o'-Lanterns wurden ursprünglich in Irland und Schottland aus Rüben geschnitzt – die Kürbisversion ist eine nordamerikanische Anpassung, die gewählt wurde, weil Kürbisse grösser und leichter auszuhöhlen waren."
 
-#: src/features/weather/ui/tile.tsx:84
+#: src/features/weather/ui/tile.tsx:91
 msgid "January"
 msgstr "Januar"
 
-#: src/features/weather/ui/tile.tsx:90
+#: src/features/weather/ui/tile.tsx:97
 msgid "July"
 msgstr "Juli"
 
-#: src/features/weather/ui/tile.tsx:89
+#: src/features/weather/ui/tile.tsx:96
 msgid "June"
 msgstr "Juni"
 
@@ -1059,7 +1059,7 @@ msgstr "Juni"
 msgid "Keep the daily art"
 msgstr "Tägliche Kunst behalten"
 
-#: src/features/settings/ui/initialisation.tsx:196
+#: src/features/settings/ui/initialisation.tsx:214
 #: src/features/settings/ui/sections/about-settings.tsx:48
 msgid "Language"
 msgstr "Sprache"
@@ -1190,7 +1190,7 @@ msgstr "Karte"
 msgid "Map data unavailable"
 msgstr "Kartendaten nicht verfügbar"
 
-#: src/features/weather/ui/tile.tsx:86
+#: src/features/weather/ui/tile.tsx:93
 msgid "March"
 msgstr "März"
 
@@ -1198,7 +1198,7 @@ msgstr "März"
 msgid "Marigolds, papel picado, sugar skulls, candles, and favourite foods form a visual language of welcome and connection."
 msgstr "Ringelblumen, Papel Picado, Zuckerschädel, Kerzen und Lieblingsspeisen bilden eine visuelle Sprache des Willkommens und der Verbundenheit."
 
-#: src/features/weather/ui/tile.tsx:88
+#: src/features/weather/ui/tile.tsx:95
 msgid "May"
 msgstr "Mai"
 
@@ -1238,7 +1238,7 @@ msgstr "mäßiger Schneefall"
 msgid "Mon {hour}"
 msgstr "Mo {hour}"
 
-#: src/features/weather/ui/tile.tsx:75
+#: src/features/weather/ui/tile.tsx:82
 msgid "Monday"
 msgstr "Montag"
 
@@ -1350,7 +1350,7 @@ msgstr "Nicht verbunden"
 msgid "Not now"
 msgstr "Nicht jetzt"
 
-#: src/features/weather/ui/tile.tsx:94
+#: src/features/weather/ui/tile.tsx:101
 msgid "November"
 msgstr "November"
 
@@ -1366,7 +1366,7 @@ msgstr "Anzahl der Tage für die Vorhersage"
 msgid "Number of days to show"
 msgstr "Anzahl der angezeigten Tage"
 
-#: src/features/weather/ui/tile.tsx:93
+#: src/features/weather/ui/tile.tsx:100
 msgid "October"
 msgstr "Oktober"
 
@@ -1545,8 +1545,8 @@ msgstr "Religiös & kulturell"
 msgid "Report a bug"
 msgstr "Einen Fehler melden"
 
-#: src/pages/demo.tsx:359
-#: src/pages/demo.tsx:376
+#: src/pages/demo.tsx:378
+#: src/pages/demo.tsx:395
 msgid "Retry"
 msgstr "Wiederholen"
 
@@ -1559,7 +1559,7 @@ msgid "Sat {hour}"
 msgstr "Sa {hour}"
 
 #: src/features/landing/ui/__tests__/landing-i18n-provider.test.tsx:92
-#: src/features/weather/ui/tile.tsx:80
+#: src/features/weather/ui/tile.tsx:87
 msgid "Saturday"
 msgstr "Samstag"
 
@@ -1596,15 +1596,15 @@ msgstr "Zeigen Sie anstehende Kalendertermine neben Ihrer Vorhersage an. Weather
 msgid "Seen from above, cities during Diwali are transformed — rooftops, balconies, and streets are outlined in light, and the effect is visible from space in satellite imagery."
 msgstr "Von oben betrachtet sind Städte während Diwali verwandelt – Dächer, Balkone und Strassen sind in Licht umrissen, und der Effekt ist in Satellitenbildern aus dem All sichtbar."
 
-#: src/features/weather/ui/tile.tsx:92
+#: src/features/weather/ui/tile.tsx:99
 msgid "September"
 msgstr "September"
 
-#: src/features/settings/ui/initialisation.tsx:232
+#: src/features/settings/ui/initialisation.tsx:250
 msgid "Set my location"
 msgstr "Meinen Standort festlegen"
 
-#: src/features/settings/ui/initialisation.tsx:192
+#: src/features/settings/ui/initialisation.tsx:210
 msgid "Set your language, units, and location"
 msgstr "Wähle Sprache, Einheiten und Standort"
 
@@ -1766,7 +1766,7 @@ msgstr "Sonne"
 msgid "Sun {hour}"
 msgstr "So {hour}"
 
-#: src/features/weather/ui/tile.tsx:74
+#: src/features/weather/ui/tile.tsx:81
 msgid "Sunday"
 msgstr "Sonntag"
 
@@ -1877,11 +1877,11 @@ msgstr "Die Leoniden sind berühmt für historische Meteorstürme, besonders 183
 msgid "The Leonids originate from Comet Tempel–Tuttle, and every few decades Earth passes through especially dense streams of its debris."
 msgstr "Die Leoniden stammen vom Kometen Tempel–Tuttle, und alle paar Jahrzehnte durchquert die Erde besonders dichte Ströme seines Trümmermaterials."
 
-#: src/features/settings/ui/initialisation.tsx:138
+#: src/features/settings/ui/initialisation.tsx:148
 msgid "The location request timed out - this looks like a service issue rather than a problem on your end. Please try again in a moment."
 msgstr "Die Standortanfrage ist abgelaufen. Das sieht nach einem Serviceproblem aus, nicht nach einem Problem mit deinem Gerät. Bitte versuche es gleich erneut."
 
-#: src/features/settings/ui/initialisation.tsx:146
+#: src/features/settings/ui/initialisation.tsx:156
 msgid "The location request timed out. Please check your internet connection and try again."
 msgstr "Die Standortanfrage hat zu lange gedauert. Bitte prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
 
@@ -1907,18 +1907,18 @@ msgstr "Die Höchsttemperatur wird {0} Grad Celsius betragen."
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "Die Höchsttemperatur wird {0} Grad Fahrenheit betragen."
 
-#. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:292
+#. placeholder {0}: Math.round(day.uv)
+#: src/features/weather/ui/tile.tsx:258
 msgid "The maximum UV index will be {0}."
 msgstr "Der maximale UV-Index wird {0} betragen."
 
-#. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:305
+#. placeholder {0}: Math.round(day.wind)
+#: src/features/weather/ui/tile.tsx:276
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "Die maximale Windgeschwindigkeit wird {0} Kilometer pro Stunde betragen."
 
-#. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:311
+#. placeholder {0}: Math.round(day.wind / 1.609344)
+#: src/features/weather/ui/tile.tsx:281
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "Die maximale Windgeschwindigkeit wird {0} Meilen pro Stunde betragen."
 
@@ -2076,8 +2076,8 @@ msgstr "Ihr Maximum fällt oft in lange, dunkle Beobachtungsstunden, wenn die Be
 msgid "Their radiant lies in the constellation Perseus. The shower is best placed in the northern hemisphere, with visibility decreasing farther south."
 msgstr "Ihr Radiant liegt im Sternbild Perseus. Auf der Nordhalbkugel ist der Meteorstrom am besten zu beobachten; weiter südlich nimmt die Sichtbarkeit ab."
 
-#. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:325
+#. placeholder {0}: Math.round(day.rain)
+#: src/features/weather/ui/tile.tsx:295
 msgid "There is a {0}% chance of precipitation."
 msgstr "Es besteht eine {0}%ige Niederschlagswahrscheinlichkeit."
 
@@ -2141,7 +2141,7 @@ msgstr "Gewitter mit starkem Hagel"
 msgid "thunderstorm with slight hail"
 msgstr "Gewitter mit leichtem Hagel"
 
-#: src/features/weather/ui/tile.tsx:78
+#: src/features/weather/ui/tile.tsx:85
 msgid "Thursday"
 msgstr "Donnerstag"
 
@@ -2205,7 +2205,7 @@ msgstr "Traditionen wie Nowruz feiern bis heute Themen der Erneuerung an oder um
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:81
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:60
-#: src/features/settings/ui/initialisation.tsx:230
+#: src/features/settings/ui/initialisation.tsx:248
 msgid "Try again"
 msgstr "Erneut versuchen"
 
@@ -2213,7 +2213,7 @@ msgstr "Erneut versuchen"
 msgid "Tue {hour}"
 msgstr "Di {hour}"
 
-#: src/features/weather/ui/tile.tsx:76
+#: src/features/weather/ui/tile.tsx:83
 msgid "Tuesday"
 msgstr "Dienstag"
 
@@ -2331,7 +2331,7 @@ msgstr "Warte auf Kartendaten"
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "Ihr Kalenderkonto konnte nicht verbunden werden. Bitte versuchen Sie es erneut."
 
-#: src/features/settings/ui/initialisation.tsx:122
+#: src/features/settings/ui/initialisation.tsx:132
 msgid "We couldn't reach the location service right now - this isn't an issue with your device. Please try again in a moment."
 msgstr "Der Standortdienst ist gerade nicht erreichbar. Das ist kein Problem mit deinem Gerät. Bitte versuche es gleich erneut."
 
@@ -2379,7 +2379,7 @@ msgstr "Weather Please verwendet die folgenden Drittanbieter-Datenquellen und St
 msgid "Wed {hour}"
 msgstr "Mi {hour}"
 
-#: src/features/weather/ui/tile.tsx:77
+#: src/features/weather/ui/tile.tsx:84
 msgid "Wednesday"
 msgstr "Mittwoch"
 
@@ -2446,11 +2446,11 @@ msgstr "Sie verwenden Weather Please schon seit einiger Zeit"
 msgid "Your email (optional)"
 msgstr "Ihre E-Mail (optional)"
 
-#: src/features/settings/ui/initialisation.tsx:130
+#: src/features/settings/ui/initialisation.tsx:140
 msgid "Your location is currently unavailable. Please check that location services are enabled on your device and try again."
 msgstr "Ihr Standort ist derzeit nicht verfügbar. Bitte prüfen Sie, ob die Standortdienste auf Ihrem Gerät aktiviert sind, und versuchen Sie es erneut."
 
-#: src/features/settings/ui/initialisation.tsx:255
+#: src/features/settings/ui/initialisation.tsx:273
 msgid "Your location is only stored on your device."
 msgstr "Dein Standort wird nur auf deinem Gerät gespeichert."
 
@@ -2458,7 +2458,7 @@ msgstr "Dein Standort wird nur auf deinem Gerät gespeichert."
 msgid "Your message"
 msgstr "Ihre Nachricht"
 
-#: src/pages/demo.tsx:532
+#: src/pages/demo.tsx:555
 msgid "Your new tab has a new look. Change it in settings"
 msgstr "Ihr neuer Tab hat einen neuen Look. Ändern Sie ihn in den Einstellungen"
 

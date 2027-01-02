@@ -72,12 +72,12 @@ msgid "{0} between <0/>"
 msgstr "{0} (<0/> 사이)"
 
 #. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:298
+#: src/features/weather/ui/tile.tsx:396
 msgid "{0} km/h"
 msgstr "{0} km/h"
 
 #. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:300
+#: src/features/weather/ui/tile.tsx:398
 msgid "{0} mph"
 msgstr "{0} mph"
 
@@ -91,8 +91,8 @@ msgstr "오늘 {0}"
 msgid "{0} tomorrow"
 msgstr "내일 {0}"
 
-#. placeholder {0}: getConditionLabel(activeDay.description)
-#: src/features/weather/ui/layouts/caption-forecast.tsx:87
+#. placeholder {0}: getConditionLabel(day.description)
+#: src/features/weather/ui/layouts/caption-forecast.tsx:137
 msgid "{0}, with a high of {highTemperature} and a low of {lowTemperature}."
 msgstr "{0}, 최고 {highTemperature}, 최저 {lowTemperature}."
 
@@ -149,11 +149,11 @@ msgstr "앞으로 24시간 동안 {precipitationMm}mm의 강수량이 예상됩�
 msgid "{precipitationMm}mm of precipitation expected over the next hour"
 msgstr "다음 1시간 동안 {precipitationMm}mm의 강수량이 예상됩니다."
 
-#: src/features/weather/ui/layouts/caption-forecast.tsx:94
+#: src/features/weather/ui/layouts/caption-forecast.tsx:144
 msgid "{rainChance}% chance of precipitation, and {windSpeed} km/h wind."
 msgstr "강수 확률 {rainChance}%, 풍속 {windSpeed} km/h."
 
-#: src/features/weather/ui/layouts/caption-forecast.tsx:99
+#: src/features/weather/ui/layouts/caption-forecast.tsx:148
 msgid "{rainChance}% chance of precipitation, and {windSpeed} mph wind."
 msgstr "강수 확률 {rainChance}%, 풍속 {windSpeed} mph."
 
@@ -161,11 +161,11 @@ msgstr "강수 확률 {rainChance}%, 풍속 {windSpeed} mph."
 msgid "{timeLeft} left"
 msgstr "{timeLeft} 남음"
 
-#: src/features/settings/ui/initialisation.tsx:114
+#: src/features/settings/ui/initialisation.tsx:124
 msgid "<0>Location access denied.</0> Check your browser's settings to allow this site to access your location, then try again."
 msgstr "<0>위치 접근이 거부되었습니다.</0> 브라우저 설정에서 이 사이트가 위치에 접근하도록 허용한 후 다시 시도하세요."
 
-#: src/features/settings/ui/initialisation.tsx:106
+#: src/features/settings/ui/initialisation.tsx:116
 msgid "<0>Location access denied.</0> Click the location icon in the address bar, and select \"always allow this to access your location\". Then click the button below to try again."
 msgstr "<0>위치 접근이 거부되었습니다.</0> 주소 표시줄의 위치 아이콘을 클릭하고 \"항상 위치 접근 허용\"을 선택하세요. 그런 다음 아래 버튼을 클릭해 다시 시도하세요."
 
@@ -282,7 +282,7 @@ msgstr "빛의 창"
 msgid "Appearance"
 msgstr "모양"
 
-#: src/features/weather/ui/tile.tsx:87
+#: src/features/weather/ui/tile.tsx:94
 msgid "April"
 msgstr "4월"
 
@@ -318,7 +318,7 @@ msgstr "각 경계에서 불꽃이 터지고, 종이 울리고, 낯선 사람들
 msgid "Attributions"
 msgstr "출처"
 
-#: src/features/weather/ui/tile.tsx:91
+#: src/features/weather/ui/tile.tsx:98
 msgid "August"
 msgstr "8월"
 
@@ -530,7 +530,7 @@ msgstr "망자의 날"
 msgid "Day of the Dead is a celebration of life, memory, and the enduring bond between the living and those who have passed."
 msgstr "죽은 자의 날은 삶과 기억, 그리고 살아 있는 이와 세상을 떠난 이들 사이의 지속되는 유대를 기리는 축제입니다."
 
-#: src/features/weather/ui/tile.tsx:95
+#: src/features/weather/ui/tile.tsx:102
 msgid "December"
 msgstr "12월"
 
@@ -749,7 +749,7 @@ msgstr "가족들은 묘지에서 밤을 보내며 무덤을 청소하고 금잔
 msgid "Family"
 msgstr "가족"
 
-#: src/features/weather/ui/tile.tsx:85
+#: src/features/weather/ui/tile.tsx:92
 msgid "February"
 msgstr "2월"
 
@@ -794,7 +794,7 @@ msgstr "프리랜스"
 msgid "Fri {hour}"
 msgstr "금 {hour}"
 
-#: src/features/weather/ui/tile.tsx:79
+#: src/features/weather/ui/tile.tsx:86
 msgid "Friday"
 msgstr "금요일"
 
@@ -946,7 +946,7 @@ msgstr "습한 공기로 인해 현재 측정된 기온보다 더 덥게 느껴�
 msgid "Identifier"
 msgstr "식별자"
 
-#: src/features/settings/ui/initialisation.tsx:243
+#: src/features/settings/ui/initialisation.tsx:261
 msgid "If your browser asks, choose Allow"
 msgstr "브라우저가 물으면 \"허용\"을 선택하세요"
 
@@ -1043,15 +1043,15 @@ msgstr "거창한 행동보다는 누군가가 당신 마음에 있다는 것을
 msgid "Jack-o'-lanterns were originally carved from turnips in Ireland and Scotland — the pumpkin version is a North American adaptation, chosen because pumpkins were bigger and easier to hollow out."
 msgstr "잭오랜턴은 원래 아일랜드와 스코틀랜드에서 순무로 만들었습니다 — 호박 버전은 북미식 변형으로, 호박이 더 크고 속을 파내기 쉬웠기 때문에 선택되었습니다."
 
-#: src/features/weather/ui/tile.tsx:84
+#: src/features/weather/ui/tile.tsx:91
 msgid "January"
 msgstr "1월"
 
-#: src/features/weather/ui/tile.tsx:90
+#: src/features/weather/ui/tile.tsx:97
 msgid "July"
 msgstr "7월"
 
-#: src/features/weather/ui/tile.tsx:89
+#: src/features/weather/ui/tile.tsx:96
 msgid "June"
 msgstr "6월"
 
@@ -1059,7 +1059,7 @@ msgstr "6월"
 msgid "Keep the daily art"
 msgstr "오늘의 아트 유지"
 
-#: src/features/settings/ui/initialisation.tsx:196
+#: src/features/settings/ui/initialisation.tsx:214
 #: src/features/settings/ui/sections/about-settings.tsx:48
 msgid "Language"
 msgstr "언어"
@@ -1190,7 +1190,7 @@ msgstr "지도"
 msgid "Map data unavailable"
 msgstr "지도 데이터를 사용할 수 없음"
 
-#: src/features/weather/ui/tile.tsx:86
+#: src/features/weather/ui/tile.tsx:93
 msgid "March"
 msgstr "3월"
 
@@ -1198,7 +1198,7 @@ msgstr "3월"
 msgid "Marigolds, papel picado, sugar skulls, candles, and favourite foods form a visual language of welcome and connection."
 msgstr "메리골드, 파펠 피카도, 설탕 해골, 촛불, 좋아하는 음식들이 환영과 연결의 시각적 언어를 이룹니다."
 
-#: src/features/weather/ui/tile.tsx:88
+#: src/features/weather/ui/tile.tsx:95
 msgid "May"
 msgstr "5월"
 
@@ -1238,7 +1238,7 @@ msgstr "중간 정도의 눈"
 msgid "Mon {hour}"
 msgstr "월 {hour}"
 
-#: src/features/weather/ui/tile.tsx:75
+#: src/features/weather/ui/tile.tsx:82
 msgid "Monday"
 msgstr "월요일"
 
@@ -1350,7 +1350,7 @@ msgstr "연결 안 됨"
 msgid "Not now"
 msgstr "나중에"
 
-#: src/features/weather/ui/tile.tsx:94
+#: src/features/weather/ui/tile.tsx:101
 msgid "November"
 msgstr "11월"
 
@@ -1366,7 +1366,7 @@ msgstr "예보 할 일수"
 msgid "Number of days to show"
 msgstr "표시할 일수"
 
-#: src/features/weather/ui/tile.tsx:93
+#: src/features/weather/ui/tile.tsx:100
 msgid "October"
 msgstr "10월"
 
@@ -1545,8 +1545,8 @@ msgstr "종교 및 문화"
 msgid "Report a bug"
 msgstr "버그 신고하기"
 
-#: src/pages/demo.tsx:359
-#: src/pages/demo.tsx:376
+#: src/pages/demo.tsx:378
+#: src/pages/demo.tsx:395
 msgid "Retry"
 msgstr "다시 시도"
 
@@ -1559,7 +1559,7 @@ msgid "Sat {hour}"
 msgstr "토 {hour}"
 
 #: src/features/landing/ui/__tests__/landing-i18n-provider.test.tsx:92
-#: src/features/weather/ui/tile.tsx:80
+#: src/features/weather/ui/tile.tsx:87
 msgid "Saturday"
 msgstr "토요일"
 
@@ -1596,15 +1596,15 @@ msgstr "일기예보와 함께 예정된 캘린더 일정을 확인하세요. We
 msgid "Seen from above, cities during Diwali are transformed — rooftops, balconies, and streets are outlined in light, and the effect is visible from space in satellite imagery."
 msgstr "위에서 보면 디왈리 기간 동안 도시들은 완전히 달라집니다 — 옥상, 발코니, 거리가 빛으로 윤곽이 그려지고, 그 효과는 위성 이미지를 통해 우주에서도 볼 수 있습니다."
 
-#: src/features/weather/ui/tile.tsx:92
+#: src/features/weather/ui/tile.tsx:99
 msgid "September"
 msgstr "9월"
 
-#: src/features/settings/ui/initialisation.tsx:232
+#: src/features/settings/ui/initialisation.tsx:250
 msgid "Set my location"
 msgstr "내 위치 설정"
 
-#: src/features/settings/ui/initialisation.tsx:192
+#: src/features/settings/ui/initialisation.tsx:210
 msgid "Set your language, units, and location"
 msgstr "언어, 단위 및 위치를 설정하세요"
 
@@ -1766,7 +1766,7 @@ msgstr "태양"
 msgid "Sun {hour}"
 msgstr "일 {hour}"
 
-#: src/features/weather/ui/tile.tsx:74
+#: src/features/weather/ui/tile.tsx:81
 msgid "Sunday"
 msgstr "일요일"
 
@@ -1877,11 +1877,11 @@ msgstr "사자자리 유성우는 역사적인 유성 폭풍으로 유명한데,
 msgid "The Leonids originate from Comet Tempel–Tuttle, and every few decades Earth passes through especially dense streams of its debris."
 msgstr "사자자리 유성우는 템펠–터틀(Tempel–Tuttle) 혜성에서 비롯되며, 수십 년마다 지구는 그 잔해의 특히 조밀한 흐름을 통과합니다."
 
-#: src/features/settings/ui/initialisation.tsx:138
+#: src/features/settings/ui/initialisation.tsx:148
 msgid "The location request timed out - this looks like a service issue rather than a problem on your end. Please try again in a moment."
 msgstr "위치 요청이 시간 초과되었습니다. 기기 문제가 아닌 서비스 문제로 보입니다. 잠시 후 다시 시도해 주세요."
 
-#: src/features/settings/ui/initialisation.tsx:146
+#: src/features/settings/ui/initialisation.tsx:156
 msgid "The location request timed out. Please check your internet connection and try again."
 msgstr "위치 요청 시간이 초과되었습니다. 인터넷 연결을 확인하고 다시 시도하세요."
 
@@ -1907,18 +1907,18 @@ msgstr "최고 기온은 {0}도 섭씨가 될 것입니다."
 msgid "The maximum temperature will be {0} degrees fahrenheit."
 msgstr "최고 기온은 {0}도 화씨가 될 것입니다."
 
-#. placeholder {0}: Math.round(uv)
-#: src/features/weather/ui/tile.tsx:292
+#. placeholder {0}: Math.round(day.uv)
+#: src/features/weather/ui/tile.tsx:258
 msgid "The maximum UV index will be {0}."
 msgstr "최대 UV 지수는 {0}이 될 것입니다."
 
-#. placeholder {0}: Math.round(wind)
-#: src/features/weather/ui/tile.tsx:305
+#. placeholder {0}: Math.round(day.wind)
+#: src/features/weather/ui/tile.tsx:276
 msgid "The maximum wind speed will be {0} kilometers per hour."
 msgstr "최대 풍속은 {0}킬로미터/시간이 될 것입니다."
 
-#. placeholder {0}: Math.round(wind / 1.609344)
-#: src/features/weather/ui/tile.tsx:311
+#. placeholder {0}: Math.round(day.wind / 1.609344)
+#: src/features/weather/ui/tile.tsx:281
 msgid "The maximum wind speed will be {0} miles per hour."
 msgstr "최대 풍속은 {0}마일/시간이 될 것입니다."
 
@@ -2076,8 +2076,8 @@ msgstr "절정은 종종 길고 어두운 관측 시간과 겹쳐, 관측 조건
 msgid "Their radiant lies in the constellation Perseus. The shower is best placed in the northern hemisphere, with visibility decreasing farther south."
 msgstr "복사점은 페르세우스자리에 있습니다. 이 유성우는 북반구에서 관측하기 가장 좋으며, 남쪽으로 갈수록 관측하기 어려워집니다."
 
-#. placeholder {0}: Math.round(rain)
-#: src/features/weather/ui/tile.tsx:325
+#. placeholder {0}: Math.round(day.rain)
+#: src/features/weather/ui/tile.tsx:295
 msgid "There is a {0}% chance of precipitation."
 msgstr "강수 확률은 {0}%입니다."
 
@@ -2141,7 +2141,7 @@ msgstr "강한 우박을 동반한 천둥번개"
 msgid "thunderstorm with slight hail"
 msgstr "약한 우박을 동반한 천둥번개"
 
-#: src/features/weather/ui/tile.tsx:78
+#: src/features/weather/ui/tile.tsx:85
 msgid "Thursday"
 msgstr "목요일"
 
@@ -2205,7 +2205,7 @@ msgstr "노루즈(Nowruz) 같은 전통은 춘분 무렵에도 새로움의 주�
 
 #: src/features/integrations/ui/google-reconnect-notice.tsx:81
 #: src/features/seasonal-events/meteor-showers/lazy-viewing-guide.tsx:60
-#: src/features/settings/ui/initialisation.tsx:230
+#: src/features/settings/ui/initialisation.tsx:248
 msgid "Try again"
 msgstr "다시 시도"
 
@@ -2213,7 +2213,7 @@ msgstr "다시 시도"
 msgid "Tue {hour}"
 msgstr "화 {hour}"
 
-#: src/features/weather/ui/tile.tsx:76
+#: src/features/weather/ui/tile.tsx:83
 msgid "Tuesday"
 msgstr "화요일"
 
@@ -2331,7 +2331,7 @@ msgstr "지도 데이터 불러오는 중"
 msgid "We couldn't connect your calendar account. Please try again."
 msgstr "캘린더 계정에 연결할 수 없습니다. 다시 시도하세요."
 
-#: src/features/settings/ui/initialisation.tsx:122
+#: src/features/settings/ui/initialisation.tsx:132
 msgid "We couldn't reach the location service right now - this isn't an issue with your device. Please try again in a moment."
 msgstr "현재 위치 서비스에 연결할 수 없습니다. 기기 문제가 아닙니다. 잠시 후 다시 시도해 주세요."
 
@@ -2379,7 +2379,7 @@ msgstr "Weather Please는 다음과 같은 서드파티 데이터 소스 및 위
 msgid "Wed {hour}"
 msgstr "수 {hour}"
 
-#: src/features/weather/ui/tile.tsx:77
+#: src/features/weather/ui/tile.tsx:84
 msgid "Wednesday"
 msgstr "수요일"
 
@@ -2446,11 +2446,11 @@ msgstr "당신은 Weather Please를 잠시동안 사용해왔습니다"
 msgid "Your email (optional)"
 msgstr "이메일 주소 (선택 사항)"
 
-#: src/features/settings/ui/initialisation.tsx:130
+#: src/features/settings/ui/initialisation.tsx:140
 msgid "Your location is currently unavailable. Please check that location services are enabled on your device and try again."
 msgstr "현재 위치를 사용할 수 없습니다. 기기에서 위치 서비스가 활성화되어 있는지 확인하고 다시 시도하세요."
 
-#: src/features/settings/ui/initialisation.tsx:255
+#: src/features/settings/ui/initialisation.tsx:273
 msgid "Your location is only stored on your device."
 msgstr "위치 정보는 사용자의 기기에만 저장됩니다."
 
@@ -2458,7 +2458,7 @@ msgstr "위치 정보는 사용자의 기기에만 저장됩니다."
 msgid "Your message"
 msgstr "메시지 내용"
 
-#: src/pages/demo.tsx:532
+#: src/pages/demo.tsx:555
 msgid "Your new tab has a new look. Change it in settings"
 msgstr "새 탭이 새로운 모습으로 바뀌었습니다. 설정에서 변경하세요"
 

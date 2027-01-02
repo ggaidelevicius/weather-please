@@ -43,9 +43,19 @@ html:has([data-event-view='closing']) [data-recedes-glass] {
 @import 'tailwindcss' source('..');
 
 @theme {
+	--animate-breathe: breathe 2.4s ease-in-out infinite;
 	--animate-hero-cursor: hero-cursor 3s ease-in-out both;
 	--animate-hero-new-tab-hover: hero-new-tab-hover 3s ease-in-out both;
 
+	@keyframes breathe {
+		0%,
+		100% {
+			opacity: 0.4;
+		}
+		50% {
+			opacity: 1;
+		}
+	}
 	@keyframes hero-cursor {
 		0% {
 			opacity: 0;

@@ -51,7 +51,7 @@ export const EventAgenda = ({
 	)
 }
 
-const getRelativeDayName = ({
+export const getRelativeDayName = ({
 	date,
 	locale,
 	today,

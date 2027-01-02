@@ -25,13 +25,13 @@ vi.mock('../../../weather/ui/layouts/clock-forecast', () => ({
 		events,
 	}: Pick<ForecastLayoutProps, 'days' | 'events'>) => (
 		<div data-events={events.length} data-testid="forecast">
-			{days.map(({ day, max }) => (
-				<span key={day}>
-					{Temporal.Instant.fromEpochMilliseconds(day * 1000)
+			{days.map((day) => (
+				<span key={day.day}>
+					{Temporal.Instant.fromEpochMilliseconds(day.day * 1000)
 						.toZonedDateTimeISO(Temporal.Now.timeZoneId())
 						.toPlainDateTime()
 						.toString({ smallestUnit: 'minute' })}{' '}
-					{max}
+					{'max' in day ? day.max : null}
 				</span>
 			))}
 		</div>

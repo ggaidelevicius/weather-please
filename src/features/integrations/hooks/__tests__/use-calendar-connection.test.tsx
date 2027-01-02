@@ -233,6 +233,54 @@ describe('calendar request lifecycle', () => {
 		expect(readStoredCalendarAccounts()).toEqual([])
 	})
 
+	it('waits for the first events of a connected account, even if it has none', async () => {
+		const pending = createDeferred()
+		fetchEvents.mockReturnValue(pending.promise)
+		const first = renderHook(() => useCalendarConnection())
+		expect(first.result.current.isLoadingFirstEvents).toBe(true)
+		await act(async () => pending.resolve([]))
+		await waitFor(() =>
+			expect(first.result.current.isLoadingFirstEvents).toBe(false),
+		)
+		first.unmount()
+
+		// The next tab already knows that there is nothing to wait for.
+		const second = renderHook(() => useCalendarConnection())
+		expect(second.result.current.isLoadingFirstEvents).toBe(false)
+		act(() => second.result.current.retryEvents())
+		expect(second.result.current.eventsStatus).toBe(AsyncStatus.Loading)
+		expect(second.result.current.isLoadingFirstEvents).toBe(false)
+	})
+
+	it.each([
+		{ accounts: () => [], situation: 'no account is connected' },
+		{
+			accounts: () => [createAccount({ isSessionExpired: true })],
+			situation: 'every account has to sign in again',
+		},
+	])('waits for nothing when $situation', async ({ accounts }) => {
+		writeStoredCalendarAccounts(accounts())
+		const { result } = renderHook(() => useCalendarConnection())
+		await act(async () => {})
+		expect(result.current.isLoadingFirstEvents).toBe(false)
+		expect(fetchEvents).not.toHaveBeenCalled()
+	})
+
+	it('stops waiting after a failure, and stays quiet while it retries', async () => {
+		vi.spyOn(console, 'error').mockImplementation(() => {})
+		fetchEvents.mockRejectedValueOnce(new Error('Temporary calendar outage'))
+		const { result } = renderHook(() => useCalendarConnection())
+		await waitFor(() =>
+			expect(result.current.eventsStatus).toBe(AsyncStatus.Error),
+		)
+		expect(result.current.isLoadingFirstEvents).toBe(false)
+
+		fetchEvents.mockReturnValue(createDeferred().promise)
+		act(() => result.current.retryEvents())
+		expect(result.current.eventsStatus).toBe(AsyncStatus.Loading)
+		expect(result.current.isLoadingFirstEvents).toBe(false)
+	})
+
 	it('loads events after Strict Mode effect cleanup and setup', async () => {
 		fetchEvents.mockResolvedValue([event('strict')])
 		const { result } = renderHook(() => useCalendarConnection(), {

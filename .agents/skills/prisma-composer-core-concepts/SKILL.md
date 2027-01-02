@@ -2,14 +2,15 @@
 name: prisma-composer-core-concepts
 metadata:
   library: "@prisma/composer"
-  library_version: "0.47.0"
+  library_version: "0.48.0"
   version: 2026.9.1
 description: >-
   Use when deploying or managing an app that uses Prisma Composer
   (`@prisma/composer`): wiring its services and Modules, running it locally,
-  testing composed services, or standing up / tearing down an environment.
+  testing composed services, running something every night, every hour or at a
+  set time, or standing up / tearing down an environment.
   Triggers on "prisma composer", "@prisma/composer", "prisma app",
-  `prisma deploy`, `prisma dev`, `compute()`, `appRoot()`, `config()`, `module()`, `contract()`,
+  `prisma deploy`, `prisma dev`, `compute()`, `appRoot()`, `config()`, `module()`, `contract()`, `cron()`,
   `service.load()`, `mockService`, `bootstrapService`.
 ---
 
@@ -69,7 +70,7 @@ export default definePrismaConfig({
 - **A variable you set yourself.** Template variables are stored on each Service of the app, so your own project variable with the same name, such as `DATABASE_URL`, is left alone and the app's Services read Composer's. If an environment relied on your own `DATABASE_URL`, its Services move to the database Composer created, which starts empty. A variable you set on one of the app's Services under a template variable's name is replaced. Services the app does not deploy don't receive template variables. Never add a variable whose name starts with `COMPOSER_` to a service by hand: the service's next new deployment deletes it.
 - **At most 50 variables per Service.** Each Service receives one per Service, two per database and four per bucket, plus its own `COMPOSER_*` ones. A deploy that would set more stops before it changes any resource; leave out entries that are new. An app already over the limit has no safe way to get under it: keep it on its current Composer version and tell the user to contact Prisma, because that version's preview deploys will stop working once Prisma Cloud rejects branch overrides. Prisma Cloud also counts the variables the deploy removes and any the user added to the Service, so it can still refuse a Service's deployment partway; a retry is refused again. Never remove a deployed database or bucket entry, or move it to another app, to make room: that deletes it and its data.
 - **A failed build** stops `prisma deploy` or `prisma dev`, naming the Service, with the command's exit code and output. It ran on your machine, so run the command in the Service folder to reproduce it.
-- **Under `prisma dev`**, `build` runs when the session starts, then `start` is the dev server. `install` does not run: install first. A Service with `static` has no dev server: `prisma dev` runs its install and build, as a deploy does, and serves the folder. Nothing watches the Service folders; restart `prisma dev` to pick up an edit.
+- **Under `prisma dev`**, `build` runs when the session starts, then `start` is the dev server. The Services start together, as in a deploy, so one that calls another while it starts has to retry until it answers. `install` does not run: install first. A Service with `static` has no dev server: `prisma dev` runs its install and build, as a deploy does, and serves the folder. Nothing watches the Service folders; restart `prisma dev` to pick up an edit.
 - **Front ends.** `build` runs with your shell's environment and does not see `API_URL`; browser code that needs another Service's URL must get it from its own server at run time. Not supported yet: a development command other than `start`, such as `vite` for hot reload.
 - **Moving to code.** Replace the object passed to `config()` with a function, `config('shop', ({ provision }) => { … })`, and provision each Service with `compute()` and a `node()` build under its provision id, which is its `id` or else its key (`provision(api, { id: 'api' })`); its address (`shop.api`) and App stay. Provision each database and bucket under its entry's provision id in the same change, or the deploy deletes it and its data. You then build before each deploy yourself (Builds are yours). The object and the function do not mix, so move every Service in one change. The next deploy removes every template variable (`API_URL`, `DATABASE_URL`, `UPLOADS_BUCKET` and the rest), so in the same change replace each read of one: a typed connection for another Service (Contracts and RPC, or `rawHttp()` for an ordinary HTTP server), and `service.load()` for a database (`rawPostgres()`) or bucket (`bucket()`). A template variable read through `variable({ name: 'API_URL' })` needs a value you set on the platform, or the deploy stops when the service requires it. The deploy cannot see a `process.env` read of one, which breaks at run time once the variable is gone. A browser bundle cannot hold a typed client: its server calls the other Service.
 
@@ -259,12 +260,13 @@ returns redirects to the caller instead of following them, unless `init` sets
 
 Composer checks only that the provider declared an HTTP port: TypeScript and
 Load reject a bare service ref or a port of another kind. The caller is
-responsible for knowing the provider's paths, methods and headers. Raw HTTP
+responsible for knowing the provider's paths, methods and headers. `rawHttp()`
 has no service key, retry or idempotency key; authentication, if needed, is
 the app's. Each dependency shows in the application topology as a call, also
 through module boundaries; a URL passed as `input` (`serviceOrigin()`)
 does not, so declare a dependency for every service you call. The auth
-module's `api` port is a raw HTTP port: wire it with `rawHttp()`.
+module's `api` port is a raw HTTP port: `authProxy()`, `jwtVerifier()` and
+`rawHttp()` all wire to it.
 
 **Public URLs.** A service is reachable from the internet only through a public URL the app declares: `provision(publicUrl({ id: 'site', url, target: web.http }))`, where `id` sets the address (`shop.site`) and changing it replaces the URL, and where `web` exposes `http: rawHttpContract` (an RPC interface as `target` fails `tsc`; a module's forwarded HTTP interface lands on the service inside it). `url` is required and is one of two strategies: `publicUrl.prismaBuild()` serves at the service's `prisma.build` hostname and creates nothing; `publicUrl.hostname('shop.com')`, or the bare string `'shop.com'`, creates the platform's record for that hostname, its custom domain. One hostname per public URL. A per-environment `url` is a `resolve()` value returning either strategy or a string; anything else fails deploy and dev before any of the app's resources are created or changed.
 
@@ -282,11 +284,7 @@ bite:
 1. **Two services in one package means two separate builds**, one per entry.
    A single multi-entry build splits shared code into a chunk neither output
    contains.
-2. **A directory build uses `dir` + `entry`** (`dir` relative to the service
-   module, `entry` a file inside `dir`; `../` is an error). The tree is
-   copied verbatim, so the server must resolve siblings against
-   `import.meta.url`, not the working directory. The tree must contain no
-   symlinks: the packager rejects them, names the link, and assembly fails.
+2. **A directory build uses `dir` + `entry`** (`dir` relative to the service module, `entry` a file inside `dir`; `../` is an error). The tree is copied verbatim, except its `.env` files, so the server must resolve siblings against `import.meta.url`, not the working directory. A symlink ships as a link when its target is inside the tree; one that points outside, at nothing or at a `.env` file fails assembly. Entries named `.env` or `.env.*` are left out, at any depth.
 3. **A build that leaves packages external sets `dependencies: 'external'`**
    (either form). Deploy then traces `entry` and stages the installed
    packages it imports, which can take minutes on a large build. Astro's Node
@@ -294,12 +292,7 @@ bite:
    packages external by default. The default, `'bundled'`, copies exactly
    what was built. A service that fails to start with
    `Cannot find package 'x'` needs `x` bundled, or `dependencies: 'external'`.
-4. **Next.js**: `next build` with `output: 'standalone'` is the whole build;
-   `nextjs({ module, appDir })` names the app root. Any page or action that
-   calls `load()` needs `export const dynamic = 'force-dynamic'`, because
-   the runtime environment variables don't exist at build time and Next ignores
-   runtime env for prerendered routes. `prisma dev` needs no build for it: it
-   runs `next dev` instead (see Local development).
+4. **Next.js**: `next build` with `output: 'standalone'` is the whole build; `nextjs({ module, appDir })` names the app root. Any page or action that calls `load()` needs `export const dynamic = 'force-dynamic'`, because the runtime environment variables don't exist at build time and Next ignores runtime env for prerendered routes. `prisma dev` needs no build for it: it runs `next dev` instead (see Local development). The `.env` and `.env.production` that Next copies into its output are not uploaded: declare what the server reads at run time with `variable()` or `variable.secret()`, pass it to the service's input, and set it on the platform. For `DATABASE_URL`, a reserved name, declare the database.
 5. **Always build before `deploy`, and before `dev` for a service without a
    dev server.** Neither builds for you. `node({ ..., dev: ['bun', '--watch',
    'server.ts'] })` gives a node service a dev server: `prisma dev` runs that
@@ -356,40 +349,7 @@ section's type is `PrismaAppConfig` from `@prisma/composer/config`.
 Two kinds of Postgres dependency:
 
 1. **`rawPostgres()`**: the binding is `{ url }` and the app owns its client.
-2. **`postgres(...)`**: a Prisma-ORM-typed database. The binding is
-   `{ url, connection, client, clientWith }` (ADR-0040, ADR-0055): the raw
-   connection URL, the connection pool, the typed client Composer constructs
-   from your data contract lazily on first access, and `clientWith(options)`,
-   which builds a typed client with Prisma ORM runtime options. Queries go
-   through `binding.client` and are compile-time checked. Both `postgres` and `dataContract` import from
-   `@prisma/composer-prisma-cloud/orm`, not the package root. The app's
-   `package.json` lists `@prisma/orm-postgres` and the four ORM packages it
-   is built from (`@prisma/orm-framework`, `@prisma/orm-family-sql`,
-   `@prisma/orm-target-postgres`, `@prisma/orm-toolchain`), all at the exact
-   version Composer names, plus `pg`, `@types/pg` and `temporal-polyfill`; the ORM's packages are
-   peers of each other, so the app's list decides the one copy installed. One
-   `dataContract`-wrapped value (emitted from `contract.prisma` by
-   `prisma contract emit`) is referenced by both the dependency end
-   (`deps: { db: postgres(catalogData) }`) and the resource end, which also
-   names the `prisma.config.ts` path so the deploy's migration step can
-   reload the emitted `contract.json` and find `migrations/`, and the required
-   `targetRef`, the ref every deploy migrates the database to (below).
-   Client options never go on the dependency declaration. A contract that
-   uses an extension type (for example `pgvector.Vector(length: 1024)`)
-   declares the PostgreSQL extension itself (`extension vector {}` in
-   `contract.prisma`), or its migration fails with
-   `type "vector" does not exist`. It also
-   needs the pack's runtime extension when the client is built:
-   `export const orm = db.clientWith({ extensions: [pgvectorRuntime] })`,
-   where `pgvectorRuntime` is the default export of
-   `@prisma/orm-extension-pgvector/runtime`; other runtime options, such as
-   `middleware`, go in the same object. Install the pack from the same
-   ORM release as `@prisma/orm-postgres`, at its exact version (an early
-   access pack is numbered like 8.0.1-ea.0): with a pack newer than the app's
-   ORM, npm refuses the install and pnpm, Yarn and Bun only warn, and the
-   client may reject the extension's values. Composer never looks extensions up itself;
-   with `binding.client` instead, the first access throws
-   "Contract requires extension pack(s) 'pgvector'".
+2. **`postgres(...)`**: a Prisma-ORM-typed database. The binding is `{ url, connection, client, clientWith }` (ADR-0040, ADR-0055): the raw connection URL, the connection pool, the typed client Composer constructs from your data contract lazily on first access, and `clientWith(options)`, which builds a typed client with Prisma ORM runtime options. Queries go through `binding.client` and are compile-time checked. Both `postgres` and `dataContract` import from `@prisma/composer-prisma-cloud/orm`, not the package root. The app's `package.json` lists `@prisma/orm-postgres` and the four ORM packages it is built from (`@prisma/orm-framework`, `@prisma/orm-family-sql`, `@prisma/orm-target-postgres`, `@prisma/orm-toolchain`), all at the exact version Composer names, plus `pg`, `@types/pg` and `temporal-polyfill`; the ORM's packages are peers of each other, so the app's list decides the one copy installed. One `dataContract`-wrapped value (emitted from `contract.prisma` by `prisma contract emit`) is referenced by both the dependency end (`deps: { db: postgres(catalogData) }`) and the resource end, which also names the `prisma.config.ts` path so the deploy's migration step can reload the emitted `contract.json` and find `migrations/`, and the required `targetRef`, the ref every deploy migrates the database to (below). Client options never go on the dependency declaration. A contract that uses an extension type (for example `pgvector.Vector(length: 1024)`) declares the PostgreSQL extension itself (`extension vector {}` in `contract.prisma`), or its migration fails with `type "vector" does not exist`. It also needs the pack's runtime extension when the client is built: `export const orm = db.clientWith({ extensions: [pgvectorRuntime] })`, where `pgvectorRuntime` is the default export of `@prisma/orm-extension-pgvector/runtime`; other runtime options, such as `middleware`, go in the same object. Install the pack from the same ORM release as `@prisma/orm-postgres`, at its exact version (an early access pack is numbered like 8.0.1-ea.0): with a pack newer than the app's ORM, npm refuses the install and pnpm, Yarn and Bun only warn, and the client may reject the extension's values. Composer never looks extensions up itself; with `binding.client` instead, the first access throws "Contract requires extension pack(s) 'pgvector'". The same holds when the `auth` module's tables share a database with your own (`authPack` in `prisma.config.ts`): `binding.client` throws, so use `db.clientWith({ extensions: [authRuntime] })`, where `authRuntime` is the default export of `@prisma/composer-prisma-cloud/auth/runtime`.
 
 **Every deploy and every `prisma dev` converge runs the ORM's migrate** for each ORM database: the equivalent of `prisma db migrate --to <targetRef>` against the database Composer provisioned, whether or not anything changed. The ORM decides what is pending; with nothing pending it applies nothing and no service is redeployed. A deploy only migrates: it never runs `db update`, `db init` or `db sign`, and never creates schema from the contract.
 
@@ -468,7 +428,9 @@ with that `gitName`, created if absent. The default Branch's own name (such as
 must be a valid git ref name, or the deploy fails with
 `DEPLOY.ENVIRONMENT_INVALID`. A first deploy works in a Project that already
 has an app, database or bucket without a `logicalId`, such as one made in the
-Console, and never reads, changes or deletes it. A database named
+Console, and never reads, changes or deletes it. It also works when the
+Branch has an app with a `logicalId` and no deployment: the deploy uses
+that app when its `logicalId` is the address of a service. A database named
 `prisma-composer-state` is the exception: the deploy takes it for a legacy
 state database and refuses.
 
@@ -512,6 +474,8 @@ created outside the deploy, such as a database made in the Console. Destroy
 never creates anything:
 destroying a
 never-deployed environment fails rather than standing one up.
+
+**Upgrading to deploys without `.env` files.** After 0.47.0 the deploy no longer uploads `.env` and `.env.*` files from the build output of `nextjs()` and `node()` services. Before upgrading, declare each variable the service read from one, pass it to the service's input and set it on the platform; for `DATABASE_URL`, declare the database. Upgrade `prisma` with the Composer packages: with an older `prisma`, `prisma deploy` stops with `CLI.SECOND_PACKAGE_COPY`. Deploy first to an environment other than production, and check that the app works. If a value is missing, do the same for it and deploy again: setting it alone does not reach the service while the build output is the same. If an uploaded file held secrets, replace them: earlier deployments still contain it.
 
 **Upgrading from Composer 0.44.0 or earlier.** Upgrade `prisma` with the Composer packages: the deploy's messages name `prisma project variable` commands, which an older `prisma` does not have. The variables Composer sets moved from the project to each service. The first deploy replaces each service's deployment once, then deletes the old variables. Deploy the app unchanged to every environment first, and make other changes after that: during the first deploy a service can still receive the old variables. If that deploy stops partway, run it again. Never deploy that environment with an older version afterwards: it stops with `No provider is registered for resource type 'PrismaCloud.ServiceVariableNames'`; upgrade Composer, and do not clear the state row, or the older version will deploy and its changes to these variables will have no effect.
 
@@ -597,7 +561,10 @@ that surprise:
    next rebuild (adding or removing a node, or changing which platform variables the app reads, restarts `dev` by itself; passing on a new root input field needs `dev` restarted, and it says so), and restarts a dev server only when its environment variables changed
    (``<address>: its environment changed; `<command>` restarted``). It has no
    terminal (no colours or key shortcuts). The standalone build is not run
-   locally, so a standalone-only bug surfaces at `prisma deploy`. Next.js
+   locally, so a standalone-only bug surfaces at `prisma deploy`. Dev servers
+   start together, each once the dev servers it depends on accept connections; a
+   service that runs its artifact starts before all of them, so it must not wait
+   for one before it listens. Next.js
    refuses a second `next dev` for the same app: use the service URL.
    `prisma dev url <address> --json` reports `runs: "dev-server"` or
    `"artifact"`. Errors: a dev server that never listens on its `PORT` fails
@@ -608,6 +575,8 @@ that surprise:
    `ready` prints only once every service accepts connections on its port, except a service declared `compute({ ..., listens: false })` (one that never listens, like the cron scheduler), which counts as running once its process starts. A service that exits before it listens, or does not listen within 30 seconds, fails `dev` (and stops the app's other services) with a message naming the service, its port, and its log file: on a first start it is in the deploy engine's output, before the error that the deploy engine exited (`DEV.CONVERGE_FAILED` from the `dev` operation); on a warm start it is the `DEV.SERVICE_START_FAILED` message. `PRISMA_COMPOSER_SERVICE_READY_TIMEOUT_MS` raises the 30-second limit (milliseconds); the compute emulator reads it when it starts, so a running emulator keeps its old value until its process ends. An emulator that does not accept connections fails `dev` and `log` with `DEV.EMULATOR_UNREACHABLE` after a few seconds of retries; nothing else is retried.
 2. Ctrl-C (or `dev` ending on SIGTERM or a failure) stops the app's service processes and its local Postgres servers and keeps their data and ports: the next `dev` is a warm start. Starting clean, wiping this app's local instances and data in this environment first, is an explicit opt-in flag (`--fresh`). On a fresh start, each service gets the lowest free port from 3000 up, in dependency order: a service before the services that call it, otherwise provision order. A warm start keeps the ports services already have.
    Services, databases and buckets belong to the directory `dev` runs in: two checkouts of one app (two git worktrees) run separate processes on separate ports, with separate databases and buckets, and never restart or write into each other's. `.prisma-composer/dev/<environment>/emulator-instances.json` records which local instance backs each node. A service or database keeps its port in its directory across runs, even while stopped. If a local instance is gone (a Composer upgrade discarded an emulator's state), the next `dev` re-creates it, empty, and asks for the old port, and a Prisma ORM database's (`postgres()`) committed migrations run again (a `rawPostgres()` database stays empty); when another directory has taken the port, the instance gets the lowest free one and `dev` prints `[dev] service "<address>" now uses port <new>: its previous port <old> is in use` (`database "<address>"` for a database). `dev` runs as the environment `dev`; `--environment <name>` runs a complete, separate local copy with its own services, databases, buckets and ports, beside any other. Running a different app or environment stops nothing. For tests that must not touch working data, use `prisma dev --environment test --fresh --detach`, and pass the same `--environment` to `dev url` and `dev stop`. `--fresh` wipes only the app it starts, in its environment. Names that differ only in case share one folder on a case-insensitive filesystem (macOS), so a name that differs from the one the folder records is refused with `DEV.ENVIRONMENT_NAME_MISMATCH`. Everything local to one copy lives in `.prisma-composer/dev/<environment>/`; the first `dev`, `dev url`, `dev stop` or `log` after upgrading from a version with one copy per directory moves the existing local state into `dev`, keeping its data. An older `@prisma/composer-prisma-cloud` is refused with `DEPS.EXTENSION_INCOMPATIBLE`. A stopped instance keeps its port reserved and a database its data, so a deleted checkout's instances keep theirs; there is no command to remove them yet.
+
+   **Upgrading from 0.47.0 or earlier with several apps in one directory.** Apps run from one directory (another `--name` or entry) shared their environment variable values, so a dev server could use the database, bucket or Service URLs of another app written as `config('<name>', { ... })`. Run `prisma dev` once for each app, without `--fresh`: it gets its own values again. Rows that an app wrote to the other app's database: copy them before the upgrade, with the other app running, from the URL that `prisma dev url <other app>.<database>` prints. The upgrade starts every local database empty (the local Postgres goes from 17 to 19). Afterwards, start the other app once if it hasn't run since the upgrade: `dev` then moves its old data, rows included, to a folder and names it (`[dev] the local database "<address>" starts empty`, below; printed once; later, `announcedSetAsideData` in `emulator-instances.json` has the path), and only the old PostgreSQL can read it: open a copy of the folder with `@electric-sql/pglite` 0.4.3 and `database: 'template1'`. Bucket objects stay, as files in `.prisma-composer/dev/<environment>/buckets/<other app>/`. Do not run `--fresh` on the other app before the user has the data back: it deletes all of this.
 3. `dev` does not print the logs of services that run their artifact. The
    `log` operation follows the already-running app's merged logs; it never
    builds, provisions, starts, or stops anything:
@@ -687,12 +656,24 @@ that surprise:
 7. Windows isn't supported yet.
 
 Local Postgres runs on `@prisma/dev`, which `@prisma/composer-prisma-cloud`
-declares as its own dependency (`^0.25.2`) and resolves from its own package.
-Nothing needs adding to the app, and an app's own `@prisma/dev` (for example the
-`^0.20.0` alchemy pulls in, which crashes on any Postgres message over 64 KiB) is
-ignored. If the emulator reports that `@prisma/dev` did not resolve, the install
-is broken: reinstall dependencies rather than adding `@prisma/dev` or `prisma`.
+declares as its own dependency and resolves from its own package.
+Nothing needs adding to the app, and an app's own `@prisma/dev` is ignored. If
+the emulator reports that `@prisma/dev` did not resolve, the install is broken: reinstall dependencies rather than adding `@prisma/dev` or `prisma`.
 Cloud deployment and local apps without Postgres never load this runtime.
+
+Where the local Postgres differs from a deployed database:
+
+1. **Only one transaction is open at a time.** Simultaneous requests work: each connection has its own prepared statements, settings and transactions, which take turns. Temporary tables, session advisory locks and `LISTEN` are shared by all connections.
+2. **`55P03`**: the query waited while another connection left a transaction or query open and unused for 4 seconds. Find out which before changing code:
+   - Code inside that transaction runs a query on another connection: run it on the transaction's own connection, unless it is meant to survive a rollback; then run it after the transaction ends.
+   - The transaction is only slow, such as during a call to a slow service: the code is correct and works deployed. Change nothing; a local test can use a faster stand-in.
+   - The transaction was never ended: a bug when deployed too. Every path, errors included, must commit or roll back.
+   - A cursor or stream is read with pauses: read all its rows first, or run the other query after it ends.
+3. **A passing local test does not prove a race is absent.** Test races, `SKIP LOCKED` and `NOWAIT` with `prisma deploy --environment <name>` (a `targetRef` that follows the environment's name needs a committed ref first), then remove the environment with the `destroy` operation.
+4. **It runs PostgreSQL 19; Prisma Postgres runs 17.** SQL new in 18 or 19, such as `uuidv7()`, works locally, then stops the deploy (in a migration) or fails in the deployed app (in a query).
+5. **`[dev] the local database "<address>" starts empty`** after a Composer upgrade is expected, once: the local Postgres went from version 17 to 19, which can't read the old data. `postgres()` tables are created again, a `rawPostgres()` database stays empty, deployed databases are not affected. Seed the data again. The message names the folder that keeps the old data; `--fresh` deletes it.
+
+The README of `@prisma/dev` lists every difference, under "Connections and transactions".
 
 ## Testing is a dependency-injection seam
 
@@ -736,16 +717,52 @@ provision exactly like your own:
 
 | Import | What it provisions | Exposes |
 | --- | --- | --- |
-| `cron` from `/cron` | An always-on scheduler (it holds Compute's keep-awake guard) firing your schedule at your runner service; `input` on `cron()` binds the runner's input schema | nothing |
+| `cron` from `/cron` | An always-on scheduler that runs your jobs on your runner service, on a cron expression or an interval ([below](#scheduled-jobs)) | nothing |
 | `storage` from `/storage` | An S3-backed blob store (own Postgres + minted credentials) | `store` |
 | `streams` from `/streams` | Durable append-only event streams over a `store` | `streams` |
-| `auth` from `/auth` | Signup, login, sessions, and JWT verification (Better Auth in one service, own database). `auth({ signUp: 'closed' })` makes Better Auth refuse self-service sign-up; operator-created accounts go through `admin.createUser({ email, name, password?, emailVerified? })` from a service wired to `admin` (it throws on a duplicate email and sends no mail); a signed-in user deletes their own account with Better Auth's `POST /api/auth/delete-user` through the proxy (password, or a session < 24 h old); operators delete with `admin.removeUser({ userId })`; either way your own rows follow your `auth:User` FK's `onDelete` (`Cascade` deletes them, `Restrict` refuses the deletion). Bind `input: { baseUrl }`, the public app origin: `serviceOrigin('<app>.<service>')`, a root input field or a literal. | `api`, `session`, `admin` |
+| `auth` from `/auth` | Signup, login, sessions, and JWT verification (Better Auth in one service). Its dependencies are `db`, a database of its own or one shared with your tables, and `email`, the `send` port of `email()`. `auth({ signUp: 'closed' })` makes Better Auth refuse self-service sign-up; operator-created accounts go through `admin.createUser({ email, name, password?, emailVerified? })` from a service wired to `admin` (it throws on a duplicate email and sends no mail); a signed-in user deletes their own account with Better Auth's `POST /api/auth/delete-user` through the proxy (password, or a session < 24 h old); operators delete with `admin.removeUser({ userId })`; either way your own rows follow your `auth:auth.User` FK's `onDelete` (`Cascade` deletes them, `Restrict` refuses the deletion). `authProxy()` is a dependency: declare `deps: { authProxy: authProxy() }`, wire it to `api`, and route `/api/auth/*` to `service.load().authProxy(request)`; the earlier `authProxy(api)` throws. An app with `authProxy()` holds a key in its environment; whoever has it can get past the rate limits. Each visitor who comes through it has their own rate limits (3 password sign-ins in 10 seconds, 5 magic-link requests in 60, then `429`); session checks have no limit. Visitors still share a counter behind one address, behind a CDN or gateway in front of the app, under `prisma dev`, and when your server signs them in with a `rawHttp()` client. For sign-ins through `authProxy()`, `session.ipAddress` holds the visitor's address, or their `/64` network for IPv6, which is personal data; behind a CDN or gateway it is the address of that. Bind `input: { baseUrl }`, the public app origin: `serviceOrigin('<app>.<service>')`, a root input field or a literal. | `api`, `session`, `admin` |
 | `email` from `/email` | Transactional email with a stored outbox (own service and database). Bind `input: { deliveryMode, from, deliveryCredential }`; the credential with a platform secret's value (`provision(variable.secret({ name: 'EMAIL_DELIVERY_CREDENTIAL' }))` in the root), required even when `deliveryMode` is `none`. `deliveryMode` is one of `emailDeliveryModes`; bind a literal or a root input field declared from it (`type.enumerated(...emailDeliveryModes)`, `z.enum(emailDeliveryModes)`). | `send`, `outbox` |
 
 `bucket()` (imported alongside `rawPostgres`) is a raw S3-compatible bucket:
 the dependency end receives `{ url, bucket, accessKeyId, secretAccessKey }`,
 shape-compatible with `/storage`'s `s3()` dependency, so a service wired to
 `s3()` can be rewired to a `bucket` resource unchanged.
+
+### Scheduled jobs
+
+Use `cron()` to run work every night, every hour or at a set time, however often the app is deployed.
+
+```ts
+// service.ts: the runner
+export const schedule = defineSchedule({
+  refresh: '5m',
+  deleteOldSessions: { cron: '0 2 * * *', timeZone: 'America/Chicago' },
+});
+export default compute({
+  name: 'runner',
+  deps: { worker: rpc(workerContract) },
+  build: node({ module: import.meta.url, entry: '../dist/server.mjs' }),
+  expose: { trigger: triggerContract },
+});
+
+// server.ts
+const handler = serveSchedule(service, schedule, {
+  refresh: (deps) => deps.worker.refresh({}),
+  deleteOldSessions: (deps) => deps.worker.deleteOldSessions({}),
+});
+Bun.serve({ port: service.port(), hostname: '0.0.0.0', fetch: handler });
+
+// module.ts: `deps` are the runner's own
+provision(cron({ schedule, runner }), { deps: { worker: worker.rpc } });
+```
+
+`cron`, `defineSchedule`, `serveSchedule` and `triggerContract` come from `@prisma/composer-prisma-cloud/cron`. A runner with an `input` schema takes its binding as `input` on `cron()`.
+
+- **Times.** `cron` is five fields (minute, hour, day of month, month, day of week). If both day fields are restricted, a day that matches either one counts. For the last day of a month, use `28-31` and return unless tomorrow is the 1st in the job's time zone. `timeZone` is required: an `Area/City` name or `'UTC'`. A time the clocks skip runs later by the gap, and one that happens twice runs once; an expression that allows every hour keeps its rhythm instead. Intervals (`'30s'`, `'5m'`, `'2h'`) line up with UTC; `'7d'` is Thursday at midnight UTC, so for weekly work use an expression such as `'0 9 * * MON'`.
+- **A run can be lost.** One that keeps failing is tried six times and then dropped until the job's next time. One due while no scheduler runs is missed.
+- **A handler can run twice** for the same `scheduledAt` (a `Date`, when the run was due).
+- **For work that must not be lost or repeated**, make the job due more often than needed, such as `'*/15 2-5 * * *'`, and claim the date of `scheduledAt` in the job's time zone under a unique key in the same transaction as the work; stop if it is already claimed. Keep the hours within one date, because the date is what is claimed: `22-23`, not `22-23,0-2`. For monthly work, use `'*/15 9-21 1-3 * *'` and claim the month. For email, write the messages in the transaction and let an interval job send them, with an idempotency key for the provider, as a sender can stop between sending and marking as sent.
+- **A job longer than about a minute** should record its work and return, for an interval job to do in steps.
 
 An extension (a package bringing its own Modules, resources, or deploy
 target) is published on npm as `prisma-composer-*`. The ecosystem is new:
@@ -772,10 +789,7 @@ today the blocks above plus your own Modules are the whole set, so verify a
    crashes into a 502 restart loop unless the pool is small and
    reconnect-friendly (`new SQL({ url, max: 1, idleTimeout: 10 })` for Bun)
    and the process logs `uncaughtException`/`unhandledRejection` instead of
-   dying. Under `dev`, add `prepare: false` as well: the local Postgres
-   is one session shared by every connection and it outlives your
-   processes, so a restarted process collides on prepared-statement
-   names (42P05) and crash-loops.
+   dying.
 4. **Cold starts reset service-to-service connections.** A call into a
    scaled-to-zero service can get `ECONNRESET`; retry it.
 5. **Bind `0.0.0.0`, not loopback.** The platform routes external HTTP to

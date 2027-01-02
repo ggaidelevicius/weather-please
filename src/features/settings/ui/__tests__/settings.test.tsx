@@ -936,6 +936,7 @@ const createCalendarConnection = (
 	events: [],
 	eventsStatus: AsyncStatus.Idle,
 	isConnecting: false,
+	isLoadingFirstEvents: false,
 	retryEvents: vi.fn(),
 	setAccountCategory: vi.fn(),
 	shouldShowGoogleReconnectNotice: false,

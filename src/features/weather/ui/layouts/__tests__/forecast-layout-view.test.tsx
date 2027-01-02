@@ -206,6 +206,52 @@ it('describes the selected day in the caption layout', () => {
 	expect(container).toHaveTextContent('with a high of 25° and a low of 15°')
 })
 
+const WAITING_LAYOUTS = [
+	DashboardLayout.Caption,
+	DashboardLayout.Clock,
+	DashboardLayout.Dock,
+	DashboardLayout.SoftEdge,
+] as const
+
+it.each(WAITING_LAYOUTS)(
+	'shows the days in the %s layout before their weather, which then arrives in place',
+	(layout) => {
+		const props = createProps()
+		const { container, rerender } = render(
+			<ForecastLayoutView
+				{...props}
+				days={props.days.map(({ day }) => ({ day }))}
+				layout={layout}
+			/>,
+		)
+		const day = screen.getByText('Fri')
+		expect(screen.getAllByText('–').length).toBeGreaterThan(0)
+		expect(container).not.toHaveTextContent('25°')
+
+		rerender(<ForecastLayoutView {...props} layout={layout} />)
+		expect(screen.getByText('Fri')).toBe(day)
+		expect(container).toHaveTextContent('25°')
+		expect(screen.queryByText('–')).toBeNull()
+	},
+)
+
+it('holds a place for events in the soft edge layout only while they load', () => {
+	const props = createProps()
+	const { rerender } = render(
+		<ForecastLayoutView {...props} layout={DashboardLayout.SoftEdge} />,
+	)
+	expect(screen.queryByTestId('pending-events')).toBeNull()
+
+	rerender(
+		<ForecastLayoutView
+			{...props}
+			isLoadingEvents
+			layout={DashboardLayout.SoftEdge}
+		/>,
+	)
+	expect(screen.getByTestId('pending-events')).toHaveTextContent('today')
+})
+
 const createEvent = ({
 	hoursFromNow,
 	location = null,

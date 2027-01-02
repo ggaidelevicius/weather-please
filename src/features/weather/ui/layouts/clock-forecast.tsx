@@ -6,10 +6,10 @@ import type { ForecastLayoutProps } from './forecast-layout-types'
 import { useCurrentMinute } from '../../../../shared/hooks/use-current-minute'
 import { getDateTime } from '../../../../shared/lib/time'
 import { Glass } from '../../../../shared/ui/glass'
-import { WeatherGlyph } from '../weather-glyph'
 import {
 	BESIDE_EVENTS_CLASS_NAME,
 	ForecastDayBadge,
+	ForecastGlyph,
 	ForecastTemperatures,
 	SwappingForecastDayName,
 } from './forecast-day-parts'
@@ -18,7 +18,9 @@ export const ClockForecast = ({
 	days,
 	events,
 	fade,
+	glassOriginRef,
 	identifier,
+	isLoadingEvents,
 	locale,
 	seasonalDaySettings,
 	temperatureUnit,
@@ -29,7 +31,7 @@ export const ClockForecast = ({
 		<div
 			className={clsx(
 				'absolute inset-0 items-center px-4 py-6 sm:px-6',
-				events.length > 0
+				events.length > 0 || isLoadingEvents
 					? [BESIDE_EVENTS_CLASS_NAME, 'max-lg:items-end max-lg:pb-20']
 					: 'flex justify-center',
 			)}
@@ -37,6 +39,7 @@ export const ClockForecast = ({
 			<Glass
 				className="pointer-events-auto relative flex flex-col items-center gap-8 rounded-[22px] px-4 py-4.5 text-sm leading-4.75 text-white select-none lg:flex-row lg:gap-0 lg:pr-3 lg:pl-7"
 				fade={fade}
+				originRef={glassOriginRef}
 			>
 				<motion.div
 					{...fade}
@@ -76,7 +79,7 @@ export const ClockForecast = ({
 									locale={locale}
 								/>
 							</p>
-							<WeatherGlyph className="my-0.75 size-7" code={day.description} />
+							<ForecastGlyph className="my-0.75 size-7" day={day} />
 							<ForecastTemperatures
 								className="flex-col items-center"
 								day={day}

@@ -1,4 +1,6 @@
+import type { Icon as TablerIcon } from '@tabler/icons-react'
 import type { StaticImageData } from 'next/image'
+import type { ReactNode } from 'react'
 
 import { Trans } from '@lingui/react/macro'
 import { IconCloudRain, IconUvIndex, IconWind } from '@tabler/icons-react'
@@ -12,6 +14,8 @@ import Image from 'next/image'
 import { useEffect } from 'react'
 
 import type { SeasonalEventId } from '../../seasonal-events/core/types'
+import type { ForecastDay } from '../model/forecast-day'
+import type { Data } from '../model/types'
 import type { SeasonalDaySettings } from './seasonal-day-badge'
 
 import { getDateTime } from '../../../shared/lib/time'
@@ -31,6 +35,9 @@ import {
 	Snow,
 	Thunderstorm,
 } from '../images/weather-icons'
+import { convertTemperature } from '../model/detail-formatting'
+import { hasWeather } from '../model/forecast-day'
+import { Awaited, PendingValue } from './awaited'
 import { SeasonalDayBadge, useSeasonalDay } from './seasonal-day-badge'
 import {
 	ConditionDescription,
@@ -96,26 +103,17 @@ const months = [
 ]
 
 type TileProps = SeasonalDaySettings & {
-	day: number
-	delayBaseline: number
-	description: number
+	day: ForecastDay
 	identifier: TileIdentifier
 	index: number
 	isSeasonalTileGlowEnabled: (eventId: SeasonalEventId) => boolean
-	max: number
-	min: number
-	rain: number
 	temperatureUnit: TemperatureUnit
 	timeZone?: string
 	unitSystem: UnitSystem
-	uv: number
-	wind: number
 }
 
 export const Tile = ({
 	day,
-	delayBaseline,
-	description,
 	enabledSeasonalEvents,
 	hemisphere,
 	identifier,
@@ -123,24 +121,17 @@ export const Tile = ({
 	isSeasonalEventBackgroundEnabled,
 	isSeasonalEventEnabled,
 	isSeasonalTileGlowEnabled,
-	max,
-	min,
 	observingLocation,
 	onToggleSeasonalEvent,
 	onToggleSeasonalEventBackground,
-	rain,
 	seasonalEventOverride,
 	showSeasonalEvents,
 	temperatureUnit,
 	timeZone,
 	unitSystem,
-	uv,
-	wind,
 }: Readonly<TileProps>) => {
-	const usesMetricTemperature = temperatureUnit === TemperatureUnit.Celsius
-	const usesMetricUnits = unitSystem === UnitSystem.Metric
 	const tileDate = getDateTime({
-		timestamp: day * 1000,
+		timestamp: day.day * 1000,
 		timeZone,
 	}).toPlainDate()
 	const dayDescriptor = days[tileDate.dayOfWeek % 7]
@@ -157,7 +148,7 @@ export const Tile = ({
 		identifier === TileIdentifier.Day ? dateDescriptor : dayDescriptor
 
 	const seasonalEvent = useSeasonalDay({
-		day,
+		day: day.day,
 		enabledSeasonalEvents,
 		hemisphere,
 		seasonalEventOverride,
@@ -196,7 +187,7 @@ export const Tile = ({
 				opacity: 1,
 				scale: 1,
 				transition: {
-					delay: index * 0.1 + delayBaseline,
+					delay: index * 0.1,
 					duration: 2,
 					type: 'spring',
 				},
@@ -239,96 +230,170 @@ export const Tile = ({
 				<span className="absolute origin-left scale-95 text-2xl font-bold text-white opacity-0 transition-[scale,opacity] duration-300 will-change-[opacity,scale] group-hover:scale-100 group-hover:opacity-100 group-hover:delay-300">
 					{hiddenIdentifier}
 				</span>
-				<div className="my-auto flex items-center justify-between gap-4 pt-3">
-					<div className="flex flex-col">
-						<div className="flex items-baseline gap-2">
-							<span aria-hidden className="text-3xl text-dark-100">
-								{usesMetricTemperature
-									? Math.round(max)
-									: Math.round((max * 9) / 5 + 32)}
-							</span>
-							<span className="sr-only">
-								<MaximumTemperatureDescription
-									temperature={max}
-									temperatureUnit={temperatureUnit}
-								/>
-							</span>
-							<span aria-hidden className="text-lg text-dark-300">
-								{usesMetricTemperature
-									? Math.round(min)
-									: Math.round((min * 9) / 5 + 32)}
-							</span>
-							<span className="sr-only">
-								<MinimumTemperatureDescription
-									temperature={min}
-									temperatureUnit={temperatureUnit}
-								/>
-							</span>
+				<Awaited
+					className="my-auto flex items-center justify-between gap-4 pt-3"
+					placeholder={
+						<div className="text-dark-100">
+							<PendingValue
+								className="justify-items-start text-3xl"
+								typicalValue="00"
+							/>
+							<br />
 						</div>
-						<span aria-hidden className="text-dark-100">
-							{getConditionLabel(description)}
-						</span>
-						<span className="sr-only">
-							<ConditionDescription code={description} />
-						</span>
-					</div>
-					<Image
-						alt=""
-						className="h-14 w-14"
-						height={56}
-						priority
-						quality={100}
-						src={iconMap[description as keyof typeof iconMap] ?? FewClouds}
-						width={56}
-					/>
-				</div>
+					}
+				>
+					{hasWeather(day) ? (
+						<TemperatureAndCondition
+							day={day}
+							temperatureUnit={temperatureUnit}
+						/>
+					) : null}
+				</Awaited>
 				<div className="flex flex-row justify-between gap-3 pt-4.5">
-					<div className="flex flex-row items-center gap-1">
-						<IconUvIndex aria-hidden className="text-dark-100" size={18} />
-						<span aria-hidden className="text-sm text-dark-100">
-							{Math.round(uv)}
-						</span>
-						<span className="sr-only">
-							<Trans>The maximum UV index will be {Math.round(uv)}.</Trans>
-						</span>
-					</div>
-					<div className="flex flex-row items-center gap-1">
-						<IconWind aria-hidden className="text-dark-100" size={18} />
-						<span aria-hidden className="text-sm text-dark-100">
-							{usesMetricUnits && <Trans>{Math.round(wind)} km/h</Trans>}
-							{!usesMetricUnits && (
-								<Trans>{Math.round(wind / 1.609344)} mph</Trans>
-							)}
-						</span>
-						<span className="sr-only">
-							{usesMetricUnits && (
-								<Trans>
-									The maximum wind speed will be {Math.round(wind)} kilometers
-									per hour.
-								</Trans>
-							)}
-							{!usesMetricUnits && (
-								<Trans>
-									The maximum wind speed will be {Math.round(wind / 1.609344)}{' '}
-									miles per hour.
-								</Trans>
-							)}
-						</span>
-					</div>
-					<div className="flex flex-row items-center gap-1">
-						<IconCloudRain aria-hidden className="text-dark-100" size={18} />
-						<span
-							aria-hidden
-							className="text-sm text-dark-100"
-						>{`${Math.round(rain)}%`}</span>
-						<span className="sr-only">
-							<Trans>
-								There is a {Math.round(rain)}% chance of precipitation.
-							</Trans>
-						</span>
-					</div>
+					<Statistic icon={IconUvIndex} typicalValue="0">
+						{hasWeather(day) ? (
+							<>
+								<span aria-hidden>{Math.round(day.uv)}</span>
+								<span className="sr-only">
+									<Trans>
+										The maximum UV index will be {Math.round(day.uv)}.
+									</Trans>
+								</span>
+							</>
+						) : null}
+					</Statistic>
+					<Statistic
+						icon={IconWind}
+						typicalValue={<WindSpeed unitSystem={unitSystem} wind={15} />}
+					>
+						{hasWeather(day) ? (
+							<>
+								<span aria-hidden>
+									<WindSpeed unitSystem={unitSystem} wind={day.wind} />
+								</span>
+								<span className="sr-only">
+									{unitSystem === UnitSystem.Metric ? (
+										<Trans>
+											The maximum wind speed will be {Math.round(day.wind)}{' '}
+											kilometers per hour.
+										</Trans>
+									) : (
+										<Trans>
+											The maximum wind speed will be{' '}
+											{Math.round(day.wind / 1.609344)} miles per hour.
+										</Trans>
+									)}
+								</span>
+							</>
+						) : null}
+					</Statistic>
+					<Statistic icon={IconCloudRain} typicalValue="15%">
+						{hasWeather(day) ? (
+							<>
+								<span aria-hidden>{`${Math.round(day.rain)}%`}</span>
+								<span className="sr-only">
+									<Trans>
+										There is a {Math.round(day.rain)}% chance of precipitation.
+									</Trans>
+								</span>
+							</>
+						) : null}
+					</Statistic>
 				</div>
 			</div>
 		</motion.div>
 	)
 }
+
+const TemperatureAndCondition = ({
+	day,
+	temperatureUnit,
+}: Readonly<{ day: Data[number]; temperatureUnit: TemperatureUnit }>) => {
+	const usesMetricTemperature = temperatureUnit === TemperatureUnit.Celsius
+
+	return (
+		<>
+			<div className="flex flex-col">
+				<div className="flex items-baseline gap-2">
+					<span aria-hidden className="text-3xl text-dark-100">
+						{Math.round(
+							convertTemperature({
+								temperature: day.max,
+								usesMetricTemperature,
+							}),
+						)}
+					</span>
+					<span className="sr-only">
+						<MaximumTemperatureDescription
+							temperature={day.max}
+							temperatureUnit={temperatureUnit}
+						/>
+					</span>
+					<span aria-hidden className="text-lg text-dark-300">
+						{Math.round(
+							convertTemperature({
+								temperature: day.min,
+								usesMetricTemperature,
+							}),
+						)}
+					</span>
+					<span className="sr-only">
+						<MinimumTemperatureDescription
+							temperature={day.min}
+							temperatureUnit={temperatureUnit}
+						/>
+					</span>
+				</div>
+				<span aria-hidden className="text-dark-100">
+					{getConditionLabel(day.description)}
+				</span>
+				<span className="sr-only">
+					<ConditionDescription code={day.description} />
+				</span>
+			</div>
+			<Image
+				alt=""
+				className="h-14 w-14"
+				height={56}
+				priority
+				quality={100}
+				src={iconMap[day.description] ?? FewClouds}
+				width={56}
+			/>
+		</>
+	)
+}
+
+const Statistic = ({
+	children,
+	icon: Icon,
+	typicalValue,
+}: Readonly<{
+	children: ReactNode
+	icon: TablerIcon
+	typicalValue: ReactNode
+}>) => (
+	<div className="flex flex-row items-center gap-1 text-sm text-dark-100">
+		<Icon aria-hidden size={18} />
+		<Awaited
+			placeholder={
+				<PendingValue
+					className="justify-items-start"
+					typicalValue={typicalValue}
+				/>
+			}
+		>
+			{children}
+		</Awaited>
+	</div>
+)
+
+const WindSpeed = ({
+	unitSystem,
+	wind,
+}: Readonly<{ unitSystem: UnitSystem; wind: number }>) =>
+	unitSystem === UnitSystem.Metric ? (
+		<Trans>{Math.round(wind)} km/h</Trans>
+	) : (
+		<Trans>{Math.round(wind / 1.609344)} mph</Trans>
+	)
